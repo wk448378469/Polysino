@@ -1,0 +1,84 @@
+import { Box3, type Mesh, type Object3D } from 'three';
+import { describe, expect, it } from 'vitest';
+import { countTriangles, lintSchema, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type ParamSchema } from '@polysino/core';
+import { assets } from '@polysino/assets';
+
+const meshes = (root: Object3D) => {
+  const out: Mesh[] = [];
+  root.traverse((o) => (o as Mesh).isMesh && out.push(o as Mesh));
+  return out;
+};
+
+const fingerprint = (root: Object3D) =>
+  meshes(root).map((m) => [m.name, Array.from(m.geometry.getAttribute('position').array as Float32Array)]);
+
+/** Every combination of choice/toggle values (geometry variants). */
+function variants(schema: ParamSchema): AnyParamValues[] {
+  let combos: AnyParamValues[] = [{}];
+  for (const [key, def] of Object.entries(schema)) {
+    const values = def.type === 'choice' ? def.options : def.type === 'toggle' ? [true, false] : def.type === 'range' ? [def.min, def.max] : null;
+    if (!values) continue;
+    combos = combos.flatMap((c) => values.map((v) => ({ ...c, [key]: v })));
+  }
+  return combos;
+}
+
+describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => {
+  it('has a valid bilingual schema', () => {
+    expect(lintSchema(asset.params)).toEqual([]);
+    expect(asset.meta.name.zh && asset.meta.name.en).toBeTruthy();
+  });
+
+  it('is deterministic and createAsset() equals the defaults', () => {
+    const defaults = Object.fromEntries(Object.entries(asset.params).map(([k, d]) => [k, d.default]));
+    expect(fingerprint(asset.createAsset())).toEqual(fingerprint(asset.createAsset(defaults)));
+  });
+
+  it('rejects unknown params', () => {
+    expect(() => asset.createAsset({ notAParam: 1 } as never)).toThrow(/unknown param/);
+  });
+
+  it('presets resolve', () => {
+    for (const preset of Object.values(asset.presets)) {
+      expect(() => resolveParams(asset.params, preset)).not.toThrow();
+    }
+  });
+
+  it.each(variants(asset.params).map((v) => [JSON.stringify(v), v]))('variant %s stays in contract', (_k, v) => {
+    const g = asset.createAsset(v);
+    expect(countTriangles(g)).toBeLessThan(asset.meta.triangleBudget);
+
+    const ms = meshes(g);
+    const names = ms.map((m) => m.name);
+    expect(new Set(names).size).toBe(names.length);
+    const zones = g.userData.zones as Record<string, string>;
+    const material = ms[0]!.material;
+    for (const m of ms) {
+      expect(m.name).toMatch(/^[a-z][a-z0-9_]*$/);
+      expect(zones[m.userData.zone]).toBeDefined();
+      expect(m.material).toBe(material); // one shared material
+      // Face normals must be unit length (no degenerate triangles).
+      const n = m.geometry.getAttribute('normal');
+      for (let i = 0; i < n.count; i++) {
+        expect(Math.abs(Math.hypot(n.getX(i), n.getY(i), n.getZ(i)) - 1)).toBeLessThan(1e-3);
+      }
+    }
+
+    // Origin at bottom-center: rests on y = 0, roughly centered on X.
+    const bb = new Box3().setFromObject(g);
+    expect(bb.min.y).toBeCloseTo(0, 3);
+    expect(Math.abs(bb.min.x + bb.max.x) / 2).toBeLessThan(0.05);
+  });
+
+  it('merges to one mesh and exports zone materials', () => {
+    const g = asset.createAsset();
+    const merged = mergeAsset(g);
+    expect(countTriangles(merged)).toBe(countTriangles(g));
+    expect(merged.userData.parts.length).toBe(meshes(g).length);
+
+    const zoned = toZoneMaterials(g);
+    const names = new Set(meshes(zoned).map((m) => (m.material as { name: string }).name));
+    expect([...names].sort()).toEqual(Object.keys(g.userData.zones).filter((z) => names.has(z)).sort());
+    expect(meshes(zoned).every((m) => !m.geometry.getAttribute('color'))).toBe(true);
+  });
+});

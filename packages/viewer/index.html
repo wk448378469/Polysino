@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polysino Viewer</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <aside id="library">
+      <header>
+        <h1>Polysino</h1>
+        <button id="lang" type="button">EN</button>
+      </header>
+      <p class="tagline" data-i18n="tagline"></p>
+      <ul id="asset-list"></ul>
+    </aside>
+    <main id="stage"></main>
+    <aside id="panel">
+      <section id="asset-info"></section>
+      <section>
+        <h2 data-i18n="presets"></h2>
+        <div id="presets" class="chips"></div>
+      </section>
+      <section>
+        <h2 data-i18n="params"></h2>
+        <form id="params"></form>
+      </section>
+      <section>
+        <h2 data-i18n="export"></h2>
+        <label class="row"><input type="checkbox" id="merge" /> <span data-i18n="merge"></span></label>
+        <div class="buttons">
+          <button type="button" id="export-glb" data-i18n="exportGlb"></button>
+          <button type="button" id="export-zones" data-i18n="exportZones"></button>
+        </div>
+        <p id="stats" class="muted"></p>
+      </section>
+    </aside>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

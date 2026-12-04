@@ -1,0 +1,24 @@
+{
+  "name": "polysino",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.15.1",
+  "scripts": {
+    "dev": "pnpm --filter @polysino/viewer dev",
+    "build": "pnpm --filter @polysino/viewer build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "export:glb": "node --import tsx packages/exporter/src/export-glb.ts",
+    "build:mjs": "node --import tsx packages/exporter/src/build-mjs.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "0.187.0",
+    "esbuild": "^0.28.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "three": "0.187.0",
+    "vite": "^7.1.0"
+  }
+}

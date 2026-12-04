@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+
+# pnpm 11 blocks dependency build scripts by default; esbuild needs its
+# postinstall to link the native binary.
+allowBuilds:
+  esbuild: true

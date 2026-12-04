@@ -1,0 +1,11 @@
+{
+  "name": "@polysino/exporter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@polysino/assets": "workspace:*",
+    "@polysino/core": "workspace:*",
+    "three": "0.187.0"
+  }
+}

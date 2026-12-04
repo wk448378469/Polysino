@@ -1,0 +1,8 @@
+{
+  "name": "@polysino/assets",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./index.ts", "./*": "./*" },
+  "dependencies": { "@polysino/core": "workspace:*" },
+  "peerDependencies": { "three": ">=0.160.0" }
+}
