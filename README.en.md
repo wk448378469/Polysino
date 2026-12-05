@@ -21,7 +21,11 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | Morin khuur (horse-head fiddle) | Instruments | length, soundbox taper, head style, soundboard (wood/skin), ornament, bow |
+| Tovshuur | Instruments | length, body shape (oval/pear/trapezoid), head (scroll/horse), soundboard (skin/wood), trim |
 | Ger | Dwellings | wall sections (4–12), wall felt (down / rolled up for summer / doubled for winter), roof flap, stove pipe, ornament bands |
+| Tulga (hearth stand) | Household | rings, legs, cauldron of milk tea, fire (dung/wood/none) |
+| Copper milk-tea pot (dombo) | Vessels | shape (dombo/kettle), size, bands, spout |
+| Mongolian knife set | Tools / adornment | knife and chopsticks in one sheath, fire steel, silver/plain, sheathed/half drawn, length |
 | Lele cart | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
 | Ovoo | Ritual (sacred) | tiers, branches/pole, khadags, prayer flag lines |
 | Sülde | Ritual (sacred) | height, trident/single blade, stone base, khadag; black/white presets |

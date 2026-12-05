@@ -68,6 +68,7 @@ export type AssetCategory =
   | 'vessels'
   | 'ritual'
   | 'tools'
+  | 'household'
   | 'architecture'
   | 'adornment';
 
