@@ -1,6 +1,6 @@
 import { Box3, type Mesh, type Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
-import { countTriangles, lintSchema, mergeAsset, resolveParams, toZoneMaterials, SEASONS, type AnyParamValues, type ParamSchema } from '@polysino/core';
+import { countTriangles, lintSchema, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type ParamSchema } from '@polysino/core';
 import { assets } from '@polysino/assets';
 
 const meshes = (root: Object3D) => {
@@ -14,7 +14,7 @@ const fingerprint = (root: Object3D) =>
 
 /**
  * Every combination of choice/toggle values, each at all-default, all-min and
- * all-max ranges (a full range product would explode for terrain).
+ * all-max ranges (a full product over ranges would explode).
  */
 function variants(schema: ParamSchema): AnyParamValues[] {
   let combos: AnyParamValues[] = [{}];
@@ -39,11 +39,6 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
   it('is deterministic and createAsset() equals the defaults', () => {
     const defaults = Object.fromEntries(Object.entries(asset.params).map(([k, d]) => [k, d.default]));
     expect(fingerprint(asset.createAsset())).toEqual(fingerprint(asset.createAsset(defaults)));
-  });
-
-  it('uses the shared season param unchanged', () => {
-    const season = (asset.params as ParamSchema).season;
-    if (season) expect(season.type === 'choice' && season.options).toEqual([...SEASONS]);
   });
 
   it('sacred assets carry etiquette', () => {
@@ -82,8 +77,7 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
 
     // Origin at bottom-center: rests on y = 0, roughly centered on X.
     const bb = new Box3().setFromObject(g);
-    if (asset.meta.category === 'terrain') expect(bb.min.y).toBeGreaterThan(-0.5);
-    else expect(bb.min.y).toBeCloseTo(0, 3);
+    expect(bb.min.y).toBeCloseTo(0, 3);
     // (relative tolerance: seeded scatter such as loose stones is not symmetric)
     expect(Math.abs(bb.min.x + bb.max.x) / 2).toBeLessThan(Math.max(0.05, 0.03 * (bb.max.x - bb.min.x)));
   });

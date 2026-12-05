@@ -69,8 +69,7 @@ export type AssetCategory =
   | 'ritual'
   | 'tools'
   | 'architecture'
-  | 'terrain'
-  | 'animals';
+  | 'adornment';
 
 export interface NativeName {
   /** Native script, e.g. traditional Mongolian. */
@@ -106,26 +105,4 @@ export interface AssetModule<S extends ParamSchema = ParamSchema> {
   params: S;
   presets: Readonly<Record<string, Partial<ParamValues<S>>>>;
   createAsset(params?: Partial<ParamValues<S>>): Group;
-}
-
-export interface KitPlacement {
-  /** Asset id. */
-  asset: string;
-  params?: Readonly<Record<string, string | number | boolean>>;
-  /** Ground position [x, z]; y comes from the kit terrain. */
-  at: readonly [number, number];
-  /** Rotation about Y in radians (0 = asset front facing +Z). */
-  rotationY?: number;
-}
-
-/** A kit is a scene: terrain params plus placed assets, driven by shared params such as `season`. */
-export interface Kit {
-  id: string;
-  name: Localized;
-  summary: Localized;
-  /** Params for the `steppe` terrain asset. */
-  terrain: Readonly<Record<string, string | number | boolean>>;
-  placements: readonly KitPlacement[];
-  /** Layout notes (cultural conventions behind the arrangement). */
-  notes?: Localized;
 }

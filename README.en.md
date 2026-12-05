@@ -2,12 +2,12 @@
 
 **Parametric low-poly 3D models of the artifacts and material heritage of China's many ethnic groups.** [中文](README.md)
 
-Every Polysino model is **a program, not a mesh**: a three.js ES module that rebuilds its geometry from typed parameters such as color, form, region, season and state. The same morin khuur can have a carved or an abstract horse head, a skin or a wooden face, with or without its bow.
+Every Polysino model is **a program, not a mesh**: a three.js ES module that rebuilds its geometry from typed parameters such as color, form, region and state. The same morin khuur can have a carved or an abstract horse head, a skin or a wooden face, with or without its bow.
 
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The first set is Mongolian: the morin khuur, the ger, the lele cart, the ovoo, the sülde, the deel and steppe terrain. Other ethnic groups will follow.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The first set is Mongolian; other ethnic groups will follow.
 
 ## Features
 
@@ -18,19 +18,13 @@ The first set is Mongolian: the morin khuur, the ger, the lele cart, the ovoo, t
 
 ## Assets
 
-The first set is eight Mongolian assets plus one scene. Every asset with a `season` param shares the same values, so one global switch changes a whole scene.
-
 | Model | Category | Main params |
 |---|---|---|
 | Morin khuur (horse-head fiddle) | Instruments | length, soundbox taper, head style, soundboard (wood/skin), ornament, bow |
-| Ger | Dwellings | wall sections (4–12), season, roof flap, stove pipe, ornament bands |
+| Ger | Dwellings | wall sections (4–12), wall felt (down / rolled up for summer / doubled for winter), roof flap, stove pipe, ornament bands |
 | Lele cart | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
-| Mongolian horse | Animals | height, season (winter coat), saddle, silverwork; coat presets use Mongolian color names |
-| Ovoo | Ritual (sacred) | tiers, branches/pole, khadags, prayer flag lines, season |
+| Ovoo | Ritual (sacred) | tiers, branches/pole, khadags, prayer flag lines |
 | Sülde | Ritual (sacred) | height, trident/single blade, stone base, khadag; black/white presets |
-| Deel | Clothing | season (unlined/lined/fur), boots |
-| Steppe terrain chunk | Terrain | size, resolution, relief, feature size, seed, chunk coords (seamless), season |
-| **Scene: Steppe camp** | kit | gers, lele carts, horses, a sülde and a distant ovoo, all driven by the global season |
 
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery.
 
@@ -61,7 +55,7 @@ scene.add(khuur);
 - Four param types only: `color | choice | toggle | range`, each with a bilingual (zh/en) `label` and `describe`
 - Meters, Y up, origin at bottom-center, front facing +Z
 - Parts have semantic names (`soundbox`, `horse_head`, `strings`, ...)
-- Triangle budgets: props < 2k, buildings < 5k, terrain chunks < 20k
+- Triangle budgets: props < 2k, buildings < 5k
 
 ## Contributing
 

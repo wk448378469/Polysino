@@ -22,17 +22,17 @@
 
 尺寸参考：5 片哈那的蒙古包直径约 6 米；墙高约 1.5–1.6 米；陶脑中心高约 2.5–3 米（随大小变化，待核实）。
 
-## 季节
+## 围毡（`felt` 参数）
 
-- **夏**：把围毡下沿掀起卷好通风，露出哈那（`summer` 模式）。
-- **冬**：加盖毡层，屋顶积雪（`winter` 模式）。
-- 春、秋两季与默认相同。
+- **放下**（`down`）：默认状态。
+- **掀起**（`rolledUp`）：夏天把围毡下沿掀起卷好通风，露出哈那。
+- **加厚**（`doubled`）：冬天加盖毡层保暖。
 
 ## 方位与礼俗
 
 - 门一般朝南或东南（朝阳）。在场景里，请让模型的 +Z 指向南方或东南。
 - 进门不踩门槛；不要倚靠门框或支柱。
-- 包内布局：正对门的北侧是尊位（供佛龛、贵重物品，接待长者）；从门内看，西侧（右手边）为男子、马具一侧，东侧（左手边）为女子、炊具一侧；炉灶在正中。（不同地区说法有差异，待核实）
+- 包内布局：正对门的北侧是尊位（供佛龛、贵重物品，接待长者）；进门后面朝北，西侧（左手边）为男子、马具一侧，东侧（右手边）为女子、炊具一侧；炉灶在正中。（不同地区说法有差异，待核实）
 - 不要跨过炉灶，不要往火里扔脏东西。
 
 ## 文化遗产
@@ -56,4 +56,4 @@
 
 ## English summary
 
-The ger is the portable felt dwelling of Mongolian herders: expanding lattice walls (khana), straight roof poles (uni), a crown ring (toono) and two posts (bagana), covered with felt layers and white canvas and tied with ropes. Its size is counted in khana sections. In summer the lower felt is rolled up for airflow; in winter more felt is added. The door traditionally faces south or south-east. Do not step on the threshold. The north side opposite the door is the place of honor.
+The ger is the portable felt dwelling of Mongolian herders: expanding lattice walls (khana), straight roof poles (uni), a crown ring (toono) and two posts (bagana), covered with felt layers and white canvas and tied with ropes. Its size is counted in khana sections. The `felt` param shows the lower felt rolled up for summer airflow or doubled for winter. The door traditionally faces south or south-east. Do not step on the threshold. The north side opposite the door is the place of honor.

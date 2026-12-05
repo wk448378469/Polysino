@@ -2,26 +2,19 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import {
-  SEASONS,
-  SEASON_LABELS,
   countTriangles,
   mergeAsset,
   resolveParams,
   toZoneMaterials,
   type AnyParamValues,
   type AssetModule,
-  type Kit,
   type ParamDef,
-  type Season,
 } from '@polysino/core';
 import { assets } from '@polysino/assets';
-import { buildKit, kits } from '@polysino/assets/kits';
 
 type Lang = 'zh' | 'en';
 const UI: Record<string, Record<Lang, string>> = {
   tagline: { zh: '中国各民族器物的参数化低多边形模型', en: 'Parametric low-poly models of China’s ethnic heritage' },
-  globalSeason: { zh: '全局季节', en: 'Season' },
-  scenes: { zh: '场景', en: 'Scenes' },
   assets: { zh: '资产', en: 'Assets' },
   presets: { zh: '配色方案', en: 'Presets' },
   params: { zh: '参数', en: 'Parameters' },
@@ -32,7 +25,6 @@ const UI: Record<string, Record<Lang, string>> = {
   triangles: { zh: '三角面', en: 'triangles' },
   parts: { zh: '部件', en: 'parts' },
   drawCalls: { zh: 'draw call', en: 'draw calls' },
-  sacred: { zh: '神圣之物', en: 'Sacred' },
 };
 
 const store = {
@@ -53,11 +45,7 @@ const store = {
 };
 
 let lang: Lang = store.get('polysino.lang') === 'en' ? 'en' : 'zh';
-let season: Season = (SEASONS as readonly string[]).includes(store.get('polysino.season') ?? '')
-  ? (store.get('polysino.season') as Season)
-  : 'summer';
-type Selection = { kind: 'asset'; asset: AssetModule } | { kind: 'kit'; kit: Kit };
-let current: Selection = { kind: 'asset', asset: assets[0]! };
+let current: AssetModule = assets[0]!;
 let values: AnyParamValues = {};
 let model: THREE.Object3D | undefined;
 
@@ -71,6 +59,7 @@ renderer.shadowMap.enabled = true;
 stage.append(renderer.domElement);
 
 const scene = new THREE.Scene();
+scene.background = new THREE.Color('#e8dfd0');
 const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 500);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -90,8 +79,6 @@ ground.position.y = -0.002;
 ground.receiveShadow = true;
 scene.add(ground);
 
-const SKY: Record<Season, string> = { spring: '#e4e8dc', summer: '#dfe8ee', autumn: '#ece2d0', winter: '#e6ebf0' };
-
 function resize() {
   const { clientWidth: w, clientHeight: h } = stage;
   renderer.setSize(w, h, false);
@@ -105,10 +92,9 @@ function frame(target: THREE.Object3D) {
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   const span = Math.max(size.x, size.y, size.z);
-  const dist = current.kind === 'kit' ? span * 0.75 : span * 2.2;
-  ground.visible = current.kind === 'asset';
+  const dist = span * 2.2;
   ground.scale.setScalar(Math.max(1, Math.max(size.x, size.z) * 0.9));
-  controls.target.copy(current.kind === 'kit' ? new THREE.Vector3(0, 1, 0) : center);
+  controls.target.copy(center);
   camera.position.set(controls.target.x + dist * 0.55, controls.target.y + dist * 0.3, controls.target.z + dist * 0.85);
   sun.position.set(center.x + span * 0.4, span * 0.8, center.z + span * 0.6);
   sun.target.position.copy(center);
@@ -127,18 +113,13 @@ renderer.setAnimationLoop(() => {
 // --- model -----------------------------------------------------------------
 const merged = $<HTMLInputElement>('#merge');
 
-function buildCurrent(): THREE.Group {
-  return current.kind === 'kit' ? buildKit(current.kit, { season }) : current.asset.createAsset(values);
-}
-
 function build(reframe = false) {
   if (model) {
     scene.remove(model);
     model.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
   }
-  scene.background = new THREE.Color(SKY[season]);
-  const group = buildCurrent();
-  model = merged.checked && current.kind === 'asset' ? mergeAsset(group) : group;
+  const group = current.createAsset(values);
+  model = merged.checked ? mergeAsset(group) : group;
   model.traverse((o) => {
     o.castShadow = true;
     o.receiveShadow = true;
@@ -154,18 +135,6 @@ function build(reframe = false) {
 }
 merged.addEventListener('change', () => build());
 
-function setSeason(s: Season, rebuild = true) {
-  season = s;
-  store.set('polysino.season', s);
-  $<HTMLSelectElement>('#season').value = s;
-  if (current.kind === 'asset' && 'season' in current.asset.params) {
-    values.season = s;
-    const sel = document.querySelector<HTMLSelectElement>('#p-season');
-    if (sel) sel.value = s;
-  }
-  if (rebuild) build();
-}
-
 // --- UI ----------------------------------------------------------------------
 function field(key: string, def: ParamDef): HTMLElement {
   const wrap = document.createElement('div');
@@ -178,7 +147,6 @@ function field(key: string, def: ParamDef): HTMLElement {
   hint.textContent = def.describe[lang];
   const set = (v: string | number | boolean) => {
     values[key] = v;
-    if (key === 'season') setSeason(v as Season, false);
     build();
   };
   let input: HTMLInputElement | HTMLSelectElement;
@@ -239,22 +207,7 @@ function renderPanel() {
   info.innerHTML = '';
   const title = document.createElement('p');
   title.className = 'title';
-  const presetSection = $('#preset-section');
-  const paramSection = $('#param-section');
-
-  if (current.kind === 'kit') {
-    const k = current.kit;
-    title.textContent = k.name[lang];
-    info.append(title, note(k.summary[lang], ''));
-    if (k.notes) info.append(note(k.notes[lang]));
-    presetSection.hidden = true;
-    paramSection.hidden = true;
-    return;
-  }
-
-  presetSection.hidden = false;
-  paramSection.hidden = false;
-  const a = current.asset;
+  const a = current;
   const m = a.meta;
   title.textContent = m.name[lang];
   const nat = document.createElement('p');
@@ -262,7 +215,7 @@ function renderPanel() {
   nat.textContent = [m.nativeName?.script, m.nativeName?.latin, m.nativeName?.cyrillic].filter(Boolean).join(' · ');
   info.append(title, nat, note(m.summary[lang], ''));
   if (m.etiquette) {
-    info.append(note(`${m.sacred ? `${UI.sacred![lang]} · ` : ''}${m.etiquette[lang]}`, m.sacred ? 'note sacred' : 'note'));
+    info.append(note(m.etiquette[lang], m.sacred ? 'note sacred' : 'note'));
   }
 
   const presets = $('#presets');
@@ -272,7 +225,7 @@ function renderPanel() {
     btn.type = 'button';
     btn.textContent = name;
     btn.addEventListener('click', () => {
-      values = { ...resolveParams(a.params, { ...preset, ...('season' in a.params ? { season } : {}) }) };
+      values = { ...resolveParams(a.params, preset) };
       renderPanel();
       build();
     });
@@ -302,22 +255,11 @@ function listButton(label: string, sub: string, active: boolean, onClick: () => 
 }
 
 function renderLibrary() {
-  const kitList = $('#kit-list');
-  kitList.innerHTML = '';
-  for (const k of kits) {
-    const active = current.kind === 'kit' && current.kit === k;
-    kitList.append(listButton(k.name[lang], `${k.placements.length} ${UI.assets![lang]}`, active, () => select({ kind: 'kit', kit: k })));
-  }
   const list = $('#asset-list');
   list.innerHTML = '';
   for (const a of assets) {
-    const active = current.kind === 'asset' && current.asset === a;
-    list.append(listButton(a.meta.name[lang], a.meta.nativeName?.latin ?? a.meta.id, active, () => select({ kind: 'asset', asset: a })));
+    list.append(listButton(a.meta.name[lang], a.meta.nativeName?.latin ?? a.meta.id, a === current, () => select(a)));
   }
-  const seasonSelect = $<HTMLSelectElement>('#season');
-  seasonSelect.innerHTML = '';
-  for (const s of SEASONS) seasonSelect.add(new Option(SEASON_LABELS[s][lang], s));
-  seasonSelect.value = season;
 }
 
 function renderText() {
@@ -330,14 +272,10 @@ function renderText() {
   renderPanel();
 }
 
-function select(sel: Selection) {
-  current = sel;
-  if (sel.kind === 'asset') {
-    values = { ...resolveParams(sel.asset.params) };
-    if ('season' in sel.asset.params) values.season = season;
-  }
-  const id = sel.kind === 'kit' ? `kit/${sel.kit.id}` : sel.asset.meta.id;
-  if (location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
+function select(a: AssetModule) {
+  current = a;
+  values = { ...resolveParams(a.params) };
+  if (location.hash !== `#${a.meta.id}`) history.replaceState(null, '', `#${a.meta.id}`);
   renderText();
   build(true);
 }
@@ -348,35 +286,25 @@ $('#lang').addEventListener('click', () => {
   renderText();
   build();
 });
-$<HTMLSelectElement>('#season').addEventListener('change', (e) => setSeason((e.target as HTMLSelectElement).value as Season));
 
 // --- export ------------------------------------------------------------------
 async function exportGlb(zones: boolean) {
-  const group = buildCurrent();
-  const root = zones && current.kind === 'asset' ? toZoneMaterials(group) : merged.checked && current.kind === 'asset' ? mergeAsset(group) : group;
+  const group = current.createAsset(values);
+  const root = zones ? toZoneMaterials(group) : merged.checked ? mergeAsset(group) : group;
   const data = (await new GLTFExporter().parseAsync(root, { binary: true })) as ArrayBuffer;
   const url = URL.createObjectURL(new Blob([data], { type: 'model/gltf-binary' }));
   const a = document.createElement('a');
   a.href = url;
-  const id = current.kind === 'kit' ? current.kit.id : current.asset.meta.id;
-  a.download = `${id}-${season}${zones ? '-zones' : ''}.glb`;
+  a.download = `${current.meta.id}${zones ? '-zones' : ''}.glb`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 $('#export-glb').addEventListener('click', () => exportGlb(false));
 $('#export-zones').addEventListener('click', () => exportGlb(true));
 
-function fromHash(): Selection | undefined {
-  const h = location.hash.slice(1);
-  if (h.startsWith('kit/')) {
-    const kit = kits.find((k) => k.id === h.slice(4));
-    return kit && { kind: 'kit', kit };
-  }
-  const asset = assets.find((a) => a.meta.id === h);
-  return asset && { kind: 'asset', asset };
-}
+const fromHash = () => assets.find((a) => `#${a.meta.id}` === location.hash);
 window.addEventListener('hashchange', () => {
-  const s = fromHash();
-  if (s) select(s);
+  const a = fromHash();
+  if (a && a !== current) select(a);
 });
 select(fromHash() ?? current);

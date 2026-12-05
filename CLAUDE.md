@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-M0–M2 are in: core, viewer, exporter, all 8 Mongolian MVP assets (morin khuur, ger, lele cart, Mongolian horse, ovoo, sülde, deel, steppe terrain) and the `steppe-camp` kit. Cultural notes still have items marked 待核实 (to verify) awaiting the user's review. The research and roadmap are in `docs/research-and-plan.md` (Chinese), so read it before starting work.
+Core, viewer and exporter are in, plus five Mongolian assets: morin khuur, ger, lele cart, ovoo, sülde. Cultural notes still have items marked 待核实 (to verify) awaiting the user's review. Scope decisions (2026-12-05): no terrain, no animals, no standalone clothing (clothing waits for a character system; adornments/accessories are in scope), no global `season` param and no kits/scenes for now. A state that reflects a real practice is a per-asset param named after that practice (e.g. the ger's `felt`: down / rolledUp / doubled). Next candidates: Mongolian saddle, copper milk-tea pot, silver/wooden bowls, painted chest, stove (tulga), snuff bottle, Mongolian knife, tovshuur. The research and roadmap are in `docs/research-and-plan.md` (Chinese), so read it before starting work.
 
 Decided so far: TypeScript (bundled to standalone `.mjs` per asset), and pure-code procedural modeling (three.js `Shape`/`ExtrudeGeometry`, `LatheGeometry`, low-subdivision noise meshes). The Blender-base-mesh hybrid is reserved for organic forms like animals. Rigged characters are out of MVP scope.
 
@@ -24,16 +24,12 @@ pnpm workspace (Node 22+). Sources are `.ts` run directly by Vite / vitest / tsx
 1. `packages/assets/<category>/<id>/index.ts` exporting `meta`, `params` (via `defineParams`), `presets`, `createAsset` (+ default export). Start from `instruments/morin-khuur`.
 2. Inside `createAsset`: `resolveParams(params, input)`, then an `AssetBuilder`: declare zones with `.zone(name, color)` (every color param is a zone; fixed internal zones like `shadow` are allowed), add parts with `.add(name, geometry, zone, { shade })`, return `.finish({...})`. Bake transforms into geometry so the root group stays at identity.
 3. Register it in `packages/assets/index.ts`; write `culture.md`; run `pnpm test`.
-4. Season: use `seasonParam(describe)` from core, never a hand-written season param (a test enforces identical options). Sacred items set `meta.sacred` and must have `meta.etiquette`.
-5. Organic forms use `loft()` (elliptical/rect sections along a path); rocks/felt use `jitter()` / `rock()`, which are hash-based and deterministic. Lathe profiles go bottom-to-top (or a CCW closed loop) so faces point outward.
-
-## Kits
-
-`packages/assets/kits/` (import `@polysino/assets/kits`): a `Kit` is terrain params + placements (`asset`, `params`, `at: [x, z]`, `rotationY`). `buildKit(kit, { season })` applies shared params to everything and drops assets onto `heightAt()` of the steppe terrain. +Z is south in kits. The viewer lists kits under 场景 and has a global season select.
+4. Sacred items set `meta.sacred` and must have `meta.etiquette` (a test enforces it).
+5. Swept/curved forms use `loft()` (elliptical/rect sections along a path); stones/felt use `jitter()` / `rock()`, which are hash-based and deterministic. Lathe profiles go bottom-to-top (or a CCW closed loop) so faces point outward.
 
 ## What this project is
 
-**Polysino** ("poly" means many ethnic groups and traditions, and also low-poly; "Sino" means China). The primary audience is an international one: the project shows China's many ethnic groups and traditions to the world, but the repo `README.md` is in Chinese (primary), with an English `README.en.md` alongside; the GitHub repo description stays in English. It is an open-source library of **parametric low-poly 3D models of Chinese ethnic and traditional culture**, starting with **Mongolian** culture (morin khuur, ger, lele cart, ovoo, sülde, deel, steppe terrain). It is modeled on Polyfork (polyfork.dev): every asset is a **program, not a mesh**. It is a three.js ES module that rebuilds geometry from typed parameters such as color, season, region, and state. Unlike Polyfork, the generator code itself is open source.
+**Polysino** ("poly" means many ethnic groups and traditions, and also low-poly; "Sino" means China). The primary audience is an international one: the project shows China's many ethnic groups and traditions to the world, but the repo `README.md` is in Chinese (primary), with an English `README.en.md` alongside; the GitHub repo description stays in English. It is an open-source library of **parametric low-poly 3D models of Chinese ethnic and traditional culture**, starting with **Mongolian** culture (morin khuur, ger, lele cart, ovoo, sülde). It is modeled on Polyfork (polyfork.dev): every asset is a **program, not a mesh**. It is a three.js ES module that rebuilds geometry from typed parameters such as color, form, region, and state. Unlike Polyfork, the generator code itself is open source.
 
 ## Planned architecture (from docs/research-and-plan.md)
 
@@ -52,8 +48,8 @@ pnpm workspace (Node 22+). Sources are `.ts` run directly by Vite / vitest / tsx
 - Units are meters with Y up, the origin at bottom-center, and the front facing +Z.
 - Use flat shading, vertex colors, and one `MeshStandardMaterial({ vertexColors: true, flatShading: true })` per asset. `createAsset` returns named part meshes that share that one material (geometry is non-indexed with face normals so flat shading survives export); `mergeAsset()` collapses them into one mesh / one draw call, and `toZoneMaterials()` produces the per-zone-material form for engines.
 - Give parts semantic names (e.g. `soundbox`, `horse_head`, `strings`).
-- Triangle budgets: props < 2k, buildings < 5k, terrain chunks < 20k.
-- Shared cross-asset params (e.g. `season`: spring/summer/autumn/winter, `region`) must use the same key and enum values across assets, so one global setting drives a whole scene.
+- Triangle budgets: props < 2k, buildings < 5k.
+- If a param is shared across assets (e.g. a future `region`), use the same key and enum values everywhere.
 
 ## Cultural accuracy
 

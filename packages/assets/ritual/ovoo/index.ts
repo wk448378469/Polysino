@@ -14,10 +14,8 @@ import {
   jitter,
   lathe,
   resolveParams,
-  ring,
   rock,
   rod,
-  seasonParam,
   type AssetMeta,
   type ParamValues,
   type Point2,
@@ -91,7 +89,6 @@ export const params = defineParams({
       en: 'Lines of five-colored flags strung from the top down to the ground.',
     },
   },
-  season: seasonParam({ zh: '冬季石堆上有积雪。', en: 'Winter adds snow on the stone tiers.' }),
   seed: {
     type: 'range',
     default: 7,
@@ -142,7 +139,6 @@ export function createAsset(input: Partial<OvooParams> = {}) {
     .zone('stone', p.stoneColor)
     .zone('khadag', p.khadagColor)
     .zone('wood', p.woodColor)
-    .zone('snow', '#f5f7fa')
     .zone('rope', '#cfc6b4')
     .zone('flag_blue', '#2f6fd0')
     .zone('flag_white', '#f4f2ea')
@@ -180,12 +176,6 @@ export function createAsset(input: Partial<OvooParams> = {}) {
       const sy = last ? y + h * (1 - rr / r) * 0.9 : onGround ? -stone.boundingBox!.min.y : y + h;
       stone.translate(rr * Math.sin(a), sy, rr * Math.cos(a));
       b.add(`stone_${i}_${k}`, stone, 'stone', { shade: rng.range(0.78, 1.08) });
-    }
-    if (p.season === 'winter') {
-      const snow = last
-        ? lathe([[r * 0.8, y + h * 0.62], [r * 0.45, y + h + 0.04], [0.001, y + h + 0.2]], 12)
-        : ring(radius(i + 1) - 0.05, r * 0.84, y + h - 0.02, y + h + 0.05, 12);
-      b.add(`snow_${i}`, jitter(snow, [0.04, 0.02, 0.04], 300 + i), 'snow');
     }
     y += h;
   }

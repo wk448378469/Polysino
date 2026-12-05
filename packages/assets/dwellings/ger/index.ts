@@ -14,7 +14,6 @@ import {
   resolveParams,
   ring,
   rod,
-  seasonParam,
   type AssetMeta,
   type ParamValues,
 } from '@polysino/core';
@@ -54,10 +53,22 @@ export const params = defineParams({
       en: 'Number of lattice wall sections; sets the size: 4 is about 5 m across, 5 about 6 m, 8 or more is a large ger.',
     },
   },
-  season: seasonParam({
-    zh: '夏季掀起围毡下沿通风、露出哈那；冬季加厚毡层，屋顶积雪。',
-    en: 'Summer rolls up the lower felt for airflow, showing the lattice; winter adds felt layers and snow on the roof.',
-  }),
+  felt: {
+    type: 'choice',
+    default: 'down',
+    options: ['down', 'rolledUp', 'doubled'],
+    optionLabels: {
+      down: { zh: '放下', en: 'Down' },
+      rolledUp: { zh: '掀起（夏季通风）', en: 'Rolled up (summer)' },
+      doubled: { zh: '加厚（冬季）', en: 'Doubled (winter)' },
+    },
+    affects: 'geometry',
+    label: { zh: '围毡', en: 'Wall felt' },
+    describe: {
+      zh: '夏天把围毡下沿掀起卷好通风，露出哈那；冬天加盖毡层保暖。',
+      en: 'In summer the lower edge of the wall felt is rolled up for airflow, showing the lattice; in winter extra felt layers are added.',
+    },
+  },
   flap: {
     type: 'choice',
     default: 'open',
@@ -140,7 +151,6 @@ export function createAsset(input: Partial<GerParams> = {}) {
     .zone('pattern', p.patternColor)
     .zone('rope', p.ropeColor)
     .zone('metal', '#55595e')
-    .zone('snow', '#f7f9fc')
     .zone('shadow', '#2a221b');
 
   const walls = Math.round(p.walls);
@@ -148,8 +158,8 @@ export function createAsset(input: Partial<GerParams> = {}) {
   const phi = Math.PI / S; // center a flat facet on +Z for the door
   const R = (2.4 + 0.72 * walls) / 2; // lattice radius
   const H = 1.6; // wall height
-  const winter = p.season === 'winter';
-  const summer = p.season === 'summer';
+  const winter = p.felt === 'doubled';
+  const summer = p.felt === 'rolledUp';
   const Rc = R + (winter ? 0.09 : 0.04); // outer cover radius
   const rt = 0.45 + 0.05 * walls; // crown (toono) radius
   const rise = (R - rt) * 0.5;
@@ -203,12 +213,6 @@ export function createAsset(input: Partial<GerParams> = {}) {
     const r0 = eave - 0.42;
     const r1 = eave - 0.18;
     b.add('roof_band', lathe([[r1, roofY(r1) + 0.012], [r0, roofY(r0) + 0.012]], S, phi), 'pattern');
-  }
-
-  if (winter) {
-    const r0 = eave - 0.05;
-    const r1 = rt + 0.12;
-    b.add('roof_snow', lathe([[r0, roofY(r0) + 0.05], [r1, roofY(r1) + 0.06]], S, phi), 'snow');
   }
 
   // Crown ring and its arched cross bars

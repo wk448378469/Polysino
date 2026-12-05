@@ -53,20 +53,15 @@ function dropDegenerateTriangles(g: BufferGeometry): void {
  * Bring a geometry into the shared asset format: non-indexed, face normals
  * (so flat shading survives export to engines that ignore `flatShading`),
  * no UVs, and a per-vertex color attribute.
- *
- * With `color === null` an existing `color` attribute is kept (e.g. terrain
- * painted per face); otherwise the whole part is filled with one color.
  */
-export function paint(geometry: BufferGeometry, color: string | null, shade = 1): BufferGeometry {
+export function paint(geometry: BufferGeometry, color: string, shade = 1): BufferGeometry {
   const g = geometry.index ? geometry.toNonIndexed() : geometry;
   if (g !== geometry) geometry.dispose();
   g.deleteAttribute('uv');
   g.deleteAttribute('normal');
-  if (color === null && !g.getAttribute('color')) throw new Error('paint: no color attribute to keep');
-  if (color !== null) g.deleteAttribute('color');
+  g.deleteAttribute('color');
   dropDegenerateTriangles(g);
   g.computeVertexNormals();
-  if (color === null) return g;
   const c = new Color(color).multiplyScalar(shade);
   const n = g.getAttribute('position').count;
   const colors = new Float32Array(n * 3);
@@ -82,8 +77,6 @@ export function paint(geometry: BufferGeometry, color: string | null, shade = 1)
 export interface AddOptions {
   /** Multiply the zone color (e.g. 0.8 for a shaded side). */
   shade?: number;
-  /** Keep the geometry's own per-vertex `color` attribute (linear RGB). */
-  keepColors?: boolean;
 }
 
 /**
@@ -112,7 +105,7 @@ export class AssetBuilder {
     if (!color) throw new Error(`zone "${zone}" not declared`);
     if (this.names.has(name)) throw new Error(`duplicate part name "${name}"`);
     this.names.add(name);
-    const mesh = new Mesh(paint(geometry, opts.keepColors ? null : color, opts.shade), this.material);
+    const mesh = new Mesh(paint(geometry, color, opts.shade), this.material);
     mesh.name = name;
     mesh.userData.zone = zone;
     this.group.add(mesh);
