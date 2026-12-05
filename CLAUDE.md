@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-M0 skeleton + M1 (first asset, morin khuur) are in. The research and roadmap are in `docs/research-and-plan.md` (Chinese), so read it before starting work.
+M0–M2 are in: core, viewer, exporter, all 8 Mongolian MVP assets (morin khuur, ger, lele cart, Mongolian horse, ovoo, sülde, deel, steppe terrain) and the `steppe-camp` kit. Cultural notes still have items marked 待核实 (to verify) awaiting the user's review. The research and roadmap are in `docs/research-and-plan.md` (Chinese), so read it before starting work.
 
 Decided so far: TypeScript (bundled to standalone `.mjs` per asset), and pure-code procedural modeling (three.js `Shape`/`ExtrudeGeometry`, `LatheGeometry`, low-subdivision noise meshes). The Blender-base-mesh hybrid is reserved for organic forms like animals. Rigged characters are out of MVP scope.
 
@@ -24,6 +24,12 @@ pnpm workspace (Node 22+). Sources are `.ts` run directly by Vite / vitest / tsx
 1. `packages/assets/<category>/<id>/index.ts` exporting `meta`, `params` (via `defineParams`), `presets`, `createAsset` (+ default export). Start from `instruments/morin-khuur`.
 2. Inside `createAsset`: `resolveParams(params, input)`, then an `AssetBuilder`: declare zones with `.zone(name, color)` (every color param is a zone; fixed internal zones like `shadow` are allowed), add parts with `.add(name, geometry, zone, { shade })`, return `.finish({...})`. Bake transforms into geometry so the root group stays at identity.
 3. Register it in `packages/assets/index.ts`; write `culture.md`; run `pnpm test`.
+4. Season: use `seasonParam(describe)` from core, never a hand-written season param (a test enforces identical options). Sacred items set `meta.sacred` and must have `meta.etiquette`.
+5. Organic forms use `loft()` (elliptical/rect sections along a path); rocks/felt use `jitter()` / `rock()`, which are hash-based and deterministic. Lathe profiles go bottom-to-top (or a CCW closed loop) so faces point outward.
+
+## Kits
+
+`packages/assets/kits/` (import `@polysino/assets/kits`): a `Kit` is terrain params + placements (`asset`, `params`, `at: [x, z]`, `rotationY`). `buildKit(kit, { season })` applies shared params to everything and drops assets onto `heightAt()` of the steppe terrain. +Z is south in kits. The viewer lists kits under 场景 and has a global season select.
 
 ## What this project is
 

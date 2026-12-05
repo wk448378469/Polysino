@@ -18,9 +18,21 @@ The first set is Mongolian: the morin khuur, the ger, the lele cart, the ovoo, t
 
 ## Assets
 
-| Model | Category | Ethnic group | Params |
-|---|---|---|---|
-| Morin khuur (horse-head fiddle) | Instruments | Mongol | length, soundbox taper, head style, soundboard (wood/skin), ornament, bow, 5 color zones |
+The first set is eight Mongolian assets plus one scene. Every asset with a `season` param shares the same values, so one global switch changes a whole scene.
+
+| Model | Category | Main params |
+|---|---|---|
+| Morin khuur (horse-head fiddle) | Instruments | length, soundbox taper, head style, soundboard (wood/skin), ornament, bow |
+| Ger | Dwellings | wall sections (4–12), season, roof flap, stove pipe, ornament bands |
+| Lele cart | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
+| Mongolian horse | Animals | height, season (winter coat), saddle, silverwork; coat presets use Mongolian color names |
+| Ovoo | Ritual (sacred) | tiers, branches/pole, khadags, prayer flag lines, season |
+| Sülde | Ritual (sacred) | height, trident/single blade, stone base, khadag; black/white presets |
+| Deel | Clothing | season (unlined/lined/fur), boots |
+| Steppe terrain chunk | Terrain | size, resolution, relief, feature size, seed, chunk coords (seamless), season |
+| **Scene: Steppe camp** | kit | gers, lele carts, horses, a sülde and a distant ovoo, all driven by the global season |
+
+Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery.
 
 ## Quick start
 

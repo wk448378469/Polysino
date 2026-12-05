@@ -58,12 +58,22 @@ export function extrudeSide(points: readonly Point2[], thickness: number, opts?:
   return g;
 }
 
-/** Lathe a (radius, y) profile around the Y axis. */
-export function lathe(profile: readonly Point2[], segments = 8) {
+/**
+ * Lathe a (radius, y) profile around the Y axis. List points bottom-to-top
+ * (or counter-clockwise for a closed loop) so faces point outward. Angle 0 is
+ * +Z; `phiStart = PI / segments` centers a flat face on +Z.
+ */
+export function lathe(profile: readonly Point2[], segments = 8, phiStart = 0) {
   return new LatheGeometry(
     profile.map(([r, y]) => new Vector2(Math.max(0, r), y)),
     segments,
+    phiStart,
   );
+}
+
+/** A closed annular band (washer / belt / rim) around the Y axis. */
+export function ring(rIn: number, rOut: number, y0: number, y1: number, segments = 12, phiStart = 0) {
+  return lathe([[rIn, y0], [rOut, y0], [rOut, y1], [rIn, y1], [rIn, y0]], segments, phiStart);
 }
 
 export function box(size: Vector3Tuple, center: Vector3Tuple = [0, 0, 0]) {

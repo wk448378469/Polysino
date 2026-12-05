@@ -1,6 +1,6 @@
 import { Box3, type Mesh, type Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
-import { countTriangles, lintSchema, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type ParamSchema } from '@polysino/core';
+import { countTriangles, lintSchema, mergeAsset, resolveParams, toZoneMaterials, SEASONS, type AnyParamValues, type ParamSchema } from '@polysino/core';
 import { assets } from '@polysino/assets';
 
 const meshes = (root: Object3D) => {
@@ -12,15 +12,22 @@ const meshes = (root: Object3D) => {
 const fingerprint = (root: Object3D) =>
   meshes(root).map((m) => [m.name, Array.from(m.geometry.getAttribute('position').array as Float32Array)]);
 
-/** Every combination of choice/toggle values (geometry variants). */
+/**
+ * Every combination of choice/toggle values, each at all-default, all-min and
+ * all-max ranges (a full range product would explode for terrain).
+ */
 function variants(schema: ParamSchema): AnyParamValues[] {
   let combos: AnyParamValues[] = [{}];
   for (const [key, def] of Object.entries(schema)) {
-    const values = def.type === 'choice' ? def.options : def.type === 'toggle' ? [true, false] : def.type === 'range' ? [def.min, def.max] : null;
+    const values = def.type === 'choice' ? def.options : def.type === 'toggle' ? [true, false] : null;
     if (!values) continue;
     combos = combos.flatMap((c) => values.map((v) => ({ ...c, [key]: v })));
   }
-  return combos;
+  const ranges = Object.entries(schema).filter(([, d]) => d.type === 'range') as [string, { min: number; max: number }][];
+  if (!ranges.length) return combos;
+  const lo = Object.fromEntries(ranges.map(([k, d]) => [k, d.min]));
+  const hi = Object.fromEntries(ranges.map(([k, d]) => [k, d.max]));
+  return combos.flatMap((c) => [c, { ...c, ...lo }, { ...c, ...hi }]);
 }
 
 describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => {
@@ -32,6 +39,15 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
   it('is deterministic and createAsset() equals the defaults', () => {
     const defaults = Object.fromEntries(Object.entries(asset.params).map(([k, d]) => [k, d.default]));
     expect(fingerprint(asset.createAsset())).toEqual(fingerprint(asset.createAsset(defaults)));
+  });
+
+  it('uses the shared season param unchanged', () => {
+    const season = (asset.params as ParamSchema).season;
+    if (season) expect(season.type === 'choice' && season.options).toEqual([...SEASONS]);
+  });
+
+  it('sacred assets carry etiquette', () => {
+    if (asset.meta.sacred) expect(asset.meta.etiquette?.zh && asset.meta.etiquette?.en).toBeTruthy();
   });
 
   it('rejects unknown params', () => {
@@ -66,8 +82,10 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
 
     // Origin at bottom-center: rests on y = 0, roughly centered on X.
     const bb = new Box3().setFromObject(g);
-    expect(bb.min.y).toBeCloseTo(0, 3);
-    expect(Math.abs(bb.min.x + bb.max.x) / 2).toBeLessThan(0.05);
+    if (asset.meta.category === 'terrain') expect(bb.min.y).toBeGreaterThan(-0.5);
+    else expect(bb.min.y).toBeCloseTo(0, 3);
+    // (relative tolerance: seeded scatter such as loose stones is not symmetric)
+    expect(Math.abs(bb.min.x + bb.max.x) / 2).toBeLessThan(Math.max(0.05, 0.03 * (bb.max.x - bb.min.x)));
   });
 
   it('merges to one mesh and exports zone materials', () => {

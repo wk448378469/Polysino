@@ -8,6 +8,7 @@ export default defineConfig({
     // Root tests import workspace packages by name; point them at the sources.
     alias: {
       '@polysino/core': here('./packages/core/src/index.ts'),
+      '@polysino/assets/kits': here('./packages/assets/kits/index.ts'),
       '@polysino/assets': here('./packages/assets/index.ts'),
     },
   },
