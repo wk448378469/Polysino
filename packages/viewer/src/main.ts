@@ -212,7 +212,8 @@ function renderPanel() {
   title.textContent = m.name[lang];
   const nat = document.createElement('p');
   nat.className = 'native';
-  nat.textContent = [m.nativeName?.script, m.nativeName?.latin, m.nativeName?.cyrillic].filter(Boolean).join(' · ');
+  nat.textContent = m.nativeName ?? '';
+  nat.hidden = !m.nativeName;
   info.append(title, nat, note(m.summary[lang], ''));
   if (m.etiquette) {
     info.append(note(m.etiquette[lang], m.sacred ? 'note sacred' : 'note'));
@@ -258,7 +259,7 @@ function renderLibrary() {
   const list = $('#asset-list');
   list.innerHTML = '';
   for (const a of assets) {
-    list.append(listButton(a.meta.name[lang], a.meta.nativeName?.latin ?? a.meta.id, a === current, () => select(a)));
+    list.append(listButton(a.meta.name[lang], a.meta.name[lang === 'zh' ? 'en' : 'zh'], a === current, () => select(a)));
   }
 }
 

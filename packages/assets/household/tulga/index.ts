@@ -1,5 +1,5 @@
 /**
- * Tulga (火撑子): the iron hearth stand at the center of the ger, which holds
+ * Hearth stand (火撑子, id `tulga`): the iron hearth stand at the center of the ger, which holds
  * the cauldron over the fire. Cultural notes and sources: ./culture.md
  *
  * Meters, Y up, origin at bottom-center.
@@ -26,8 +26,8 @@ export const meta: AssetMeta = {
   version: '0.1.0',
   category: 'household',
   ethnicGroups: ['mongol'],
-  name: { zh: '火撑子', en: 'Tulga (hearth stand)' },
-  nativeName: { script: 'ᠲᠤᠯᠠᠭ᠎ᠠ', latin: 'tulaγ-a', cyrillic: 'тулга' },
+  name: { zh: '火撑子', en: 'Hearth stand' },
+  nativeName: 'ᠲᠤᠯᠠᠭ᠎ᠠ',
   summary: {
     zh: '蒙古包正中的铁制火撑子，下面烧火，上面架锅煮茶做饭；火撑子和火是家庭延续的象征。',
     en: 'The iron hearth stand at the center of the ger, with the fire below and the cauldron on top; the hearth and its fire stand for the continuity of the family.',
@@ -75,7 +75,7 @@ export const params = defineParams({
     default: 'argal',
     options: ['argal', 'wood', 'none'],
     optionLabels: {
-      argal: { zh: '牛粪火', en: 'Dung fire (argal)' },
+      argal: { zh: '牛粪火', en: 'Dung fire' },
       wood: { zh: '木柴火', en: 'Wood fire' },
       none: { zh: '无火', en: 'No fire' },
     },
@@ -83,7 +83,7 @@ export const params = defineParams({
     label: { zh: '火', en: 'Fire' },
     describe: {
       zh: '草原上常用晒干的牛粪（阿日嘎拉）作燃料，也烧木柴。',
-      en: 'On the steppe the usual fuel is dried cow dung (argal); wood is also burned.',
+      en: 'On the steppe the usual fuel is dried cow dung; wood is also burned.',
     },
   },
   ironColor: {

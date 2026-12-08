@@ -27,7 +27,7 @@ export const meta: AssetMeta = {
   category: 'ritual',
   ethnicGroups: ['mongol'],
   name: { zh: '敖包', en: 'Ovoo (sacred cairn)' },
-  nativeName: { script: 'ᠣᠪᠣᠭ᠎ᠠ', latin: 'oboɣ-a', cyrillic: 'овоо' },
+  nativeName: 'ᠣᠪᠣᠭ᠎ᠠ',
   summary: {
     zh: '用石块堆成的祭祀石堆，插有树枝或木杆，系着哈达和经幡，多建在山顶、山口和湖边。',
     en: 'A ritual cairn of stones crowned with branches or a pole, hung with khadag scarves and prayer flags; built on hilltops, passes and lakeshores.',

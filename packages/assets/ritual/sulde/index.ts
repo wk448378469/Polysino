@@ -27,7 +27,7 @@ export const meta: AssetMeta = {
   category: 'ritual',
   ethnicGroups: ['mongol'],
   name: { zh: '苏力德', en: 'Sülde (spirit banner)' },
-  nativeName: { script: 'ᠰᠦᠯᠳᠡ', latin: 'sülde', cyrillic: 'сүлд' },
+  nativeName: 'ᠰᠦᠯᠳᠡ',
   summary: {
     zh: '蒙古族的神圣旗徽：长杆顶端是金属矛头，下面是挂满马鬃缨子的圆盘。黑苏力德象征战争与守护，白苏力德象征和平。',
     en: 'Sacred Mongolian standard: a metal spearhead over a disc hung with horsehair on a tall pole. The black sülde stands for war and protection, the white one for peace.',
@@ -119,8 +119,8 @@ export const params = defineParams({
 export type SuldeParams = ParamValues<typeof params>;
 
 export const presets = {
-  khar: {},
-  tsagaan: { tasselColor: '#f1eee6', poleColor: '#d9d2c4', khadagColor: '#f4f2ea' },
+  black: {},
+  white: { tasselColor: '#f1eee6', poleColor: '#d9d2c4', khadagColor: '#f4f2ea' },
 } satisfies Record<string, Partial<SuldeParams>>;
 
 const BLADE: Point2[] = [[0, 0.46], [0.05, 0.22], [0.032, 0.06], [0.016, 0], [-0.016, 0], [-0.032, 0.06], [-0.05, 0.22]];

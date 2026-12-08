@@ -41,6 +41,14 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
     expect(fingerprint(asset.createAsset())).toEqual(fingerprint(asset.createAsset(defaults)));
   });
 
+  it('content is Chinese + English; only nativeName holds the traditional script', () => {
+    const { nativeName, ...rest } = asset.meta;
+    if (nativeName !== undefined) expect(typeof nativeName).toBe('string');
+    const content = JSON.stringify([rest, asset.params, Object.keys(asset.presets)]);
+    expect(content).not.toMatch(/[Ѐ-ӿ]/); // no Cyrillic
+    expect(content).not.toMatch(/[᠀-᢯]/); // traditional Mongolian only in nativeName
+  });
+
   it('sacred assets carry etiquette', () => {
     if (asset.meta.sacred) expect(asset.meta.etiquette?.zh && asset.meta.etiquette?.en).toBeTruthy();
   });

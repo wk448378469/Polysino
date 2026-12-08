@@ -1,6 +1,6 @@
 /**
  * Mongolian knife set (蒙古刀): knife and chopsticks sharing one sheath, with
- * the fire steel (khet) hanging beside it, shown as worn (hanging, tip down).
+ * the fire steel hanging beside it, shown as worn (hanging, tip down).
  * The ensemble, not the blade alone, is what distinguishes it from other
  * groups' knives. Cultural notes and sources: ./culture.md
  *
@@ -29,7 +29,7 @@ export const meta: AssetMeta = {
   category: 'tools',
   ethnicGroups: ['mongol'],
   name: { zh: '蒙古刀', en: 'Mongolian knife set' },
-  nativeName: { script: 'ᠬᠤᠲᠤᠭ᠎ᠠ', latin: 'khutga', cyrillic: 'хутга' },
+  nativeName: 'ᠬᠤᠲᠤᠭ᠎ᠠ',
   summary: {
     zh: '刀与筷子同插一鞘，旁挂火镰，用银饰装点，佩在腰带上；吃手把肉时用来割肉。',
     en: 'Knife and chopsticks in one sheath with a fire steel hanging beside it, decorated with silver and worn at the belt; used to carve meat at meals.',
@@ -79,7 +79,7 @@ export const params = defineParams({
     type: 'toggle',
     default: true,
     affects: 'geometry',
-    label: { zh: '火镰', en: 'Fire steel (khet)' },
+    label: { zh: '火镰', en: 'Fire steel' },
     describe: {
       zh: '挂在刀旁的火镰：皮夹子底边镶钢条，用来打火石取火。',
       en: 'The fire steel hanging beside the knife: a leather pouch with a steel striker along its lower edge, struck against flint to make fire.',

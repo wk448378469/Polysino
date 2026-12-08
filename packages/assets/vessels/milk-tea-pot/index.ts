@@ -1,6 +1,6 @@
 /**
- * Copper milk-tea pot (铜奶茶壶): the tall lidded dombo jug used to serve
- * suutei tsai, or the round kettle with a bail handle.
+ * Copper milk-tea pot (铜奶茶壶): the tall lidded jug used to serve milk tea,
+ * or the round kettle with a bail handle.
  * Cultural notes and sources: ./culture.md
  *
  * Meters, Y up, origin at bottom-center, the spout points +Z.
@@ -26,10 +26,10 @@ export const meta: AssetMeta = {
   category: 'vessels',
   ethnicGroups: ['mongol'],
   name: { zh: '铜奶茶壶', en: 'Copper milk-tea pot' },
-  nativeName: { script: 'ᠳᠣᠮᠪᠣ', latin: 'dombo', cyrillic: 'домбо' },
+  nativeName: 'ᠳᠣᠮᠪᠣ',
   summary: {
     zh: '盛放和斟倒奶茶的铜壶：高身带盖的「东布壶」，或圆身提梁壶，壶身常箍以黄铜或银饰带。',
-    en: 'Copper vessel for serving milk tea: the tall lidded dombo jug, or a round kettle with a bail handle, often banded with brass or silver.',
+    en: 'Copper vessel for serving milk tea: a tall lidded jug, or a round kettle with a bail handle, often banded with brass or silver.',
   },
   tags: ['vessel', 'copper', 'tea', 'milk-tea', 'hospitality', 'household'],
   dimensions: [0.2, 0.36, 0.3],
@@ -47,14 +47,14 @@ export const params = defineParams({
     default: 'dombo',
     options: ['dombo', 'kettle'],
     optionLabels: {
-      dombo: { zh: '东布壶（高身）', en: 'Dombo (tall jug)' },
+      dombo: { zh: '东布壶（高身）', en: 'Tall jug' },
       kettle: { zh: '提梁壶（圆身）', en: 'Kettle (round, bail handle)' },
     },
     affects: 'geometry',
     label: { zh: '壶形', en: 'Shape' },
     describe: {
       zh: '东布壶是高身直筒、侧把、带盖的壶；提梁壶是矮圆身、顶上有提梁的壶。',
-      en: 'The dombo is a tall cylindrical jug with a side handle and lid; the kettle is round and low with a bail handle on top.',
+      en: 'The tall jug is cylindrical with a side handle and lid; the kettle is round and low with a bail handle on top.',
     },
   },
   size: {
@@ -65,7 +65,7 @@ export const params = defineParams({
     step: 0.05,
     affects: 'geometry',
     label: { zh: '大小', en: 'Size' },
-    describe: { zh: '整体缩放，1 约为家用尺寸（东布壶高约 36 厘米）。', en: 'Overall scale; 1 is household size (a dombo about 36 cm tall).' },
+    describe: { zh: '整体缩放，1 约为家用尺寸（东布壶高约 36 厘米）。', en: 'Overall scale; 1 is household size (the tall jug is about 36 cm).' },
   },
   bands: {
     type: 'range',

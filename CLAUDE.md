@@ -55,7 +55,7 @@ pnpm workspace (Node 22+). Sources are `.ts` run directly by Vite / vitest / tsx
 
 - Every asset needs a `culture.md` with sources, regional variants (Inner Mongolian leagues vs. Khalkha, Oirat, Buryat, etc.), and usage taboos. For example, a ger door traditionally faces south or southeast, and sülde and ovoo are sacred, so they should not be designed as destructible props.
 - Reference traditional forms only. Do not copy a specific artisan's or museum's piece. Record image sources (own photos or openly licensed ones).
-- The repo, website, and param labels are bilingual: Chinese and English only. An artifact's name in its own ethnic language goes in the optional `meta.nativeName` field and in `culture.md`.
+- Core content (param labels, names, summaries, README, website) is Simplified Chinese + English only. The one exception is the artifact's name in its own group's traditional script (e.g. traditional Mongolian): `meta.nativeName` (a plain string) and the first line of `culture.md`; the viewer shows it on the detail panel only. No Cyrillic and no Latin transliterations anywhere in content (labels, summaries, culture notes, preset names, which are shown as buttons); names that are established English words for the thing (ger, morin khuur, ovoo, sülde, tovshuur) count as English. Internal code identifiers (part names, option values, asset ids) are exempt.
 - Public-facing text (README, site) is about the culture itself and does not foreground the author's personal background.
 
 ## Licensing

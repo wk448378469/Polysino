@@ -1,6 +1,6 @@
 # 蒙古刀 · Mongolian knife set
 
-- 本民族名称：ᠬᠤᠲᠤᠭ᠎ᠠ（拼写待核实） / хутга / khutga（刀）；筷子 савх；火镰 хэт / khet
+- 本民族名称：ᠬᠤᠲᠤᠭ᠎ᠠ（传统蒙古文，拼写待核实），意为「刀」
 - 民族：蒙古族
 - 类别：工具 · 佩饰
 
@@ -59,4 +59,4 @@
 
 ## English summary
 
-What makes the Mongolian knife distinctive is the whole set as it is worn: the knife and a pair of chopsticks share one sheath, a fire steel (khet, a leather pouch with a steel striker) hangs beside it on a chain, everything is decorated with silver, and the set hangs from the belt. The asset therefore models the ensemble, hanging tip down. Other groups' knives (Tibetan, Yengisar, Bao'an and more) will each be their own asset sharing only the `bladeOutline()` helper, never one knife with an "ethnic group" dropdown. Hand a knife over handle first, never point the blade at anyone, and never poke the fire with it.
+What makes the Mongolian knife distinctive is the whole set as it is worn: the knife and a pair of chopsticks share one sheath, a fire steel (a leather pouch with a steel striker) hangs beside it on a chain, everything is decorated with silver, and the set hangs from the belt. The asset therefore models the ensemble, hanging tip down. Other groups' knives (Tibetan, Yengisar, Bao'an and more) will each be their own asset sharing only the `bladeOutline()` helper, never one knife with an "ethnic group" dropdown. Hand a knife over handle first, never point the blade at anyone, and never poke the fire with it.

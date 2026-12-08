@@ -1,6 +1,6 @@
 # 蒙古包 · Ger
 
-- 本民族名称：ᠭᠡᠷ（传统蒙古文，拼写待核实） / гэр / ger，意为「家、房屋」。汉语「蒙古包」中的「包」据说来自满语 boo（家）（待核实）
+- 本民族名称：ᠭᠡᠷ（传统蒙古文，拼写待核实），意为「家、房屋」。汉语「蒙古包」中的「包」据说来自满语「家」一词（待核实）
 - 民族：蒙古族；哈萨克、柯尔克孜等民族也有相近的毡房，但形制不同（例如哈萨克毡房的椽子是弯的），本模型不代表这些毡房
 - 类别：居所
 
@@ -8,17 +8,17 @@
 
 ## 形制要点（建模依据）
 
-| 部位 | 蒙古语 | 传统形制 | 模型里的处理 |
+| 部位 | 蒙古语名称（汉语音译） | 传统形制 | 模型里的处理 |
 |---|---|---|---|
-| 墙架 | 哈那 khana | 可伸缩的菱形木格栅，按片计数；片数决定包的大小 | `walls` 4–12；夏季露出的格栅 `khana_*` |
-| 椽子 | 乌尼 uni | 从墙顶斜伸到天窗的直木杆（喀尔喀蒙古包的乌尼是直的） | 外观模型只体现屋顶坡度，不建乌尼 |
-| 天窗 | 陶脑 toono | 圆形木圈，上面有拱起的十字形横梁 | `toono`、`toono_bar_*` |
-| 支柱 | 巴嘎那 bagana | 两根支撑陶脑的立柱 | 在包内，外观模型未建 |
-| 门 | 哈拉嘎 khaalga | 木门，常漆成橙红色，饰有彩绘 | `door_*`、`door_frame` |
-| 门槛 | 博苏嘎 bosgo | | `threshold` |
+| 墙架 | 哈那 | 可伸缩的菱形木格栅，按片计数；片数决定包的大小 | `walls` 4–12；夏季露出的格栅 `khana_*` |
+| 椽子 | 乌尼 | 从墙顶斜伸到天窗的直木杆（喀尔喀蒙古包的乌尼是直的） | 外观模型只体现屋顶坡度，不建乌尼 |
+| 天窗 | 陶脑 | 圆形木圈，上面有拱起的十字形横梁 | `toono`、`toono_bar_*` |
+| 支柱 | 巴嘎那 | 两根支撑陶脑的立柱 | 在包内，外观模型未建 |
+| 门 | 哈拉嘎 | 木门，常漆成橙红色，饰有彩绘 | `door_*`、`door_frame` |
+| 门槛 | 博苏嘎 | | `threshold` |
 | 外罩 | | 多层毛毡，外面是白色帆布 | `wall_cover`、`roof` |
-| 盖毡 | 乌日何 örkh | 方形毡，盖在陶脑上，用绳子拉开或盖上 | `flap` |
-| 绳带 | büslüür | 围在墙外、捆住毡层的绳带 | `belt_*` |
+| 盖毡 | 乌日何 | 方形毡，盖在陶脑上，用绳子拉开或盖上 | `flap` |
+| 绳带 | （汉语译名待补） | 围在墙外、捆住毡层的绳带 | `belt_*` |
 
 尺寸参考：5 片哈那的蒙古包直径约 6 米；墙高约 1.5–1.6 米；陶脑中心高约 2.5–3 米（随大小变化，待核实）。
 
@@ -56,4 +56,4 @@
 
 ## English summary
 
-The ger is the portable felt dwelling of Mongolian herders: expanding lattice walls (khana), straight roof poles (uni), a crown ring (toono) and two posts (bagana), covered with felt layers and white canvas and tied with ropes. Its size is counted in khana sections. The `felt` param shows the lower felt rolled up for summer airflow or doubled for winter. The door traditionally faces south or south-east. Do not step on the threshold. The north side opposite the door is the place of honor.
+The ger is the portable felt dwelling of Mongolian herders: expanding lattice walls, straight roof poles, a crown ring and two posts, covered with felt layers and white canvas and tied with ropes. Its size is counted in lattice wall sections. The `felt` param shows the lower felt rolled up for summer airflow or doubled for winter. The door traditionally faces south or south-east. Do not step on the threshold. The north side opposite the door is the place of honor.

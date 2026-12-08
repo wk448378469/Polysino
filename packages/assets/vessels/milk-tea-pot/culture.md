@@ -1,6 +1,6 @@
 # 铜奶茶壶 · Copper milk-tea pot
 
-- 本民族名称：ᠳᠣᠮᠪᠣ（拼写待核实） / домбо / dombo（高身带盖的壶）；奶茶 сүүтэй цай / suutei tsai
+- 本民族名称：ᠳᠣᠮᠪᠣ（传统蒙古文，拼写待核实），指高身带盖的壶，汉语音译「东布壶」
 - 民族：蒙古族；藏族也有形制相近的「多穆壶」（盛酥油茶），两者的渊源和区别待考据，本模型只表现蒙古族用法
 - 类别：饮食器具
 
@@ -23,7 +23,7 @@
 
 - 蒙古族一天离不开奶茶：用砖茶熬煮，加入鲜奶和盐，有的还加炒米、黄油、奶豆腐、肉干等。
 - 客人进门，主人先敬奶茶。双手递上，或右手递上、左手托住右肘以示尊敬；客人也用双手或右手接。
-- 新熬好的第一碗茶（德吉 дээж）常先敬天地、敬火，或敬给长辈（待核实细节）。
+- 新熬好的第一碗茶（德吉）常先敬天地、敬火，或敬给长辈（待核实细节）。
 
 ## 地区差异（待补）
 
@@ -41,4 +41,4 @@
 
 ## English summary
 
-Milk tea (suutei tsai) is the daily drink of Mongolian households: brick tea boiled with milk and salt, sometimes with roasted millet, butter or dried curd. The tall lidded copper jug (dombo) and the round bail-handle kettle are used to serve it, often banded with brass or silver. Guests are first offered milk tea, handed over with both hands or the right hand (the left hand supporting the right elbow), and receive it the same way. Engraved ornament cannot be shown with vertex colors, so the model shows the bands' placement and color only.
+Milk tea is the daily drink of Mongolian households: brick tea boiled with milk and salt, sometimes with roasted millet, butter or dried curd. The tall lidded copper jug and the round bail-handle kettle are used to serve it, often banded with brass or silver. Guests are first offered milk tea, handed over with both hands or the right hand (the left hand supporting the right elbow), and receive it the same way. Engraved ornament cannot be shown with vertex colors, so the model shows the bands' placement and color only.

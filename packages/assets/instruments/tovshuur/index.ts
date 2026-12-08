@@ -29,7 +29,7 @@ export const meta: AssetMeta = {
   category: 'instruments',
   ethnicGroups: ['mongol'],
   name: { zh: '托布秀尔', en: 'Tovshuur' },
-  nativeName: { script: 'ᠲᠣᠪᠰᠢᠭᠤᠷ', latin: 'tovshuur', cyrillic: 'товшуур' },
+  nativeName: 'ᠲᠣᠪᠰᠢᠭᠤᠷ',
   summary: {
     zh: '卫拉特蒙古（西部蒙古）的两弦弹拨乐器，小琴箱、长琴杆、无品，用来为民歌、舞蹈和史诗《江格尔》伴奏。',
     en: 'Two-string plucked lute of the Oirat (Western Mongols), with a small body and a long fretless neck, accompanying songs, dances and the Jangar epic.',

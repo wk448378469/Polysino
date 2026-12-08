@@ -26,7 +26,7 @@ export const meta: AssetMeta = {
   category: 'vehicles',
   ethnicGroups: ['mongol'],
   name: { zh: '勒勒车', en: 'Lele cart' },
-  nativeName: { script: 'ᠬᠠᠰᠠᠭ ᠲᠡᠷᠭᠡ', latin: 'khasag terge', cyrillic: 'хасаг тэрэг' },
+  nativeName: 'ᠬᠠᠰᠠᠭ ᠲᠡᠷᠭᠡ',
   summary: {
     zh: '高轮木车，以牛或骆驼牵引，用于迁徙时运送蒙古包、家什和水。',
     en: 'High-wheeled wooden cart drawn by oxen or camels, used to move gers, household goods and water between pastures.',

@@ -72,15 +72,6 @@ export type AssetCategory =
   | 'architecture'
   | 'adornment';
 
-export interface NativeName {
-  /** Native script, e.g. traditional Mongolian. */
-  script?: string;
-  /** Latin transliteration. */
-  latin?: string;
-  /** Other common written forms, e.g. Mongolian Cyrillic. */
-  cyrillic?: string;
-}
-
 export interface AssetMeta {
   id: string;
   version: string;
@@ -88,7 +79,12 @@ export interface AssetMeta {
   /** Multi-valued: many artifacts are shared across groups. */
   ethnicGroups: readonly string[];
   name: Localized;
-  nativeName?: NativeName;
+  /**
+   * The artifact's name in its own group's traditional script (e.g. traditional
+   * Mongolian). The only non-Chinese, non-English text allowed; shown on the
+   * detail page only. No Cyrillic, no Latin transliterations.
+   */
+  nativeName?: string;
   summary: Localized;
   tags: readonly string[];
   /** Approximate real-world size at default params, meters [x, y, z]. */

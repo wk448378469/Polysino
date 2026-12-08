@@ -24,10 +24,10 @@ export const meta: AssetMeta = {
   category: 'dwellings',
   ethnicGroups: ['mongol'],
   name: { zh: '蒙古包', en: 'Ger (Mongolian yurt)' },
-  nativeName: { script: 'ᠭᠡᠷ', latin: 'ger', cyrillic: 'гэр' },
+  nativeName: 'ᠭᠡᠷ',
   summary: {
     zh: '可拆装的毡包住所：哈那墙架、乌尼椽、陶脑天窗，外覆毛毡与帆布。',
-    en: 'Portable felt dwelling: lattice walls (khana), roof poles (uni) and a crown ring (toono) under felt and canvas.',
+    en: 'Portable felt dwelling: lattice walls, roof poles and a crown ring under felt and canvas.',
   },
   tags: ['dwelling', 'nomad', 'felt', 'steppe', 'yurt', 'unesco-ich'],
   dimensions: [6.3, 3.7, 6.4],
@@ -47,7 +47,7 @@ export const params = defineParams({
     max: 12,
     step: 1,
     affects: 'geometry',
-    label: { zh: '哈那数', en: 'Wall sections (khana)' },
+    label: { zh: '哈那数', en: 'Wall sections' },
     describe: {
       zh: '哈那（网格墙架）片数决定蒙古包大小：4 片约 5 米直径，5 片约 6 米，8 片以上多为大型包。',
       en: 'Number of lattice wall sections; sets the size: 4 is about 5 m across, 5 about 6 m, 8 or more is a large ger.',
@@ -78,7 +78,7 @@ export const params = defineParams({
       closed: { zh: '盖上', en: 'Closed' },
     },
     affects: 'geometry',
-    label: { zh: '天窗盖毡', en: 'Roof flap (örkh)' },
+    label: { zh: '天窗盖毡', en: 'Roof flap' },
     describe: {
       zh: '盖在陶脑上的方形毡（乌日何）：白天掀开采光通风，夜里和雨雪天盖上。',
       en: 'Square felt over the crown ring: pulled open by day for light and smoke, closed at night and in bad weather.',

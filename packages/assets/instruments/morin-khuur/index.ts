@@ -29,7 +29,7 @@ export const meta: AssetMeta = {
   category: 'instruments',
   ethnicGroups: ['mongol'],
   name: { zh: '马头琴', en: 'Morin khuur (horse-head fiddle)' },
-  nativeName: { script: 'ᠮᠣᠷᠢᠨ ᠬᠤᠭᠤᠷ', latin: 'morin khuur', cyrillic: 'морин хуур' },
+  nativeName: 'ᠮᠣᠷᠢᠨ ᠬᠤᠭᠤᠷ',
   summary: {
     zh: '蒙古族两弦拉弦乐器，梯形琴箱，琴头雕成马头。',
     en: 'Two-string bowed instrument of the Mongols with a trapezoidal soundbox and a carved horse head.',
