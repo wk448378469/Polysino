@@ -10,7 +10,7 @@ import {
   type AssetModule,
   type ParamDef,
 } from '@polysino/core';
-import { assets } from '@polysino/assets';
+import { assets, ethnicGroups } from '@polysino/assets';
 
 type Lang = 'zh' | 'en';
 const UI: Record<string, Record<Lang, string>> = {
@@ -258,8 +258,20 @@ function listButton(label: string, sub: string, active: boolean, onClick: () => 
 function renderLibrary() {
   const list = $('#asset-list');
   list.innerHTML = '';
+  // Group by each asset's first ethnic group, in registry order.
+  const groups = new Map<string, AssetModule[]>();
   for (const a of assets) {
-    list.append(listButton(a.meta.name[lang], a.meta.name[lang === 'zh' ? 'en' : 'zh'], a === current, () => select(a)));
+    const g = a.meta.ethnicGroups[0] ?? '';
+    groups.set(g, [...(groups.get(g) ?? []), a]);
+  }
+  for (const [g, items] of groups) {
+    const head = document.createElement('li');
+    head.className = 'group';
+    head.textContent = ethnicGroups[g]?.[lang] ?? g;
+    list.append(head);
+    for (const a of items) {
+      list.append(listButton(a.meta.name[lang], a.meta.name[lang === 'zh' ? 'en' : 'zh'], a === current, () => select(a)));
+    }
   }
 }
 

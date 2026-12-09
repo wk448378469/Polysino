@@ -1,6 +1,9 @@
-import type { AssetModule } from '@polysino/core';
+import type { AssetModule, Localized } from '@polysino/core';
 import * as ordosHeaddress from './adornment/ordos-headdress/index.ts';
+import * as xianrenzhu from './dwellings/xianrenzhu/index.ts';
+import * as roeDeerHat from './adornment/roe-deer-hat/index.ts';
 import * as ger from './dwellings/ger/index.ts';
+import * as birchBarkVessel from './household/birch-bark-vessel/index.ts';
 import * as tulga from './household/tulga/index.ts';
 import * as sihu from './instruments/sihu/index.ts';
 import * as morinKhuur from './instruments/morin-khuur/index.ts';
@@ -9,6 +12,8 @@ import * as ovoo from './ritual/ovoo/index.ts';
 import * as sulde from './ritual/sulde/index.ts';
 import * as mongolianKnife from './tools/mongolian-knife/index.ts';
 import * as urga from './tools/urga/index.ts';
+import * as birchBarkCanoe from './vehicles/birch-bark-canoe/index.ts';
+import * as oren from './architecture/oren/index.ts';
 import * as leleCart from './vehicles/lele-cart/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 
@@ -26,7 +31,23 @@ export const assets: readonly AssetModule[] = [
   leleCart,
   ovoo,
   sulde,
+  xianrenzhu,
+  birchBarkCanoe,
+  oren,
+  birchBarkVessel,
+  roeDeerHat,
 ] as unknown as AssetModule[];
+
+/**
+ * Display names for the ids used in `meta.ethnicGroups`. Every id an asset uses
+ * must be listed here (a test enforces it). The viewer groups the library by an
+ * asset's first group.
+ */
+export const ethnicGroups: Readonly<Record<string, Localized>> = {
+  mongol: { zh: '蒙古族', en: 'Mongol' },
+  oroqen: { zh: '鄂伦春族', en: 'Oroqen' },
+  evenki: { zh: '鄂温克族', en: 'Evenki' },
+};
 
 export function getAsset(id: string): AssetModule | undefined {
   return assets.find((a) => a.meta.id === id);

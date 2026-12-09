@@ -56,3 +56,6 @@ button:hover { border-color: var(--accent); }
 
 .note { font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 8px; }
 .sacred { border-left-color: #b8402c; color: var(--ink); }
+
+.list .group { font-size: 13px; font-weight: 600; color: var(--muted); padding: 12px 4px 4px; list-style: none; }
+.list .group:first-child { padding-top: 0; }

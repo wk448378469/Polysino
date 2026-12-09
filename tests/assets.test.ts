@@ -1,7 +1,7 @@
 import { Box3, type Mesh, type Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
 import { countTriangles, lintSchema, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type ParamSchema } from '@polysino/core';
-import { assets } from '@polysino/assets';
+import { assets, ethnicGroups } from '@polysino/assets';
 
 const meshes = (root: Object3D) => {
   const out: Mesh[] = [];
@@ -47,6 +47,11 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
     const content = JSON.stringify([rest, asset.params, Object.keys(asset.presets)]);
     expect(content).not.toMatch(/[Ѐ-ӿ]/); // no Cyrillic
     expect(content).not.toMatch(/[᠀-᢯]/); // traditional Mongolian only in nativeName
+  });
+
+  it('ethnic groups are registered', () => {
+    expect(asset.meta.ethnicGroups.length).toBeGreaterThan(0);
+    for (const g of asset.meta.ethnicGroups) expect(ethnicGroups[g]).toBeDefined();
   });
 
   it('sacred assets carry etiquette', () => {

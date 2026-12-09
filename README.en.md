@@ -18,6 +18,8 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 ## Assets
 
+### Mongol
+
 | Model | Category | Main params |
 |---|---|---|
 | Morin khuur (horse-head fiddle) | Instruments | length, soundbox taper, head style, soundboard (wood/skin), ornament, bow |
@@ -32,6 +34,16 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Lele cart | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
 | Ovoo | Ritual (sacred) | tiers, branches/pole, khadags, prayer flag lines |
 | Sülde | Ritual (sacred) | height, trident/single blade, stone base, khadag; black/white presets |
+
+### Oroqen
+
+| Model | Category | Main params |
+|---|---|---|
+| Conical pole lodge (also Evenki) | Dwellings | diameter, poles, cover (birch bark / roe-deer hide / bare frame), door curtain |
+| Birch-bark canoe (also Evenki) | Vehicles | length, beam, end rise, resin seams, double paddle and pole |
+| Raised storehouse | Architecture | height, store (log store / bark arch), posts (cut trees / set posts), ladder (laid down / at the door) |
+| Birch-bark vessel | Household | form (bucket/box/bowl/basket), size, pattern |
+| Roe-deer head hat | Adornment | antlers, ear flaps (up/down), forehead patch, display head |
 
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
