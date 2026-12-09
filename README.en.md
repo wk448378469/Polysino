@@ -21,16 +21,19 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | Morin khuur (horse-head fiddle) | Instruments | length, soundbox taper, head style, soundboard (wood/skin), ornament, bow |
-| Tovshuur | Instruments | length, body shape (oval/pear/trapezoid), head (scroll/horse), soundboard (skin/wood), trim |
+| Tovshuur | Instruments | length, body shape (oval/pear/trapezoid), head (swan/scroll/horse), soundboard (skin/wood), trim |
+| Sihu | Instruments | size (treble/middle/bass), resonator (octagonal/hexagonal/round), head (crescent/flat), foot block, inlay, bow |
 | Ger | Dwellings | wall sections (4–12), wall felt (down / rolled up for summer / doubled for winter), roof flap, stove pipe, ornament bands |
 | Hearth stand | Household | rings, legs, cauldron of milk tea, fire (dung/wood/none) |
 | Copper milk-tea pot | Vessels | shape (tall jug / round kettle), size, bands, spout |
 | Mongolian knife set | Tools / adornment | knife and chopsticks in one sheath, fire steel, silver/plain, sheathed/half drawn, length |
+| Lasso pole | Tools | length (3.5–8 m), two/three pieces, held/leaning, butt knob, horsehair braid |
+| Ordos headdress | Adornment | back panel (none/small/large), side pendant length, forehead fringe, braid sheaths, cap, display head |
 | Lele cart | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
 | Ovoo | Ritual (sacred) | tiers, branches/pole, khadags, prayer flag lines |
 | Sülde | Ritual (sacred) | height, trident/single blade, stone base, khadag; black/white presets |
 
-Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery.
+Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start
 
