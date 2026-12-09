@@ -12,12 +12,12 @@
 - 顶部插树枝（常用柳枝）或木杆（`center`），上面系满哈达（`khadags`）。
 - 从顶部向四周拉出经幡绳，挂五色小旗（蓝、白、红、绿、黄）（`flags`）。
 - 多建在山顶、山口、湖边、路旁等地势高、显眼的地方。
-- 有的地方会成组修建，例如一座主敖包两侧各排列六座小敖包，共「十三敖包」。以后可作为一组资产或一个变体参数。
+- 有的地方会成组修建，例如一座主敖包两侧各排列六座小敖包，共「十三敖包」；也有七座一组的。以后可作为一组资产或一个变体参数。
 
 ## 祭祀与礼俗
 
 - 路过敖包时，按顺时针方向绕行三圈，可以往石堆上添一块石头，祈求平安。
-- 每年夏季（常在农历五月到七月之间）举行祭敖包仪式，献上哈达、奶食、酒等，之后常举行那达慕。
+- 每年夏季（常在农历五月到七月之间）举行祭敖包仪式，献上哈达、奶食、酒等，之后常举行赛马、摔跤、射箭（那达慕）。「祭敖包」2006 年列入第一批国家级非遗名录；蒙古国「圣山祭祀习俗」2017 年列入联合国教科文组织急需保护的非遗名录。
 - **不可取走敖包上的石头**，不可攀爬，不可在附近便溺或喧闹。
 
 **给游戏/场景使用者的要求**：敖包是神圣的祭祀场所，不要把它设计成可破坏的物体、可攀爬的地形、藏宝点、战斗掩体或可拾取石块的资源点。放在场景里时，请放在高处，与住处保持距离。
@@ -48,7 +48,7 @@
 
 ## 复核来源
 
-2026-12-08 对本文做过一轮联网复核：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
+2026-12-08 对本文做过一轮联网复核，并与百度百科对照：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
 
 - Nationalizing Civilizational Resources: Sacred Mountains and Cosmopoli — <https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/84970EB61D774209CCFC4EBA488D2ED1/9789048542130c9_p175-192_CBO.pdf/nationalizing-civilizational-resources-sacred-mountains-and-cosmopolitical-ritual-in-mongolia.pdf>
 - 维基百科：敖包 / Wikipédia: Ovoo — <https://zh.wikipedia.org/zh-cn/%E6%95%96%E5%8C%85>
@@ -64,6 +64,7 @@
 - mn.wikipedia.org — <https://mn.wikipedia.org/wiki/%D0%9E%D0%B2%D0%BE%D0%BE>
 - 论「五色四藩」的来源及其内涵 - 孔令伟（学术论文，2016） — <https://lingweikung.com/storage/twasihpkung616481/2026/10/kung-2016-five-colors-four-vassals.pdf>
 - 祭敖包：草原千年信仰与文明的活态传承 - 锡林郭勒职业学院 — <https://www.xlglvc.edu.cn/xlglvc/jxky/bjlswhkpx/kpzs/2026061817213854407/index.html>
+- 百度百科：敖包 — <https://baike.baidu.com/item/%E6%95%96%E5%8C%85/353401>
 
 ---
 

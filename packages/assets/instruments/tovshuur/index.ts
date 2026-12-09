@@ -45,7 +45,7 @@ export const params = defineParams({
     type: 'range',
     default: 0.92,
     min: 0.78,
-    max: 1.05,
+    max: 1.15,
     step: 0.01,
     unit: 'm',
     affects: 'geometry',

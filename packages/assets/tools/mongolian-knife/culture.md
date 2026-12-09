@@ -36,7 +36,7 @@
 |---|---|
 | 刀鞘（木或皮，扁椭圆截面，宽到能并排放下刀和筷子） | `sheath` |
 | 银饰件：鞘口、鞘箍、鞘尖、正面饰牌 | `fittings`：`silver` / `plain` |
-| 刀柄（木、角、骨）与银护手、柄头 | `handle`、`bolster`、`pommel` |
+| 刀柄（木、角、骨）与银护手、柄头；筷子常用驼骨 | `handle`、`bolster`、`pommel` |
 | 刀身（单刃，背直，近刀尖处收） | 仅在 `knife: halfDrawn` 时显示 |
 | 筷子（骨、木、象牙，顶端包银） | `chopsticks` |
 | 火镰：皮夹子、钢条、银饰片、挂链 | `flintSteel` |
@@ -70,7 +70,7 @@
 
 ## 复核来源
 
-2026-12-08 对本文做过一轮联网复核：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
+2026-12-08 对本文做过一轮联网复核，并与百度百科对照：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
 
 - en.wiktionary.org — <https://en.wiktionary.org/wiki/%D1%85%D1%83%D1%82%D0%B3%D0%B0>
 - mn.wiktionary.org — <https://mn.wiktionary.org/wiki/%D1%85%D1%83%D1%82%D0%B3%D0%B0>
@@ -86,6 +86,7 @@
 - 保安族腰刀锻制技艺 - 中国非物质文化遗产网 — <https://www.ihchina.cn/project_details/14340/>
 - 刀锋上的传承：甘肃保安族神秘的腰刀文化 - 中国非物质文化遗产网 — <https://www.ihchina.cn/news_1_details/10332.html>
 - “穿越古今·文物亦生动”⑧：《保安族腰刀》 - 布鲁塞尔中国文化中心 / 上海博物馆 — <https://www.cccbrussels.be/zh-hans/%E6%96%B0%E9%97%BB/%E7%A9%BF%E8%B6%8A%E5%8F%A4%E4%BB%8A%C2%B7%E6%96%87%E7%89%A9%E4%BA%A6%E7%94%9F%E5%8A%A8%E2%91%A7%EF%BC%9A%E3%80%8A%E4%BF%9D%E5%AE%89%E6%97%8F%E8%85%B0%E5%88%80%E3%80%8B.html>
+- 百度百科：蒙古刀 — <https://baike.baidu.com/item/%E8%92%99%E5%8F%A4%E5%88%80/3700761>
 
 ---
 

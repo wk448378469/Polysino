@@ -1,7 +1,7 @@
 # 铜奶茶壶 · Copper milk-tea pot
 
 - 本民族名称：ᠳᠣᠮᠪᠣ（传统蒙古文，拼写有分歧：文献里还有第二个元音写作 ᠤ、以及中间写作 ᠩ 的拼法，待核实），指高身的盛茶器，汉语音译「东布壶」。矮圆身的提梁壶在蒙古语里是另一个词，不是东布壶
-- 民族：蒙古族；藏族有形制相近的「多穆壶」（原为木胎箍铜、用来打酥油茶的桶形器），清宫也大量制作金属、瓷质多穆壶。两者谁影响谁，学界有两说（藏语起源说、蒙古经中亚传入说），尚无定论。蒙古族的铜东布壶只用来盛放、保温和斟倒，不用来打茶。本模型只表现蒙古族用法
+- 民族：蒙古族；藏族有形制相近的「多穆壶」（原为木胎箍铜、用来打酥油茶的桶形器），清宫也大量制作金属、瓷质多穆壶。两者谁影响谁，学界有两说（藏语起源说、蒙古经中亚传入说），尚无定论；百度百科的说法是东布壶源于元代的多穆壶。蒙古族的铜东布壶只用来盛放、保温和斟倒，不用来打茶。本模型只表现蒙古族用法
 - 类别：饮食器具
 
 > 状态：v0.2，已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
@@ -53,7 +53,7 @@
 
 ## 复核来源
 
-2026-12-08 对本文做过一轮联网复核：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
+2026-12-08 对本文做过一轮联网复核，并与百度百科对照：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
 
 - mn.wiktionary.org — <https://mn.wiktionary.org/wiki/%D0%B4%D0%BE%D0%BC%D0%B1%D0%BE>
 - hiimor.com — <https://hiimor.com/blog/14402>
@@ -69,6 +69,8 @@
 - 蒙古族以茶为贵的习俗 - 鄂尔多斯新闻网 — <https://nxw.org.cn/paper/ordosnews/rbpaper/pad/content/202408/01/content_115139.html>
 - Dos, Don'ts & Cultural Etiquette in Mongolia - Far and High — <https://farandhigh.com/articles/dos-donts-cultural-etiquette-in-mongolia>
 - Ger hospitality: the unwritten rules of visiting a Mongolian home - Ce — <https://centralmongoliatour.com/ger-hospitality-the-unwritten-rules-of-visiting-a-mongolian-home/>
+- 百度百科：东布壶 — <https://baike.baidu.com/item/%E4%B8%9C%E5%B8%83%E5%A3%B6/22577480>
+- 百度百科：多穆壶 — <https://baike.baidu.com/item/%E5%A4%9A%E7%A9%86%E5%A3%B6/7358035>
 
 ---
 

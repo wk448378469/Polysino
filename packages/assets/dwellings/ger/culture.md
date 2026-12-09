@@ -22,7 +22,7 @@
 | 盖毡 | 乌日何 | 方形毡，盖在陶脑上，用绳子拉开或盖上 | `flap` |
 | 绳带 | （汉语译名待补，蒙古语意为「腰带」） | 围在墙外、捆住毡层的绳带 | `belt_*` |
 
-尺寸参考：标准 5 片哈那的蒙古包直径约 5.8–6 米，墙高约 1.5 米，中心高约 2.3–2.35 米，陶脑直径约 1.5 米。6–8 片哈那的大包或加高墙的改良包，中心可到 2.5–3 米。
+尺寸参考：标准 5 片哈那的蒙古包直径约 5.8–6 米，墙高约 1.5 米，中心高约 2.3–2.35 米，陶脑直径约 1.5 米。6–8 片哈那的大包或加高墙的改良包，中心可到 2.5–3 米。百度百科列出的常见规格是四、六、八、十片哈那（偶数），蒙古国则以五片哈那为标准包，两地习惯不同。
 
 ## 围毡（`felt` 参数）
 
@@ -70,7 +70,7 @@
 
 ## 复核来源
 
-2026-12-08 对本文做过一轮联网复核：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
+2026-12-08 对本文做过一轮联网复核，并与百度百科对照：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
 
 - Clear Script - Wikipedia — <https://en.wikipedia.org/wiki/Clear_Script>
 - Mongolic and Tungusic Wordlist: 243 Words in 7 Languages - Geonames.de — <https://www.geonames.de/wl-mongolic.html>
@@ -86,6 +86,7 @@
 - Utilization of Mongolian Traditional Ger's Spatial Configuration in Mo — <https://dergipark.org.tr/en/download/article-file/826348>
 - Groovy Yurts Product Catalogue — <https://cdn.prod.website-files.com/64b16a147091fa60e74d1e17/668fe11d83775bad6df948b5_Product%20Catalogue%20240711.pdf>
 - Inside a Traditional Mongolian Ger: Meaning & Design - Unveil Mongolia — <https://unveilmongolia.com/blogs/inside-a-traditional-ger/>
+- 百度百科：蒙古包 — <https://baike.baidu.com/item/%E8%92%99%E5%8F%A4%E5%8C%85/467676>
 
 ---
 

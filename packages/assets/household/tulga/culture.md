@@ -47,7 +47,7 @@ Commons 上能找到的合适图片很少，建议补充自己拍摄或其他开
 
 ## 复核来源
 
-2026-12-08 对本文做过一轮联网复核：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
+2026-12-08 对本文做过一轮联网复核，并与百度百科对照：原标「待核实」的条目，证实的去掉了标记，有出入的按来源改正，说法不一的并列写出。下列来源网址抽查过能打开，但没有逐页人工核对内容。
 
 - E-Mongolia 蒙古国电子政务门户（传统蒙古文版新闻） — <https://e-mongolia.mn/mng/news/n/3294>
 - mn.wiktionary.org — <https://mn.wiktionary.org/wiki/%D1%82%D1%83%D0%BB%D0%B3%D0%B0>
@@ -63,6 +63,7 @@ Commons 上能找到的合适图片很少，建议补充自己拍摄或其他开
 - 锡林郭勒盟行政公署《民族商品》 — <https://www.xlgl.gov.cn/xlgl/mq/cyxm/gw/2022071116304396940/index.html>
 - 蒙古国能源监管委员会（ERC）教学指导文件 — <https://ecc.erc.gov.mn/uploads/%D0%A5%D2%AF%D2%AF%D1%85%D1%8D%D0%B4/EX-nii%20hemnelt%20hereglee%20ZUVLUMJ.pdf>
 - Ágnes Birtalan 等《蒙古神话与民俗中的大汗》（ResearchGate 收录论文） — <https://www.researchgate.net/publication/250979736_The_Mongolian_Great_Khans_in_Mongolian_Mythology_and_Folklore>
+- 百度百科：暂无「火撑子」词条
 
 ---
 
