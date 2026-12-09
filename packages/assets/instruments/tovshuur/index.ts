@@ -70,15 +70,19 @@ export const params = defineParams({
   },
   head: {
     type: 'choice',
-    default: 'scroll',
-    options: ['scroll', 'horse'],
+    default: 'swan',
+    options: ['swan', 'scroll', 'horse'],
     optionLabels: {
+      swan: { zh: '天鹅头', en: 'Swan head' },
       scroll: { zh: '卷头', en: 'Scroll' },
       horse: { zh: '马头', en: 'Horse head' },
     },
     affects: 'geometry',
     label: { zh: '琴头', en: 'Head' },
-    describe: { zh: '琴头为简单卷头，或雕成马头。', en: 'A plain scroll, or a carved horse head.' },
+    describe: {
+      zh: '卫拉特传统中最有代表性的是天鹅头，也有北山羊头、马头和简单卷头。',
+      en: 'The swan head is the most characteristic in Oirat tradition; ibex heads, horse heads and plain scrolls also occur.',
+    },
   },
   soundboard: {
     type: 'choice',
@@ -158,6 +162,11 @@ const SCROLL: Point2[] = [
   [-0.015, 0], [0.015, 0], [0.019, 0.028], [0.03, 0.048], [0.026, 0.064], [0.011, 0.072],
   [-0.006, 0.066], [-0.011, 0.05], [0.003, 0.043], [0.005, 0.032], [-0.013, 0.022],
 ];
+const SWAN: Point2[] = [
+  [-0.015, 0], [0.013, 0], [0.012, 0.03], [0.002, 0.055], [-0.004, 0.075], [0.0, 0.092],
+  [0.012, 0.098], [0.05, 0.101], [0.02, 0.11], [0.008, 0.118], [-0.008, 0.112],
+  [-0.016, 0.095], [-0.02, 0.07], [-0.012, 0.045], [-0.015, 0.02],
+];
 const HORSE: Point2[] = [
   [-0.016, 0], [0.013, 0], [0.026, 0.032], [0.064, 0.045], [0.062, 0.062], [0.023, 0.081],
   [0.02, 0.098], [0.008, 0.083], [-0.02, 0.065], [-0.02, 0.013],
@@ -198,7 +207,7 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
   }
 
   // Neck, peg box, side pegs, head
-  const pegTop = L - 0.075;
+  const pegTop = L - (p.head === 'swan' ? 0.12 : 0.075);
   const neckTop = pegTop - 0.075;
   const neckZ = 0.012;
   const neck = extrudeFront(
@@ -213,7 +222,8 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
     b.add(`peg_${s}`, rod([side * 0.016, y, neckZ], [side * 0.058, y, neckZ], 0.005, 5, 0.007), 'wood', { shade: 0.8 });
     b.add(`peg_grip_${s}`, box([0.018, 0.024, 0.008], [side * 0.066, y, neckZ]), 'wood', { shade: 0.8 });
   }
-  const head = extrudeSide(p.head === 'horse' ? HORSE : SCROLL, 0.026, { bevel: 0.003 });
+  const headShape = { swan: SWAN, scroll: SCROLL, horse: HORSE }[p.head];
+  const head = extrudeSide(headShape, p.head === 'swan' ? 0.02 : 0.026, { bevel: 0.003 });
   head.translate(0, pegTop, neckZ);
   b.add('head', head, 'wood', { shade: 1.08 });
   if (p.ornament) b.add('head_collar', box([0.038, 0.008, 0.034], [0, pegTop, neckZ]), 'accent');

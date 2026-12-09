@@ -1,8 +1,9 @@
 /**
- * Mongolian knife set (蒙古刀): knife and chopsticks sharing one sheath, with
- * the fire steel hanging beside it, shown as worn (hanging, tip down).
- * The ensemble, not the blade alone, is what distinguishes it from other
- * groups' knives. Cultural notes and sources: ./culture.md
+ * Mongolian knife set (蒙古刀): knife and chopsticks sharing one sheath, and a
+ * fire steel, each hanging on its own chain from a silver plaque on the belt,
+ * shown as worn (tip down). Knife-and-chopstick sheaths also exist among the
+ * Manchu, Han and Tibetans; what is characteristic is the full set with the
+ * fire steel. Cultural notes and sources: ./culture.md
  *
  * Meters, Y up, origin at the sheath tip (bottom-center), front faces +Z.
  */
@@ -29,13 +30,13 @@ export const meta: AssetMeta = {
   category: 'tools',
   ethnicGroups: ['mongol'],
   name: { zh: '蒙古刀', en: 'Mongolian knife set' },
-  nativeName: 'ᠬᠤᠲᠤᠭ᠎ᠠ',
+  nativeName: 'ᠬᠢᠲᠤᠭ᠎ᠠ',
   summary: {
-    zh: '刀与筷子同插一鞘，旁挂火镰，用银饰装点，佩在腰带上；吃手把肉时用来割肉。',
-    en: 'Knife and chopsticks in one sheath with a fire steel hanging beside it, decorated with silver and worn at the belt; used to carve meat at meals.',
+    zh: '刀筷同鞘的刀套与火镰配成一套，各用银链挂在腰带上，饰以银件；吃手把肉时用来割肉。',
+    en: 'A knife-and-chopstick sheath and a fire steel worn as one set, each hanging from the belt on a silver chain; used to carve meat at meals.',
   },
   tags: ['tool', 'knife', 'chopsticks', 'fire-steel', 'silver', 'belt', 'adornment'],
-  dimensions: [0.11, 0.29, 0.03],
+  dimensions: [0.11, 0.34, 0.03],
   triangleBudget: 2000,
   etiquette: {
     zh: '递刀时刀柄朝向对方；不要用刀尖指人；不要用刀拨火或在火边削砍。',
@@ -182,11 +183,17 @@ export function createAsset(input: Partial<MongolianKnifeParams> = {}) {
   } else {
     band('sheath_band_0', 0.1, 0.106, 0.018, 0.018, 'sheath');
   }
-  // Side ring for the belt cord
+  // Silver belt plaque; the sheath and the fire steel each hang from it on a chain
+  const plaqueAt: Vector3Tuple = [0.035, 0.325, 0];
+  const plaque = extrudeFront([[-0.018, -0.012], [0.018, -0.012], [0.02, 0.006], [0.01, 0.016], [-0.01, 0.016], [-0.02, 0.006]], 0.004);
+  plaque.translate(...plaqueAt);
+  b.add('belt_plaque', plaque, 'silver');
   const loop = ring(0.004, 0.007, -0.0015, 0.0015, 6);
   loop.rotateX(Math.PI / 2);
-  loop.translate(-rx - 0.004, yM - 0.012, 0);
-  b.add('belt_ring', loop, 'silver');
+  loop.translate(rx + 0.004, yM - 0.012, 0);
+  b.add('sheath_ring', loop, 'silver');
+  const sheathChain: Vector3Tuple[] = [[0.028, 0.313, 0], [0.026, 0.25, 0], [rx + 0.004, yM - 0.006, 0]];
+  sheathChain.slice(0, -1).forEach((a, i) => b.add(`sheath_chain_${i}`, rod(a, sheathChain[i + 1]!, 0.0016, 3), 'silver'));
 
   // Knife: bolster, handle, pommel; blade only when drawn (it is hidden otherwise)
   const lift = p.knife === 'halfDrawn' ? 0.085 : 0;
@@ -234,16 +241,15 @@ export function createAsset(input: Partial<MongolianKnifeParams> = {}) {
   }
 
   if (p.flintSteel) {
-    // Chain from the side of the sheath to the fire steel hanging on the right
-    const kxh = 0.06;
+    // Its own chain from the belt plaque
+    const kxh = 0.062;
     const kyh = 0.075;
     const links: Vector3Tuple[] = [
-      [rx + 0.001, yM - 0.03, 0],
-      [0.035, yM - 0.05, 0],
-      [0.05, yM - 0.075, 0],
-      [kxh, kyh + 0.052, 0],
+      [0.044, 0.313, 0],
+      [0.055, 0.22, 0],
+      [kxh, kyh + 0.055, 0],
     ];
-    links.slice(0, -1).forEach((a, i) => b.add(`chain_${i}`, rod(a, links[i + 1]!, 0.0016, 3), 'silver'));
+    links.slice(0, -1).forEach((a, i) => b.add(`khet_chain_${i}`, rod(a, links[i + 1]!, 0.0016, 3), 'silver'));
     const pouch = extrudeFront(KHET, 0.012, { bevel: 0.002 });
     pouch.translate(kxh, kyh, 0);
     b.add('khet', pouch, 'khet');

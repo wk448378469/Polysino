@@ -27,10 +27,10 @@ export const meta: AssetMeta = {
   category: 'ritual',
   ethnicGroups: ['mongol'],
   name: { zh: '敖包', en: 'Ovoo (sacred cairn)' },
-  nativeName: 'ᠣᠪᠣᠭ᠎ᠠ',
+  nativeName: 'ᠣᠪᠤᠭ᠎ᠠ',
   summary: {
     zh: '用石块堆成的祭祀石堆，插有树枝或木杆，系着哈达和经幡，多建在山顶、山口和湖边。',
-    en: 'A ritual cairn of stones crowned with branches or a pole, hung with khadag scarves and prayer flags; built on hilltops, passes and lakeshores.',
+    en: 'A ritual cairn of stones crowned with branches or a pole, hung with ceremonial silk scarves and prayer flags; built on hilltops, passes and lakeshores.',
   },
   tags: ['ritual', 'sacred', 'cairn', 'stone', 'khadag', 'steppe'],
   dimensions: [7, 4.6, 7],
@@ -76,8 +76,8 @@ export const params = defineParams({
     max: 16,
     step: 1,
     affects: 'geometry',
-    label: { zh: '哈达数', en: 'Khadags' },
-    describe: { zh: '系在树枝或木杆上的哈达条数。', en: 'Number of khadag scarves tied to the branches or pole.' },
+    label: { zh: '哈达数', en: 'Silk scarves' },
+    describe: { zh: '系在树枝或木杆上的哈达条数。', en: 'Number of ceremonial silk scarves tied to the branches or pole.' },
   },
   flags: {
     type: 'toggle',
@@ -108,7 +108,7 @@ export const params = defineParams({
   khadagColor: {
     type: 'color',
     default: '#3d7fd1',
-    label: { zh: '哈达颜色', en: 'Khadag' },
+    label: { zh: '哈达颜色', en: 'Scarf color' },
     describe: {
       zh: '哈达颜色；蒙古族最常用象征长生天的蓝色哈达。',
       en: 'Scarf color; Mongols most often use blue, the color of the Eternal Blue Sky.',

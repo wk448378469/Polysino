@@ -4,7 +4,7 @@
  *
  * Meters, Y up, origin at bottom-center of the footprint, shafts point +Z.
  */
-import { CircleGeometry, CylinderGeometry, type Vector3Tuple } from 'three';
+import { CircleGeometry, CylinderGeometry, type Mesh, type Vector3Tuple } from 'three';
 import {
   AssetBuilder,
   box,
@@ -80,13 +80,31 @@ export const params = defineParams({
   },
   spokes: {
     type: 'range',
-    default: 14,
-    min: 8,
-    max: 18,
-    step: 2,
+    default: 18,
+    min: 16,
+    max: 22,
+    step: 1,
     affects: 'geometry',
     label: { zh: '辐条数', en: 'Spokes' },
-    describe: { zh: '每个车轮的木辐条数量。', en: 'Number of wooden spokes per wheel.' },
+    describe: {
+      zh: '每个车轮的木辐条数。传统做法是六段车辋、十八根辐条（「六辋十八辐」），呼伦贝尔一带也有 17–21 根的。',
+      en: 'Wooden spokes per wheel. The traditional wheel has six felloes and eighteen spokes; around Hulunbuir 17 to 21 are also found.',
+    },
+  },
+  shafts: {
+    type: 'choice',
+    default: 'ground',
+    options: ['ground', 'propped'],
+    optionLabels: {
+      ground: { zh: '车辕着地', en: 'Shafts on the ground' },
+      propped: { zh: '木棍支起', en: 'Propped level' },
+    },
+    affects: 'geometry',
+    label: { zh: '停放方式', en: 'Parked' },
+    describe: {
+      zh: '卸套后，车辕前端直接放在地上（车身前倾），或临时用一根木棍支平。',
+      en: 'Unhitched, the shaft tips rest on the ground (the cart tilts forward), or a stick props them level.',
+    },
   },
   woodColor: {
     type: 'color',
@@ -181,7 +199,9 @@ export function createAsset(input: Partial<LeleCartParams> = {}) {
   );
   // Yoke bar at the shaft tips, and a prop stick so the cart stands level unhitched
   b.add('yoke', box([0.9, 0.06, 0.08], [0, bedY + 0.1, zTip - 0.12]), 'wood', { shade: 0.8 });
-  b.add('prop', rod([0, 0, zTip - 0.45], [0, bedY + 0.08, zTip - 0.15], 0.03, 4), 'wood', { shade: 0.7 });
+  if (p.shafts === 'propped') {
+    b.add('prop', rod([0, 0, zTip - 0.45], [0, bedY + 0.08, zTip - 0.15], 0.03, 4), 'wood', { shade: 0.7 });
+  }
 
   const deckY = bedY + 0.1;
   const bedLen = zBed - zBack;
@@ -262,6 +282,18 @@ export function createAsset(input: Partial<LeleCartParams> = {}) {
     });
     b.add('barrel_bung', rod([0, by + 0.44, bedZ], [0, by + 0.52, bedZ], 0.05, 6), 'wood', { shade: 0.6 });
     b.add('barrel_tap', rod([0, by - 0.2, bedZ - 0.6], [0, by - 0.2, bedZ - 0.72], 0.025, 5), 'wood', { shade: 0.6 });
+  }
+
+  if (p.shafts === 'ground') {
+    // Tip the whole cart forward about the axle until the shaft tips touch
+    // the ground. Wheels are circles around the axle, so they stay planted.
+    const a = bedY + 0.05 - 0.035 - Rw; // underside of the shaft tip, relative to the axle
+    const r0 = Math.hypot(a, zTip);
+    const tilt = Math.acos((-Rw + 0.004) / r0) - Math.atan2(zTip, a);
+    for (const c of b.group.children) {
+      const g = (c as Mesh).geometry;
+      g.translate(0, -Rw, 0).rotateX(tilt).translate(0, Rw, 0);
+    }
   }
 
   b.centerOnGround();

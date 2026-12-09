@@ -30,7 +30,7 @@ export const meta: AssetMeta = {
     en: 'Portable felt dwelling: lattice walls, roof poles and a crown ring under felt and canvas.',
   },
   tags: ['dwelling', 'nomad', 'felt', 'steppe', 'yurt', 'unesco-ich'],
-  dimensions: [6.3, 3.7, 6.4],
+  dimensions: [6.3, 3.3, 6.4],
   triangleBudget: 5000,
   etiquette: {
     zh: '门朝南或东南；进门不踩门槛；包内西侧为男、东侧为女，正对门的北侧是尊位。',
@@ -162,7 +162,8 @@ export function createAsset(input: Partial<GerParams> = {}) {
   const summer = p.felt === 'rolledUp';
   const Rc = R + (winter ? 0.09 : 0.04); // outer cover radius
   const rt = 0.45 + 0.05 * walls; // crown (toono) radius
-  const rise = (R - rt) * 0.5;
+  // Measured 5-wall gers: ~5.8 m across, 1.5 m walls, ~2.35 m at the centre.
+  const rise = (R - rt) * 0.36;
   const Ht = H + rise; // crown height
   const slope = rise / (R - rt);
   const roofY = (r: number) => Ht - (r - rt) * slope;

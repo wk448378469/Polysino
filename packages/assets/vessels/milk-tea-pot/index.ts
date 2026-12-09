@@ -28,8 +28,8 @@ export const meta: AssetMeta = {
   name: { zh: '铜奶茶壶', en: 'Copper milk-tea pot' },
   nativeName: 'ᠳᠣᠮᠪᠣ',
   summary: {
-    zh: '盛放和斟倒奶茶的铜壶：高身带盖的「东布壶」，或圆身提梁壶，壶身常箍以黄铜或银饰带。',
-    en: 'Copper vessel for serving milk tea: a tall lidded jug, or a round kettle with a bail handle, often banded with brass or silver.',
+    zh: '盛放和斟倒奶茶的铜壶：高身带箍的东布壶（有带嘴和无嘴两类），或矮圆身的提梁壶（蒙古语里是另一种器物）。',
+    en: 'Copper vessels for serving milk tea: the tall banded jug (with or without a spout), or the low round kettle with a bail handle, which is a separate vessel type.',
   },
   tags: ['vessel', 'copper', 'tea', 'milk-tea', 'hospitality', 'household'],
   dimensions: [0.2, 0.36, 0.3],
@@ -48,13 +48,13 @@ export const params = defineParams({
     options: ['dombo', 'kettle'],
     optionLabels: {
       dombo: { zh: '东布壶（高身）', en: 'Tall jug' },
-      kettle: { zh: '提梁壶（圆身）', en: 'Kettle (round, bail handle)' },
+      kettle: { zh: '提梁壶（矮圆身）', en: 'Round kettle' },
     },
     affects: 'geometry',
     label: { zh: '壶形', en: 'Shape' },
     describe: {
-      zh: '东布壶是高身直筒、侧把、带盖的壶；提梁壶是矮圆身、顶上有提梁的壶。',
-      en: 'The tall jug is cylindrical with a side handle and lid; the kettle is round and low with a bail handle on top.',
+      zh: '东布壶高身、近直筒或略收分，侧把带盖；提梁壶矮圆身，顶上有提梁。两者在蒙古语里是不同的器物。',
+      en: 'The tall jug is cylindrical or slightly tapered with a side handle and lid; the round kettle is low with a bail handle on top. Mongolian names them as different vessels.',
     },
   },
   size: {
@@ -80,14 +80,18 @@ export const params = defineParams({
   spout: {
     type: 'choice',
     default: 'curved',
-    options: ['curved', 'straight'],
+    options: ['curved', 'straight', 'none'],
     optionLabels: {
       curved: { zh: '弯嘴', en: 'Curved' },
       straight: { zh: '直嘴', en: 'Straight' },
+      none: { zh: '无嘴', en: 'No spout' },
     },
     affects: 'geometry',
     label: { zh: '壶嘴', en: 'Spout' },
-    describe: { zh: '壶嘴的形状。', en: 'Shape of the spout.' },
+    describe: {
+      zh: '带嘴的东布壶多见于喀尔喀和内蒙古；卫拉特、布里亚特一带的传统东布壶多无嘴，直接从壶口倒。',
+      en: 'Spouted jugs are common in Khalkha and Inner Mongolia; traditional Oirat and Buryat jugs are often spoutless and poured from the mouth.',
+    },
   },
   bodyColor: {
     type: 'color',
@@ -117,7 +121,9 @@ export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
   const b = new AssetBuilder(meta.id).zone('copper', p.bodyColor).zone('fitting', p.bandColor).zone('shadow', '#2a1a10');
   const S = 14;
   const nBands = Math.round(p.bands);
-  const spout = (sections: LoftSection[]) => b.add('spout', loft(sections, { sides: 6 }), 'copper', { shade: 0.95 });
+  const spout = (sections: LoftSection[]) => {
+    if (p.spout !== 'none') b.add('spout', loft(sections, { sides: 6 }), 'copper', { shade: 0.95 });
+  };
 
   if (p.shape === 'dombo') {
     const H = 0.36;

@@ -69,3 +69,4 @@ Contributions from members of every ethnic group are welcome: models, cultural r
 
 - Code: MIT
 - Generated models and cultural notes: CC BY 4.0
+- Reference images in each asset's `refs/` folder come from Wikimedia Commons and keep their own licenses (listed in the asset's `culture.md`); neither license above applies to them

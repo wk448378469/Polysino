@@ -23,3 +23,8 @@ SOFTWARE.
 Generated 3D models and the cultural notes (culture.md files) are licensed
 under Creative Commons Attribution 4.0 International (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
+
+Reference images in packages/assets/**/refs/ are third-party files from
+Wikimedia Commons. Each keeps its own license (public domain, CC0, CC BY or
+CC BY-SA), listed with its author and source page in the culture.md next to
+it. They are NOT covered by the MIT license or by CC BY 4.0 above.

@@ -27,7 +27,7 @@ export const meta: AssetMeta = {
   category: 'household',
   ethnicGroups: ['mongol'],
   name: { zh: '火撑子', en: 'Hearth stand' },
-  nativeName: 'ᠲᠤᠯᠠᠭ᠎ᠠ',
+  nativeName: 'ᠲᠤᠯᠭ᠎ᠠ',
   summary: {
     zh: '蒙古包正中的铁制火撑子，下面烧火，上面架锅煮茶做饭；火撑子和火是家庭延续的象征。',
     en: 'The iron hearth stand at the center of the ger, with the fire below and the cauldron on top; the hearth and its fire stand for the continuity of the family.',
@@ -46,12 +46,15 @@ export const params = defineParams({
   rings: {
     type: 'range',
     default: 3,
-    min: 2,
-    max: 4,
+    min: 1,
+    max: 5,
     step: 1,
     affects: 'geometry',
     label: { zh: '铁圈数', en: 'Rings' },
-    describe: { zh: '火撑子水平铁圈的层数。', en: 'Number of horizontal iron rings.' },
+    describe: {
+      zh: '水平铁圈的道数。早期只有一道，后来多为三道，实物有一到六道。',
+      en: 'Number of horizontal iron rings. Early stands had one; three became the most typical, and surviving pieces have one to six.',
+    },
   },
   legs: {
     type: 'range',
@@ -61,7 +64,10 @@ export const params = defineParams({
     step: 1,
     affects: 'geometry',
     label: { zh: '支腿数', en: 'Legs' },
-    describe: { zh: '连接铁圈、撑住锅的支腿数量。', en: 'Number of legs joining the rings and holding the cauldron.' },
+    describe: {
+      zh: '连接铁圈、托住锅的支腿数。早期多为三腿，日常最常见四腿，六腿多见于富户。',
+      en: 'Number of legs joining the rings and holding the cauldron. Early stands had three, four is the everyday norm, six belonged to wealthy households.',
+    },
   },
   cauldron: {
     type: 'toggle',
@@ -129,7 +135,7 @@ export function createAsset(input: Partial<TulgaParams> = {}) {
   // Horizontal flat iron rings
   const nRings = Math.round(p.rings);
   for (let i = 0; i < nRings; i++) {
-    const y = lerp(0.08, H, i / (nRings - 1));
+    const y = nRings === 1 ? H : lerp(0.08, H, i / (nRings - 1));
     const r = rAt(y);
     b.add(`ring_${i}`, ring(r - 0.014, r, y - 0.012, y + 0.012, S), 'iron', { shade: i === nRings - 1 ? 1 : 0.9 });
   }

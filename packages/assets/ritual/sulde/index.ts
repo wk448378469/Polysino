@@ -38,7 +38,7 @@ export const meta: AssetMeta = {
   sacred: true,
   etiquette: {
     zh: '神圣之物：不可作为可拾取的武器、战利品或可破坏的道具；祭祀时人们向它敬献哈达和奶食。',
-    en: 'Sacred: never a weapon to pick up, a trophy or a breakable prop; at ceremonies people offer it khadags and dairy foods.',
+    en: 'Sacred: never a weapon to pick up, a trophy or a breakable prop; at ceremonies people offer it ceremonial scarves and dairy foods.',
   },
   license: 'CC-BY-4.0',
 };
@@ -78,8 +78,8 @@ export const params = defineParams({
     type: 'toggle',
     default: true,
     affects: 'geometry',
-    label: { zh: '哈达', en: 'Khadag' },
-    describe: { zh: '杆上系一条哈达。', en: 'A khadag scarf tied to the pole.' },
+    label: { zh: '哈达', en: 'Silk scarf' },
+    describe: { zh: '杆上系一条哈达。', en: 'A ceremonial silk scarf tied to the pole.' },
   },
   tasselColor: {
     type: 'color',
@@ -111,7 +111,7 @@ export const params = defineParams({
   khadagColor: {
     type: 'color',
     default: '#3d7fd1',
-    label: { zh: '哈达颜色', en: 'Khadag' },
+    label: { zh: '哈达颜色', en: 'Scarf color' },
     describe: { zh: '哈达的颜色，常用蓝色。', en: 'Scarf color, usually blue.' },
   },
 });

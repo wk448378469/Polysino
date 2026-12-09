@@ -80,3 +80,4 @@ docs/         调研与路线图
 
 - 代码：MIT
 - 生成的模型和文化说明文本：CC BY 4.0
+- 各资产 `refs/` 目录里的参考图片来自 Wikimedia Commons，保留各自原来的许可证（见对应的 `culture.md`），不适用以上两种许可证

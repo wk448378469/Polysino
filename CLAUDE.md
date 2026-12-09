@@ -24,6 +24,8 @@ pnpm workspace (Node 22+). Sources are `.ts` run directly by Vite / vitest / tsx
 1. `packages/assets/<category>/<id>/index.ts` exporting `meta`, `params` (via `defineParams`), `presets`, `createAsset` (+ default export). Start from `instruments/morin-khuur`.
 2. Inside `createAsset`: `resolveParams(params, input)`, then an `AssetBuilder`: declare zones with `.zone(name, color)` (every color param is a zone; fixed internal zones like `shadow` are allowed), add parts with `.add(name, geometry, zone, { shade })`, return `.finish({...})`. Bake transforms into geometry so the root group stays at identity.
 3. Register it in `packages/assets/index.ts`; write `culture.md`; run `pnpm test`.
+   Reference photos go in `<asset>/refs/` (Wikimedia Commons only: PD / CC0 / CC BY / CC BY-SA; jpg, long side ≤ 1280 px), each listed in the culture.md「参考图片」table with author, license and source page. They keep their own licenses (see `LICENSE`).
+   Fact-checking workflow: see `CLAUDE.local.md` (local only).
 4. Sacred items set `meta.sacred` and must have `meta.etiquette` (a test enforces it).
 5. Swept/curved forms use `loft()` (elliptical/rect sections along a path); stones/felt use `jitter()` / `rock()`, which are hash-based and deterministic. Lathe profiles go bottom-to-top (or a CCW closed loop) so faces point outward.
 
