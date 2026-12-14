@@ -15,6 +15,7 @@ pnpm workspace (Node 22+). Sources are `.ts` run directly by Vite / vitest / tsx
 - `pnpm dev`: viewer at http://localhost:5173 (asset list, param panel, presets, GLB export)
 - `pnpm test`: contract tests in `tests/` run against every asset in `packages/assets/index.ts` (schema lint, determinism, triangle budget for every choice/toggle/range-extreme combo, unique part names, origin, merge and zone export). Single test: `pnpm vitest run -t morin-khuur`
 - `pnpm typecheck`
+- Deploy: pushing to `main` runs `.github/workflows/deploy.yml` (typecheck, test, build, then GitHub Pages at https://wk448378469.github.io/Polysino/). The viewer must keep working from a subpath (`base: "./"`).
 - `pnpm export:glb [--zones] [--merge] [--only id]`: GLBs to `dist/glb`
 - `pnpm build:mjs`: esbuild bundles to `dist/modules/{id}.mjs` (three external) + `{id}-params.json` + `catalog.json`
 - The npm registry is slow through this machine's proxy; `pnpm install --network-concurrency=2 --fetch-timeout=300000` helps.

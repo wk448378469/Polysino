@@ -15,6 +15,8 @@ import { assets, ethnicGroups } from '@polysino/assets';
 type Lang = 'zh' | 'en';
 const UI: Record<string, Record<Lang, string>> = {
   tagline: { zh: '中国各民族器物的参数化低多边形模型', en: 'Parametric low-poly models of China’s ethnic heritage' },
+  title: { zh: 'Polysino · 中国各民族器物的低多边形 3D 模型', en: 'Polysino · Low-poly 3D models of China’s ethnic heritage' },
+  license: { zh: '代码 MIT，模型 CC BY 4.0', en: 'Code MIT, models CC BY 4.0' },
   assets: { zh: '资产', en: 'Assets' },
   presets: { zh: '配色方案', en: 'Presets' },
   params: { zh: '参数', en: 'Parameters' },
@@ -44,7 +46,10 @@ const store = {
   },
 };
 
-let lang: Lang = store.get('polysino.lang') === 'en' ? 'en' : 'zh';
+// A saved choice wins; otherwise Chinese browsers get Chinese, everyone else English.
+const savedLang = store.get('polysino.lang');
+let lang: Lang =
+  savedLang === 'zh' || savedLang === 'en' ? savedLang : navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
 let current: AssetModule = assets[0]!;
 let values: AnyParamValues = {};
 let model: THREE.Object3D | undefined;
@@ -277,6 +282,7 @@ function renderLibrary() {
 
 function renderText() {
   document.documentElement.lang = lang;
+  document.title = UI.title![lang];
   $('#lang').textContent = lang === 'zh' ? 'EN' : '中文';
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
     el.textContent = UI[el.dataset.i18n!]?.[lang] ?? '';

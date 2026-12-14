@@ -2,6 +2,8 @@
 
 **Parametric low-poly 3D models of the artifacts and material heritage of China's many ethnic groups.** [中文](README.md)
 
+**Live viewer:** <https://wk448378469.github.io/Polysino/>
+
 Every Polysino model is **a program, not a mesh**: a three.js ES module that rebuilds its geometry from typed parameters such as color, form, region and state. The same morin khuur can have a carved or an abstract horse head, a skin or a wooden face, with or without its bow.
 
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
