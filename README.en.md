@@ -95,6 +95,14 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Dap (frame drum) | Instruments | diameter, rings, goatskin/python, pose, frame inlay |
 | Yengisar knife | Tools | blade length, blade shape, handle shape, sheathed/drawn, inlay |
 
+### Miao
+
+| Model | Category | Main params |
+|---|---|---|
+| Lusheng (mouth organ; also Dong) | Instruments | height, pipes, tube/cone resonator, ribbon |
+| Miao silver horns | Adornment | width, height, dragons, silver fan, feathers, crown |
+| Miao stilt house | Dwellings | bays, slope/level, pen below, tile/bark roof, harvest |
+
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start

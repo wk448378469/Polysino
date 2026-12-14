@@ -33,6 +33,9 @@ import * as tibetanLute from './instruments/tibetan-lute/index.ts';
 import * as rawap from './instruments/rawap/index.ts';
 import * as dap from './instruments/dap/index.ts';
 import * as yengisarKnife from './tools/yengisar-knife/index.ts';
+import * as lusheng from './instruments/lusheng/index.ts';
+import * as miaoSilverHorns from './adornment/miao-silver-horns/index.ts';
+import * as miaoStiltHouse from './dwellings/miao-stilt-house/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
@@ -72,6 +75,9 @@ export const assets: readonly AssetModule[] = [
   rawap,
   dap,
   yengisarKnife,
+  lusheng,
+  miaoSilverHorns,
+  miaoStiltHouse,
 ] as unknown as AssetModule[];
 
 /**
@@ -88,6 +94,8 @@ export const ethnicGroups: Readonly<Record<string, Localized>> = {
   korean: { zh: '朝鲜族', en: 'Korean' },
   tibetan: { zh: '藏族', en: 'Tibetan' },
   uyghur: { zh: '维吾尔族', en: 'Uyghur' },
+  miao: { zh: '苗族', en: 'Miao' },
+  dong: { zh: '侗族', en: 'Dong' },
 };
 
 export function getAsset(id: string): AssetModule | undefined {
