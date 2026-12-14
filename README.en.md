@@ -51,7 +51,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| Daur farmhouse | Dwellings | two/three rooms, thatch thickness, roof battens, window lattice (bars/grid/diamond), willow fence |
+| Daur farmhouse | Dwellings | two/three rooms, east room windows, thatch thickness, roof battens, window lattice (bars/grid/diamond), willow fence |
 | Daur hockey sticks and balls | Games | one/two sticks, length, bend, ball (wood/hair/fire), fire ball lit |
 | Daur jaw harp | Instruments | length, bow width, tongue gap, tip bend |
 

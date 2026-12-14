@@ -57,7 +57,7 @@ export const params = defineParams({
     unit: 'm',
     affects: 'geometry',
     label: { zh: '球棍长', en: 'Stick length' },
-    describe: { zh: '沿棍身量的总长；一般约 90 厘米，也有记作柄长约 1 米的。', en: 'Total length along the stick; usually about 90 cm, though some sources give a 1 m handle.' },
+    describe: { zh: '沿棍身量的总长；没有统一规格，按个人身高做，一般 90 厘米到 1 米。', en: 'Total length along the stick; there is no standard, each is made to suit its player, usually 90 cm to 1 m.' },
   },
   bend: {
     type: 'range',

@@ -30,7 +30,7 @@ export const meta: AssetMeta = {
     en: 'The jaw harp of the Daur: a tongs-shaped frame of iron, steel or brass about 10 cm long, holding a thin steel tongue with a bent tip. It is held between the lips and teeth and plucked with a finger, the mouth acting as the resonator. Soft and plaintive, it was mostly played by women to express longing.',
   },
   tags: ['instrument', 'jaw-harp', 'metal', 'handheld', 'ich'],
-  dimensions: [0.03, 0.11, 0.015],
+  dimensions: [0.038, 0.111, 0.006],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -38,25 +38,25 @@ export const meta: AssetMeta = {
 export const params = defineParams({
   length: {
     type: 'range',
-    default: 0.11,
+    default: 0.111,
     min: 0.09,
     max: 0.13,
     step: 0.001,
     unit: 'm',
     affects: 'geometry',
     label: { zh: '通长', en: 'Overall length' },
-    describe: { zh: '从琴架尾端到簧尖；一般约 10 厘米，达斡尔民族博物馆的一件为 11.1 厘米。', en: 'From the closed end to the tip of the tongue; usually about 10 cm. One in the Daur museum measures 11.1 cm.' },
+    describe: { zh: '从琴架尾端到簧尖；一般约 10 厘米；默认值取达斡尔民族博物馆藏品的 11.1 厘米。', en: 'From the closed end to the tip of the tongue; usually about 10 cm. The default is that of a piece in the Daur museum, 11.1 cm.' },
   },
   bowWidth: {
     type: 'range',
-    default: 0.03,
-    min: 0.022,
-    max: 0.038,
+    default: 0.038,
+    min: 0.026,
+    max: 0.044,
     step: 0.001,
     unit: 'm',
     affects: 'geometry',
     label: { zh: '琴架圈宽', en: 'Bow width' },
-    describe: { zh: '尾端圆圈的宽度；窄的像钥匙，宽的像张开的弓。', en: 'Width of the rounded closed end: narrow ones look like a key, wide ones like an open bow.' },
+    describe: { zh: '尾端圆圈的宽度；博物馆藏品宽 3.8 厘米，整体像葫芦。', en: 'Width of the rounded closed end. The museum piece is 3.8 cm wide, giving a gourd-like outline.' },
   },
   gap: {
     type: 'range',
@@ -71,14 +71,14 @@ export const params = defineParams({
   },
   tipBend: {
     type: 'range',
-    default: 0.011,
-    min: 0.006,
-    max: 0.016,
-    step: 0.001,
+    default: 0.0035,
+    min: 0.003,
+    max: 0.012,
+    step: 0.0005,
     unit: 'm',
     affects: 'geometry',
     label: { zh: '簧尖弯头', en: 'Tip bend' },
-    describe: { zh: '簧尖弯起、供手指弹拨的高度。', en: 'How far the plucking tip of the tongue is bent up.' },
+    describe: { zh: '簧尖弯起、供手指弹拨的高度；默认按博物馆藏品的通高 0.55 厘米推算。', en: 'How far the plucking tip of the tongue is bent up. The default follows from the museum piece’s overall height of 0.55 cm.' },
   },
   frameColor: {
     type: 'color',
@@ -141,7 +141,7 @@ export function createAsset(input: Partial<MukulianParams> = {}) {
   // Tongue: from behind the rivet, between the arms, then bent toward +Z.
   const th = 0.0004;
   const bendAt = armTop + 0.004;
-  const top = L - 0.001;
+  const top = L - 0.0002;
   const t: [Vector3Tuple, number][] = [
     [[0, 0.0005, bar * 0.9], 0.0026],
     [[0, bar * 2.4, bar * 0.9], 0.0026],

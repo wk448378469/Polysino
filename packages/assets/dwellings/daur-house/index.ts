@@ -29,11 +29,11 @@ export const meta: AssetMeta = {
   ethnicGroups: ['daur'],
   name: { zh: '达斡尔族民居', en: 'Daur farmhouse' },
   summary: {
-    zh: '达斡尔族的「介」字形草房：松木或桦木房架，土坯墙里外抹黄泥，厚厚的苫草顶用木条压住。窗户多是它最鲜明的特点，连西山墙也开窗；烟囱不在屋顶上，而是立在山墙外，下宽上窄。',
-    en: 'The thatched farmhouse of the Daur: a pine or birch frame, adobe walls plastered with yellow mud inside and out, and a thick thatch held down with wooden battens. Its most striking feature is its many windows, even in the west gable; the chimneys do not pierce the roof but stand outside the gables, broad at the base and narrow at the top.',
+    zh: '达斡尔族的「介」字形草房：松木或桦木房架，土坯墙里外抹黄泥，厚厚的苫草顶用木条压住。窗户多是它最鲜明的特点，连山墙也开窗；烟囱不在屋顶上，而是立在山墙外，下宽上窄。',
+    en: 'The thatched farmhouse of the Daur: a pine or birch frame, adobe walls plastered with yellow mud inside and out, and a thick thatch held down with wooden battens. Its most striking feature is its many windows, even in the gables; the chimneys do not pierce the roof but stand outside the gables, broad at the base and narrow at the top.',
   },
   tags: ['dwelling', 'house', 'thatch', 'adobe', 'farmhouse', 'ich'],
-  dimensions: [15.8, 5.1, 9.2],
+  dimensions: [15.8, 5.3, 9.2],
   triangleBudget: 5000,
   etiquette: {
     zh: '房子坐北朝南；屋里以西屋为贵，西屋南炕由长辈居住，西炕供客人起居。',
@@ -53,6 +53,21 @@ export const params = defineParams({
     describe: {
       zh: '两间房西屋住人、东屋做厨房，只在西侧立烟囱；三间房中间是厨房，两边住人，东西各立一个烟囱。',
       en: 'With two rooms the west one is for living and the east one is the kitchen, with a single chimney to the west; with three the kitchen is in the middle and a chimney stands at each end.',
+    },
+  },
+  eastRoom: {
+    type: 'choice',
+    default: 'gable',
+    options: ['gable', 'south'],
+    optionLabels: {
+      gable: { zh: '南二东二（共 11 扇）', en: 'Two south, two east (11 in all)' },
+      south: { zh: '南三（共 10 扇）', en: 'Three south (10 in all)' },
+    },
+    affects: 'geometry',
+    label: { zh: '东屋开窗', en: 'East room windows' },
+    describe: {
+      zh: '三间房东屋的窗有两种记载：南墙、东山墙各两扇，或只在南墙开三扇。两间房的东屋是厨房，不受影响。',
+      en: 'Sources give two layouts for the east room of a three-room house: two windows each in the south wall and east gable, or three in the south wall only. No effect with two rooms, where the east room is the kitchen.',
     },
   },
   thatch: {
@@ -130,6 +145,7 @@ export type DaurHouseParams = ParamValues<typeof params>;
 export const presets = {
   classic: {},
   courtyard: { fence: true },
+  tenWindows: { eastRoom: 'south' },
   twoRooms: { bays: 'two', lattice: 'grid' },
   weathered: { thatchColor: '#77705f', wallColor: '#b3a080', woodColor: '#6b5140' },
 } satisfies Record<string, Partial<DaurHouseParams>>;
@@ -137,6 +153,7 @@ export const presets = {
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   classic: { zh: '经典', en: 'Classic' },
   courtyard: { zh: '带篱笆', en: 'With fence' },
+  tenWindows: { zh: '南面八窗', en: 'Eight south windows' },
   twoRooms: { zh: '两间房', en: 'Two rooms' },
   weathered: { zh: '老屋', en: 'Weathered' },
 };
@@ -219,26 +236,39 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
 
   const rl = hw + GABLE;
   b.add('ridge_roll', rod([-rl, under(0) + top - 0.02, 0], [rl, under(0) + top - 0.02, 0], 0.13, 6), 'thatch', { shade: 0.85 });
+  // Saddle-shaped wooden pieces straddling the ridge, holding the thatch down.
+  const saddles: BufferGeometry[] = [];
+  const ns = three ? 8 : 6;
+  for (let i = 0; i < ns; i++) {
+    const x = -rl + 0.5 + ((2 * rl - 1) * i) / (ns - 1);
+    for (const s of [-1, 1]) {
+      saddles.push(rod([x, under(0) + top + 0.2, -s * 0.06], [x, under(0.5) + top + 0.06, s * 0.5], 0.05, 3));
+    }
+  }
+  b.add('ridge_saddles', combine(saddles), 'wood', { shade: 0.9 });
   if (p.battens) {
     const on = (z: number) => under(z) + top + 0.02;
     const bars: BufferGeometry[] = [];
     for (const s of [-1, 1]) {
-      for (const k of [0.3, 0.62, 0.94]) bars.push(rod([-rl, on(ez * k), s * ez * k], [rl, on(ez * k), s * ez * k], 0.035, 4));
+      for (const k of [0.3, 0.62, 0.94]) bars.push(rod([-rl, on(ez * k), s * ez * k], [rl, on(ez * k), s * ez * k], 0.035, 3));
       const n = three ? 7 : 5;
       for (let i = 0; i <= n; i++) {
         const x = -rl + 0.15 + ((2 * rl - 0.3) * i) / n;
-        bars.push(rod([x, on(0.1) + 0.06, s * 0.1], [x, on(ez) + 0.02, s * ez], 0.035, 4));
+        bars.push(rod([x, on(0.1) + 0.06, s * 0.1], [x, on(ez) + 0.02, s * ez], 0.035, 3));
       }
     }
     b.add('roof_battens', combine(bars), 'wood');
   }
 
   // --- openings. `put` places a part built facing +Z onto a wall. ------------
-  type Wall = 'south' | 'west';
+  type Wall = 'south' | 'west' | 'east';
   const put = (g: BufferGeometry, wall: Wall, u: number, y: number, out = 0) => {
     if (wall === 'west') {
       g.rotateY(-Math.PI / 2);
       g.translate(-hw - out, y, u);
+    } else if (wall === 'east') {
+      g.rotateY(Math.PI / 2);
+      g.translate(hw + out, y, u);
     } else g.translate(u, y, hd + out);
     return g;
   };
@@ -297,7 +327,11 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
   window('window_door_e', 'south', doorX + side, 0.85);
   const westRoom = three ? -3.75 : -1.85;
   for (const k of [-1, 0, 1]) window(`window_west_room_${k + 2}`, 'south', westRoom + k);
-  if (three) for (const k of [-1, 0, 1]) window(`window_east_room_${k + 2}`, 'south', 3.75 + k);
+  if (three && p.eastRoom === 'south') for (const k of [-1, 0, 1]) window(`window_east_room_${k + 2}`, 'south', 3.75 + k);
+  if (three && p.eastRoom === 'gable') {
+    for (const k of [0, 1]) window(`window_east_room_${k + 1}`, 'south', 3.25 + k);
+    for (const k of [0, 1]) window(`window_east_gable_${k + 1}`, 'east', k ? 1.9 : 0.5);
+  }
   for (const k of [0, 1]) window(`window_west_gable_${k + 1}`, 'west', k ? 1.9 : 0.5);
 
   // Chimneys outside the gables, joined to the heated beds by a low flue.
@@ -323,7 +357,7 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
       const span = x1 - gate;
       const n = Math.round(span / 1.6);
       for (let i = 0; i <= n; i++) posts.push(rod([s * (gate + (span * i) / n), 0, z], [s * (gate + (span * i) / n), i === 0 ? 2 : H + 0.15, z], i === 0 ? 0.09 : 0.05, 5));
-      const pitch = 0.22;
+      const pitch = 0.25;
       const lean = 0.42;
       for (let x = gate + 0.05; x + lean < x1; x += pitch) {
         // Lower row leans one way, upper row the other: a chevron.
