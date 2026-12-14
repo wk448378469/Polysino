@@ -55,6 +55,14 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Daur hockey sticks and balls | Games | one/two sticks, length, bend, ball (wood/hair/fire), fire ball lit |
 | Daur jaw harp | Instruments | length, bow width, tongue gap, tip bend |
 
+### Evenki
+
+| Model | Category | Main params |
+|---|---|---|
+| Evenki reindeer saddle | Tools | length, bridge height, bridge pattern (antler/geometric/plain), rear strap |
+| Evenki cradle | Household | wood/birch bark, width, side height, bend angle, hoop, bones and beads, hanging rope |
+| Evenki sunflower pendant | Adornment | diameter, bead rings, fur length, center (stone/plain hide), cord |
+
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start

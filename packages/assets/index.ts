@@ -18,6 +18,9 @@ import * as leleCart from './vehicles/lele-cart/index.ts';
 import * as daurHockey from './games/daur-hockey/index.ts';
 import * as daurHouse from './dwellings/daur-house/index.ts';
 import * as mukulian from './instruments/mukulian/index.ts';
+import * as evenkiCradle from './household/evenki-cradle/index.ts';
+import * as evenkiReindeerSaddle from './tools/evenki-reindeer-saddle/index.ts';
+import * as evenkiSunflower from './adornment/evenki-sunflower/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
@@ -42,6 +45,9 @@ export const assets: readonly AssetModule[] = [
   daurHouse,
   daurHockey,
   mukulian,
+  evenkiReindeerSaddle,
+  evenkiCradle,
+  evenkiSunflower,
 ] as unknown as AssetModule[];
 
 /**
