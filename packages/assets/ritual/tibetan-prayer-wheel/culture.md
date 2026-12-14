@@ -1,0 +1,66 @@
+# 手持转经筒 · Hand prayer wheel
+
+- 本民族名称：མ་ནི་ཆོས་འཁོར（汉语称「转经筒」「手摇经筒」）
+- 民族：藏族；藏传佛教流传的其他民族地区也使用
+- 类别：礼俗 · 法器（神圣之物）
+
+> 状态：v0.1，结构和礼俗读过原文，并与开放授权照片对照。
+
+## 形制要点（建模依据）
+
+| 部位 | 传统形制 | 模型里的处理 |
+|---|---|---|
+| 经筒 | 圆柱形金属筒，多有凸起花纹，里面装经卷 | `drum`、`drum_bands`、`drum_panels`；经卷在筒内，不可见 |
+| 大小 | 实例：一件长约 30 厘米、筒径约 8 厘米；一件 19 世纪的长约 20 厘米、筒径不到 5 厘米 | `length` 默认 0.30 m，`drumDiameter` 默认 8 cm |
+| 轴与垫 | 经筒套在手柄的金属轴上，轴承处常垫海螺片 | `pin`、`bearing` |
+| 坠子 | 筒侧用绳或短链系小坠，靠惯性让经筒持续转动 | `chain`、`weight`；`turning` 切换甩开和下垂 |
+| 筒盖 | 伞形盖，顶上有尖饰，有的镶珊瑚、绿松石 | `lid`、`finial`、`inlay` |
+| 手柄 | 木制或金属制 | `handle` |
+
+## 有意省略的内容
+
+真实的经筒上刻有六字真言。低面数模型刻不清楚，仿造的假文字用在神圣之物上也不合适，所以筒身只做素面凸板。使用者如果要加上真言，请请教懂藏文的人。
+
+## 容易做错的地方
+
+- 坠子系在筒身侧面，不在手柄上。
+- 转动方向从上往下看是顺时针；动画不要做反。模型里坠子落在转动方向的后面。
+- 木座是展示用的，不是经筒的一部分。
+
+## 用途与礼俗
+
+- 筒里的经文每转一圈，等于念诵一遍。转动时宜专心，并默念真言。
+- 藏传佛教信众顺时针转动，不逆转；苯教的绕行方向相反（后一点只见于搜索摘录）。
+- 不要从转经筒等宗教用品上跨过。
+- 不应做成玩具、武器或可破坏的道具。
+
+## 来源
+
+- 百度百科：转经筒 — <https://baike.baidu.com/item/%E8%BD%AC%E7%BB%8F%E7%AD%92/92440>
+
+模型依据的是通用形制，不复刻任何一件馆藏或任何一位制作者的作品。
+
+## 参考图片
+
+| 文件 | 内容 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| `refs/01-copper-with-scroll.jpg` | 打开的经筒和里面的经卷 | Dennis G. Jarvis | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:DGJ_4743_-_Prayer_Wheel_with_internal_holy_scriptures.jpg) |
+| `refs/02-early-20th-century.jpg` | 20 世纪初的木柄经筒 | Clemensmarabu | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Tibetan_prayer_wheel.jpg) |
+| `refs/03-bone-and-silver.jpg` | 19 世纪骨银镶嵌经筒（洛杉矶郡艺术博物馆藏） | 未署名 | 公有领域 | [Commons](https://commons.wikimedia.org/wiki/File:Prayer_Wheel_LACMA_AC1994.116.7.jpg) |
+
+## 复核来源
+
+2026-12-14 编写时读过下列网页的原文：
+
+- 维基百科（英文）：转经筒（结构、海螺轴承、坠子、转向） — <https://en.wikipedia.org/wiki/Prayer_wheel>
+- 维基百科（中文）：转经筒 — <https://zh.wikipedia.org/zh-hans/%E8%BD%89%E7%B6%93%E7%AD%92>
+- 西藏藏语言文字网：藏族习俗禁忌（不跨越、不逆转） — <http://cn.zyw.xizang.gov.cn/xzwh/xzwh_895/201805/t20180510_159741.html>
+- 中国人大网转载：西藏的风俗禁忌（不跨越法器、不逆转） — <http://www.npc.gov.cn/zgrdw/npc/zt/qt/xzdbtcfmj/2009-03/18/content_1493882.htm>
+
+藏文写法见于维基词典和一部佛教百科的搜索摘录，待懂藏文的人确认。
+
+---
+
+## English summary
+
+The hand prayer wheel is a sacred object of Tibetan Buddhism. A metal drum holding a scroll of printed prayers turns on a pin set in the handle, often on a bearing of conch shell; a small weight on a chain keeps it spinning with a slight motion of the wrist. Each turn counts as one recitation of the prayers inside. It is turned clockwise as seen from above, and one does not step over it. Real drums carry a six-syllable mantra; the raised panels here are left blank on purpose, because imitation script would be out of place on a sacred object. The stand is only for display.

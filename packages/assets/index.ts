@@ -27,6 +27,9 @@ import * as hezhenStorehouse from './architecture/hezhen-storehouse/index.ts';
 import * as gayageum from './instruments/gayageum/index.ts';
 import * as janggu from './instruments/janggu/index.ts';
 import * as sangmo from './adornment/sangmo/index.ts';
+import * as tibetanPrayerWheel from './ritual/tibetan-prayer-wheel/index.ts';
+import * as tibetanTeaChurn from './household/tibetan-tea-churn/index.ts';
+import * as tibetanLute from './instruments/tibetan-lute/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
@@ -60,6 +63,9 @@ export const assets: readonly AssetModule[] = [
   janggu,
   gayageum,
   sangmo,
+  tibetanPrayerWheel,
+  tibetanTeaChurn,
+  tibetanLute,
 ] as unknown as AssetModule[];
 
 /**
@@ -74,6 +80,7 @@ export const ethnicGroups: Readonly<Record<string, Localized>> = {
   evenki: { zh: '鄂温克族', en: 'Evenki' },
   hezhen: { zh: '赫哲族', en: 'Hezhen' },
   korean: { zh: '朝鲜族', en: 'Korean' },
+  tibetan: { zh: '藏族', en: 'Tibetan' },
 };
 
 export function getAsset(id: string): AssetModule | undefined {

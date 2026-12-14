@@ -79,6 +79,14 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Gayageum (zither) | Instruments | strings (12/18/21), length, bridge slant, head inlay |
 | Sangmo (ribbon hat) | Adornment | ribbon/feathers, whirling/still, ribbon length, stand |
 
+### Tibetan
+
+| Model | Category | Main params |
+|---|---|---|
+| Hand prayer wheel (sacred) | Ritual | length, drum diameter, turning/at rest, inlay, stand |
+| Butter-tea churn | Household | height, diameter, staves/bamboo, plunger position, hoops, strap |
+| Tibetan six-string lute | Instruments | length, body length, goatskin/python, dragon/plain head, trim |
+
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start
@@ -119,4 +127,4 @@ Contributions from members of every ethnic group are welcome: models, cultural r
 - Code: MIT
 - Generated models and cultural notes: CC BY 4.0
 - Reference images in each asset's `refs/` folder come from Wikimedia Commons and keep their own licenses (listed in the asset's `culture.md`); neither license above applies to them
-- The viewer bundles the Noto Sans Mongolian font under the SIL Open Font License 1.1 (see `packages/viewer/src/fonts/OFL.txt`)
+- The viewer bundles the Noto Sans Mongolian and Noto Serif Tibetan fonts under the SIL Open Font License 1.1 (see `packages/viewer/src/fonts/OFL.txt`)
