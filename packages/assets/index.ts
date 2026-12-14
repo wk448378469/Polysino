@@ -24,6 +24,9 @@ import * as evenkiSunflower from './adornment/evenki-sunflower/index.ts';
 import * as hezhenFishSpear from './tools/hezhen-fish-spear/index.ts';
 import * as hezhenSled from './vehicles/hezhen-sled/index.ts';
 import * as hezhenStorehouse from './architecture/hezhen-storehouse/index.ts';
+import * as gayageum from './instruments/gayageum/index.ts';
+import * as janggu from './instruments/janggu/index.ts';
+import * as sangmo from './adornment/sangmo/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
@@ -54,6 +57,9 @@ export const assets: readonly AssetModule[] = [
   hezhenSled,
   hezhenFishSpear,
   hezhenStorehouse,
+  janggu,
+  gayageum,
+  sangmo,
 ] as unknown as AssetModule[];
 
 /**
@@ -67,6 +73,7 @@ export const ethnicGroups: Readonly<Record<string, Localized>> = {
   daur: { zh: '达斡尔族', en: 'Daur' },
   evenki: { zh: '鄂温克族', en: 'Evenki' },
   hezhen: { zh: '赫哲族', en: 'Hezhen' },
+  korean: { zh: '朝鲜族', en: 'Korean' },
 };
 
 export function getAsset(id: string): AssetModule | undefined {

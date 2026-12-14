@@ -41,9 +41,9 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 #asset-info h2 { margin-top: 0; }
 #asset-info .title { font-size: 18px; font-weight: 600; margin: 0; }
 /* Traditional Mongolian runs top to bottom, columns left to right. */
-#asset-info .native {
-  float: right; writing-mode: vertical-lr; margin: 0 0 8px 12px; color: var(--muted);
-  font: 20px/1.3 'Noto Sans Mongolian', 'Mongolian Baiti', sans-serif;
+#asset-info .native { float: right; margin: 0 0 8px 12px; color: var(--muted); font: 16px/1.5 sans-serif; }
+#asset-info .native.vertical {
+  writing-mode: vertical-lr; font: 20px/1.3 'Noto Sans Mongolian', 'Mongolian Baiti', sans-serif;
 }
 footer { margin-top: 16px; }
 footer a { color: var(--accent); }

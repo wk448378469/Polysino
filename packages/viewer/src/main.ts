@@ -226,6 +226,8 @@ function renderPanel() {
   nat.className = 'native';
   nat.textContent = m.nativeName ?? '';
   nat.hidden = !m.nativeName;
+  // Traditional Mongolian runs vertically; other scripts stay horizontal.
+  nat.classList.toggle('vertical', /[\u1800-\u18af]/.test(m.nativeName ?? ''));
   info.append(nat, title, note(m.summary[lang], ''));
   if (m.etiquette) {
     info.append(note(m.etiquette[lang], m.sacred ? 'note sacred' : 'note'));

@@ -71,6 +71,14 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Hezhen fish spear | Tools | detachable/fixed head, head released, shaft length, head length, tines |
 | Hezhen fish storehouse | Architecture | posts (four/six), floor height, walls (logs/wattle), ladder, drying rack, fish per pole |
 
+### Korean
+
+| Model | Category | Main params |
+|---|---|---|
+| Janggu (hourglass drum) | Instruments | length, head diameter, body diameter, sleeve position, mallet and whip |
+| Gayageum (zither) | Instruments | strings (12/18/21), length, bridge slant, head inlay |
+| Sangmo (ribbon hat) | Adornment | ribbon/feathers, whirling/still, ribbon length, stand |
+
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start
