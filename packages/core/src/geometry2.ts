@@ -1,4 +1,5 @@
 import { BufferAttribute, BufferGeometry, IcosahedronGeometry, Vector3, type Vector3Tuple } from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { hash3 } from './noise.ts';
 
 export interface LoftSection {
@@ -111,4 +112,15 @@ export function rock(radius: number, seed: number, squash = 0.7): BufferGeometry
   jitter(g, radius * 0.28, seed);
   g.scale(1, squash, 1);
   return g;
+}
+
+/** Join several geometries into one part (e.g. all the bars of one window). */
+export function combine(parts: readonly BufferGeometry[]): BufferGeometry {
+  const flat = parts.map((p) => {
+    const g = p.index ? p.toNonIndexed() : p;
+    for (const name of Object.keys(g.attributes)) if (name !== 'position') g.deleteAttribute(name);
+    g.clearGroups();
+    return g;
+  });
+  return mergeGeometries(flat);
 }

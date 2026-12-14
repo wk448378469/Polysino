@@ -16,6 +16,7 @@ import {
   ring,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
@@ -113,6 +114,12 @@ export const presets = {
   redDyed: { patternColor: '#a2382a' },
   aged: { barkColor: '#8e5d36', patternColor: '#2f1d12', rimColor: '#5e452c' },
 } satisfies Record<string, Partial<BirchBarkVesselParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  natural: { zh: '本色', en: 'Natural' },
+  redDyed: { zh: '红色纹样', en: 'Red pattern' },
+  aged: { zh: '旧器', en: 'Aged' },
+};
 
 /** Band joining a lower and an upper ring of equal point counts (outward-facing). */
 function band(lower: Vector3Tuple[], upper: Vector3Tuple[], close = true): BufferGeometry {

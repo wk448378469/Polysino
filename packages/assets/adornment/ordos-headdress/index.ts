@@ -21,6 +21,7 @@ import {
   ring,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
@@ -161,6 +162,12 @@ export const presets = {
   gilt: { silverColor: '#d2ad58' },
   fullDress: { cap: true, backPanel: 'large' },
 } satisfies Record<string, Partial<OrdosHeaddressParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  classic: { zh: '经典', en: 'Classic' },
+  gilt: { zh: '鎏金', en: 'Gilt' },
+  fullDress: { zh: '盛装', en: 'Full dress' },
+};
 
 // Display head: an ellipsoid centered at HC.
 const HC = 0.46;

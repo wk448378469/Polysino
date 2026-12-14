@@ -14,6 +14,7 @@ import {
   resolveParams,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
 } from '@polysino/core';
 
@@ -129,6 +130,12 @@ export const presets = {
   winter: { cover: 'roeHide', door: 'closed', curtainColor: '#7a5c40' },
   leftBehind: { cover: 'frame' },
 } satisfies Record<string, Partial<XianrenzhuParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  summer: { zh: '夏季', en: 'Summer' },
+  winter: { zh: '冬季', en: 'Winter' },
+  leftBehind: { zh: '迁走后留下的骨架', en: 'Frame left behind' },
+};
 
 /** A band of a cone around Y between y0 and y1, optionally leaving a sector open around +Z. */
 function coneBand(r0: number, r1: number, y0: number, y1: number, segments: number, gap = 0): BufferGeometry {

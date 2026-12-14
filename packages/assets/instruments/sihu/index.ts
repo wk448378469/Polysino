@@ -17,6 +17,7 @@ import {
   resolveParams,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
@@ -152,6 +153,12 @@ export const presets = {
   brassMiddle: { size: 'middle', body: 'round', bodyColor: '#b8913a', inlay: false },
   bassStoryteller: { size: 'bass', foot: false, woodColor: '#3e2418', bodyColor: '#3a2014', skinColor: '#d6c7a2' },
 } satisfies Record<string, Partial<SihuParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  treble: { zh: '高音', en: 'Treble' },
+  brassMiddle: { zh: '铜筒中音', en: 'Brass middle' },
+  bassStoryteller: { zh: '低音（说书）', en: 'Storyteller’s bass' },
+};
 
 /** [overall length, tube length (front-back), tube radius (to the corners)] in meters. */
 const SIZES = {

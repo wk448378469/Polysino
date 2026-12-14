@@ -18,6 +18,7 @@ import {
   resolveParams,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
@@ -133,6 +134,12 @@ export const presets = {
   summer: { furColor: '#9c5c36', brimColor: '#7a4a2c' },
   child: { antlers: false, furColor: '#a06a42' },
 } satisfies Record<string, Partial<RoeDeerHatParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  winter: { zh: '冬毛', en: 'Winter coat' },
+  summer: { zh: '夏毛', en: 'Summer coat' },
+  child: { zh: '儿童款', en: 'Child’s' },
+};
 
 // Display head: an ellipsoid centered at HC (same proportions as other headwear).
 const HC = 0.46;

@@ -16,6 +16,7 @@ import {
   rod,
   shapeFrom,
   type AssetMeta,
+  type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
@@ -139,6 +140,12 @@ export const presets = {
   weathered: { woodColor: '#8a7058', coverColor: '#cfc4ad', accentColor: '#8a3a2a', ropeColor: '#4f4334' },
   painted: { woodColor: '#c0562d', accentColor: '#2f5fa8' },
 } satisfies Record<string, Partial<LeleCartParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  classic: { zh: '经典', en: 'Classic' },
+  weathered: { zh: '旧车', en: 'Weathered' },
+  painted: { zh: '彩漆', en: 'Painted' },
+};
 
 function circle(r: number, n: number): Point2[] {
   return Array.from({ length: n }, (_, i) => {

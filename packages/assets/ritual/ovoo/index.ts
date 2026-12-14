@@ -17,6 +17,7 @@ import {
   rock,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
@@ -129,6 +130,12 @@ export const presets = {
   whiteKhadag: { khadagColor: '#f4f2ea' },
   redStone: { stoneColor: '#9a7464' },
 } satisfies Record<string, Partial<OvooParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  classic: { zh: '经典', en: 'Classic' },
+  whiteKhadag: { zh: '白哈达', en: 'White khadags' },
+  redStone: { zh: '红石', en: 'Red stone' },
+};
 
 const FLAG_COLORS = ['flag_blue', 'flag_white', 'flag_red', 'flag_green', 'flag_yellow'] as const;
 

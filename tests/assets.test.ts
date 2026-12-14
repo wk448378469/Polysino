@@ -44,7 +44,7 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
   it('content is Chinese + English; only nativeName holds the traditional script', () => {
     const { nativeName, ...rest } = asset.meta;
     if (nativeName !== undefined) expect(typeof nativeName).toBe('string');
-    const content = JSON.stringify([rest, asset.params, Object.keys(asset.presets)]);
+    const content = JSON.stringify([rest, asset.params, Object.keys(asset.presets), asset.presetLabels]);
     expect(content).not.toMatch(/[Ѐ-ӿ]/); // no Cyrillic
     expect(content).not.toMatch(/[᠀-᢯]/); // traditional Mongolian only in nativeName
   });
@@ -60,6 +60,11 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
 
   it('rejects unknown params', () => {
     expect(() => asset.createAsset({ notAParam: 1 } as never)).toThrow(/unknown param/);
+  });
+
+  it('every preset has a bilingual label', () => {
+    expect(Object.keys(asset.presetLabels).sort()).toEqual(Object.keys(asset.presets).sort());
+    for (const l of Object.values(asset.presetLabels)) expect(l.zh && l.en).toBeTruthy();
   });
 
   it('presets resolve', () => {

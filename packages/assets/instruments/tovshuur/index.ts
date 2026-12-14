@@ -19,6 +19,7 @@ import {
   rod,
   shapeFrom,
   type AssetMeta,
+  type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
@@ -139,6 +140,12 @@ export const presets = {
   darkWood: { woodColor: '#4a2c1a', soundboardColor: '#cdb78f', accentColor: '#c9a227' },
   painted: { woodColor: '#9a3a26', accentColor: '#2f5fa8', soundboardColor: '#e2d3b0' },
 } satisfies Record<string, Partial<TovshuurParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  classic: { zh: '经典', en: 'Classic' },
+  darkWood: { zh: '深色木', en: 'Dark wood' },
+  painted: { zh: '彩漆', en: 'Painted' },
+};
 
 const BODY_H = 0.3;
 const BODY_W = 0.2;

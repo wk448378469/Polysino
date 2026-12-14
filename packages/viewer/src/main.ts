@@ -18,7 +18,7 @@ const UI: Record<string, Record<Lang, string>> = {
   title: { zh: 'Polysino · 中国各民族器物的低多边形 3D 模型', en: 'Polysino · Low-poly 3D models of China’s ethnic heritage' },
   license: { zh: '代码 MIT，模型 CC BY 4.0', en: 'Code MIT, models CC BY 4.0' },
   assets: { zh: '资产', en: 'Assets' },
-  presets: { zh: '配色方案', en: 'Presets' },
+  presets: { zh: '预设', en: 'Presets' },
   params: { zh: '参数', en: 'Parameters' },
   export: { zh: '导出', en: 'Export' },
   merge: { zh: '合并为单个网格（1 次 draw call）', en: 'Merge into one mesh (1 draw call)' },
@@ -141,6 +141,14 @@ function build(reframe = false) {
 merged.addEventListener('change', () => build());
 
 // --- UI ----------------------------------------------------------------------
+/** Meters in a readable unit: small objects in cm, sub-centimeter gaps in mm. */
+function formatValue(v: number, def: ParamDef & { type: 'range' }): string {
+  const step = def.step ?? (def.max - def.min) / 100;
+  const [k, unit] = def.unit !== 'm' ? [1, def.unit ?? ''] : def.max < 0.01 ? [1000, 'mm'] : def.max <= 0.5 ? [100, 'cm'] : [1, 'm'];
+  const digits = Math.min(2, Math.max(0, Math.ceil(-Math.log10(step * k) - 1e-9)));
+  return `${(v * k).toFixed(digits)}${unit ? ` ${unit}` : ''}`;
+}
+
 function field(key: string, def: ParamDef): HTMLElement {
   const wrap = document.createElement('div');
   wrap.className = 'field';
@@ -180,8 +188,7 @@ function field(key: string, def: ParamDef): HTMLElement {
       el.step = String(def.step ?? (def.max - def.min) / 100);
       el.value = String(values[key]);
       const out = document.createElement('output');
-      const digits = Number.isInteger(def.step ?? 0.5) ? 0 : 2;
-      const show = () => (out.textContent = `${Number(el.value).toFixed(digits)}${def.unit ?? ''}`);
+      const show = () => (out.textContent = formatValue(Number(el.value), def));
       show();
       label.append(out);
       el.addEventListener('input', () => {
@@ -219,7 +226,7 @@ function renderPanel() {
   nat.className = 'native';
   nat.textContent = m.nativeName ?? '';
   nat.hidden = !m.nativeName;
-  info.append(title, nat, note(m.summary[lang], ''));
+  info.append(nat, title, note(m.summary[lang], ''));
   if (m.etiquette) {
     info.append(note(m.etiquette[lang], m.sacred ? 'note sacred' : 'note'));
   }
@@ -229,7 +236,7 @@ function renderPanel() {
   for (const [name, preset] of Object.entries(a.presets)) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.textContent = name;
+    btn.textContent = a.presetLabels[name]![lang];
     btn.addEventListener('click', () => {
       values = { ...resolveParams(a.params, preset) };
       renderPanel();

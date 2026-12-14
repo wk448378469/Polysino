@@ -16,6 +16,7 @@ import {
   resolveParams,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
 } from '@polysino/core';
 
@@ -123,6 +124,12 @@ export const presets = {
   arch: { store: 'arch' },
   inUse: { ladder: 'up' },
 } satisfies Record<string, Partial<OrenParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  classic: { zh: '经典', en: 'Classic' },
+  arch: { zh: '桦皮拱棚', en: 'Bark arch' },
+  inUse: { zh: '取用时', en: 'In use' },
+};
 
 const AX = 0.95; // post half-spacing along X
 const AZ = 0.7; // post half-spacing along Z

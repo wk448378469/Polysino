@@ -19,6 +19,7 @@ import {
   ring,
   rod,
   type AssetMeta,
+  type Localized,
   type LoftSection,
   type ParamValues,
   type Point2,
@@ -135,6 +136,13 @@ export const presets = {
   ebony: { sheathColor: '#1f1814', handleColor: '#1a1411' },
   boneHandle: { handleColor: '#e3d7bd', sheathColor: '#5a3a24' },
 } satisfies Record<string, Partial<MongolianKnifeParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  silver: { zh: '银饰', en: 'Silver' },
+  brass: { zh: '黄铜饰', en: 'Brass' },
+  ebony: { zh: '乌木', en: 'Ebony' },
+  boneHandle: { zh: '骨柄', en: 'Bone handle' },
+};
 
 const KHET: Point2[] = [[-0.026, 0], [0.026, 0], [0.03, 0.012], [0.024, 0.04], [0.012, 0.05], [-0.012, 0.05], [-0.024, 0.04], [-0.03, 0.012]];
 

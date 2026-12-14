@@ -70,7 +70,8 @@ export type AssetCategory =
   | 'tools'
   | 'household'
   | 'architecture'
-  | 'adornment';
+  | 'adornment'
+  | 'games';
 
 export interface AssetMeta {
   id: string;
@@ -101,5 +102,7 @@ export interface AssetModule<S extends ParamSchema = ParamSchema> {
   meta: AssetMeta;
   params: S;
   presets: Readonly<Record<string, Partial<ParamValues<S>>>>;
+  /** Display name of every preset. */
+  presetLabels: Readonly<Record<string, Localized>>;
   createAsset(params?: Partial<ParamValues<S>>): Group;
 }

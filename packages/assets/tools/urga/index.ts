@@ -15,6 +15,7 @@ import {
   loft,
   resolveParams,
   type AssetMeta,
+  type Localized,
   type LoftSection,
   type ParamValues,
 } from '@polysino/core';
@@ -138,6 +139,12 @@ export const presets = {
   darkWillow: { woodColor: '#6b4a2e', tipColor: '#9a7a4e', wrapColor: '#2e2018' },
   short: { length: 4, sections: 'two' },
 } satisfies Record<string, Partial<UrgaParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  birch: { zh: '桦木', en: 'Birch' },
+  darkWillow: { zh: '深色柳木', en: 'Dark willow' },
+  short: { zh: '短杆', en: 'Short' },
+};
 
 const TIP = 1.6; // willow tip length
 const SPLICE = 0.22;

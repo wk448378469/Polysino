@@ -15,6 +15,9 @@ import * as urga from './tools/urga/index.ts';
 import * as birchBarkCanoe from './vehicles/birch-bark-canoe/index.ts';
 import * as oren from './architecture/oren/index.ts';
 import * as leleCart from './vehicles/lele-cart/index.ts';
+import * as daurHockey from './games/daur-hockey/index.ts';
+import * as daurHouse from './dwellings/daur-house/index.ts';
+import * as mukulian from './instruments/mukulian/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
@@ -36,6 +39,9 @@ export const assets: readonly AssetModule[] = [
   oren,
   birchBarkVessel,
   roeDeerHat,
+  daurHouse,
+  daurHockey,
+  mukulian,
 ] as unknown as AssetModule[];
 
 /**
@@ -46,6 +52,7 @@ export const assets: readonly AssetModule[] = [
 export const ethnicGroups: Readonly<Record<string, Localized>> = {
   mongol: { zh: '蒙古族', en: 'Mongol' },
   oroqen: { zh: '鄂伦春族', en: 'Oroqen' },
+  daur: { zh: '达斡尔族', en: 'Daur' },
   evenki: { zh: '鄂温克族', en: 'Evenki' },
 };
 

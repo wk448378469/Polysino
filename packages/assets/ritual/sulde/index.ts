@@ -17,6 +17,7 @@ import {
   ring,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
@@ -122,6 +123,11 @@ export const presets = {
   black: {},
   white: { tasselColor: '#f1eee6', poleColor: '#d9d2c4', khadagColor: '#f4f2ea' },
 } satisfies Record<string, Partial<SuldeParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  black: { zh: '黑苏力德', en: 'Black sülde' },
+  white: { zh: '白苏力德', en: 'White sülde' },
+};
 
 const BLADE: Point2[] = [[0, 0.46], [0.05, 0.22], [0.032, 0.06], [0.016, 0], [-0.016, 0], [-0.032, 0.06], [-0.05, 0.22]];
 const PRONG: Point2[] = [[0.02, 0.02], [0.15, 0.07], [0.2, 0.3], [0.165, 0.27], [0.13, 0.12], [0.02, 0.075]];

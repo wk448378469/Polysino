@@ -18,6 +18,7 @@ import {
   rock,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
 } from '@polysino/core';
 
@@ -113,6 +114,12 @@ export const presets = {
   copperCauldron: { cauldronColor: '#a8643a' },
   rusty: { ironColor: '#5a3c2c' },
 } satisfies Record<string, Partial<TulgaParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  iron: { zh: '铁', en: 'Iron' },
+  copperCauldron: { zh: '铜锅', en: 'Copper cauldron' },
+  rusty: { zh: '旧铁', en: 'Rusty' },
+};
 
 export function createAsset(input: Partial<TulgaParams> = {}) {
   const p = resolveParams(params, input);

@@ -19,6 +19,7 @@ import {
   rod,
   shapeFrom,
   type AssetMeta,
+  type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
@@ -174,6 +175,13 @@ export const presets = {
     accentColor: '#2f5fa8',
   },
 } satisfies Record<string, Partial<MorinKhuurParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  classic: { zh: '经典', en: 'Classic' },
+  ebony: { zh: '乌木', en: 'Ebony' },
+  skinFace: { zh: '皮面', en: 'Skin face' },
+  blueSky: { zh: '天蓝', en: 'Sky blue' },
+};
 
 /** Side profile of the head as (forward, up), base centered on the neck. */
 const HEAD_CARVED: readonly Point2[] = [

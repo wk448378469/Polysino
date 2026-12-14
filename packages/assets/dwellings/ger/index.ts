@@ -15,6 +15,7 @@ import {
   ring,
   rod,
   type AssetMeta,
+  type Localized,
   type ParamValues,
 } from '@polysino/core';
 
@@ -141,6 +142,13 @@ export const presets = {
   weathered: { coverColor: '#ddd3bf', doorColor: '#a8552f', woodColor: '#9a5a32', patternColor: '#7a3a2a', ropeColor: '#5a4a3a' },
   redDoor: { doorColor: '#b3262c', woodColor: '#b3262c', patternColor: '#d9a520' },
 } satisfies Record<string, Partial<GerParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  classic: { zh: '经典', en: 'Classic' },
+  innerMongoliaBlue: { zh: '内蒙古蓝', en: 'Inner Mongolia blue' },
+  weathered: { zh: '旧毡', en: 'Weathered' },
+  redDoor: { zh: '红门', en: 'Red door' },
+};
 
 export function createAsset(input: Partial<GerParams> = {}) {
   const p = resolveParams(params, input);

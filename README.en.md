@@ -47,6 +47,14 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Birch-bark vessel | Household | form (bucket/box/bowl/basket), size, pattern |
 | Roe-deer head hat | Adornment | antlers, ear flaps (up/down), forehead patch, display head |
 
+### Daur
+
+| Model | Category | Main params |
+|---|---|---|
+| Daur farmhouse | Dwellings | two/three rooms, thatch thickness, roof battens, window lattice (bars/grid/diamond), willow fence |
+| Daur hockey sticks and balls | Games | one/two sticks, length, bend, ball (wood/hair/fire), fire ball lit |
+| Daur jaw harp | Instruments | length, bow width, tongue gap, tip bend |
+
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start
@@ -87,3 +95,4 @@ Contributions from members of every ethnic group are welcome: models, cultural r
 - Code: MIT
 - Generated models and cultural notes: CC BY 4.0
 - Reference images in each asset's `refs/` folder come from Wikimedia Commons and keep their own licenses (listed in the asset's `culture.md`); neither license above applies to them
+- The viewer bundles the Noto Sans Mongolian font under the SIL Open Font License 1.1 (see `packages/viewer/src/fonts/OFL.txt`)

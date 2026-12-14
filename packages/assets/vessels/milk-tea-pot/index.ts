@@ -15,6 +15,7 @@ import {
   resolveParams,
   ring,
   type AssetMeta,
+  type Localized,
   type LoftSection,
   type ParamValues,
   type Point2,
@@ -115,6 +116,13 @@ export const presets = {
   silverBands: { bandColor: '#cfd2d6' },
   patina: { bodyColor: '#7a4a2c', bandColor: '#b89a5a' },
 } satisfies Record<string, Partial<MilkTeaPotParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  copper: { zh: '红铜', en: 'Copper' },
+  brass: { zh: '黄铜', en: 'Brass' },
+  silverBands: { zh: '银饰带', en: 'Silver bands' },
+  patina: { zh: '旧铜', en: 'Patina' },
+};
 
 export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
   const p = resolveParams(params, input);

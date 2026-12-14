@@ -15,6 +15,7 @@ import {
   resolveParams,
   rod,
   type AssetMeta,
+  type Localized,
   type LoftSection,
   type ParamValues,
 } from '@polysino/core';
@@ -122,6 +123,12 @@ export const presets = {
   weathered: { barkColor: '#a88d63', frameColor: '#8a6a44' },
   hunter: { length: 4, width: 0.72, tipRise: 0.14 },
 } satisfies Record<string, Partial<BirchBarkCanoeParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  classic: { zh: '经典', en: 'Classic' },
+  weathered: { zh: '旧船', en: 'Weathered' },
+  hunter: { zh: '小型猎船', en: 'Small hunting canoe' },
+};
 
 const ROWS = 14; // stations along the hull
 const PHI = [-90, -60, -30, 0, 30, 60, 90].map((d) => (d * Math.PI) / 180); // around the section

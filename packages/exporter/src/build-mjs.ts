@@ -32,7 +32,7 @@ for (const asset of assets) {
     banner: { js: `// Polysino · ${id} · code MIT, generated models CC BY 4.0 · https://github.com/wk448378469/Polysino` },
   });
   await writeFile(join(outDir, `${id}-params.json`), JSON.stringify(schemaToJSON(asset.params), null, 2));
-  catalog.push({ ...asset.meta, presets: Object.keys(asset.presets), module: `${id}.mjs`, params: `${id}-params.json` });
+  catalog.push({ ...asset.meta, presets: Object.keys(asset.presets), presetLabels: asset.presetLabels, module: `${id}.mjs`, params: `${id}-params.json` });
   console.log(`dist/modules/${id}.mjs`);
 }
 await writeFile(join(outDir, 'catalog.json'), JSON.stringify(catalog, null, 2));
