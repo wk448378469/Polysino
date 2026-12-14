@@ -87,6 +87,14 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Butter-tea churn | Household | height, diameter, staves/bamboo, plunger position, hoops, strap |
 | Tibetan six-string lute | Instruments | length, body length, goatskin/python, dragon/plain head, trim |
 
+### Uyghur
+
+| Model | Category | Main params |
+|---|---|---|
+| Rawap (lute) | Instruments | length, resonating strings, peg box bent/straight, inlay |
+| Dap (frame drum) | Instruments | diameter, rings, goatskin/python, pose, frame inlay |
+| Yengisar knife | Tools | blade length, blade shape, handle shape, sheathed/drawn, inlay |
+
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start
