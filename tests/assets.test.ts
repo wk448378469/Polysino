@@ -1,5 +1,5 @@
 import { Box3, type Mesh, type Object3D } from 'three';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { countTriangles, lintSchema, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type ParamSchema } from '@polysino/core';
 import { assets, ethnicGroups } from '@polysino/assets';
 
@@ -29,6 +29,10 @@ function variants(schema: ParamSchema): AnyParamValues[] {
   const hi = Object.fromEntries(ranges.map(([k, d]) => [k, d.max]));
   return combos.flatMap((c) => [c, { ...c, ...lo }, { ...c, ...hi }]);
 }
+
+// The tests are synchronous; yield between them so the worker can answer vitest
+// (it gives up with "Timeout calling onTaskUpdate" after 60 s of silence).
+afterEach(() => new Promise<void>((done) => setImmediate(done)));
 
 describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => {
   it('has a valid bilingual schema', () => {
@@ -88,9 +92,12 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
       expect(m.material).toBe(material); // one shared material
       // Face normals must be unit length (no degenerate triangles).
       const n = m.geometry.getAttribute('normal');
+      // One assertion per part: an expect() per vertex made the suite ten times slower.
+      let bad = 0;
       for (let i = 0; i < n.count; i++) {
-        expect(Math.abs(Math.hypot(n.getX(i), n.getY(i), n.getZ(i)) - 1)).toBeLessThan(1e-3);
+        if (!(Math.abs(Math.hypot(n.getX(i), n.getY(i), n.getZ(i)) - 1) < 1e-3)) bad++;
       }
+      expect(bad, `${m.name}: vertices with a non-unit normal`).toBe(0);
     }
 
     // Origin at bottom-center: rests on y = 0, roughly centered on X.
