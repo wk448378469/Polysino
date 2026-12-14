@@ -1,0 +1,58 @@
+# 赫哲鱼叉 · Hezhen fish spear
+
+- 本民族名称：赫哲族有自己的语言、没有本民族文字；这件器物的赫哲语名称没有查到可靠写法，暂缺
+- 民族：赫哲族
+- 类别：工具 · 渔具
+
+> 状态：v0.1，结构读过原文；柄长只见于搜索摘录，叉头尺寸是推定值（见文末）。
+
+## 形制要点（建模依据）
+
+| 部位 | 传统形制 | 模型里的处理 |
+|---|---|---|
+| 种类 | 叉大鱼用「活柄叉」，叉小鱼用「连柄叉」 | `type` |
+| 叉头 | 铁制，两到三个带倒钩的叉刺，根部合为一体；倒须朝里 | `tines`、`barbs`；中间一根两侧都有倒须，是推定的 |
+| 连接 | 活柄叉的叉头活插在木柄上，叉头与木柄有绳相连 | `tang`、`line` |
+| 脱开 | 叉中后铁叉头留在鱼身上，木柄脱开浮在水面，指出鱼逃的方向 | `released` |
+| 尺寸 | 木柄约四尺（约 1.3 米）；叉头尺寸没有查到 | `shaftLength` 默认 1.3 m；`headLength` 默认 30 cm 是推定值 |
+
+## 容易做错的地方
+
+- 活柄叉的叉头不能钉死在柄上，绳子也不能省，这是它和普通三股叉的区别。
+- 「叉草球」游戏用的是木叉（现代比赛用约 2 米长的三齿木叉），不是这种铁鱼叉。
+
+## 用途与礼俗
+
+- 赫哲人能凭水面的波纹和气泡分辨水下是哪种鱼，再决定怎么叉；冬天在冰上凿眼、搭小草屋，守着冰眼叉鱼。
+- 叉到鳇鱼这样的大鱼，要乘船跟着「溜鱼」，等它力竭再牵到岸边。鳇鱼如今是受保护的物种，这里只记述旧时的做法。
+- 旧时打鱼有禁忌：不说怪话、谎话，认为会触犯神灵，捕不到鱼。
+- 孩子们玩「叉草球」练习叉鱼和使扎枪的本领，这项游戏 2007 年列入黑龙江省级非遗名录。
+
+## 来源
+
+- 西南大学西南民族教育与心理研究中心：赫哲族 — <https://epc.swu.edu.cn/info/1078/3982.htm>
+
+模型依据的是通用形制，不复刻任何一件馆藏或任何一位制作者的作品。
+
+## 参考图片
+
+Wikimedia Commons 上没有找到赫哲族鱼叉的开放授权照片，待补。
+
+## 复核来源
+
+2026-12-14 编写时读过下列网页的原文：
+
+- 西南大学：赫哲族（活柄叉与连柄叉、禁忌）（见上）
+- 文物里的古代中国：渔猎两用工具（叉头与木柄的连接） — <https://article.xuexi.cn/html/257110760520363.html>
+- 赫哲族捕鱼方式与渔具很奇特（三根叉刺、向里的倒须） — <http://www.chinawenhua.com.cn/zminzu/2018/1566.html>
+- 中国体育博物馆：叉草球 — <https://www.olympic.cn/museum/tyjypt/2020/0512/324749.html>
+
+下面这篇打不开原文，只看到搜索结果里的摘录：
+
+- 黑龙江史志网：抚远地区渔具（柄长四尺、木柄浮出水面） — <https://www.hljszw.org.cn/home/book/info/get_id/336373.html>
+
+---
+
+## English summary
+
+The Hezhen of the Amur, Sungari and Ussuri rivers were famous spear fishers, reading ripples and bubbles to tell which fish lay below. Their spear has an iron head of two or three barbed tines joined at the root. For big fish the head sits loosely in the wooden shaft and is tied to it by a line: when the struck fish struggles, the head stays in it and the shaft floats free, showing where it has gone. Small fish are taken with a spear whose head is fixed. One county record gives the shaft as four Chinese feet, about 1.3 m; the size of the head is our estimate. Children practiced by spearing a thrown ball of grass, a game now on the Heilongjiang intangible heritage list.

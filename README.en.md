@@ -63,6 +63,14 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Evenki cradle | Household | wood/birch bark, width, side height, bend angle, hoop, bones and beads, hanging rope |
 | Evenki sunflower pendant | Adornment | diameter, bead rings, fur length, center (stone/plain hide), cord |
 
+### Hezhen
+
+| Model | Category | Main params |
+|---|---|---|
+| Hezhen dog sled | Vehicles | length, width, deck height, deck (willow/boards), braking poles (stowed/crossed), dog traces |
+| Hezhen fish spear | Tools | detachable/fixed head, head released, shaft length, head length, tines |
+| Hezhen fish storehouse | Architecture | posts (four/six), floor height, walls (logs/wattle), ladder, drying rack, fish per pole |
+
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start

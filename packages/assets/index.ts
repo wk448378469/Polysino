@@ -21,6 +21,9 @@ import * as mukulian from './instruments/mukulian/index.ts';
 import * as evenkiCradle from './household/evenki-cradle/index.ts';
 import * as evenkiReindeerSaddle from './tools/evenki-reindeer-saddle/index.ts';
 import * as evenkiSunflower from './adornment/evenki-sunflower/index.ts';
+import * as hezhenFishSpear from './tools/hezhen-fish-spear/index.ts';
+import * as hezhenSled from './vehicles/hezhen-sled/index.ts';
+import * as hezhenStorehouse from './architecture/hezhen-storehouse/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
@@ -48,6 +51,9 @@ export const assets: readonly AssetModule[] = [
   evenkiReindeerSaddle,
   evenkiCradle,
   evenkiSunflower,
+  hezhenSled,
+  hezhenFishSpear,
+  hezhenStorehouse,
 ] as unknown as AssetModule[];
 
 /**
@@ -60,6 +66,7 @@ export const ethnicGroups: Readonly<Record<string, Localized>> = {
   oroqen: { zh: '鄂伦春族', en: 'Oroqen' },
   daur: { zh: '达斡尔族', en: 'Daur' },
   evenki: { zh: '鄂温克族', en: 'Evenki' },
+  hezhen: { zh: '赫哲族', en: 'Hezhen' },
 };
 
 export function getAsset(id: string): AssetModule | undefined {
