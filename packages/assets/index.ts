@@ -40,6 +40,9 @@ import * as dongDrumTower from './architecture/dong-drum-tower/index.ts';
 import * as dongWindRainBridge from './architecture/dong-wind-rain-bridge/index.ts';
 import * as dongPipa from './instruments/dong-pipa/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
+import * as hulusi from './instruments/hulusi/index.ts';
+import * as elephantDrum from './instruments/dai-elephant-drum/index.ts';
+import * as jingxiBall from './adornment/jingxi-ball/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
 export const assets: readonly AssetModule[] = [
@@ -84,12 +87,14 @@ export const assets: readonly AssetModule[] = [
   dongDrumTower,
   dongWindRainBridge,
   dongPipa,
+  hulusi,
+  elephantDrum,
+  jingxiBall,
 ] as unknown as AssetModule[];
 
 /**
  * Display names for the ids used in `meta.ethnicGroups`. Every id an asset uses
- * must be listed here (a test enforces it). The viewer groups the library by an
- * asset's first group.
+ * must be listed here (a test enforces it). The viewer matches all group tags.
  */
 export const ethnicGroups: Readonly<Record<string, Localized>> = {
   mongol: { zh: '蒙古族', en: 'Mongol' },
@@ -102,6 +107,10 @@ export const ethnicGroups: Readonly<Record<string, Localized>> = {
   uyghur: { zh: '维吾尔族', en: 'Uyghur' },
   miao: { zh: '苗族', en: 'Miao' },
   dong: { zh: '侗族', en: 'Dong' },
+  zhuang: { zh: '壮族', en: 'Zhuang' },
+  dai: { zh: '傣族', en: 'Dai' },
+  deang: { zh: '德昂族', en: 'De’ang' },
+  achang: { zh: '阿昌族', en: 'Achang' },
 };
 
 export function getAsset(id: string): AssetModule | undefined {
