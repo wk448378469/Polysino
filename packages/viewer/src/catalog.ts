@@ -1,0 +1,27 @@
+import { assets, ethnicGroups } from '@polysino/assets';
+import type { AssetModule, Localized } from '@polysino/core';
+import { categories } from './labels.ts';
+
+// A small cross-section first, then the rest of the registry in its original order.
+const featured = ['dong-drum-tower', 'ger', 'morin-khuur', 'jingxi-ball', 'miao-stilt-house',
+  'janggu', 'lele-cart', 'hulusi', 'dong-wind-rain-bridge', 'ordos-headdress', 'tibetan-prayer-wheel',
+  'dai-elephant-drum', 'xianrenzhu', 'rawap', 'daur-house', 'evenki-cradle', 'hezhen-sled'];
+const rank = (asset: AssetModule) => {
+  const i = featured.indexOf(asset.meta.id);
+  return i < 0 ? featured.length : i;
+};
+export const collection = [...assets].sort((a, b) => rank(a) - rank(b));
+export const shortName = (name: string) => name.split(/\s*[（(]/)[0]!;
+
+const names = (label: Localized) => [label.zh, label.en];
+const normalize = (s: string) => s.toLowerCase().replace(/[’'\s-]/g, '');
+const index = new Map(collection.map(({ meta }) => [meta.id, normalize([
+  ...names(meta.name), meta.nativeName, ...meta.tags, meta.id, ...names(categories[meta.category]),
+  ...meta.ethnicGroups.flatMap(g => names(ethnicGroups[g]!)),
+].join(' '))]));
+
+export function matches(asset: AssetModule, query: string, group: string, category: string) {
+  const { meta } = asset;
+  return (!group || meta.ethnicGroups.includes(group)) && (!category || meta.category === category)
+    && query.trim().split(/\s+/).every(word => index.get(meta.id)!.includes(normalize(word)));
+}

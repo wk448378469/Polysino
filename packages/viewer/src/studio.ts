@@ -1,0 +1,229 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { mergeAsset, type AssetModule } from '@polysino/core';
+import { composition, viewDirection } from './composition.ts';
+
+function lighting(scene: THREE.Scene) {
+  const sky = new THREE.HemisphereLight('#fffcf3', '#c9c4bf', 1.95);
+  const key = new THREE.DirectionalLight('#fff2dc', 1.95);
+  const rim = new THREE.DirectionalLight('#dcf3ff', 1.05);
+  key.position.set(-3, 6, 4);
+  rim.position.set(2, 3, -4);
+  scene.add(sky, key, key.target, rim);
+  return key;
+}
+
+export function disposeModel(object: THREE.Object3D) {
+  const materials = new Set<THREE.Material>();
+  object.traverse(o => {
+    if (o instanceof THREE.Mesh) {
+      o.geometry.dispose();
+      materials.add(o.material);
+    }
+  });
+  materials.forEach(material => material.dispose());
+}
+
+export function createStudio(stage: HTMLElement, onStop: () => void) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(29);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = .11;
+  controls.autoRotateSpeed = .7;
+  stage.append(renderer.domElement);
+
+  const key = lighting(scene);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.radius = 5;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
+    new THREE.ShadowMaterial({ color: '#233f49', opacity: .18, depthWrite: false }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Soft contact directly under the object. Both shadow layers stay in the viewer.
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d')!;
+  const spread = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  spread.addColorStop(0, 'rgba(0,0,0,.38)');
+  spread.addColorStop(.5, 'rgba(0,0,0,.17)');
+  spread.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = spread;
+  ctx.fillRect(0, 0, 128, 128);
+  const contact = new THREE.Mesh(ground.geometry,
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), color: '#1d3741', transparent: true, depthWrite: false }));
+  contact.rotation.copy(ground.rotation);
+  scene.add(contact);
+
+  // Large footprints can extend past the transparent canvas. Feather only
+  // the shadows near its edges, keeping the actual model crisp at any zoom.
+  const resolution = new THREE.Vector2();
+  for (const material of [contact.material, ground.material]) {
+    material.onBeforeCompile = shader => {
+      shader.uniforms.viewportSize = { value: resolution };
+      shader.fragmentShader = 'uniform vec2 viewportSize;\n' + shader.fragmentShader.replace(
+        '#include <premultiplied_alpha_fragment>',
+        `vec2 edge = abs(gl_FragCoord.xy / viewportSize * 2.0 - 1.0);
+         gl_FragColor.a *= 1.0 - smoothstep(0.76, 1.0, max(edge.x, edge.y));
+         #include <premultiplied_alpha_fragment>`,
+      );
+    };
+  }
+
+  let object: THREE.Object3D;
+  let assetId: string;
+  let fitDistance = 0;
+  const size = new THREE.Vector3();
+  let pending = false;
+  const clock = new THREE.Timer();
+  clock.connect(document);
+  function requestRender() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(time => {
+      pending = false;
+      if (!object) return;
+      clock.update(time);
+      controls.update(Math.min(clock.getDelta(), .05));
+      renderer.render(scene, camera);
+      if (controls.autoRotate) requestRender();
+    });
+  }
+  controls.addEventListener('change', requestRender);
+  controls.addEventListener('start', onStop);
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    renderer.shadowMap.needsUpdate = true;
+    requestRender();
+  });
+
+  function frame(reset = false) {
+    if (!object) return;
+    const zoom = reset || !fitDistance ? 1 : controls.getDistance() / fitDistance;
+    const dir = reset ? viewDirection(assetId, size) : camera.position.clone().sub(controls.target).normalize();
+    const fit = composition(object, camera, dir, .82);
+    fitDistance = fit.distance;
+    controls.minDistance = fitDistance * .18;
+    controls.maxDistance = fitDistance * 4;
+    controls.target.copy(fit.target);
+    camera.position.copy(fit.target).addScaledVector(dir, fitDistance * zoom);
+    camera.near = fitDistance * .002;
+    camera.far = fitDistance * 30;
+    camera.updateProjectionMatrix();
+    controls.update();
+    requestRender();
+  }
+  function resize() {
+    const { clientWidth: w, clientHeight: h } = stage;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    renderer.getDrawingBufferSize(resolution);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    frame();
+  }
+  resize();
+  new ResizeObserver(resize).observe(stage);
+
+  function show(id: string, model: THREE.Object3D, reset: boolean) {
+    if (object) {
+      scene.remove(object);
+      disposeModel(object);
+    }
+    object = model;
+    assetId = id;
+    object.traverse(o => { o.castShadow = true; o.receiveShadow = true; });
+    scene.add(object);
+    const bounds = new THREE.Box3().setFromObject(object);
+    const previous = size.clone();
+    bounds.getSize(size);
+    const span = Math.max(size.x, size.y, size.z);
+    const center = bounds.getCenter(new THREE.Vector3());
+    ground.scale.setScalar(span * 6);
+    ground.position.y = -span * .001;
+    contact.scale.set(Math.max(size.x, span * .2) * 1.32, Math.max(size.z, span * .18) * 1.32, 1);
+    contact.position.y = -span * .0005;
+    key.position.set(-1.1, 2.5, 1.4).multiplyScalar(span).add(center);
+    key.target.position.copy(center);
+    const s = span * .95;
+    Object.assign(key.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: span, far: span * 5 });
+    key.shadow.camera.updateProjectionMatrix();
+    key.shadow.normalBias = span * .0016;
+    renderer.shadowMap.needsUpdate = true;
+    if (reset || !previous.equals(size)) frame(reset);
+    else requestRender();
+  }
+
+  return {
+    show,
+    reset: () => frame(true),
+    rotate(active: boolean) { controls.autoRotate = active; requestRender(); },
+  };
+}
+
+// One small shared renderer for the visible shelf and catalog tiles. No
+// per-item WebGL contexts, network requests or stale checked-in thumbnails.
+const previews = new Map<string, string>();
+let thumbnailRenderer: THREE.WebGLRenderer | undefined;
+function thumbnail(asset: AssetModule) {
+  const id = asset.meta.id;
+  const cached = previews.get(id);
+  if (cached) return cached;
+  if (!thumbnailRenderer) {
+    thumbnailRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    thumbnailRenderer.setSize(240, 176, false);
+  }
+  const scene = new THREE.Scene();
+  lighting(scene);
+  const model = mergeAsset(asset.createAsset());
+  scene.add(model);
+  const camera = new THREE.PerspectiveCamera(29, 240 / 176, .0001, 1000);
+  const dir = viewDirection(id, new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()));
+  const fit = composition(model, camera, dir, .9);
+  camera.position.copy(fit.target).addScaledVector(dir, fit.distance);
+  camera.lookAt(fit.target);
+  thumbnailRenderer.render(scene, camera);
+  const url = thumbnailRenderer.domElement.toDataURL();
+  previews.set(id, url);
+  disposeModel(model);
+  return url;
+}
+
+export function previewQueue(assets: readonly AssetModule[]) {
+  const queue = new Set<HTMLImageElement>();
+  function draw() {
+    const img = queue.values().next().value;
+    if (!img) return;
+    queue.delete(img);
+    if (img.isConnected) {
+      img.src = thumbnail(assets.find(a => a.meta.id === img.dataset.preview)!);
+      observer.unobserve(img);
+    }
+    if (queue.size) requestAnimationFrame(draw);
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const img = entry.target as HTMLImageElement;
+      if (!entry.isIntersecting) queue.delete(img);
+      else {
+        if (!queue.size) requestAnimationFrame(draw);
+        queue.add(img);
+      }
+    }
+  });
+  return (img: HTMLImageElement, id: string) => {
+    const cached = previews.get(id);
+    if (cached) img.src = cached;
+    else {
+      img.dataset.preview = id;
+      observer.observe(img);
+    }
+  };
+}

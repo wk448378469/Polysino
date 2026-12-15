@@ -1,34 +1,11 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
-import {
-  countTriangles,
-  mergeAsset,
-  resolveParams,
-  toZoneMaterials,
-  type AnyParamValues,
-  type AssetModule,
-  type ParamDef,
-} from '@polysino/core';
-import { assets, ethnicGroups } from '@polysino/assets';
+import { countTriangles, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type AssetModule, type ParamDef } from '@polysino/core';
+import { ethnicGroups } from '@polysino/assets';
+import { collection, matches, shortName } from './catalog.ts';
+import { icon } from './icons.ts';
+import { categories, introduction, UI } from './labels.ts';
+import { createStudio, previewQueue } from './studio.ts';
 
 type Lang = 'zh' | 'en';
-const UI: Record<string, Record<Lang, string>> = {
-  tagline: { zh: '中国各民族器物的参数化低多边形模型', en: 'Parametric low-poly models of China’s ethnic heritage' },
-  title: { zh: 'Polysino · 中国各民族器物的低多边形 3D 模型', en: 'Polysino · Low-poly 3D models of China’s ethnic heritage' },
-  license: { zh: '代码 MIT，模型 CC BY 4.0', en: 'Code MIT, models CC BY 4.0' },
-  assets: { zh: '资产', en: 'Assets' },
-  presets: { zh: '预设', en: 'Presets' },
-  params: { zh: '参数', en: 'Parameters' },
-  export: { zh: '导出', en: 'Export' },
-  merge: { zh: '合并为单个网格（1 次 draw call）', en: 'Merge into one mesh (1 draw call)' },
-  exportGlb: { zh: 'GLB（顶点色）', en: 'GLB (vertex colors)' },
-  exportZones: { zh: 'GLB（分区材质，给 Unity/Unreal）', en: 'GLB (zone materials, for Unity/Unreal)' },
-  triangles: { zh: '三角面', en: 'triangles' },
-  parts: { zh: '部件', en: 'parts' },
-  drawCalls: { zh: 'draw call', en: 'draw calls' },
-};
-
 const store = {
   get: (k: string) => {
     try {
@@ -50,97 +27,61 @@ const store = {
 const savedLang = store.get('polysino.lang');
 let lang: Lang =
   savedLang === 'zh' || savedLang === 'en' ? savedLang : navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
-let current: AssetModule = assets[0]!;
-let values: AnyParamValues = {};
-let model: THREE.Object3D | undefined;
-
-const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
-
-// --- scene -----------------------------------------------------------------
-const stage = $('#stage');
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-stage.append(renderer.domElement);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#e8dfd0');
-const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 500);
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-
-const hemi = new THREE.HemisphereLight('#fff6e8', '#8a7a62', 1.6);
-scene.add(hemi);
-const sun = new THREE.DirectionalLight('#fff1d6', 2.2);
-sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-scene.add(sun, sun.target);
-const ground = new THREE.Mesh(
-  new THREE.CircleGeometry(3, 48),
-  new THREE.MeshStandardMaterial({ color: '#d9ccb4', roughness: 1 }),
-);
-ground.rotation.x = -Math.PI / 2;
-ground.position.y = -0.002;
-ground.receiveShadow = true;
-scene.add(ground);
-
-function resize() {
-  const { clientWidth: w, clientHeight: h } = stage;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-}
-new ResizeObserver(resize).observe(stage);
-
-function frame(target: THREE.Object3D) {
-  const box = new THREE.Box3().setFromObject(target);
-  const size = box.getSize(new THREE.Vector3());
-  const center = box.getCenter(new THREE.Vector3());
-  const span = Math.max(size.x, size.y, size.z);
-  const dist = span * 2.2;
-  ground.scale.setScalar(Math.max(1, Math.max(size.x, size.z) * 0.9));
-  controls.target.copy(center);
-  camera.position.set(controls.target.x + dist * 0.55, controls.target.y + dist * 0.3, controls.target.z + dist * 0.85);
-  sun.position.set(center.x + span * 0.4, span * 0.8, center.z + span * 0.6);
-  sun.target.position.copy(center);
-  const s = span * 0.7;
-  sun.shadow.camera.left = sun.shadow.camera.bottom = -s;
-  sun.shadow.camera.right = sun.shadow.camera.top = s;
-  sun.shadow.camera.far = span * 3;
-  sun.shadow.camera.updateProjectionMatrix();
-}
-
-renderer.setAnimationLoop(() => {
-  controls.update();
-  renderer.render(scene, camera);
-});
-
-// --- model -----------------------------------------------------------------
+const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+const t = (key: string) => UI[key]![lang];
 const merged = $<HTMLInputElement>('#merge');
-
-function build(reframe = false) {
-  if (model) {
-    scene.remove(model);
-    model.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
-  }
-  const group = current.createAsset(values);
-  model = merged.checked ? mergeAsset(group) : group;
-  model.traverse((o) => {
-    o.castShadow = true;
-    o.receiveShadow = true;
-  });
-  scene.add(model);
-  if (reframe) frame(model);
-  let meshes = 0;
-  let parts = 0;
-  model.traverse((o) => (o as THREE.Mesh).isMesh && meshes++);
-  group.traverse((o) => (o as THREE.Mesh).isMesh && parts++);
-  $('#stats').textContent =
-    `${countTriangles(model)} ${UI.triangles![lang]} · ${parts} ${UI.parts![lang]} · ${meshes} ${UI.drawCalls![lang]}`;
+const stage = $('#stage');
+const shelf = $('#shelf');
+const editor = $('#editor');
+const library = $<HTMLDialogElement>('#library');
+const search = $<HTMLInputElement>('#search');
+const groupFilter = $<HTMLSelectElement>('#groups');
+const categoryFilter = $<HTMLSelectElement>('#categories');
+const queryAsset = () => collection.find(a => '#' + a.meta.id === location.hash);
+let current = queryAsset() ?? collection[0]!;
+let values: AnyParamValues = {};
+let studio: ReturnType<typeof createStudio> | undefined;
+const thumbnail = previewQueue(collection);
+const tiles = new Map<AssetModule, HTMLButtonElement>();
+const catalog = new Map<AssetModule, HTMLButtonElement>();
+let focused = false;
+try {
+  studio = createStudio(stage, () => rotate(false));
+} catch (error) {
+  console.warn('3D preview unavailable', error);
+  $('#tools').hidden = $('.gesture').hidden = true;
 }
-merged.addEventListener('change', () => build());
 
-// --- UI ----------------------------------------------------------------------
+function rotate(active: boolean) {
+  studio?.rotate(active);
+  $('#rotate').setAttribute('aria-pressed', String(active));
+}
+function focusView(active: boolean) {
+  if (active) edit(false);
+  focused = active;
+  document.body.classList.toggle('focused', active);
+  const button = $('#focus');
+  button.setAttribute('aria-pressed', String(active));
+  button.dataset.label = active ? 'leave' : 'focus';
+  labelButton(button);
+  icon(button, active ? 'shrink' : 'expand');
+}
+$('#rotate').onclick = () => rotate($('#rotate').getAttribute('aria-pressed') !== 'true');
+$('#focus').onclick = () => focusView(!focused);
+$('#reset').onclick = () => { rotate(false); studio?.reset(); };
+
+function build(reset = false) {
+  const group = current.createAsset(values);
+  const parts = group.children.length;
+  const model = merged.checked ? mergeAsset(group) : group;
+  studio?.show(current.meta.id, model, reset);
+  $('#stats').textContent = [
+    shortName(current.meta.name[lang]), countTriangles(model) + ' ' + t('triangles'),
+    parts + ' ' + t('parts'), (merged.checked ? 1 : parts) + ' ' + t('drawCalls'),
+  ].join(' · ');
+}
+merged.onchange = () => build();
+
 /** Meters in a readable unit: small objects in cm, sub-centimeter gaps in mm. */
 function formatValue(v: number, def: ParamDef & { type: 'range' }): string {
   const step = def.step ?? (def.max - def.min) / 100;
@@ -151,15 +92,17 @@ function formatValue(v: number, def: ParamDef & { type: 'range' }): string {
 
 function field(key: string, def: ParamDef): HTMLElement {
   const wrap = document.createElement('div');
-  wrap.className = 'field';
+  wrap.className = 'field ' + def.type;
   const label = document.createElement('label');
   label.htmlFor = `p-${key}`;
   label.textContent = def.label[lang];
   const hint = document.createElement('div');
   hint.className = 'hint';
+  hint.id = 'hint-' + key;
   hint.textContent = def.describe[lang];
   const set = (v: string | number | boolean) => {
     values[key] = v;
+    updatePresets();
     build();
   };
   let input: HTMLInputElement | HTMLSelectElement;
@@ -167,10 +110,12 @@ function field(key: string, def: ParamDef): HTMLElement {
     const select = document.createElement('select');
     for (const o of def.options) select.add(new Option(def.optionLabels?.[o]?.[lang] ?? o, o));
     select.value = String(values[key]);
+    select.setAttribute('aria-describedby', hint.id);
     select.addEventListener('change', () => set(select.value));
     input = select;
   } else {
     const el = document.createElement('input');
+    el.setAttribute('aria-describedby', hint.id);
     if (def.type === 'toggle') {
       el.type = 'checkbox';
       el.id = `p-${key}`;
@@ -207,132 +152,257 @@ function field(key: string, def: ParamDef): HTMLElement {
   return wrap;
 }
 
-function note(text: string, cls = 'note'): HTMLElement {
-  const p = document.createElement('p');
-  p.className = cls;
-  p.textContent = text;
-  return p;
-}
-
-function renderPanel() {
-  const info = $('#asset-info');
-  info.innerHTML = '';
-  const title = document.createElement('p');
-  title.className = 'title';
-  const a = current;
-  const m = a.meta;
-  title.textContent = m.name[lang];
-  const nat = document.createElement('p');
-  nat.className = 'native';
-  nat.textContent = m.nativeName ?? '';
-  nat.hidden = !m.nativeName;
-  // Traditional Mongolian runs vertically; other scripts stay horizontal.
-  nat.classList.toggle('vertical', /[\u1800-\u18af]/.test(m.nativeName ?? ''));
-  info.append(nat, title, note(m.summary[lang], ''));
-  if (m.etiquette) {
-    info.append(note(m.etiquette[lang], m.sacred ? 'note sacred' : 'note'));
-  }
-
-  const presets = $('#presets');
-  presets.innerHTML = '';
-  for (const [name, preset] of Object.entries(a.presets)) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = a.presetLabels[name]![lang];
-    btn.addEventListener('click', () => {
-      values = { ...resolveParams(a.params, preset) };
-      renderPanel();
-      build();
-    });
-    presets.append(btn);
-  }
-
-  const form = $('#params');
-  form.innerHTML = '';
-  const entries = Object.entries(a.params);
-  for (const [key, def] of [...entries.filter(([, d]) => d.type !== 'color'), ...entries.filter(([, d]) => d.type === 'color')]) {
-    form.append(field(key, def));
+function edit(active: boolean) {
+  editor.hidden = !active;
+  $('#caption').hidden = active;
+  document.body.classList.toggle('editing', active);
+  $('#customize').setAttribute('aria-expanded', String(active));
+  if (active) {
+    $('.fields').scrollTop = 0;
+    $('#done').focus();
   }
 }
-
-function listButton(label: string, sub: string, active: boolean, onClick: () => void): HTMLLIElement {
-  const li = document.createElement('li');
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.setAttribute('aria-current', String(active));
-  btn.textContent = label;
-  const small = document.createElement('small');
-  small.textContent = sub;
-  btn.append(small);
-  btn.addEventListener('click', onClick);
-  li.append(btn);
-  return li;
+$('#customize').onclick = () => edit(true);
+$('#done').onclick = () => { edit(false); $('#customize').focus(); };
+function applyPreset(preset: Partial<AnyParamValues> = {}) {
+  values = { ...resolveParams(current.params, preset) };
+  renderFields();
+  build();
+}
+$('#defaults').onclick = () => applyPreset();
+$('#params').onsubmit = e => e.preventDefault();
+function renderFields() {
+  const entries = Object.entries(current.params);
+  entries.sort((a, b) => Number(a[1].type === 'color') - Number(b[1].type === 'color'));
+  $('#params').replaceChildren(...entries.map(([key, def]) => field(key, def)));
+  updatePresets();
+}
+function updatePresets() {
+  for (const button of Array.from($('#presets').children)) {
+    const p = current.presets[(button as HTMLElement).dataset.name!]!;
+    const resolved = resolveParams(current.params, p);
+    button.setAttribute('aria-pressed', String(Object.keys(values).every(k => resolved[k] === values[k])));
+  }
+}
+function renderEditor() {
+  $('#edit-title').textContent = shortName(current.meta.name[lang]);
+  $('#presets').replaceChildren(...Object.entries(current.presets).map(([name, preset]) => {
+    const button = document.createElement('button');
+    button.dataset.name = name;
+    button.textContent = current.presetLabels[name]![lang];
+    button.onclick = () => applyPreset(preset);
+    return button;
+  }));
+  renderFields();
 }
 
+function labelButton(el: HTMLElement) {
+  el.title = t(el.dataset.label!);
+  el.setAttribute('aria-label', el.title);
+}
+function renderCaption() {
+  const m = current.meta;
+  const title = shortName(m.name[lang]);
+  const other = lang === 'zh' ? 'en' : 'zh';
+  $('h1').textContent = title;
+  $('h1').classList.toggle('long', title.length > (lang === 'zh' ? 5 : 15));
+  document.title = title + ' · Polysino';
+  $('#people').textContent = m.ethnicGroups.map(g => ethnicGroups[g]![lang]).join(lang === 'zh' ? '、' : ', ');
+  $('#category').textContent = categories[m.category][lang];
+  $('#translation').textContent = m.name[other];
+  $('#translation').lang = other;
+  $('#intro').textContent = introduction(current, lang);
+  $('#export-note').hidden = !m.sacred;
+  $('#export-note').textContent = m.sacred ? m.etiquette![lang] : '';
+  stage.setAttribute('aria-label', studio ? title + ' · ' + t('gesture') : t('noWebgl'));
+  if (!studio) stage.textContent = t('noWebgl');
+}
+function renderStory() {
+  const m = current.meta;
+  $('#story-title').textContent = m.name[lang];
+  const native = $('#native');
+  native.textContent = m.nativeName ?? '';
+  native.hidden = !m.nativeName;
+  native.classList.toggle('vertical', /[᠀-᢯]/.test(m.nativeName ?? ''));
+  $('#summary').textContent = m.summary[lang];
+  $('#etiquette').textContent = m.etiquette?.[lang] ?? '';
+  $('#etiquette').hidden = !m.etiquette;
+  $('#citations').replaceChildren();
+  $('#source').hidden = false;
+  const path = m.category + '/' + m.id;
+  $<HTMLAnchorElement>('#source').href = 'https://github.com/wk448378469/Polysino/blob/main/packages/assets/' + path + '/culture.md';
+  const figure = $('figure');
+  figure.dataset.asset = path;
+  figure.hidden = true;
+  $('.reading').scrollTop = 0;
+  import('./references.ts').then(r => r.renderReference(path, figure, lang === 'zh'))
+    .catch(() => { /* The direct link to the notes is always available. */ });
+}
+
+function makeTile(a: AssetModule, inLibrary: boolean) {
+  const button = document.createElement('button');
+  const img = document.createElement('img');
+  img.alt = '';
+  if (studio) thumbnail(img, a.meta.id);
+  else img.hidden = true;
+  button.append(img, document.createElement('span'));
+  if (inLibrary) button.append(document.createElement('small'));
+  button.onclick = () => {
+    if (inLibrary) library.close();
+    if (a !== current) select(a);
+  };
+  return button;
+}
+function filter() {
+  let count = 0;
+  for (const [a, tile] of catalog) {
+    tile.hidden = !matches(a, search.value, groupFilter.value, categoryFilter.value);
+    if (!tile.hidden) count++;
+  }
+  $('#catalog').scrollTop = 0;
+  $('#matches').textContent = count ? total(count) : t('empty');
+  $('#clear').hidden = !search.value && !groupFilter.value && !categoryFilter.value;
+}
+function total(count: number) {
+  return lang === 'zh' ? count + ' 件' : count + (count === 1 ? ' object' : ' objects');
+}
+function options(select: HTMLSelectElement, keys: string[], label: (id: string) => string) {
+  const saved = select.value;
+  select.replaceChildren(new Option(t(select.id), ''), ...keys.map(k => new Option(label(k), k)));
+  select.value = saved;
+}
+// Keep whole tiles in view, including when a language change or an editor
+// closing changes the width of the strip.
+function sizeShelf() {
+  if (!shelf.clientWidth) return;
+  const phone = window.innerWidth <= 730 || window.innerHeight >= window.innerWidth;
+  const tileWidth = lang === 'zh' ? (phone ? 90 : 132) : (phone ? 130 : 164);
+  shelf.style.setProperty('--visible', String(Math.max(1, Math.round(shelf.clientWidth / tileWidth))));
+  tiles.get(current)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+}
 function renderLibrary() {
-  const list = $('#asset-list');
-  list.innerHTML = '';
-  // Group by each asset's first ethnic group, in registry order.
-  const groups = new Map<string, AssetModule[]>();
-  for (const a of assets) {
-    const g = a.meta.ethnicGroups[0] ?? '';
-    groups.set(g, [...(groups.get(g) ?? []), a]);
-  }
-  for (const [g, items] of groups) {
-    const head = document.createElement('li');
-    head.className = 'group';
-    head.textContent = ethnicGroups[g]?.[lang] ?? g;
-    list.append(head);
-    for (const a of items) {
-      list.append(listButton(a.meta.name[lang], a.meta.name[lang === 'zh' ? 'en' : 'zh'], a === current, () => select(a)));
+  search.placeholder = t('search');
+  options(groupFilter, Object.keys(ethnicGroups), k => ethnicGroups[k]![lang]);
+  const kinds = [...new Set(collection.map(a => a.meta.category))];
+  options(categoryFilter, kinds, k => categories[k as typeof kinds[number]][lang]);
+  $('#browse small').textContent = total(collection.length);
+  for (const a of collection) {
+    for (const tile of [tiles.get(a)!, catalog.get(a)!]) {
+      tile.querySelector('span')!.textContent = shortName(a.meta.name[lang]);
+      tile.title = a.meta.name[lang];
+      tile.setAttribute('aria-label', tile.title);
     }
+    catalog.get(a)!.querySelector('small')!.textContent = a.meta.ethnicGroups.map(g => ethnicGroups[g]![lang]).join(' · ');
   }
+  filter();
+  sizeShelf();
 }
+search.oninput = groupFilter.onchange = categoryFilter.onchange = filter;
+$('#clear').onclick = () => {
+  search.value = groupFilter.value = categoryFilter.value = '';
+  filter();
+  search.focus();
+};
 
 function renderText() {
   document.documentElement.lang = lang;
-  document.title = UI.title![lang];
-  $('#lang').textContent = lang === 'zh' ? 'EN' : '中文';
-  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
-    el.textContent = UI[el.dataset.i18n!]?.[lang] ?? '';
-  });
+  $('#lang span').textContent = lang === 'zh' ? 'EN' : '中文';
+  $('#lang').title = lang === 'zh' ? 'English' : '切换为中文';
+  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n!));
+  document.querySelectorAll<HTMLElement>('[data-label]').forEach(labelButton);
   renderLibrary();
-  renderPanel();
 }
-
 function select(a: AssetModule) {
   current = a;
+  rotate(false);
+  if (location.hash !== '#' + a.meta.id) history.replaceState(null, '', '#' + a.meta.id);
   values = { ...resolveParams(a.params) };
-  if (location.hash !== `#${a.meta.id}`) history.replaceState(null, '', `#${a.meta.id}`);
-  renderText();
+  for (const map of [tiles, catalog]) {
+    for (const [item, button] of map) button.setAttribute('aria-current', String(item === a));
+  }
+  tiles.get(a)!.scrollIntoView({ inline: 'center', block: 'nearest' });
+  renderCaption();
+  renderEditor();
+  $('.fields').scrollTop = 0;
   build(true);
 }
-
-$('#lang').addEventListener('click', () => {
+function step(direction: number) {
+  select(collection[(collection.indexOf(current) + direction + collection.length) % collection.length]!);
+}
+$('#prev').onclick = () => step(-1);
+$('#next').onclick = () => step(1);
+$('#lang').onclick = () => {
   lang = lang === 'zh' ? 'en' : 'zh';
   store.set('polysino.lang', lang);
   renderText();
+  renderCaption();
+  renderEditor();
   build();
-});
-
-// --- export ------------------------------------------------------------------
-async function exportGlb(zones: boolean) {
-  const group = current.createAsset(values);
-  const root = zones ? toZoneMaterials(group) : merged.checked ? mergeAsset(group) : group;
-  const data = (await new GLTFExporter().parseAsync(root, { binary: true })) as ArrayBuffer;
-  const url = URL.createObjectURL(new Blob([data], { type: 'model/gltf-binary' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${current.meta.id}${zones ? '-zones' : ''}.glb`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-$('#export-glb').addEventListener('click', () => exportGlb(false));
-$('#export-zones').addEventListener('click', () => exportGlb(true));
-
-const fromHash = () => assets.find((a) => `#${a.meta.id}` === location.hash);
+};
 window.addEventListener('hashchange', () => {
-  const a = fromHash();
-  if (a && a !== current) select(a);
+  const a = queryAsset();
+  if (a && a !== current) {
+    document.querySelector<HTMLDialogElement>('dialog[open]')?.close();
+    select(a);
+  }
 });
-select(fromHash() ?? current);
+window.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === 'Escape') {
+    if (focused) focusView(false);
+    else if (!editor.hidden) $('#done').click();
+  }
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    step(e.key === 'ArrowRight' ? 1 : -1);
+    if (shelf.contains(document.activeElement)) tiles.get(current)!.focus();
+  }
+});
+
+async function exportGlb(zones: boolean) {
+  const asset = current;
+  const group = asset.createAsset(values);
+  const root = zones ? toZoneMaterials(group) : merged.checked ? mergeAsset(group) : group;
+  const buttons = [$<HTMLButtonElement>('#export-glb'), $<HTMLButtonElement>('#export-zones')];
+  buttons.forEach(b => b.disabled = true);
+  $('#status').textContent = t('working');
+  try {
+    const { GLTFExporter } = await import('three/examples/jsm/exporters/GLTFExporter.js');
+    const data = await new GLTFExporter().parseAsync(root, { binary: true }) as ArrayBuffer;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type: 'model/gltf-binary' }));
+    a.download = asset.meta.id + (zones ? '-zones' : '') + '.glb';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    $('#status').textContent = '';
+  } catch {
+    $('#status').textContent = t('failed');
+  } finally {
+    buttons.forEach(b => b.disabled = false);
+  }
+}
+$('#export-glb').onclick = () => exportGlb(false);
+$('#export-zones').onclick = () => exportGlb(true);
+document.querySelectorAll<HTMLElement>('[data-icon]').forEach(el => icon(el, el.dataset.icon!));
+document.querySelectorAll<HTMLElement>('[data-modal]').forEach(el => el.onclick = () => {
+  const dialog = $<HTMLDialogElement>('#' + el.dataset.modal);
+  if (dialog.id === 'story') renderStory();
+  dialog.showModal();
+});
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.querySelector<HTMLButtonElement>('[data-close]')!.onclick = () => dialog.close();
+  dialog.onclick = e => {
+    const rect = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) dialog.close();
+  };
+});
+for (const a of collection) {
+  tiles.set(a, makeTile(a, false));
+  catalog.set(a, makeTile(a, true));
+}
+shelf.append(...tiles.values());
+new ResizeObserver(sizeShelf).observe(shelf);
+$('#catalog').append(...catalog.values());
+renderText();
+select(current);

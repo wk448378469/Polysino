@@ -1,0 +1,190 @@
+import type { AssetCategory, AssetModule, Localized } from '@polysino/core';
+
+export const categories: Record<AssetCategory, Localized> = {
+  instruments: { zh: '乐器', en: 'Music' }, architecture: { zh: '建筑', en: 'Architecture' },
+  dwellings: { zh: '居所', en: 'Homes' }, vehicles: { zh: '交通', en: 'Transport' },
+  vessels: { zh: '饮食器具', en: 'Food and drink' }, ritual: { zh: '礼俗', en: 'Ritual' },
+  tools: { zh: '工具', en: 'Tools' }, household: { zh: '生活器具', en: 'Household' },
+  adornment: { zh: '饰品', en: 'Adornment' }, games: { zh: '游艺', en: 'Games' },
+  clothing: { zh: '服饰', en: 'Clothing' },
+};
+
+export const UI: Record<string, Localized> = {
+  tagline: { zh: '中国民族器物图鉴', en: 'Material cultures of China' },
+  browse: { zh: '全部器物', en: 'Collection' },
+  customize: { zh: '调整样式', en: 'Customize' },
+  story: { zh: '器物故事', en: 'Read story' },
+  source: { zh: '查看考据与来源', en: 'Notes and sources' },
+  defaults: { zh: '恢复默认', en: 'Reset all' },
+  done: { zh: '收起样式', en: 'Close settings' },
+  close: { zh: '关闭', en: 'Close' },
+  groups: { zh: '全部民族', en: 'All peoples' },
+  categories: { zh: '全部类别', en: 'All categories' },
+  search: { zh: '搜索器物、民族或类别', en: 'Search objects, peoples or categories' },
+  clear: { zh: '清空筛选', en: 'Clear filters' },
+  empty: { zh: '没有匹配的器物，请试试其他关键词。', en: 'No matches. Try another search.' },
+  export: { zh: '导出模型', en: 'Export model' },
+  merge: { zh: '顶点色版本合并为单个网格', en: 'Merge the vertex color version into one mesh' },
+  exportGlb: { zh: '下载 GLB · 顶点色', en: 'Download GLB · Vertex colors' },
+  exportZones: { zh: '下载 GLB · 分区材质（Unity / Unreal）', en: 'Download GLB · Materials for Unity / Unreal' },
+  license: { zh: '模型授权 CC BY 4.0', en: 'Model license CC BY 4.0' },
+  working: { zh: '正在生成文件…', en: 'Preparing your file…' },
+  failed: { zh: '导出失败，请重试。', en: 'Export failed. Try again.' },
+  triangles: { zh: '三角面', en: 'triangles' }, parts: { zh: '部件', en: 'parts' },
+  drawCalls: { zh: '次绘制', en: 'draw calls' },
+  gesture: { zh: '拖动旋转 · 滚轮缩放', en: 'Drag to rotate · Scroll to zoom' },
+  rotate: { zh: '自动旋转', en: 'Auto-rotate' }, reset: { zh: '重置视角', en: 'Reset view' },
+  focus: { zh: '沉浸查看', en: 'Focus view' }, leave: { zh: '退出沉浸查看', en: 'Exit focus view' },
+  next: { zh: '下一件', en: 'Next object' }, prev: { zh: '上一件', en: 'Previous object' },
+  noWebgl: { zh: '当前浏览器无法显示 3D 模型。仍可浏览资料和下载模型。', en: '3D preview is unavailable. You can still browse stories and download models.' },
+};
+
+// Brief exhibition labels, drawn from each object's culture notes. The complete
+// descriptions, native scripts and etiquette stay together in the reading view.
+const labels: Record<string, Localized> = {
+  'ordos-headdress': {
+    zh: '额前是一道珠帘，两鬓的长串间缀着银花与小铃。转到背面，还能看见这顶鄂尔多斯盛装头饰的后帘。',
+    en: 'A curtain of beads hangs over the forehead. Silver flowers and bells run down each side. Turn this festive headdress around to see the panel at the back.',
+  },
+  'xianrenzhu': {
+    zh: '夏围桦皮，冬覆狍皮。迁走的时候，人们带走围子，把支撑屋顶的木杆留在原地。',
+    en: 'Birch bark wraps the lodge in summer, deer hides in winter. When the household moves, the coverings travel with them and the poles stay behind.',
+  },
+  'birch-bark-canoe': {
+    zh: '桦皮裹住松木骨架，接缝抹上松脂。船头船尾一样尖，轻得一个人就能扛着走。',
+    en: 'Birch bark wraps a pine frame. Resin seals the seams. The canoe has matching pointed ends and is light enough for one person to carry.',
+  },
+  'birch-bark-vessel': {
+    zh: '一片桦皮蒸软后，可以卷成桶，也可以折成盒。口沿夹进木圈，既能定形，也方便提拿。',
+    en: 'Steam softens the bark so it can be rolled into a pail or folded into a box. A wooden hoop holds the rim in shape.',
+  },
+  oren: {
+    zh: '仓房架在高处，独木梯平日放倒。猎人途中若断了粮，可以取用仓里的食物，日后再归还。',
+    en: 'The ladder normally lies on the ground. A hunter who runs short of food may borrow supplies from the raised store and replace them later.',
+  },
+  'roe-deer-hat': {
+    zh: '耳朵和口鼻保留着原来的轮廓，黑白皮片补出眼睛。帽沿的毛皮放下来，刚好护住耳朵和脸颊。',
+    en: 'The ears and muzzle keep their shape, and contrasting scraps of hide form the eyes. The fur brim folds down over the wearer’s ears and cheeks.',
+  },
+  'daur-house': {
+    zh: '从屋前转到山墙一侧，还能看见窗户。沿墙向上找，烟囱独自立在屋外。',
+    en: 'Follow the windows around the corner to the gable end. The chimney rises alongside the wall, clear of the thatched roof.',
+  },
+  'daur-hockey': {
+    zh: '达斡尔人称球棍为「贝阔」，球为「朴列」。有的球用木头制成，有的用毛，夜里还有划出一道亮光的火球。',
+    en: 'Daur players use a curved wooden stick and balls made of wood or hair. In a night version of the game, a glowing ball traces lines of light.',
+  },
+  mukulian: {
+    zh: '薄薄一片钢簧夹在小巧的琴架中。轻轻一拨，声音在口腔里回荡。过去，达斡尔妇女常借它寄托思念。',
+    en: 'A slender reed sits inside the metal frame. Its quiet vibration resonates in the mouth. Daur women once played it to express longing.',
+  },
+  'evenki-cradle': {
+    zh: '摇篮中间折起，头枕处绷一块绣花布。它可以悬在梁上轻轻摇荡，迁徙时又能由驯鹿驮走。',
+    en: 'An embroidered cloth supports the head. This cradle could swing from a beam and travel on a reindeer when the family moved.',
+  },
+  'evenki-sunflower': {
+    zh: '珠石一圈圈围着皮心，边缘的毛针向外散开，像照进林间的阳光。过去，出猎的人把它带在身边祈求平安。',
+    en: 'Rings of beads surround a leather center. The fringe spreads like rays of sunlight. Hunters once carried this pendant for protection.',
+  },
+  'evenki-reindeer-saddle': {
+    zh: '鞍桥前后各一，搭在两条皮垫上。近看鞍桥顶端，还能发现一小块嵌骨装饰。',
+    en: 'Two arched supports rest on padded leather. Look along the top of an arch to find a small patch of bone inlay.',
+  },
+  'hezhen-sled': {
+    zh: '柳条或木板铺成座面，下面两根滑木向前弯起。赫哲人冬日出行时，由领头狗带着狗队拉橇转弯。',
+    en: 'Willow or planks form the seat above two upturned runners. On winter journeys, the lead dog guides the team through each turn.',
+  },
+  'hezhen-storehouse': {
+    zh: '木杆上晾着鱼条，旁边的小仓房也由木柱托起。离开潮湿的地面，风就能从仓底穿过去。',
+    en: 'Fish dry on a rack beside the little storehouse. Tall posts lift the floor away from damp ground and let air move underneath.',
+  },
+  janggu: {
+    zh: '两面鼓皮，一高一低。细腰两侧绳索交错，沿绳移动小皮套，就能改变鼓皮的松紧。',
+    en: 'One head has a high voice and the other a low one. Leather sleeves slide along the crossed cords to adjust the tension.',
+  },
+  gayageum: {
+    zh: '一根弦配一座「人」字形的雁柱。沿着琴面望过去，十二座雁柱斜斜排开，像空中飞过的雁阵。',
+    en: 'Each string rests on its own little bridge. On the traditional twelve-string instrument, the bridges form a diagonal like geese in flight.',
+  },
+  sangmo: {
+    zh: '帽顶的小柱可以转动。舞者一甩头，系在柱上的长飘带便在身边画出一圈又一圈。',
+    en: 'A tiny spindle turns on the crown. As the dancer moves their head, the long ribbon draws circles in the air.',
+  },
+  'tibetan-prayer-wheel': {
+    zh: '金属筒内装着经卷，筒外的短链上系一枚坠子。手腕轻转，坠子带着经筒顺时针转动。',
+    en: 'A scroll rests inside the cylinder. A small weight on a chain helps the drum turn clockwise with a gentle movement of the wrist.',
+  },
+  'tibetan-tea-churn': {
+    zh: '茶汁、酥油和盐一同入桶。提起长柄再压下，让茶汤穿过底端圆板上的四个孔，反复抽打便成了酥油茶。',
+    en: 'Tea, butter and salt go into the wooden churn. Each stroke sends the mixture through four holes in the wooden disc at the bottom of the handle.',
+  },
+  'tibetan-lute': {
+    zh: '半个葫芦似的琴箱上蒙着羊皮，六根弦两两成对。弹唱时，乐手可以把琴挎在肩上，边弹边跳。',
+    en: 'Six strings run in pairs over a sheepskin face. A shoulder strap leaves the musician free to dance while playing.',
+  },
+  rawap: {
+    zh: '喀什热瓦普的琴杆根部伸出一对弯角。弹响一根主奏弦，旁边的几根弦也随之共鸣。',
+    en: 'Two curved horns frame the neck of this Kashgar lute. When the player plucks the melody string, neighboring strings resonate in sympathy.',
+  },
+  dap: {
+    zh: '翻到鼓背，就能看见藏在桑木框内的一圈小铁环。指尖落在鼓面上，鼓声里便混进沙沙的响声。',
+    en: 'Turn the drum over to find the iron rings inside its mulberry frame. Their rustle joins each tap of the fingertips.',
+  },
+  lusheng: {
+    zh: '两排竹管插进木笙斗，吹气、吸气都能发声。芦笙会上，大小芦笙一起响，吹奏的人也随乐声起舞。',
+    en: 'Two rows of bamboo pipes sound on both the in-breath and the out-breath. At gatherings, musicians dance as they play instruments of many sizes.',
+  },
+  'miao-silver-horns': {
+    zh: '贵州西江一带的银匠把银片锤出一对高高的弯角。角尖插着白羽，随佩戴者的脚步轻轻晃动。',
+    en: 'Silversmiths around Xijiang hammer sheets of silver into two sweeping horns. White feathers at the tips tremble with each step.',
+  },
+  'dong-pipa': {
+    zh: '小小的木琴箱，连着细长无品的琴杆。大琵琶能为叙事长歌伴奏，小琵琶则常由唱歌的人自己弹。',
+    en: 'A slim fretless neck rises from a shallow wooden body. Large lutes accompany long narrative songs. Singers often play the smaller ones themselves.',
+  },
+  'dong-drum-tower': {
+    zh: '层层飞檐像一株杉树，立在侗寨中央。楼顶的鼓声一响，寨里人便聚到楼下的火塘边，议事、歇脚、唱歌。',
+    en: 'The eaves rise like branches of a fir. A drum calls the village to the open hall below, where neighbors gather by the hearth to talk and sing.',
+  },
+  ger: {
+    zh: '撑开网格状的哈那，架起椽杆，覆上毛毡，一座草原上的家就有了轮廓。夏天掀起围毡，风便从脚边吹进来。',
+    en: 'Lattice walls unfold beneath a crown of roof poles. In summer, herders roll up the felt at the base to let the breeze through.',
+  },
+  'miao-stilt-house': {
+    zh: '在雷公山一带，木楼顺着山势而建。后半坐在石基上，前半伸向坡外，由一排长木柱撑住。',
+    en: 'In the Leigong Mountains, these homes follow the slope. Stone supports the uphill side and tall wooden posts carry the rooms over the hillside.',
+  },
+  'dong-wind-rain-bridge': {
+    zh: '青石桥墩托起一条长廊，亭子沿河面一字排开。过河的人可以在檐下避雨，也可以坐一会儿再赶路。',
+    en: 'Stone piers support a roofed walkway across the river. Travelers pause in its pavilions to rest or wait out the rain.',
+  },
+  'morin-khuur': {
+    zh: '两根弦从梯形琴箱一路伸向雕成马头的琴首。转过琴身，可以看清马鬃的轮廓和两侧的弦轴。',
+    en: 'Two strings lead from the trapezoidal soundbox to a carved horse’s head. A side view reveals the mane and the tuning pegs.',
+  },
+  hulusi: {
+    zh: '一只干葫芦，几根竹管。云南梁河的傣族、德昂族和阿昌族都吹奏这种乐器。正面有六个按音孔，第七个藏在背面。',
+    en: 'In Lianghe, musicians fit bamboo pipes into a dried gourd. Six finger holes face the player’s audience. The seventh is hidden on the back.',
+  },
+  'jingxi-ball': {
+    zh: '十二片绣瓣，十二个月的祝福。靖西的绣娘把布瓣一片片填实，叶尖对叶尖，缝出一颗圆球。',
+    en: 'Twelve panels carry good wishes for the twelve months. Embroiderers in Jingxi fill each leaf of cloth and stitch the tips together.',
+  },
+  'dai-elephant-drum': {
+    zh: '鼓腰细长，鼓尾张开如喇叭。舞者肩挎长鼓，膝盖随着鼓点一起一伏，模仿大象缓步行走。',
+    en: 'A narrow waist opens into a flared foot. With the drum slung from one shoulder, dancers move to its beat in the measured steps of an elephant.',
+  },
+};
+
+export function introduction(asset: AssetModule, lang: keyof Localized) {
+  const label = labels[asset.meta.id];
+  if (label) return label[lang];
+  const summary = asset.meta.summary[lang];
+  const sentences = summary.split(lang === 'zh' ? /(?<=。)/ : /(?<=[.!?])\s+/);
+  let copy = sentences[0]!;
+  for (const sentence of sentences.slice(1)) {
+    if (copy.length + sentence.length > (lang === 'zh' ? 74 : 165)) break;
+    copy += (lang === 'en' ? ' ' : '') + sentence;
+  }
+  return copy;
+}

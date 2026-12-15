@@ -1,0 +1,48 @@
+import { Box3, Mesh, Object3D, PerspectiveCamera, Vector3 } from 'three';
+
+// Azimuth and elevation in degrees. Face details need a shallower angle than
+// roofs, horizontal instruments and open containers.
+const angles: Record<string, [number, number]> = {
+  'dong-drum-tower': [32, 13], 'dong-wind-rain-bridge': [-32, 16],
+  'miao-stilt-house': [35, 20], ger: [32, 21], 'daur-house': [-29, 19],
+  'morin-khuur': [26, 9], 'miao-silver-horns': [16, 9], 'ordos-headdress': [18, 11],
+  'lele-cart': [62, 24], 'hezhen-sled': [58, 23], 'evenki-cradle': [48, 32],
+  'birch-bark-canoe': [32, 26], gayageum: [28, 36], dap: [28, 15],
+  'dai-elephant-drum': [28, 19], 'tibetan-tea-churn': [26, 18],
+  tulga: [32, 32], ovoo: [34, 20], 'jingxi-ball': [22, 8], hulusi: [16, 9],
+};
+
+export function viewDirection(id: string, size: Vector3) {
+  const tall = size.y > 1.6 * Math.max(size.x, size.z);
+  const [yaw, tilt] = angles[id] ?? (tall ? [23, 10] : [32, 21]);
+  return new Vector3().setFromSphericalCoords(1, (90 - tilt) * Math.PI / 180, yaw * Math.PI / 180);
+}
+
+// Fit the projected silhouette, not a bounding sphere. Each vertex at depth z
+// consumes z*tan(fov/2) more room on either side of the central plane.
+export function composition(object: Object3D, camera: PerspectiveCamera, direction: Vector3, fill: number) {
+  const right = new Vector3().crossVectors(camera.up, direction).normalize();
+  const up = new Vector3().crossVectors(direction, right);
+  const v = new Vector3();
+  const ty = Math.tan(camera.fov * Math.PI / 360) * fill;
+  const tx = ty * camera.aspect;
+  let left = Infinity, bottom = Infinity, top = -Infinity, end = -Infinity;
+  object.updateMatrixWorld();
+  object.traverse(o => {
+    if (!(o instanceof Mesh)) return;
+    const positions = o.geometry.getAttribute('position');
+    for (let i = 0; i < positions.count; i++) {
+      v.fromBufferAttribute(positions, i).applyMatrix4(o.matrixWorld);
+      const x = v.dot(right), y = v.dot(up), z = v.dot(direction);
+      left = Math.min(left, x - z * tx);
+      end = Math.max(end, x + z * tx);
+      bottom = Math.min(bottom, y - z * ty);
+      top = Math.max(top, y + z * ty);
+    }
+  });
+  const target = new Box3().setFromObject(object).getCenter(new Vector3());
+  const depth = target.dot(direction);
+  target.copy(direction).multiplyScalar(depth)
+    .addScaledVector(right, (left + end) / 2).addScaledVector(up, (bottom + top) / 2);
+  return { target, distance: Math.max((end - left) / tx, (top - bottom) / ty) / 2 - depth };
+}

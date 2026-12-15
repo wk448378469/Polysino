@@ -1,0 +1,55 @@
+// Only fetch a photo when its story opens. Read the attribution from the
+// repository table so the viewer cannot silently drift from the source notes.
+const photos = import.meta.glob<string>('../../assets/*/*/refs/01-*.jpg', { query: '?url', import: 'default', eager: true });
+const notes = import.meta.glob<string>('../../assets/*/*/culture.md', { query: '?raw', import: 'default' });
+
+export function firstPhoto(markdown: string) {
+  const line = markdown.split('\n').find(s => s.startsWith('| `refs/01-'));
+  if (!line) return;
+  const [, file, caption, author, license, link] = line.split('|').map(s => s.trim());
+  const href = link?.match(/^\[Commons\]\((https:\/\/commons\.wikimedia\.org\/wiki\/File:.+)\)$/)?.[1];
+  if (!file || !author || !license || !href) return;
+  return { file: file.replaceAll('`', ''), caption, author, license, href };
+}
+
+export async function renderReference(path: string, figure: HTMLElement, zh: boolean) {
+  figure.hidden = true;
+  const base = '../../assets/' + path + '/';
+  const load = notes[base + 'culture.md'];
+  if (!load) return;
+  const text = await load();
+  if (figure.dataset.asset !== path) return;
+
+  // Linked bibliographies can go straight to the institution, even when
+  // previewing an unpublished model locally.
+  const bibliography = text.split('## 来源')[1]?.split('\n## ')[0] ?? '';
+  const links = [...bibliography.matchAll(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g)];
+  if (links.length) {
+    const citations = document.getElementById('citations')!;
+    citations.replaceChildren(...links.map(([, title, href]) => {
+      const link = document.createElement('a');
+      link.href = href!;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = zh ? title! : 'Source · ' + new URL(href!).hostname;
+      return link;
+    }));
+    document.getElementById('source')!.hidden = true;
+  }
+  const row = firstPhoto(text);
+  if (!row || !photos[base + row.file]) return;
+  const img = figure.querySelector('img')!;
+  img.src = photos[base + row.file]!;
+  img.alt = (zh && row.caption) || 'Reference from Wikimedia Commons';
+  const credit = document.createElement('a');
+  credit.href = row.href;
+  credit.target = '_blank';
+  credit.rel = 'noopener';
+  credit.textContent = 'Wikimedia Commons';
+  const license = row.license.replace('公有领域', 'Public domain');
+  const author = zh ? row.author : row.author.replace('见来源页', 'See source')
+    .replace('未署名（大都会艺术博物馆）', 'The Metropolitan Museum of Art').replace('（Flickr）', ' (Flickr)');
+  figure.querySelector('figcaption')!.replaceChildren(zh ? row.caption + ' · ' : 'Reference · ', author + ' · ' + license + ' · ', credit);
+  img.onerror = () => { figure.hidden = true; };
+  figure.hidden = false;
+}

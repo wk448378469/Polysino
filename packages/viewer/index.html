@@ -8,43 +8,91 @@
     <meta property="og:title" content="Polysino" />
     <meta property="og:description" content="Parametric low-poly 3D models of the artifacts and material heritage of China's many ethnic groups." />
     <meta property="og:type" content="website" />
+    <link rel="icon" href="./src/mark.svg" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <aside id="library">
-      <header>
-        <h1>Polysino</h1>
-        <button id="lang" type="button">EN</button>
-      </header>
-      <p class="tagline" data-i18n="tagline"></p>
-      <h2 data-i18n="assets"></h2>
-      <ul id="asset-list" class="list"></ul>
-      <footer class="muted">
-        <a href="https://github.com/wk448378469/Polysino" target="_blank" rel="noopener">GitHub</a>
-        · <span data-i18n="license"></span>
-      </footer>
-    </aside>
-    <main id="stage"></main>
-    <aside id="panel">
-      <section id="asset-info"></section>
-      <section id="preset-section">
-        <h2 data-i18n="presets"></h2>
-        <div id="presets" class="chips"></div>
-      </section>
-      <section id="param-section">
-        <h2 data-i18n="params"></h2>
-        <form id="params"></form>
-      </section>
-      <section>
-        <h2 data-i18n="export"></h2>
-        <label class="row"><input type="checkbox" id="merge" /> <span data-i18n="merge"></span></label>
-        <div class="buttons">
-          <button type="button" id="export-glb" data-i18n="exportGlb"></button>
-          <button type="button" id="export-zones" data-i18n="exportZones"></button>
+    <header class="mast">
+      <div class="brand"><img src="./src/mark.svg" alt="" width="36" height="36" />Polysino</div>
+      <span class="tagline" data-i18n="tagline"></span>
+      <nav>
+        <a href="https://github.com/wk448378469/Polysino" target="_blank" rel="noopener" aria-label="GitHub" data-icon="github"></a>
+        <button id="lang" data-icon="globe"><span></span></button>
+        <button class="download" data-modal="download" data-icon="download" data-label="export"><span data-i18n="export"></span></button>
+      </nav>
+    </header>
+    <main>
+      <div id="exhibit">
+        <div id="stage" role="img" tabindex="0"></div>
+        <div id="tools">
+          <button id="rotate" data-icon="orbit" data-label="rotate" aria-pressed="false"></button>
+          <button id="reset" data-icon="reset" data-label="reset"></button>
+          <button id="focus" data-icon="expand" data-label="focus" aria-pressed="false"></button>
         </div>
-        <p id="stats" class="muted"></p>
+        <p class="gesture" data-icon="drag"><span data-i18n="gesture"></span></p>
+      </div>
+      <article id="caption" aria-live="polite">
+        <div class="origin"><span id="people"></span><span id="category"></span></div>
+        <h1></h1>
+        <p id="translation"></p>
+        <p id="intro"></p>
+        <div class="actions">
+          <button class="primary" id="customize" data-icon="adjust" aria-controls="editor" aria-expanded="false"><span data-i18n="customize"></span></button>
+          <button data-modal="story" data-icon="book"><span data-i18n="story"></span></button>
+        </div>
+      </article>
+      <section id="editor" hidden>
+        <div class="heading">
+          <h2 id="edit-title"></h2>
+          <button id="defaults" data-i18n="defaults"></button>
+          <button id="done" data-icon="close" data-label="done"></button>
+        </div>
+        <div class="fields">
+          <div id="presets"></div>
+          <form id="params"></form>
+        </div>
       </section>
-    </aside>
+    </main>
+    <footer>
+      <button id="browse" data-modal="library" data-icon="grid"><span data-i18n="browse"></span><small></small></button>
+      <button id="prev" data-icon="prev" data-label="prev"></button>
+      <div id="shelf"></div>
+      <button id="next" data-icon="next" data-label="next"></button>
+    </footer>
+
+    <dialog id="library" aria-labelledby="library-title">
+      <div class="heading"><h2 id="library-title" data-i18n="browse"></h2><button data-close data-icon="close" data-label="close"></button></div>
+      <div class="filters">
+        <input type="search" id="search" data-label="search" autofocus />
+        <select id="groups" data-label="groups"></select>
+        <select id="categories" data-label="categories"></select>
+      </div>
+      <div class="results"><span id="matches" role="status"></span><button id="clear" data-i18n="clear"></button></div>
+      <div id="catalog"></div>
+    </dialog>
+    <dialog id="story" aria-labelledby="story-title">
+      <div class="heading">
+        <h2 id="story-title"></h2><button data-close data-icon="close" data-label="close"></button>
+      </div>
+      <div class="reading">
+        <div id="native" dir="auto"></div>
+        <p id="summary"></p>
+        <p id="etiquette"></p>
+        <figure hidden><img alt="" /><figcaption></figcaption></figure>
+        <div id="citations"></div>
+        <a id="source" target="_blank" rel="noopener" data-icon="external"><span data-i18n="source"></span></a>
+      </div>
+    </dialog>
+    <dialog id="download" aria-labelledby="export-title">
+      <div class="heading"><h2 id="export-title" data-i18n="export"></h2><button data-close data-icon="close" data-label="close"></button></div>
+      <p id="stats"></p>
+      <p id="export-note" hidden></p>
+      <label class="row"><input type="checkbox" id="merge" /> <span data-i18n="merge"></span></label>
+      <button class="primary" id="export-glb" data-i18n="exportGlb"></button>
+      <button id="export-zones" data-i18n="exportZones"></button>
+      <p role="status" id="status"></p>
+      <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank" data-i18n="license"></a>
+    </dialog>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

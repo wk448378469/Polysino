@@ -1,3 +1,5 @@
+Copyright 2012 Google Inc. All Rights Reserved. (Noto Serif SC, title subset)
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/mongolian)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
 

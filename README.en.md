@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The first set is Mongolian; other ethnic groups will follow.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 44 models across 14 ethnic groups. Shared traditions appear under each relevant group.
 
 ## Features
 
@@ -111,7 +111,26 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Dong wind-and-rain bridge | Architecture | spans, span length, pavilion tiers, skirt roof |
 | Dong pipa (lute) | Instruments | size, box shape, three to five strings, red silk |
 
-Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
+### Dai, De’ang and Achang
+
+| Model | Category | Main params |
+|---|---|---|
+| [Gourd flute](packages/assets/instruments/hulusi/culture.md) (shared) | Instruments | one to three pipes, gourd, bamboo and binding colors |
+| [Long elephant-foot drum](packages/assets/instruments/dai-elephant-drum/culture.md) (Dai) | Instruments | length, body, waist and ring colors |
+
+### Zhuang
+
+| Model | Category | Main params |
+|---|---|---|
+| [Jingxi embroidered ball](packages/assets/adornment/jingxi-ball/culture.md) | Adornment | diameter, side tassels, fabric and thread colors |
+
+## Explore the collection
+
+Pick a thumbnail or use the left and right arrow keys. Open **Collection** to search in English or Chinese and filter by people and category. **Read story** opens cultural notes, etiquette and sources, with credited reference photographs where available.
+
+**Customize** updates the live model. **Export model** downloads a GLB with vertex colors or named materials. A URL ending in `#ger`, for example, opens the ger with its default settings.
+
+The ovoo, sülde and hand prayer wheel carry etiquette notes for sacred objects. Please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start
 
@@ -151,4 +170,4 @@ Contributions from members of every ethnic group are welcome: models, cultural r
 - Code: MIT
 - Generated models and cultural notes: CC BY 4.0
 - Reference images in each asset's `refs/` folder come from Wikimedia Commons and keep their own licenses (listed in the asset's `culture.md`); neither license above applies to them
-- The viewer bundles the Noto Sans Mongolian and Noto Serif Tibetan fonts under the SIL Open Font License 1.1 (see `packages/viewer/src/fonts/OFL.txt`)
+- The viewer bundles DM Sans, a title subset of Noto Serif SC, Noto Sans Mongolian and Noto Serif Tibetan under the SIL Open Font License 1.1 (see `packages/viewer/src/fonts/OFL.txt`)
