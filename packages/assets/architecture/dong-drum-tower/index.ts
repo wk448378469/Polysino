@@ -1,0 +1,276 @@
+/**
+ * Dong drum tower (侗族鼓楼): a timber tower of many stacked eaves standing at
+ * the center of a Dong village, with an open hearth hall at its foot and the
+ * drum hung in the crown.
+ * Cultural notes and sources: ./culture.md
+ *
+ * Meters, Y up, origin at bottom-center, the entrance steps face +Z.
+ */
+import type { BufferGeometry } from 'three';
+import {
+  AssetBuilder,
+  box,
+  combine,
+  defineParams,
+  lathe,
+  lerp,
+  loft,
+  polygonCap,
+  polygonCorner,
+  polygonEave,
+  polygonSide,
+  polygonWall,
+  quadMesh,
+  resolveParams,
+  ring,
+  rod,
+  type AssetMeta,
+  type Localized,
+  type ParamValues,
+} from '@polysino/core';
+
+export const meta: AssetMeta = {
+  id: 'dong-drum-tower',
+  version: '0.1.0',
+  category: 'architecture',
+  ethnicGroups: ['dong'],
+  name: { zh: '侗族鼓楼', en: 'Dong drum tower' },
+  summary: {
+    zh: '侗寨中心的杉木高楼，重檐层层叠起，形如杉树。全用榫卯，不用一钉一铆。底层敞开，中央是终年不熄的火塘，四周设长凳，是寨里议事、歇息、唱歌的地方；楼顶悬鼓，有事击鼓聚众。檐层取单数，平面取偶数角。',
+    en: 'The tall fir-wood tower at the heart of a Dong village, its eaves stacked tier on tier like the branches of a fir. It is joined entirely with mortise and tenon, without a single nail. The open hall at its foot has a hearth that is kept burning and benches all round: villagers meet, rest and sing there. A drum hangs in the crown and is beaten to call everyone together. The tiers of eaves are always odd in number, and the plan has an even number of corners.',
+  },
+  tags: ['architecture', 'tower', 'wood', 'village', 'guizhou', 'guangxi', 'ich'],
+  dimensions: [11, 20, 11],
+  triangleBudget: 5000,
+  license: 'CC-BY-4.0',
+};
+
+export const params = defineParams({
+  eaves: {
+    type: 'range',
+    default: 11,
+    min: 5,
+    max: 15,
+    step: 2,
+    affects: 'geometry',
+    label: { zh: '重檐层数', en: 'Tiers of eaves' },
+    describe: { zh: '含宝顶的檐层总数，侗族鼓楼取单数。', en: 'Tiers of eaves including the crown roof; always an odd number.' },
+  },
+  plan: {
+    type: 'choice',
+    default: 'octagon',
+    options: ['octagon', 'square', 'changing'],
+    optionLabels: {
+      octagon: { zh: '八角', en: 'Eight-sided' },
+      square: { zh: '四角', en: 'Four-sided' },
+      changing: { zh: '四角变八角', en: 'Four turning to eight' },
+    },
+    affects: 'geometry',
+    label: { zh: '平面', en: 'Plan' },
+    describe: { zh: '檐角的数目。「变角」鼓楼下部为四角，上部转为八角。', en: 'Number of corners of the eaves. A "changing" tower is four-sided below and eight-sided above.' },
+  },
+  honeycomb: {
+    type: 'toggle',
+    default: true,
+    affects: 'geometry',
+    label: { zh: '蜂窝斗拱', en: 'Honeycomb brackets' },
+    describe: { zh: '宝顶下层层挑出的密集斗拱，状如蜂窝。', en: 'The dense brackets flaring out beneath the crown roof like a honeycomb.' },
+  },
+  hearth: {
+    type: 'toggle',
+    default: true,
+    affects: 'geometry',
+    label: { zh: '火塘', en: 'Hearth' },
+    describe: { zh: '底层中央的火塘。', en: 'The hearth at the center of the open hall.' },
+  },
+  painted: {
+    type: 'toggle',
+    default: true,
+    affects: 'geometry',
+    label: { zh: '檐板彩绘', en: 'Painted frieze' },
+    describe: { zh: '底层檐下封檐板上的彩绘。', en: 'Painting on the boards beneath the first eave.' },
+  },
+  woodColor: {
+    type: 'color',
+    default: '#5e3c27',
+    label: { zh: '木色', en: 'Wood' },
+    describe: { zh: '杉木柱、板的颜色。', en: 'Fir posts and boards.' },
+  },
+  roofColor: {
+    type: 'color',
+    default: '#4f5356',
+    label: { zh: '瓦色', en: 'Roof tiles' },
+    describe: { zh: '青瓦的颜色。', en: 'Color of the grey tiles.' },
+  },
+  trimColor: {
+    type: 'color',
+    default: '#ebe6d8',
+    label: { zh: '白檐', en: 'White trim' },
+    describe: { zh: '涂白的封檐板、屋脊和翘角。', en: 'The whitened eave boards, ridges and upturned corners.' },
+  },
+  stoneColor: {
+    type: 'color',
+    default: '#8e8b82',
+    label: { zh: '石台', en: 'Stone' },
+    describe: { zh: '台基和台阶的颜色。', en: 'Color of the platform and steps.' },
+  },
+});
+
+export type DongDrumTowerParams = ParamValues<typeof params>;
+
+export const presets = {
+  octagon: {},
+  square: { plan: 'square', eaves: 9 },
+  changing: { plan: 'changing', eaves: 13, roofColor: '#5b5d5c' },
+  small: { eaves: 5, honeycomb: false, painted: false, woodColor: '#6f4a30' },
+} satisfies Record<string, Partial<DongDrumTowerParams>>;
+
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  octagon: { zh: '八角十一重檐', en: 'Eight-sided, eleven tiers' },
+  square: { zh: '四角九重檐', en: 'Four-sided, nine tiers' },
+  changing: { zh: '四角变八角', en: 'Four turning to eight' },
+  small: { zh: '小鼓楼', en: 'Small tower' },
+};
+
+export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
+  const p = resolveParams(params, input);
+  const b = new AssetBuilder(meta.id)
+    .zone('wood', p.woodColor)
+    .zone('roof', p.roofColor)
+    .zone('trim', p.trimColor)
+    .zone('stone', p.stoneColor)
+    .zone('paint_red', '#a5352b')
+    .zone('paint_blue', '#2f6a86')
+    .zone('drum', '#b48a5c')
+    .zone('shadow', '#1c1511');
+
+  const eaves = Math.max(5, 2 * Math.round((p.eaves - 1) / 2) + 1);
+  const body = eaves - 1; // the last tier is the crown roof
+  const sidesOf = (i: number) => (p.plan === 'square' || (p.plan === 'changing' && i < 3) ? 4 : 8);
+  const n0 = sidesOf(0);
+  const k0 = n0 === 4 ? 0.86 : 1; // a square of the same apothem reaches much further at its corners
+  const floor = 0.45;
+  const hall = 3.4;
+  const yFirst = floor + hall;
+  const step = (i: number) => lerp(0.98, 0.8, i / Math.max(1, body - 1));
+  const ys: number[] = [yFirst];
+  for (let i = 1; i <= body; i++) ys.push(ys[i - 1]! + step(i - 1));
+  const crownA = 1.35;
+  const outer = (i: number) => {
+    const t = i / Math.max(1, body - 1);
+    const a = lerp(5.1, crownA + 0.9, t ** 0.9);
+    return (sidesOf(i) === 4 ? 0.86 : 1) * a;
+  };
+  const wallA = (i: number) => (i + 1 < body ? outer(i + 1) - 0.55 : crownA);
+
+  // Stone platform and steps
+  const plat = 5.5 * k0;
+  b.add('platform', combine([polygonWall(n0, plat, plat, 0, floor), polygonCap(n0, plat, floor)]), 'stone');
+  b.add('steps', combine([0, 1].map((k) => box([3.2, 0.15 * (k + 1), 0.4], [0, 0.075 * (k + 1), plat + 0.4 * (2 - k) - 0.2]))), 'stone', { shade: 0.9 });
+
+  // Open hall: four main pillars inside, a ring of eave posts outside
+  const postA = 4.0 * k0;
+  const ceiling = yFirst + 0.35;
+  const posts: BufferGeometry[] = [];
+  const corners = Array.from({ length: n0 }, (_, i) => polygonCorner(n0, i, postA, 0));
+  const outerPosts = n0 === 4 ? corners.flatMap((_, i) => [0, 1 / 3, 2 / 3].map((t) => polygonSide(4, i, t, postA, 0))) : corners;
+  for (const [x, , z] of outerPosts) posts.push(rod([x, floor, z], [x, ceiling, z], 0.17, 6));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) posts.push(rod([sx * 1.5, floor, sz * 1.5], [sx * 1.5, ceiling + 0.4, sz * 1.5], 0.24, 8));
+  b.add('posts', combine(posts), 'wood', { shade: 0.85 });
+  // Benches with low backs along every side but the entrance
+  const seatSides = (i: number) => i !== 0;
+  const benchA = postA - 0.05;
+  b.add('benches', combine([
+    polygonWall(n0, benchA, benchA - 0.45, floor + 0.45, floor + 0.45, { keep: seatSides }),
+    polygonWall(n0, benchA - 0.45, benchA - 0.45, floor, floor + 0.45, { keep: seatSides, inward: true }),
+    polygonWall(n0, benchA + 0.03, benchA + 0.03, floor + 0.45, floor + 1.0, { keep: seatSides, inward: true }),
+    polygonWall(n0, benchA + 0.1, benchA + 0.1, floor, floor + 1.0, { keep: seatSides }),
+  ]), 'wood', { shade: 1.1 });
+  // Frieze under the first eave, ceiling over the hall
+  const friezeA = postA + 0.08;
+  b.add('frieze', polygonWall(n0, friezeA, friezeA, yFirst - 0.85, yFirst - 0.05), 'trim', { shade: 0.95 });
+  b.add('hall_ceiling', polygonCap(n0, postA + 0.1, ceiling, true), 'shadow', { shade: 1.6 });
+  if (p.painted) {
+    const panels: BufferGeometry[][] = [[], []];
+    for (let i = 0; i < n0; i++) {
+      const parts = n0 === 4 ? 4 : 2;
+      for (let k = 0; k < parts; k++) {
+        const [t0, t1] = [(k + 0.12) / parts, (k + 0.88) / parts];
+        const q = [polygonSide(n0, i, t0, friezeA + 0.02, yFirst - 0.72), polygonSide(n0, i, t1, friezeA + 0.02, yFirst - 0.72), polygonSide(n0, i, t1, friezeA + 0.02, yFirst - 0.2), polygonSide(n0, i, t0, friezeA + 0.02, yFirst - 0.2)];
+        panels[(i + k) % 2]!.push(quadMesh([q]));
+      }
+    }
+    b.add('frieze_paint_red', combine(panels[0]!), 'paint_red');
+    b.add('frieze_paint_blue', combine(panels[1]!), 'paint_blue');
+  }
+  if (p.hearth) {
+    b.add('hearth', ring(0.55, 0.8, floor, floor + 0.16, 8), 'stone', { shade: 0.75 });
+    b.add('hearth_ash', polygonCap(8, 0.56, floor + 0.06), 'shadow');
+  }
+
+  // Stacked eaves, each with its wall rising to the next one
+  const tiles: BufferGeometry[] = [];
+  const boards: BufferGeometry[] = [];
+  const soffits: BufferGeometry[] = [];
+  const ridges: BufferGeometry[] = [];
+  const walls: BufferGeometry[] = [];
+  for (let i = 0; i < body; i++) {
+    const n = sidesOf(i);
+    const y0 = ys[i]!;
+    const y1 = y0 + 0.5;
+    const e = polygonEave({ sides: n, outer: outer(i), inner: wallA(i), y0, y1, lift: 0.26, board: 0.14, ridge: 0.06 });
+    tiles.push(e.tiles);
+    boards.push(e.board!);
+    soffits.push(e.soffit);
+    ridges.push(...e.ridges);
+    const nNext = i + 1 < body ? sidesOf(i + 1) : 8;
+    if (nNext !== n) walls.push(polygonCap(n, wallA(i) + 0.02, y1 - 0.01)); // ledge where four corners turn to eight
+    walls.push(polygonWall(nNext, wallA(i), wallA(i), y1 - 0.02, ys[i + 1]! - (i + 1 < body ? 0.1 : 0)));
+  }
+  b.add('eave_tiles', combine(tiles), 'roof');
+  b.add('eave_boards', combine(boards), 'trim');
+  b.add('eave_soffits', combine(soffits), 'wood', { shade: 0.62 });
+  b.add('eave_ridges', combine(ridges), 'trim', { shade: 1.05 });
+  b.add('tier_walls', combine(walls), 'wood', { shade: 0.78 });
+
+  // Crown: an open drum loft, the honeycomb brackets and a pointed roof
+  const yc = ys[body]!;
+  const loftTop = yc + 1.0;
+  const crown: BufferGeometry[] = [polygonWall(8, crownA, crownA, yc, yc + 0.35), polygonWall(8, crownA, crownA, loftTop - 0.18, loftTop)];
+  for (let i = 0; i < 8; i++) {
+    const [x, , z] = polygonCorner(8, i, crownA - 0.04, 0);
+    crown.push(rod([x, yc + 0.3, z], [x, loftTop - 0.1, z], 0.06, 4));
+  }
+  b.add('crown_loft', combine(crown), 'wood', { shade: 0.95 });
+  b.add('crown_loft_back', polygonWall(8, crownA - 0.12, crownA - 0.12, yc + 0.3, loftTop - 0.15, { inward: true }), 'shadow', { shade: 1.4 });
+  b.add('drum', rod([-0.42, yc + 0.68, 0.25], [0.42, yc + 0.68, 0.25], 0.3, 10), 'drum');
+  let yr = loftTop;
+  let roofA = crownA + 0.2;
+  if (p.honeycomb) {
+    const bands: BufferGeometry[][] = [[], []];
+    for (let k = 0; k < 3; k++) {
+      const [a0, a1] = [crownA + 0.05 + k * 0.28, crownA + 0.33 + k * 0.28];
+      bands[k % 2]!.push(polygonWall(8, a0, a1, yr, yr + 0.3), polygonWall(8, a1, a1 - 0.06, yr + 0.3, yr + 0.3));
+      yr += 0.3;
+    }
+    b.add('honeycomb_a', combine(bands[0]!), 'trim', { shade: 0.88 });
+    b.add('honeycomb_b', combine(bands[1]!), 'paint_red', { shade: 0.95 });
+    roofA = crownA + 0.95;
+  }
+  const cr = polygonEave({ sides: 8, outer: roofA + 0.75, inner: 0.55, y0: yr + 0.15, y1: yr + 1.55, lift: 0.32, board: 0.14, ridge: 0.06 });
+  const tip = polygonEave({ sides: 8, outer: 0.55, inner: 0.02, y0: yr + 1.55, y1: yr + 2.55, board: 0 });
+  b.add('crown_roof', combine([cr.tiles, tip.tiles]), 'roof', { shade: 1.05 });
+  b.add('crown_board', cr.board!, 'trim');
+  b.add('crown_soffit', cr.soffit, 'wood', { shade: 0.62 });
+  b.add('crown_ridges', combine(cr.ridges), 'trim', { shade: 1.05 });
+  const yt = yr + 2.45;
+  b.add('finial', combine([
+    lathe([[0, yt], [0.16, yt + 0.08], [0.18, yt + 0.22], [0.1, yt + 0.34], [0.14, yt + 0.44], [0.13, yt + 0.58], [0.04, yt + 0.68], [0, yt + 0.7]], 8),
+    loft([{ at: [0, yt + 0.66, 0], rx: 0.03, ry: 0.03 }, { at: [0, yt + 1.5, 0], rx: 0.004, ry: 0.004 }], { sides: 4, capStart: false }),
+  ]), 'trim', { shade: 0.8 });
+
+  b.centerOnGround();
+  return b.finish({ assetId: meta.id, params: p });
+}
+
+export default createAsset;

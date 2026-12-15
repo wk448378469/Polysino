@@ -103,6 +103,14 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Miao silver horns | Adornment | width, height, dragons, silver fan, feathers, crown |
 | Miao stilt house | Dwellings | bays, slope/level, pen below, tile/bark roof, harvest |
 
+### Dong
+
+| Model | Category | Main params |
+|---|---|---|
+| Dong drum tower | Architecture | tiers of eaves (odd), four/eight/changing plan, honeycomb brackets, hearth, painted frieze |
+| Dong wind-and-rain bridge | Architecture | spans, span length, pavilion tiers, skirt roof |
+| Dong pipa (lute) | Instruments | size, box shape, three to five strings, red silk |
+
 Assets marked sacred (ovoo, sülde) carry etiquette notes: please never make them destructible, pickable or objects of mockery. Other assets, such as the lasso pole and the Ordos headdress, carry etiquette notes too (never step over a lasso pole; the headdress is for married women only).
 
 ## Quick start

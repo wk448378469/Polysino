@@ -36,6 +36,9 @@ import * as yengisarKnife from './tools/yengisar-knife/index.ts';
 import * as lusheng from './instruments/lusheng/index.ts';
 import * as miaoSilverHorns from './adornment/miao-silver-horns/index.ts';
 import * as miaoStiltHouse from './dwellings/miao-stilt-house/index.ts';
+import * as dongDrumTower from './architecture/dong-drum-tower/index.ts';
+import * as dongWindRainBridge from './architecture/dong-wind-rain-bridge/index.ts';
+import * as dongPipa from './instruments/dong-pipa/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
@@ -78,6 +81,9 @@ export const assets: readonly AssetModule[] = [
   lusheng,
   miaoSilverHorns,
   miaoStiltHouse,
+  dongDrumTower,
+  dongWindRainBridge,
+  dongPipa,
 ] as unknown as AssetModule[];
 
 /**

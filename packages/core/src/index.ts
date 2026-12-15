@@ -7,3 +7,4 @@ export * from './merge.ts';
 export * from './noise.ts';
 export * from './geometry2.ts';
 export * from './blades.ts';
+export * from './roofs.ts';
