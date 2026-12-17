@@ -8,7 +8,7 @@ const angles: Record<string, [number, number]> = {
   'morin-khuur': [26, 9], 'miao-silver-horns': [16, 9], 'ordos-headdress': [18, 11],
   'lele-cart': [62, 24], 'hezhen-sled': [58, 23], 'evenki-cradle': [48, 32],
   'birch-bark-canoe': [32, 26], gayageum: [28, 36], dap: [28, 15],
-  'dai-elephant-drum': [28, 19], 'tibetan-tea-churn': [26, 18],
+  'dai-elephant-drum': [28, 19], 'zhuang-bronze-drum': [26, 24], 'miao-silver-collar': [26, 12], 'tibetan-tea-churn': [26, 18],
   tulga: [32, 32], ovoo: [34, 20], 'jingxi-ball': [22, 8], hulusi: [16, 9],
 };
 

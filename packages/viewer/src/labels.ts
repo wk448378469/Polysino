@@ -170,6 +170,14 @@ const labels: Record<string, Localized> = {
     zh: '十二片绣瓣，十二个月的祝福。靖西的绣娘把布瓣一片片填实，叶尖对叶尖，缝出一颗圆球。',
     en: 'Twelve panels carry good wishes for the twelve months. Embroiderers in Jingxi fill each leaf of cloth and stitch the tips together.',
   },
+  'zhuang-bronze-drum': {
+    zh: '铜鼓的鼓面宽大，中央太阳芒纹向外放射。四只蛙饰蹲在鼓沿，鼓身的曲腰和四只鼓耳从侧面看得最清楚。',
+    en: 'The bronze drum opens into a broad face with a radiating sun. Four frogs crouch around the rim. From the side, its waist and four handles come into view.',
+  },
+  'miao-silver-collar': {
+    zh: '银线交错成圈，后方用活扣接起。戴上盛装时，项圈会和胸前的压领、银链一起发出细碎的声响。',
+    en: 'Silver wires interlace into hoops and meet at a hinged clasp. With full dress, a collar joins the chest pieces and chains in a quiet shimmer.',
+  },
   'dai-elephant-drum': {
     zh: '鼓腰细长，鼓尾张开如喇叭。舞者肩挎长鼓，膝盖随着鼓点一起一伏，模仿大象缓步行走。',
     en: 'A narrow waist opens into a flared foot. With the drum slung from one shoulder, dancers move to its beat in the measured steps of an elephant.',

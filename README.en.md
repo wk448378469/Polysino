@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 44 models across 14 ethnic groups. Shared traditions appear under each relevant group.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 46 models across 14 ethnic groups. Shared traditions appear under each relevant group.
 
 ## Features
 
@@ -123,6 +123,14 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Jingxi embroidered ball](packages/assets/adornment/jingxi-ball/culture.md) | Adornment | diameter, side tassels, fabric and thread colors |
+
+
+### Zhuang and Miao
+
+| Model | Category | Main params |
+|---|---|---|
+| [Zhuang bronze drum](packages/assets/instruments/zhuang-bronze-drum/culture.md) (also tagged Dong and Miao) | Instruments | face diameter, body profile, sun rays, frogs |
+| [Miao silver collar](packages/assets/adornment/miao-silver-collar/culture.md) | Adornment | inner circumference, wire strands, clasp, silver tone |
 
 ## Explore the collection
 
