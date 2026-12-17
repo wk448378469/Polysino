@@ -182,6 +182,18 @@ const labels: Record<string, Localized> = {
     zh: '鼓腰细长，鼓尾张开如喇叭。舞者肩挎长鼓，膝盖随着鼓点一起一伏，模仿大象缓步行走。',
     en: 'A narrow waist opens into a flared foot. With the drum slung from one shoulder, dancers move to its beat in the measured steps of an elephant.',
   },
+  'hani-mushroom-house': {
+    zh: '厚土墙和四坡屋顶把哈尼族民居压成一朵蘑菇。进门先看火塘，再向上找储粮层和屋檐下的木梁。',
+    en: 'Thick earthen walls and a broad four-slope roof press the Hani home into a mushroom silhouette. Find the hearth first, then look up to the grain loft and timber eaves.',
+  },
+  'bai-tie-dye-cloth': {
+    zh: '靛蓝布面上露出一格格留白。把视线移到下摆，能看到扎染布在晾晒时留下的褶皱和线头。',
+    en: 'Resist-white shapes break up the indigo field. Along the hem, folds and loose threads show the cloth hanging to dry.',
+  },
+  'yi-four-string': {
+    zh: '圆琴箱、四根弦和向上探出的龙头，是滇南部分四弦琴的醒目组合。琴箱也可以做成八角形。',
+    en: 'A round box, four strings and a dragon head make a striking southern-Yunnan form. The body can also be built as an octagon.',
+  },
 };
 
 export function introduction(asset: AssetModule, lang: keyof Localized) {
