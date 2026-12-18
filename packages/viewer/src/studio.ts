@@ -4,13 +4,40 @@ import { mergeAsset, type AssetModule } from '@polysino/core';
 import { composition, viewDirection } from './composition.ts';
 
 function lighting(scene: THREE.Scene) {
-  const sky = new THREE.HemisphereLight('#fffcf3', '#c9c4bf', 1.95);
-  const key = new THREE.DirectionalLight('#fff2dc', 1.95);
-  const rim = new THREE.DirectionalLight('#dcf3ff', 1.05);
+  const sky = new THREE.HemisphereLight('#fffaf0', '#b9c4c1', 1.7);
+  const key = new THREE.DirectionalLight('#fff0d6', 2.15);
+  const rim = new THREE.DirectionalLight('#c8e9ef', 1.2);
   key.position.set(-3, 6, 4);
   rim.position.set(2, 3, -4);
   scene.add(sky, key, key.target, rim);
   return key;
+}
+
+function materialProfile(zone: string) {
+  const name = zone.toLowerCase();
+  if (/(silver|metal|iron|bronze|brass|copper)/.test(name)) return { roughness: 0.34, metalness: 0.72 };
+  if (/(skin|leather|fur|cloth|felt|hide|bark)/.test(name)) return { roughness: 0.92, metalness: 0 };
+  if (/(strings|shadow)/.test(name)) return { roughness: 0.58, metalness: 0.12 };
+  return { roughness: 0.76, metalness: 0.02 };
+}
+
+function styleModelMaterials(root: THREE.Object3D) {
+  const originals = new Set<THREE.Material>();
+  const byZone = new Map<string, THREE.MeshStandardMaterial>();
+  root.traverse((object) => {
+    if (!(object instanceof THREE.Mesh) || !(object.material instanceof THREE.MeshStandardMaterial)) return;
+    const source = object.material;
+    originals.add(source);
+    const zone = String(object.userData.zone ?? 'default');
+    let material = byZone.get(zone);
+    if (!material) {
+      material = source.clone();
+      Object.assign(material, materialProfile(zone));
+      byZone.set(zone, material);
+    }
+    object.material = material;
+  });
+  originals.forEach((material) => material.dispose());
 }
 
 export function disposeModel(object: THREE.Object3D) {
@@ -27,6 +54,9 @@ export function disposeModel(object: THREE.Object3D) {
 export function createStudio(stage: HTMLElement, onStop: () => void) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -139,6 +169,7 @@ export function createStudio(stage: HTMLElement, onStop: () => void) {
     }
     object = model;
     assetId = id;
+    styleModelMaterials(object);
     object.traverse(o => { o.castShadow = true; o.receiveShadow = true; });
     scene.add(object);
     const bounds = new THREE.Box3().setFromObject(object);
@@ -179,6 +210,9 @@ function thumbnail(asset: AssetModule) {
   if (!thumbnailRenderer) {
     thumbnailRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     thumbnailRenderer.setSize(240, 176, false);
+    thumbnailRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    thumbnailRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    thumbnailRenderer.toneMappingExposure = 1.06;
   }
   const scene = new THREE.Scene();
   lighting(scene);
