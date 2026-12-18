@@ -48,6 +48,7 @@ import * as jingxiBall from './adornment/jingxi-ball/index.ts';
 import * as haniMushroomHouse from './dwellings/hani-mushroom-house/index.ts';
 import * as baiTieDyeCloth from './household/bai-tie-dye-cloth/index.ts';
 import * as yiFourString from './instruments/yi-four-string/index.ts';
+import * as dombra from './instruments/dombra/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
 export const assets: readonly AssetModule[] = [
@@ -100,6 +101,7 @@ export const assets: readonly AssetModule[] = [
   haniMushroomHouse,
   baiTieDyeCloth,
   yiFourString,
+  dombra,
 ] as unknown as AssetModule[];
 
 /**
@@ -124,6 +126,7 @@ export const ethnicGroups: Readonly<Record<string, Localized>> = {
   hani: { zh: '哈尼族', en: 'Hani' },
   bai: { zh: '白族', en: 'Bai' },
   yi: { zh: '彝族', en: 'Yi' },
+  kazakh: { zh: '哈萨克族', en: 'Kazakh' },
 };
 
 export function getAsset(id: string): AssetModule | undefined {

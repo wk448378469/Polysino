@@ -34,6 +34,7 @@ const surfacePairs: Record<string, [string, string]> = {
   'tibetan-lute': ['body', 'skin'],
   gayageum: ['frame', 'soundboard'],
   'yi-four-string': ['body', 'soundboard'],
+  dombra: ['soundbox', 'soundboard'],
 };
 
 const bridgePairs: Record<string, [string, string]> = {
@@ -45,6 +46,7 @@ const bridgePairs: Record<string, [string, string]> = {
   sihu: ['skin', 'bridge'],
   gayageum: ['soundboard', 'bridges'],
   'yi-four-string': ['soundboard', 'bridge'],
+  dombra: ['soundboard', 'bridge'],
 };
 
 const playingSurfaceParts: Record<string, string[]> = {
@@ -63,6 +65,7 @@ const tuningParts: Record<string, [string, string]> = {
   rawap: ['strings', 'pegs'],
   'tibetan-lute': ['strings', 'peg_tips'],
   'yi-four-string': ['strings', 'tuning_pegs'],
+  dombra: ['strings', 'tuning_pegs'],
 };
 
 const nutParts: Record<string, [string, string]> = {
@@ -74,6 +77,7 @@ const nutParts: Record<string, [string, string]> = {
   'tibetan-lute': ['strings', 'nut'],
   gayageum: ['strings', 'nut'],
   'yi-four-string': ['strings', 'nut'],
+  dombra: ['strings', 'nut'],
 };
 
 const tailParts: Record<string, [string, string, 'y' | 'x']> = {
@@ -85,6 +89,7 @@ const tailParts: Record<string, [string, string, 'y' | 'x']> = {
   'tibetan-lute': ['strings', 'tailpiece', 'y'],
   'gayageum': ['strings', 'string_knots', 'x'],
   'yi-four-string': ['strings', 'tail_pins', 'y'],
+  dombra: ['strings', 'tailpiece', 'y'],
 };
 
 describe('instrument structural logic', () => {
