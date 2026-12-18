@@ -24,7 +24,7 @@ export const meta: AssetMeta = {
     en: 'A simplified Guangxi bronze drum of the Zhuang tradition: a broad face, a hollow waist, and four side handles. Sun rays on the face and raised frogs on the crown are features of many ancient drums.',
   },
   tags: ['instrument', 'percussion', 'bronze', 'sun', 'frog', 'guangxi'],
-  dimensions: [0.64, 0.52, 0.64],
+  dimensions: [0.64, 0.32, 0.64],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };

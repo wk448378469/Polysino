@@ -12,7 +12,6 @@ import {
   combine,
   defineParams,
   extrudeFront,
-  lathe,
   resolveParams,
   rod,
   type AssetMeta,
@@ -32,7 +31,7 @@ export const meta: AssetMeta = {
     en: 'The four-string lute of Yi communities in Yunnan is also called xianzi or a moon lute, with round, hexagonal and octagonal bodies in different places. This simplified southern-Yunnan form has a rounded box, four strings and a carved dragon-head pegbox, used for solo playing, accompaniment and song-and-dance gatherings.',
   },
   tags: ['instrument', 'lute', 'four-string', 'dragon', 'yunnan', 'chuxiong', 'yuxi'],
-  dimensions: [0.46, 1.2, 0.12],
+  dimensions: [0.46, 1.4, 0.12],
   triangleBudget: 2600,
   license: 'CC-BY-4.0',
 };
@@ -106,14 +105,18 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
     .zone('strings', p.stringColor).zone('shadow', '#1d130d');
   const outline = bodyOutline(p.body);
   const back = extrudeFront(outline, 0.085);
-  back.translate(0, 0, -0.0425);
   b.add('body', back, 'wood');
   const face = extrudeFront(outline.map(([x, y]) => [x * 0.94, 0.22 + (y - 0.22) * 0.94] as Point2), 0.006);
   face.translate(0, 0, 0.044);
   b.add('soundboard', face, 'face');
 
   // A small round rosette and a bridge make the soundboard read at gallery scale.
-  b.add('rosette', lathe([[0, 0.2], [0.06, 0.2], [0.065, 0.205], [0, 0.205]], 12).translate(0, 0, 0.05), 'shadow', { shade: 0.76 });
+  const rosette = extrudeFront(Array.from({ length: 12 }, (_, i) => {
+    const a = (i / 12) * Math.PI * 2;
+    return [Math.cos(a) * 0.06, 0.2 + Math.sin(a) * 0.06] as Point2;
+  }), 0.003);
+  rosette.translate(0, 0, 0.049);
+  b.add('rosette', rosette, 'shadow', { shade: 0.76 });
   b.add('bridge', box([0.24, 0.018, 0.018], [0, 0.1, 0.056]), 'face', { shade: 1.16 });
   b.add('tailpiece', box([0.14, 0.05, 0.018], [0, 0.018, 0.055]), 'wood', { shade: 0.72 });
 

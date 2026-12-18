@@ -34,7 +34,7 @@ export const meta: AssetMeta = {
     en: 'Mongolian four-string fiddle: a long upright neck through an octagonal resonator faced with python skin. The strings are tuned in pairs and the bow hair is split into two hanks threaded between them. It comes in treble, middle and bass sizes; the bass sihu accompanies uliger storytelling.',
   },
   tags: ['instrument', 'bowed', 'fiddle', 'string', 'horqin', 'storytelling', 'ich'],
-  dimensions: [0.16, 0.8, 0.16],
+  dimensions: [0.24, 0.8, 0.25],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };

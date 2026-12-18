@@ -239,7 +239,7 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
   const bridgeY = y0 + BODY_H * 0.24;
   const bridge = extrudeFront([[-0.03, 0], [0.03, 0], [0.02, 0.016], [-0.02, 0.016]], 0.006);
   bridge.rotateX(Math.PI / 2);
-  bridge.translate(0, bridgeY, front + 0.004);
+  bridge.translate(0, bridgeY, front + 0.002);
   b.add('bridge', bridge, 'accent', { shade: 0.9 });
   b.add('tailpiece', box([0.036, 0.012, 0.008], [0, y0 + 0.018, front + 0.006]), 'wood', { shade: 0.7 });
   const nutY = neckTop - 0.004;
