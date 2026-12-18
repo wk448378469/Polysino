@@ -228,10 +228,12 @@ export function createAsset(input: Partial<DongPipaParams> = {}) {
   const lines: BufferGeometry[] = [];
   for (let i = 0; i < n; i++) {
     const u = i / (n - 1) - 0.5;
+    const pegSide = i % 2 ? -1 : 1;
     const a: Vector3Tuple = [u * s.w * 0.18, 0.035, 0.0125];
     const c: Vector3Tuple = [u * s.w * 0.3, by + 0.003, 0.0135 + bz / 2];
     const d: Vector3Tuple = [u * halfW(yTop) * 1.4, yTop - 0.002, nz + 0.0065];
-    lines.push(rod(a, c, 0.0007, 3), rod(c, d, 0.0007, 3), rod(d, H(u * hw * 0.5, pegV(i), 0.004), 0.0007, 3));
+    const peg: Vector3Tuple = H(pegSide * (hw + 0.05 * k + 0.015), pegV(i), 0.004);
+    lines.push(rod(a, c, 0.0007, 3), rod(c, d, 0.0007, 3), rod(d, peg, 0.0007, 3));
   }
   b.add('strings', combine(lines), 'strings');
 

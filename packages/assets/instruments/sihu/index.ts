@@ -245,6 +245,11 @@ export function createAsset(input: Partial<SihuParams> = {}) {
 
   // The strings hook on below the front rim: on the foot, or on a cord tied to the neck tail.
   const anchorY = p.foot ? footH * 0.6 : 0.008;
+  const anchorZ = p.foot ? (z0 + z1) / 2 + tubeLen * 0.35 : z1 - 0.004;
+  if (p.foot) {
+    // The modern foot carries a visible tail anchor at its front edge.
+    b.add('tail_anchor', box([0.026, 0.012, 0.01], [0, anchorY, anchorZ]), 'wood', { shade: 0.72 });
+  }
   if (!p.foot) b.add('tail_cord', rod([0, anchorY, 0], [0, anchorY, z1 - 0.004], 0.002, 4), 'strings', { shade: 0.8 });
 
   // Strings: pegs -> qianjin -> bridge -> tail. Paired 1&3, 2&4.
@@ -253,7 +258,7 @@ export function createAsset(input: Partial<SihuParams> = {}) {
     const peg: Vector3Tuple = [x * 0.6, pegYs[i]!, 0.014];
     const q: Vector3Tuple = [x * 0.4, qy, 0.014];
     const br: Vector3Tuple = [x * 1.3, bridgeY + 0.005, z1 + 0.008];
-    const tl: Vector3Tuple = [x * 0.8, anchorY, z1 - 0.004];
+    const tl: Vector3Tuple = [x * 0.8, anchorY, anchorZ];
     const r = i % 2 ? 0.0008 : 0.0011;
     b.add(`string_${i + 1}_upper`, rod(peg, q, r, 3), 'strings');
     b.add(`string_${i + 1}`, rod(q, br, r, 3), 'strings');

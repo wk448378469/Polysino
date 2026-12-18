@@ -255,10 +255,11 @@ export function createAsset(input: Partial<RawapParams> = {}) {
     const d: Vector3Tuple = [k * 0.021, top - 0.003, nf + 0.0065];
     const [, y, z] = along(pegD(i), 0.003);
     lines.push(rod(a, c, r, 3), rod(c, d, r, 3));
+    const pegSide = i % 2 ? -1 : 1;
     if (bent) {
       const over: Vector3Tuple = [k * 0.015, top + 0.015, root[2] - 0.002];
-      lines.push(rod(d, over, r, 3), rod(over, [k * 0.014, y, z], r, 3));
-    } else lines.push(rod(d, [k * 0.014, y, z], r, 3));
+      lines.push(rod(d, over, r, 3), rod(over, [pegSide * 0.054, y, z], r, 3));
+    } else lines.push(rod(d, [pegSide * 0.054, y, z], r, 3));
   }
   b.add('strings', combine(lines), 'strings');
 

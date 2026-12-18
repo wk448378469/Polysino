@@ -155,6 +155,7 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
     pegPoints.push([side * 0.052, y, pegZ]);
   }
   b.add('tuning_pegs', combine(pegs), 'wood', { shade: 0.82 });
+  b.add('nut', box([0.11, 0.012, 0.012], [0, headBottom + 0.17, 0.061]), 'face', { shade: 1.05 });
 
   const lines: BufferGeometry[] = [];
   const tailPins: BufferGeometry[] = [];

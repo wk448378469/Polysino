@@ -282,7 +282,8 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
     const top: Vector3Tuple = [k * 0.022, by, zs + 0.0135];
     const nut: Vector3Tuple = [k * 0.0095, nutY, fz + 0.006];
     const [, py, pz] = arc(pegT[i]!);
-    strings.push(rod(tail, top, r, 3), rod(top, nut, r, 3), rod(nut, [k * 0.008, py, pz + 0.0125], r, 3));
+    const pegSide = i % 2 ? 1 : -1;
+    strings.push(rod(tail, top, r, 3), rod(top, nut, r, 3), rod(nut, [pegSide * 0.061, py, pz], r, 3));
   }
   b.add('strings', combine(strings), 'strings');
 

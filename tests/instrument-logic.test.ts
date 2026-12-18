@@ -10,6 +10,12 @@ const meshes = (root: Object3D) => {
   return out;
 };
 
+const mergedBox = (parts: { name: string; box: Box3 }[], matches: (name: string) => boolean) => {
+  const out = new Box3();
+  for (const part of parts) if (matches(part.name)) out.union(part.box);
+  return out.isEmpty() ? undefined : out;
+};
+
 const coordinate = (v: Box3['min'], axis: 'x' | 'y' | 'z') => axis === 'x' ? v.x : axis === 'y' ? v.y : v.z;
 const overlap = (a: Box3, b: Box3, axis: 'x' | 'y' | 'z') => {
   const lo = Math.max(coordinate(a.min, axis), coordinate(b.min, axis));
@@ -22,9 +28,11 @@ const gap = (a: Box3, b: Box3, axis: 'x' | 'y' | 'z') => Math.max(0, -overlap(a,
 const surfacePairs: Record<string, [string, string]> = {
   'morin-khuur': ['soundbox', 'soundboard'],
   tovshuur: ['body', 'soundboard'],
+  sihu: ['resonator', 'skin'],
   'dong-pipa': ['box', 'soundboard'],
   rawap: ['bowl', 'skin'],
   'tibetan-lute': ['body', 'skin'],
+  gayageum: ['frame', 'soundboard'],
   'yi-four-string': ['body', 'soundboard'],
 };
 
@@ -34,6 +42,8 @@ const bridgePairs: Record<string, [string, string]> = {
   'dong-pipa': ['soundboard', 'bridge'],
   rawap: ['skin', 'bridge'],
   'tibetan-lute': ['skin', 'bridge'],
+  sihu: ['skin', 'bridge'],
+  gayageum: ['soundboard', 'bridges'],
   'yi-four-string': ['soundboard', 'bridge'],
 };
 
@@ -43,6 +53,38 @@ const playingSurfaceParts: Record<string, string[]> = {
   janggu: ['body', 'low_head', 'high_head'],
   dap: ['frame', 'skin'],
   gayageum: ['soundboard', 'strings'],
+};
+
+const tuningParts: Record<string, [string, string]> = {
+  'morin-khuur': ['strings', 'peg'],
+  tovshuur: ['strings', 'peg'],
+  sihu: ['strings', 'peg'],
+  'dong-pipa': ['strings', 'pegs'],
+  rawap: ['strings', 'pegs'],
+  'tibetan-lute': ['strings', 'peg_tips'],
+  'yi-four-string': ['strings', 'tuning_pegs'],
+};
+
+const nutParts: Record<string, [string, string]> = {
+  'morin-khuur': ['strings', 'nut'],
+  tovshuur: ['strings', 'nut'],
+  sihu: ['strings', 'qianjin'],
+  'dong-pipa': ['strings', 'nut'],
+  rawap: ['strings', 'nut'],
+  'tibetan-lute': ['strings', 'nut'],
+  gayageum: ['strings', 'nut'],
+  'yi-four-string': ['strings', 'nut'],
+};
+
+const tailParts: Record<string, [string, string, 'y' | 'x']> = {
+  'morin-khuur': ['strings', 'tailpiece', 'y'],
+  tovshuur: ['strings', 'tailpiece', 'y'],
+  sihu: ['strings', 'tail_anchor', 'y'],
+  'dong-pipa': ['strings', 'tailpiece', 'y'],
+  rawap: ['strings', 'string_holder', 'y'],
+  'tibetan-lute': ['strings', 'tailpiece', 'y'],
+  'gayageum': ['strings', 'string_knots', 'x'],
+  'yi-four-string': ['strings', 'tail_pins', 'y'],
 };
 
 describe('instrument structural logic', () => {
@@ -80,6 +122,68 @@ describe('instrument structural logic', () => {
         expect(overlap(strings!, pegs!, 'y'), `${id} strings miss pegbox height`).toBeGreaterThan(0);
       }
     }
+  });
+
+  it('routes each string bundle to visible tuning hardware', () => {
+    for (const [id, [stringsName, tuningName]] of Object.entries(tuningParts)) {
+      const asset = assets.find((candidate) => candidate.meta.id === id)!;
+      const parts = meshes(asset.createAsset());
+      const strings = mergedBox(parts, (name) => name === stringsName || name.startsWith(`${stringsName}_`) || (stringsName === 'strings' && name.startsWith('string')));
+      const tuning = mergedBox(parts, (name) => name === tuningName || name.startsWith(`${tuningName}_`) || (tuningName === 'peg' && name.startsWith('peg_')));
+      expect(strings, `${id} strings`).toBeDefined();
+      expect(tuning, `${id} tuning hardware`).toBeDefined();
+      expect(gap(strings!, tuning!, 'y'), `${id} strings stop before tuning hardware`).toBeLessThan(0.03);
+      expect(gap(strings!, tuning!, 'z'), `${id} strings float from tuning hardware`).toBeLessThan(0.03);
+    }
+  });
+
+  it('keeps zither strings on both end supports', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'gayageum')!;
+    const traditional = meshes(asset.createAsset());
+    const modern = meshes(asset.createAsset({ strings: 'eighteen' }));
+    for (const [label, parts, tailName] of [['traditional', traditional, 'string_knots'], ['modern', modern, 'tail_bridge']] as const) {
+      const strings = mergedBox(parts, (name) => name === 'strings');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const tail = mergedBox(parts, (name) => name === tailName);
+      expect(strings, `gayageum ${label} strings`).toBeDefined();
+      expect(nut, `gayageum ${label} nut`).toBeDefined();
+      expect(tail, `gayageum ${label} tail support`).toBeDefined();
+      expect(gap(strings!, nut!, 'x'), `gayageum ${label} strings miss nut`).toBeLessThan(0.02);
+      expect(gap(strings!, tail!, 'x'), `gayageum ${label} strings miss tail support`).toBeLessThan(0.02);
+      expect(gap(strings!, tail!, 'y'), `gayageum ${label} strings float above tail support`).toBeLessThan(0.03);
+    }
+  });
+
+  it('keeps each string bundle crossing a nut or neck support', () => {
+    for (const [id, [stringsName, nutName]] of Object.entries(nutParts)) {
+      const asset = assets.find((candidate) => candidate.meta.id === id)!;
+      const parts = meshes(asset.createAsset());
+      const strings = mergedBox(parts, (name) => name === stringsName || name.startsWith(`${stringsName}_`) || (stringsName === 'strings' && name.startsWith('string')));
+      const nut = mergedBox(parts, (name) => name === nutName || name.startsWith(`${nutName}_`));
+      expect(strings, `${id} strings`).toBeDefined();
+      expect(nut, `${id} nut or neck support`).toBeDefined();
+      expect(gap(strings!, nut!, 'y'), `${id} strings stop before nut`).toBeLessThan(0.02);
+      expect(overlap(strings!, nut!, 'x'), `${id} strings miss nut width`).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps each string bundle on a visible tail anchor', () => {
+    for (const [id, [stringsName, tailName, axis]] of Object.entries(tailParts)) {
+      const asset = assets.find((candidate) => candidate.meta.id === id)!;
+      const parts = meshes(asset.createAsset());
+      const strings = mergedBox(parts, (name) => name === stringsName || name.startsWith(`${stringsName}_`) || (stringsName === 'strings' && name.startsWith('string')));
+      const tail = mergedBox(parts, (name) => name === tailName || name.startsWith(`${tailName}_`));
+      expect(strings, `${id} strings`).toBeDefined();
+      expect(tail, `${id} tail anchor`).toBeDefined();
+      expect(gap(strings!, tail!, axis), `${id} strings stop before tail anchor`).toBeLessThan(0.03);
+    }
+    const sihu = assets.find((candidate) => candidate.meta.id === 'sihu')!;
+    const oldSihu = meshes(sihu.createAsset({ foot: false }));
+    const strings = mergedBox(oldSihu, (name) => name === 'strings' || name.startsWith('string'));
+    const cord = mergedBox(oldSihu, (name) => name === 'tail_cord');
+    expect(strings, 'sihu no-foot strings').toBeDefined();
+    expect(cord, 'sihu no-foot tail cord').toBeDefined();
+    expect(gap(strings!, cord!, 'y'), 'sihu no-foot strings stop before tail cord').toBeLessThan(0.03);
   });
 
   it('keeps wind and percussion parts inside the main playing surface', () => {

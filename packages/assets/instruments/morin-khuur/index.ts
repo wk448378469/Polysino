@@ -316,9 +316,12 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
     const tail: Vector3Tuple = [side * 0.012, footH + 0.012, front + 0.01];
     const top: Vector3Tuple = [side * 0.014, bridgeY, front + bridgeH];
     const nut: Vector3Tuple = [side * 0.006, nutY, nutZ + 0.006];
+    const pegY = side < 0 ? neckTop + 0.025 : neckTop + 0.056;
+    const peg: Vector3Tuple = [side * 0.02, pegY, neckZ];
     const name = side < 0 ? 'string_thick' : 'string_thin';
     b.add(`${name}_lower`, rod(tail, top, r, 3), 'strings');
     b.add(name, rod(top, nut, r, 3), 'strings');
+    b.add(`${name}_peg`, rod(nut, peg, r, 3), 'strings');
   }
 
   if (p.bow) {

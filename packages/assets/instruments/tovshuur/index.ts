@@ -251,8 +251,11 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
     const tail: Vector3Tuple = [side * 0.008, y0 + 0.018, front + 0.011];
     const top: Vector3Tuple = [side * 0.01, bridgeY, front + 0.02];
     const nut: Vector3Tuple = [side * 0.005, nutY, nutZ + 0.004];
+    const pegY = side < 0 ? neckTop + 0.022 : neckTop + 0.052;
+    const peg: Vector3Tuple = [side * 0.016, pegY, neckZ];
     b.add(`${name}_lower`, rod(tail, top, r, 3), 'strings');
     b.add(name, rod(top, nut, r, 3), 'strings');
+    b.add(`${name}_peg`, rod(nut, peg, r, 3), 'strings');
   }
 
   b.centerOnGround({ x: false, z: false });
