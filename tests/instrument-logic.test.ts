@@ -35,6 +35,7 @@ const surfacePairs: Record<string, [string, string]> = {
   gayageum: ['frame', 'soundboard'],
   'yi-four-string': ['body', 'soundboard'],
   dombra: ['soundbox', 'soundboard'],
+  'kazakh-kobyz': ['resonator', 'skin'],
 };
 
 const bridgePairs: Record<string, [string, string]> = {
@@ -47,6 +48,7 @@ const bridgePairs: Record<string, [string, string]> = {
   gayageum: ['soundboard', 'bridges'],
   'yi-four-string': ['soundboard', 'bridge'],
   dombra: ['soundboard', 'bridge'],
+  'kazakh-kobyz': ['skin', 'bridge'],
 };
 
 const playingSurfaceParts: Record<string, string[]> = {
@@ -66,6 +68,7 @@ const tuningParts: Record<string, [string, string]> = {
   'tibetan-lute': ['strings', 'peg_tips'],
   'yi-four-string': ['strings', 'tuning_pegs'],
   dombra: ['strings', 'tuning_pegs'],
+  'kazakh-kobyz': ['strings', 'tuning_pegs'],
 };
 
 const nutParts: Record<string, [string, string]> = {
@@ -78,6 +81,7 @@ const nutParts: Record<string, [string, string]> = {
   gayageum: ['strings', 'nut'],
   'yi-four-string': ['strings', 'nut'],
   dombra: ['strings', 'nut'],
+  'kazakh-kobyz': ['strings', 'nut'],
 };
 
 const tailParts: Record<string, [string, string, 'y' | 'x']> = {
@@ -90,6 +94,12 @@ const tailParts: Record<string, [string, string, 'y' | 'x']> = {
   'gayageum': ['strings', 'string_knots', 'x'],
   'yi-four-string': ['strings', 'tail_pins', 'y'],
   dombra: ['strings', 'tailpiece', 'y'],
+  'kazakh-kobyz': ['strings', 'tailpiece', 'y'],
+};
+
+const bowParts: Record<string, [string, string, 'threaded' | 'separate']> = {
+  sihu: ['strings', 'bow_hair_a', 'threaded'],
+  'kazakh-kobyz': ['strings', 'bow_hair', 'separate'],
 };
 
 describe('instrument structural logic', () => {
@@ -189,6 +199,24 @@ describe('instrument structural logic', () => {
     expect(strings, 'sihu no-foot strings').toBeDefined();
     expect(cord, 'sihu no-foot tail cord').toBeDefined();
     expect(gap(strings!, cord!, 'y'), 'sihu no-foot strings stop before tail cord').toBeLessThan(0.03);
+  });
+
+  it('keeps bowed-instrument hair near, but separate from, the strings', () => {
+    for (const [id, [stringsName, bowName, mode]] of Object.entries(bowParts)) {
+      const asset = assets.find((candidate) => candidate.meta.id === id)!;
+      const parts = meshes(asset.createAsset());
+      const strings = mergedBox(parts, (name) => name === stringsName || name.startsWith(`${stringsName}_`) || (stringsName === 'strings' && name.startsWith('string')));
+      const bow = mergedBox(parts, (name) => name === bowName || name.startsWith(`${bowName}_`));
+      expect(strings, `${id} strings`).toBeDefined();
+      expect(bow, `${id} bow hair`).toBeDefined();
+      expect(overlap(strings!, bow!, 'y'), `${id} bow misses string span`).toBeGreaterThan(0);
+      const distance = gap(strings!, bow!, 'z');
+      if (mode === 'threaded') expect(distance, `${id} threaded bow misses strings`).toBeLessThan(0.004);
+      else {
+        expect(distance, `${id} bow intersects strings`).toBeGreaterThan(0.001);
+        expect(distance, `${id} bow too far from strings`).toBeLessThan(0.16);
+      }
+    }
   });
 
   it('keeps wind and percussion parts inside the main playing surface', () => {
