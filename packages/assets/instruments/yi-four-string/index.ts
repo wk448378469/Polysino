@@ -5,7 +5,7 @@
  *
  * Meters, Y up, origin at bottom-center, soundboard faces +Z.
  */
-import type { BufferGeometry } from 'three';
+import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
   AssetBuilder,
   box,
@@ -122,6 +122,7 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
 
   const neckBottom = 0.4;
   const headBottom = 1.02;
+  const n = p.strings === 'two' ? 2 : 4;
   b.add('neck', box([0.07, headBottom - neckBottom, 0.045], [0, (headBottom + neckBottom) / 2, 0.005]), 'wood', { shade: 1.05 });
   const fretMarks: BufferGeometry[] = [];
   for (const t of [0.22, 0.34, 0.46, 0.58, 0.7, 0.82]) fretMarks.push(box([0.085, 0.009, 0.008], [0, neckBottom + t * (headBottom - neckBottom), 0.053]));
@@ -139,14 +140,35 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
     b.add('dragon_eye', combine([box([0.018, 0.018, 0.01], [-0.035, headBottom + 0.21, 0.039]), box([0.018, 0.018, 0.01], [0.035, headBottom + 0.21, 0.039])]), 'face');
   }
 
-  const n = p.strings === 'two' ? 2 : 4;
+  // Four side pegs give each string a visible termination on the pegbox.
+  // The alternating layout keeps the two pairs readable from the front.
+  const pegs: BufferGeometry[] = [];
+  const pegPoints: Vector3Tuple[] = [];
+  for (let i = 0; i < n; i++) {
+    const side = i % 2 === 0 ? -1 : 1;
+    const y = headBottom + 0.1 + Math.floor(i / 2) * 0.14;
+    const pegZ = 0.062;
+    const base: Vector3Tuple = [side * 0.052, y, pegZ];
+    const tip: Vector3Tuple = [side * 0.108, y, pegZ];
+    pegs.push(rod(base, tip, 0.0045, 5, 0.006));
+    pegs.push(box([0.024, 0.032, 0.012], [side * 0.116, y, pegZ]));
+    pegPoints.push([side * 0.052, y, pegZ]);
+  }
+  b.add('tuning_pegs', combine(pegs), 'wood', { shade: 0.82 });
+
   const lines: BufferGeometry[] = [];
+  const tailPins: BufferGeometry[] = [];
   for (let i = 0; i < n; i++) {
     const u = n === 2 ? i - 0.5 : i / (n - 1) - 0.5;
     const x = u * 0.13;
-    lines.push(rod([x, 0.04, 0.066], [x * 0.9, neckBottom, 0.065], 0.0018, 4));
-    lines.push(rod([x * 0.9, neckBottom, 0.065], [x * 0.75, headBottom + 0.17, 0.065], 0.0018, 4));
+    const tail: Vector3Tuple = [x, 0.04, 0.068];
+    const neck: Vector3Tuple = [x * 0.9, neckBottom, 0.065];
+    const nut: Vector3Tuple = [x * 0.75, headBottom + 0.17, 0.065];
+    const peg = pegPoints[Math.min(i, pegPoints.length - 1)]!;
+    lines.push(rod(tail, neck, 0.0018, 4), rod(neck, nut, 0.0018, 4), rod(nut, peg, 0.0018, 4));
+    tailPins.push(rod([x, 0.04, 0.06], [x, 0.04, 0.072], 0.0035, 4));
   }
+  b.add('tail_pins', combine(tailPins), 'strings', { shade: 0.82 });
   b.add('strings', combine(lines), 'strings');
   b.centerOnGround({ x: false, z: false });
   return b.finish({ assetId: meta.id, params: p });

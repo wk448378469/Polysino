@@ -34,6 +34,13 @@ describe('collection', () => {
       expect(photo!.author && photo!.license && photo!.href).toBeTruthy();
     }
   });
+
+  it('keeps a culture note for every published asset', () => {
+    for (const { meta } of assets) {
+      const folder = new URL('../packages/assets/' + meta.category + '/' + meta.id + '/', import.meta.url);
+      expect(existsSync(new URL('culture.md', folder)), meta.id).toBe(true);
+    }
+  });
 });
 
 describe('initial camera', () => {

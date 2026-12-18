@@ -73,6 +73,12 @@ describe('instrument structural logic', () => {
         expect(overlap(strings, face, 'y'), `${id} strings miss face length`).toBeGreaterThan(0);
         expect(gap(strings, face, 'z'), `${id} strings float from face`).toBeLessThan(0.025);
       }
+      if (id === 'yi-four-string') {
+        const pegs = parts.get('tuning_pegs');
+        expect(pegs, `${id} tuning pegs`).toBeDefined();
+        expect(gap(strings!, pegs!, 'z'), `${id} strings miss tuning pegs`).toBeLessThan(0.012);
+        expect(overlap(strings!, pegs!, 'y'), `${id} strings miss pegbox height`).toBeGreaterThan(0);
+      }
     }
   });
 

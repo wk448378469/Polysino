@@ -34,7 +34,8 @@ export async function renderReference(path: string, figure: HTMLElement, zh: boo
       link.textContent = zh ? title! : 'Source · ' + new URL(href!).hostname;
       return link;
     }));
-    document.getElementById('source')!.hidden = true;
+    // Keep the repository notes link available alongside the direct source links.
+    document.getElementById('source')!.hidden = false;
   }
   const row = firstPhoto(text);
   if (!row || !photos[base + row.file]) return;
