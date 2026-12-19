@@ -21,7 +21,7 @@
 - [x] 哈尼族 · `hani-mushroom-house`
 - [x] 白族 · `bai-tie-dye-cloth`
 - [x] 彝族 · `yi-four-string`
-- [x] 哈萨克族 · `dombra`、`kazakh-kobyz`
+- [x] 哈萨克族 · `dombra`、`kazakh-kobyz`、`kazakh-syrmak-felt`
 
 ## 下一轮优先补充
 

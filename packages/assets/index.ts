@@ -61,6 +61,7 @@ import * as uyghurDoppa from './clothing/uyghur-doppa/index.ts';
 import * as uyghurFlowerFelt from './household/uyghur-flower-felt/index.ts';
 import * as uyghurAtlasSilk from './household/uyghur-atlas-silk/index.ts';
 import * as uyghurAywanHouse from './dwellings/uyghur-aywan-house/index.ts';
+import * as kazakhSyrmakFelt from './household/kazakh-syrmak-felt/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
 export const assets: readonly AssetModule[] = [
@@ -126,6 +127,7 @@ export const assets: readonly AssetModule[] = [
   uyghurFlowerFelt,
   uyghurAtlasSilk,
   uyghurAywanHouse,
+  kazakhSyrmakFelt,
 ] as unknown as AssetModule[];
 
 /**

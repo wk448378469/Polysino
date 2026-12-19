@@ -5,7 +5,7 @@ import { categories } from './labels.ts';
 // A small cross-section first, then the rest of the registry in its original order.
 const featured = ['dong-drum-tower', 'ger', 'morin-khuur', 'jingxi-ball', 'miao-stilt-house',
   'janggu', 'lele-cart', 'hulusi', 'dong-wind-rain-bridge', 'ordos-headdress', 'tibetan-prayer-wheel',
-  'dai-elephant-drum', 'zhuang-bronze-drum', 'miao-silver-collar', 'hani-mushroom-house', 'bai-tie-dye-cloth', 'yi-four-string', 'hezhen-fish-skin-coat', 'uyghur-doppa', 'uyghur-flower-felt', 'uyghur-atlas-silk', 'uyghur-aywan-house', 'xianrenzhu', 'rawap', 'daur-house', 'evenki-cradle', 'hezhen-sled'];
+  'dai-elephant-drum', 'zhuang-bronze-drum', 'miao-silver-collar', 'hani-mushroom-house', 'bai-tie-dye-cloth', 'yi-four-string', 'hezhen-fish-skin-coat', 'uyghur-doppa', 'uyghur-flower-felt', 'uyghur-atlas-silk', 'uyghur-aywan-house', 'kazakh-syrmak-felt', 'xianrenzhu', 'rawap', 'daur-house', 'evenki-cradle', 'hezhen-sled'];
 const rank = (asset: AssetModule) => {
   const i = featured.indexOf(asset.meta.id);
   return i < 0 ? featured.length : i;

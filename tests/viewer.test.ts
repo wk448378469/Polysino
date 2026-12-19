@@ -126,4 +126,12 @@ describe('new textile assets', () => {
     expect(names(open)).not.toContain('supa_platform');
     expect(names(shaded)).toEqual(expect.arrayContaining(['grape_trellis', 'supa_platform', 'supa_edge']));
   });
+
+  it('keeps syrmak inlay, border, and fringe parts separate', () => {
+    const asset = getAsset('kazakh-syrmak-felt')!;
+    const root = asset.createAsset({ pattern: 'horn', border: true, fringe: true });
+    const names: string[] = [];
+    root.traverse(object => { if (object instanceof Mesh) names.push(object.name); });
+    expect(names).toEqual(expect.arrayContaining(['felt_ground', 'border_front', 'border_back', 'central_inlay', 'corner_inlays', 'stitched_cords', 'fringe']));
+  });
 });

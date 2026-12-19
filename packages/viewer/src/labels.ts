@@ -216,6 +216,10 @@ const labels: Record<string, Localized> = {
     zh: '土墙围出院子，面向院内的阿依旺廊架提供遮阴。院中高台和葡萄架把一家人的坐卧、待客和纳凉连在一起。',
     en: 'Earthen walls enclose the court, while the inward-facing aywan provides shade. A raised supa and grape trellis connect sitting, hospitality, and summer cooling.',
   },
+  'kazakh-syrmak-felt': {
+    zh: '两种对比色羊毛毡相互剪嵌，沿剪口缝上装饰绳，四边和中心组成对称的羊角、植物或几何纹样。',
+    en: 'Contrasting wool felt sheets are cut into one another and stitched along the edges, building a mirrored composition of horn, floral, or geometric motifs.',
+  },
 };
 
 export function introduction(asset: AssetModule, lang: keyof Localized) {
