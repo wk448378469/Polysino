@@ -123,7 +123,11 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
   const neckBottom = 0.4;
   const headBottom = 1.02;
   const n = p.strings === 'two' ? 2 : 4;
-  b.add('neck', box([0.07, headBottom - neckBottom, 0.045], [0, (headBottom + neckBottom) / 2, 0.005]), 'wood', { shade: 1.05 });
+  // Keep the neck and pegbox on the same +Z playing plane as the soundboard.
+  // The old neck sat behind the face, which made the strings look suspended
+  // above the fingerboard at gallery scale.
+  const neckZ = 0.045;
+  b.add('neck', box([0.07, headBottom - neckBottom, 0.045], [0, (headBottom + neckBottom) / 2, neckZ]), 'wood', { shade: 1.05 });
   const fretMarks: BufferGeometry[] = [];
   for (const t of [0.22, 0.34, 0.46, 0.58, 0.7, 0.82]) fretMarks.push(box([0.085, 0.009, 0.008], [0, neckBottom + t * (headBottom - neckBottom), 0.053]));
   b.add('frets', combine(fretMarks), 'strings', { shade: 0.9 });
@@ -132,7 +136,7 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
     ? [[-0.045, 0], [0.045, 0], [0.075, 0.08], [0.12, 0.12], [0.085, 0.18], [0.03, 0.23], [0.06, 0.31], [0, 0.35], [-0.06, 0.31], [-0.03, 0.23], [-0.085, 0.18], [-0.12, 0.12], [-0.075, 0.08]]
     : [[-0.055, 0], [0.055, 0], [0.06, 0.28], [-0.07, 0.31]];
   const head = extrudeFront(headShape, 0.06);
-  head.translate(0, headBottom, 0.005);
+  head.translate(0, headBottom, 0.04);
   b.add('pegbox', head, p.head === 'dragon' ? 'accent' : 'wood', { shade: 0.92 });
   if (p.head === 'dragon') {
     const horns = [rod([-0.04, headBottom + 0.26, 0.04], [-0.095, headBottom + 0.38, 0.04], 0.012, 5), rod([0.04, headBottom + 0.26, 0.04], [0.095, headBottom + 0.38, 0.04], 0.012, 5)];
@@ -157,7 +161,6 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
   b.add('tuning_pegs', combine(pegs), 'wood', { shade: 0.82 });
   b.add('nut', box([0.11, 0.012, 0.012], [0, headBottom + 0.17, 0.061]), 'face', { shade: 1.05 });
 
-  const lines: BufferGeometry[] = [];
   const tailPins: BufferGeometry[] = [];
   for (let i = 0; i < n; i++) {
     const u = n === 2 ? i - 0.5 : i / (n - 1) - 0.5;
@@ -166,13 +169,19 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
     const neck: Vector3Tuple = [x * 0.9, neckBottom, 0.065];
     const nut: Vector3Tuple = [x * 0.75, headBottom + 0.17, 0.065];
     const peg = pegPoints[Math.min(i, pegPoints.length - 1)]!;
-    lines.push(rod(tail, neck, 0.0018, 4), rod(neck, nut, 0.0018, 4), rod(nut, peg, 0.0018, 4));
+    const stringName = `string_${i + 1}`;
+    b.add(`${stringName}_tail`, rod(tail, neck, 0.0018, 4), 'strings');
+    b.add(`${stringName}_neck`, rod(neck, nut, 0.0018, 4), 'strings');
+    b.add(`${stringName}_peg`, rod(nut, peg, 0.0018, 4), 'strings');
     tailPins.push(rod([x, 0.04, 0.06], [x, 0.04, 0.072], 0.0035, 4));
   }
   b.add('tail_pins', combine(tailPins), 'strings', { shade: 0.82 });
-  b.add('strings', combine(lines), 'strings');
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: n, stringsPerCourse: 1, totalStrings: n },
+  });
 }
 
 export default createAsset;
