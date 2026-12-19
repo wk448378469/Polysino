@@ -168,7 +168,11 @@ export function createAsset(input: Partial<UyghurQalunParams> = {}) {
   b.add('pick', rod([0.20, soundboardY + 0.056, -0.16], [0.24, soundboardY + 0.056, -0.11], 0.004, 5), 'hardware', { shade: 0.72 });
 
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses, stringsPerCourse: 2, totalStrings: courses * 2 },
+  });
 }
 
 export default createAsset;

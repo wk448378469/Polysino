@@ -666,6 +666,8 @@ describe('instrument structural logic', () => {
       const bridge = mergedBox(parts, (name) => name === 'bridge');
       const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
       const tail = mergedBox(parts, (name) => name === 'tail_anchors' || name === 'tail_posts');
+      const courses = input.courses === 'eighteen' ? 18 : 16;
+      expect(root.userData.courseLayout).toEqual({ courses, stringsPerCourse: 2, totalStrings: courses * 2 });
       expect(strings, 'qalun strings').toBeDefined();
       expect(nut, 'qalun nut').toBeDefined();
       expect(bridge, 'qalun bridge').toBeDefined();
