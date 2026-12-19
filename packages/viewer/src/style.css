@@ -224,6 +224,11 @@ dialog[open] { display: flex; flex-direction: column; }
 dialog::backdrop { background: rgba(17, 43, 44, .4); }
 #library { width: min(95%, 1080px); height: 86dvh; }
 .filters { display: grid; gap: 12px; padding: 4px 24px; grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); }
+#category-tabs { display: flex; gap: 7px; overflow-x: auto; padding: 8px 24px 4px; scrollbar-width: none; }
+#category-tabs::-webkit-scrollbar { display: none; }
+#category-tabs button { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 18px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500; }
+#category-tabs button:hover { background: var(--pale); color: var(--accent); }
+#category-tabs button[aria-selected=true] { background: var(--accent); border-color: var(--accent); color: white; }
 .results { min-height: 46px; padding: 0 24px; justify-content: space-between; }
 #coverage { margin-left: auto; margin-right: 14px; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
 #clear { color: var(--accent); padding: 0 8px; }
@@ -324,6 +329,7 @@ figcaption { margin-top: 8px; line-height: 1.5; }
   #editor { position: relative; inset: auto; width: 100%; height: 46dvh; border-radius: 20px 20px 0 0; }
   #editor .heading { min-height: 56px; padding: 5px 20px; }
   .filters { grid-template-columns: 1fr 1fr; padding: 0 16px; gap: 8px; }
+  #category-tabs { padding: 8px 16px 2px; }
   #search { grid-column: span 2; }
   input[type=search], select { font-size: 16px; }
   #catalog { padding: 0 16px 16px; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(130px, 42%), 1fr)); }

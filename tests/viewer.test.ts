@@ -41,6 +41,14 @@ describe('collection', () => {
       expect(existsSync(new URL('culture.md', folder)), meta.id).toBe(true);
     }
   });
+
+  it('keeps every published category represented in the collection', () => {
+    const categories = new Set(collection.map(asset => asset.meta.category));
+    expect(categories).toEqual(new Set(assets.map(asset => asset.meta.category)));
+    expect(categories.has('clothing')).toBe(true);
+    expect(categories.has('dwellings')).toBe(true);
+    expect(categories.has('household')).toBe(true);
+  });
 });
 
 describe('initial camera', () => {

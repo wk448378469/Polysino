@@ -266,6 +266,10 @@ function filter() {
   $('#catalog').scrollTop = 0;
   $('#matches').textContent = count ? total(count) : t('empty');
   $('#coverage').textContent = count ? `${count} ${t('coverage')}` : '';
+  for (const item of Array.from($('#category-tabs').children)) {
+    const button = item as HTMLButtonElement;
+    button.setAttribute('aria-selected', String(button.dataset.category === categoryFilter.value));
+  }
   $('#clear').hidden = !search.value && !groupFilter.value && !categoryFilter.value;
 }
 function total(count: number) {
@@ -275,6 +279,21 @@ function options(select: HTMLSelectElement, keys: string[], label: (id: string) 
   const saved = select.value;
   select.replaceChildren(new Option(t(select.id), ''), ...keys.map(k => new Option(label(k), k)));
   select.value = saved;
+}
+function renderCategoryTabs(kinds: string[]) {
+  const tabs = $('#category-tabs');
+  tabs.replaceChildren(...['', ...kinds].map(category => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.category = category;
+    button.setAttribute('role', 'tab');
+    button.textContent = category ? categories[category as keyof typeof categories][lang] : t('categories');
+    button.onclick = () => {
+      categoryFilter.value = category;
+      filter();
+    };
+    return button;
+  }));
 }
 // Keep whole tiles in view, including when a language change or an editor
 // closing changes the width of the strip.
@@ -290,6 +309,7 @@ function renderLibrary() {
   options(groupFilter, Object.keys(ethnicGroups), k => ethnicGroups[k]![lang]);
   const kinds = [...new Set(collection.map(a => a.meta.category))];
   options(categoryFilter, kinds, k => categories[k as typeof kinds[number]][lang]);
+  renderCategoryTabs(kinds);
   $('#browse small').textContent = total(collection.length);
   for (const a of collection) {
     for (const tile of [tiles.get(a)!, catalog.get(a)!]) {
