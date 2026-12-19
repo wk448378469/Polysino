@@ -54,6 +54,7 @@ import * as uyghurDutar from './instruments/uyghur-dutar/index.ts';
 import * as uyghurSatar from './instruments/uyghur-satar/index.ts';
 import * as uyghurTanbur from './instruments/uyghur-tanbur/index.ts';
 import * as uyghurAijieke from './instruments/uyghur-aijieke/index.ts';
+import * as uyghurQalun from './instruments/uyghur-qalun/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
 export const assets: readonly AssetModule[] = [
@@ -112,6 +113,7 @@ export const assets: readonly AssetModule[] = [
   uyghurSatar,
   uyghurTanbur,
   uyghurAijieke,
+  uyghurQalun,
 ] as unknown as AssetModule[];
 
 /**

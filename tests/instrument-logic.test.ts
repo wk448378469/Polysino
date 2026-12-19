@@ -40,6 +40,7 @@ const surfacePairs: Record<string, [string, string]> = {
   'uyghur-satar': ['resonator', 'soundboard'],
   'uyghur-tanbur': ['resonator', 'soundboard'],
   'uyghur-aijieke': ['resonator', 'skin'],
+  'uyghur-qalun': ['resonator', 'soundboard'],
 };
 
 const bridgePairs: Record<string, [string, string]> = {
@@ -57,6 +58,7 @@ const bridgePairs: Record<string, [string, string]> = {
   'uyghur-satar': ['soundboard', 'bridge'],
   'uyghur-tanbur': ['soundboard', 'bridge'],
   'uyghur-aijieke': ['skin', 'bridge'],
+  'uyghur-qalun': ['soundboard', 'bridge'],
 };
 
 const playingSurfaceParts: Record<string, string[]> = {
@@ -148,8 +150,13 @@ describe('instrument structural logic', () => {
       expect(gap(body, face, 'z'), `${id} body/face gap`).toBeLessThan(0.012);
       if (strings) {
         expect(overlap(strings, face, 'x'), `${id} strings miss face width`).toBeGreaterThan(0);
-        expect(overlap(strings, face, 'y'), `${id} strings miss face length`).toBeGreaterThan(0);
-        expect(gap(strings, face, 'z'), `${id} strings float from face`).toBeLessThan(0.025);
+        if (id === 'uyghur-qalun') {
+          expect(overlap(strings, face, 'z'), `${id} strings miss horizontal face width`).toBeGreaterThan(0);
+          expect(gap(strings, face, 'y'), `${id} strings float from horizontal face`).toBeLessThan(0.03);
+        } else {
+          expect(overlap(strings, face, 'y'), `${id} strings miss face length`).toBeGreaterThan(0);
+          expect(gap(strings, face, 'z'), `${id} strings float from face`).toBeLessThan(0.025);
+        }
       }
       if (id === 'yi-four-string') {
         const pegs = parts.get('tuning_pegs');
@@ -326,6 +333,31 @@ describe('instrument structural logic', () => {
   });
 
 
+  it('keeps qalun paired strings on the horizontal nut, bridge and tail posts', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-qalun')!;
+    for (const input of [{ courses: 'sixteen' }, { courses: 'eighteen' }] as const) {
+      const parts = meshes(asset.createAsset(input));
+      const strings = mergedBox(parts, (name) => name === 'strings');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
+      const tail = mergedBox(parts, (name) => name === 'tail_anchors' || name === 'tail_posts');
+      expect(strings, 'qalun strings').toBeDefined();
+      expect(nut, 'qalun nut').toBeDefined();
+      expect(bridge, 'qalun bridge').toBeDefined();
+      expect(pegs, 'qalun tuning pegs').toBeDefined();
+      expect(tail, 'qalun tail posts').toBeDefined();
+      expect(gap(strings!, nut!, 'y'), 'qalun strings float above nut').toBeLessThan(0.03);
+      expect(gap(strings!, bridge!, 'y'), 'qalun strings float above bridge').toBeLessThan(0.03);
+      expect(gap(strings!, pegs!, 'y'), 'qalun strings miss left tuning pegs').toBeLessThan(0.03);
+      expect(gap(strings!, tail!, 'y'), 'qalun strings miss right tail posts').toBeLessThan(0.03);
+      expect(overlap(strings!, nut!, 'z'), 'qalun strings miss nut width').toBeGreaterThan(0);
+      expect(overlap(strings!, bridge!, 'z'), 'qalun strings miss bridge width').toBeGreaterThan(0);
+      expect(overlap(strings!, tail!, 'z'), 'qalun strings miss tail posts').toBeGreaterThan(0);
+      expect(overlap(strings!, pegs!, 'z'), 'qalun strings miss tuning peg bank').toBeGreaterThan(0);
+    }
+  });
+
   it('keeps aijieke melody and sympathetic strings on separate hardware routes', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-aijieke')!;
     for (const input of [
@@ -401,7 +433,8 @@ describe('instrument structural logic', () => {
       const bridge = parts.get(bridgeName)!;
       expect(gap(surface, bridge, 'z'), `${id} bridge gap`).toBeLessThan(0.003);
       expect(overlap(surface, bridge, 'x'), `${id} bridge misses surface width`).toBeGreaterThan(0);
-      expect(overlap(surface, bridge, 'y'), `${id} bridge misses surface length`).toBeGreaterThan(0);
+      if (id === 'uyghur-qalun') expect(overlap(surface, bridge, 'y'), `${id} bridge misses horizontal surface thickness`).toBeGreaterThan(0);
+      else expect(overlap(surface, bridge, 'y'), `${id} bridge misses surface length`).toBeGreaterThan(0);
     }
   });
 });
