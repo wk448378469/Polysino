@@ -216,7 +216,9 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
   // Neck, peg box, side pegs, head
   const pegTop = L - (p.head === 'swan' ? 0.12 : 0.075);
   const neckTop = pegTop - 0.075;
-  const neckZ = 0.012;
+  // The fretless neck meets the hide or wooden face at the same playing
+  // plane, so the two strings stay seated through the body-to-neck joint.
+  const neckZ = 0.03;
   const neck = extrudeFront(
     [[-0.016, 0], [0.016, 0], [0.013, neckTop - (y0 + BODY_H - 0.04)], [-0.013, neckTop - (y0 + BODY_H - 0.04)]],
     0.024,
@@ -259,7 +261,11 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
   }
 
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: 2, stringsPerCourse: 1, totalStrings: 2 },
+  });
 }
 
 export default createAsset;

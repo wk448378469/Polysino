@@ -406,6 +406,34 @@ describe('instrument structural logic', () => {
     }
   });
 
+  it('keeps dombra and tovshuur strings seated through the neck joint', () => {
+    for (const [id, inputs] of [
+      ['dombra', [{}, { body: 'oval', frets: 'raised' }]],
+      ['tovshuur', [{}, { body: 'trapezoid', soundboard: 'wood' }]],
+    ] as const) {
+      const asset = assets.find((candidate) => candidate.meta.id === id)!;
+      for (const input of inputs) {
+        const root = asset.createAsset(input);
+        const parts = meshes(root);
+        const surface = mergedBox(parts, (name) => name === 'soundboard');
+        const bridge = mergedBox(parts, (name) => name === 'bridge');
+        const nut = mergedBox(parts, (name) => name === 'nut');
+        const tail = mergedBox(parts, (name) => name === 'tailpiece');
+        const strings = mergedBox(parts, (name) => name.startsWith('string_'));
+        expect(root.userData.courseLayout).toEqual({ courses: 2, stringsPerCourse: 1, totalStrings: 2 });
+        expect(surface, `${id} soundboard`).toBeDefined();
+        expect(bridge, `${id} bridge`).toBeDefined();
+        expect(nut, `${id} nut`).toBeDefined();
+        expect(tail, `${id} tailpiece`).toBeDefined();
+        expect(strings, `${id} strings`).toBeDefined();
+        expect(gap(strings!, surface!, 'z'), `${id} strings float above soundboard`).toBeLessThan(0.03);
+        expect(gap(strings!, bridge!, 'z'), `${id} strings float above bridge`).toBeLessThan(0.03);
+        expect(gap(strings!, nut!, 'y'), `${id} strings stop before nut`).toBeLessThan(0.03);
+        expect(gap(strings!, tail!, 'y'), `${id} strings miss tailpiece`).toBeLessThan(0.03);
+      }
+    }
+  });
+
   it('keeps Tibetan lute three paired courses on bridge, nut, pegs and tailpiece', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'tibetan-lute')!;
     for (const input of [{}, { head: 'plain' }, { soundbox: 0.48, skin: 'python' }] as const) {

@@ -107,7 +107,8 @@ export function createAsset(input: Partial<DombraParams> = {}) {
   const pegBottom = 0.94;
   const pegTop = 1.08;
   const fretZ = 0.029;
-  const nutZ = 0.031;
+  const neckZ = 0.027;
+  const nutZ = 0.053;
   const bodyShape = outline(p.body);
   const back = extrudeFront(bodyShape, 0.09, { bevel: 0.006 });
   back.translate(0, 0, -0.004);
@@ -124,17 +125,19 @@ export function createAsset(input: Partial<DombraParams> = {}) {
   b.add('bridge', box([0.17, 0.016, 0.016], [0, 0.095, 0.056]), 'face', { shade: 1.15 });
   b.add('tailpiece', box([0.11, 0.04, 0.016], [0, 0.02, 0.054]), 'wood', { shade: 0.72 });
 
-  b.add('neck', box([0.06, neckTop - neckBottom, 0.042], [0, (neckTop + neckBottom) / 2, 0.006]), 'wood', { shade: 1.05 });
+  // Bring the fingerboard up to the soundboard plane so the strings do not
+  // appear to float behind the face at the neck joint.
+  b.add('neck', box([0.06, neckTop - neckBottom, 0.042], [0, (neckTop + neckBottom) / 2, neckZ]), 'wood', { shade: 1.05 });
   const fretParts: BufferGeometry[] = [];
   for (let i = 0; i < 9; i++) {
     const y = lerp(neckBottom + 0.06, neckTop - 0.045, i / 8);
-    if (p.frets === 'tied') fretParts.push(rod([-0.034, y, fretZ], [0.034, y, fretZ], 0.0022, 4));
-    else fretParts.push(box([0.068, 0.008, 0.006], [0, y, fretZ + 0.002]));
+    if (p.frets === 'tied') fretParts.push(rod([-0.034, y, 0.05], [0.034, y, 0.05], 0.0022, 4));
+    else fretParts.push(box([0.068, 0.008, 0.006], [0, y, 0.052]));
   }
   b.add('frets', combine(fretParts), 'strings', { shade: 0.86 });
 
   const head = extrudeFront([[-0.05, 0], [0.05, 0], [0.06, 0.08], [0.045, 0.14], [-0.045, 0.14], [-0.06, 0.08]], 0.05);
-  head.translate(0, pegBottom, 0.006);
+  head.translate(0, pegBottom, 0.028);
   b.add('pegbox', head, 'accent', { shade: 0.9 });
   const pegs: BufferGeometry[] = [];
   for (const [side, y] of [[-1, 1.0], [1, 1.045]] as const) {
@@ -144,18 +147,23 @@ export function createAsset(input: Partial<DombraParams> = {}) {
   b.add('tuning_pegs', combine(pegs), 'wood', { shade: 0.82 });
   b.add('nut', box([0.078, 0.012, 0.012], [0, neckTop - 0.005, nutZ]), 'face', { shade: 1.1 });
 
-  const strings: BufferGeometry[] = [];
   for (const side of [-1, 1] as const) {
     const x = side * 0.012;
     const tail: Vector3Tuple = [x, 0.04, 0.066];
     const bridge: Vector3Tuple = [x, 0.095, 0.067];
     const nut: Vector3Tuple = [side * 0.009, neckTop - 0.005, nutZ + 0.006];
     const peg: Vector3Tuple = [side * 0.025, side < 0 ? 1.0 : 1.045, 0.045];
-    strings.push(rod(tail, bridge, 0.0018, 4), rod(bridge, nut, 0.0018, 4), rod(nut, peg, 0.0018, 4));
+    const stringName = side < 0 ? 'string_low' : 'string_high';
+    b.add(`${stringName}_tail`, rod(tail, bridge, 0.0018, 4), 'strings');
+    b.add(`${stringName}_neck`, rod(bridge, nut, 0.0018, 4), 'strings');
+    b.add(`${stringName}_peg`, rod(nut, peg, 0.0018, 4), 'strings');
   }
-  b.add('strings', combine(strings), 'strings');
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: 2, stringsPerCourse: 1, totalStrings: 2 },
+  });
 }
 
 export default createAsset;
