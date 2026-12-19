@@ -11,7 +11,7 @@
 - [x] 赫哲族 · `hezhen-sled`、`hezhen-fish-spear`、`hezhen-storehouse`
 - [x] 朝鲜族 · `gayageum`、`janggu`、`sangmo`
 - [x] 藏族 · `tibetan-lute`、`tibetan-prayer-wheel`、`tibetan-tea-churn`
-- [x] 维吾尔族 · `rawap`、`dutar`、`satar`、`tanbur`、`aijieke`、`qalun`、`dap`、`yengisar-knife`
+- [x] 维吾尔族 · `rawap`、`dutar`、`satar`、`tanbur`、`aijieke`、`qalun`、`khushtar`、`dap`、`yengisar-knife`
 - [x] 苗族 · `lusheng`、`miao-silver-horns`、`miao-silver-collar`、`miao-stilt-house`
 - [x] 侗族 · `dong-pipa`、`dong-drum-tower`、`dong-wind-rain-bridge`
 - [x] 壮族 · `zhuang-bronze-drum`

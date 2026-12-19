@@ -41,6 +41,7 @@ const surfacePairs: Record<string, [string, string]> = {
   'uyghur-tanbur': ['resonator', 'soundboard'],
   'uyghur-aijieke': ['resonator', 'skin'],
   'uyghur-qalun': ['resonator', 'soundboard'],
+  'uyghur-khushtar': ['resonator', 'soundboard'],
 };
 
 const bridgePairs: Record<string, [string, string]> = {
@@ -59,6 +60,7 @@ const bridgePairs: Record<string, [string, string]> = {
   'uyghur-tanbur': ['soundboard', 'bridge'],
   'uyghur-aijieke': ['skin', 'bridge'],
   'uyghur-qalun': ['soundboard', 'bridge'],
+  'uyghur-khushtar': ['soundboard', 'bridge'],
 };
 
 const playingSurfaceParts: Record<string, string[]> = {
@@ -83,6 +85,7 @@ const tuningParts: Record<string, [string, string]> = {
   'uyghur-satar': ['main_string', 'tuning_pegs'],
   'uyghur-tanbur': ['strings', 'tuning_pegs'],
   'uyghur-aijieke': ['main_strings', 'tuning_pegs'],
+  'uyghur-khushtar': ['main_strings', 'tuning_pegs'],
 };
 
 const nutParts: Record<string, [string, string]> = {
@@ -100,6 +103,7 @@ const nutParts: Record<string, [string, string]> = {
   'uyghur-satar': ['main_string', 'nut'],
   'uyghur-tanbur': ['strings', 'nut'],
   'uyghur-aijieke': ['main_strings', 'nut'],
+  'uyghur-khushtar': ['main_strings', 'nut'],
 };
 
 const tailParts: Record<string, [string, string, 'y' | 'x']> = {
@@ -117,6 +121,7 @@ const tailParts: Record<string, [string, string, 'y' | 'x']> = {
   'uyghur-satar': ['main_string', 'tailpiece', 'y'],
   'uyghur-tanbur': ['strings', 'tailpiece', 'y'],
   'uyghur-aijieke': ['main_strings', 'tailpiece', 'y'],
+  'uyghur-khushtar': ['main_strings', 'tailpiece', 'y'],
 };
 
 const bowParts: Record<string, [string, string, 'threaded' | 'separate']> = {
@@ -332,6 +337,52 @@ describe('instrument structural logic', () => {
     }
   });
 
+
+  it('keeps khushtar melody and sympathetic strings on their full route', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-khushtar')!;
+    for (const input of [
+      { mainStrings: 'two', sympatheticStrings: 'seven' },
+      {},
+      { mainStrings: 'four', sympatheticStrings: 'eleven' },
+      { mainStrings: 'four', sympatheticStrings: 'none' },
+    ] as const) {
+      const parts = meshes(asset.createAsset(input));
+      const main = mergedBox(parts, (name) => name === 'main_strings');
+      const sympathy = mergedBox(parts, (name) => name === 'sympathetic_strings');
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const guide = mergedBox(parts, (name) => name === 'sympathetic_bridge');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
+      const tail = mergedBox(parts, (name) => name === 'tailpiece');
+      const bow = mergedBox(parts, (name) => name === 'bow_hair');
+      expect(main, 'khushtar melody strings').toBeDefined();
+      expect(bridge, 'khushtar main bridge').toBeDefined();
+      expect(nut, 'khushtar nut').toBeDefined();
+      expect(pegs, 'khushtar main pegs').toBeDefined();
+      expect(tail, 'khushtar tailpiece').toBeDefined();
+      expect(bow, 'khushtar bow hair').toBeDefined();
+      expect(gap(main!, bridge!, 'z'), 'khushtar melody strings float above bridge').toBeLessThan(0.025);
+      expect(overlap(main!, bridge!, 'x'), 'khushtar melody strings miss bridge').toBeGreaterThan(0);
+      expect(gap(main!, nut!, 'y'), 'khushtar melody strings stop before nut').toBeLessThan(0.025);
+      expect(overlap(main!, nut!, 'x'), 'khushtar melody strings miss nut').toBeGreaterThan(0);
+      expect(gap(main!, pegs!, 'y'), 'khushtar melody strings stop before pegs').toBeLessThan(0.03);
+      expect(gap(main!, tail!, 'y'), 'khushtar melody strings miss tailpiece').toBeLessThan(0.03);
+      expect(overlap(main!, bow!, 'y'), 'khushtar bow misses melody span').toBeGreaterThan(0);
+      if (input.sympatheticStrings !== 'none') {
+        const sympatheticPegs = mergedBox(parts, (name) => name === 'sympathetic_pegs');
+        const anchors = mergedBox(parts, (name) => name === 'tail_anchor');
+        expect(sympathy, 'khushtar sympathetic strings').toBeDefined();
+        expect(guide, 'khushtar sympathetic bridge').toBeDefined();
+        expect(sympatheticPegs, 'khushtar sympathetic pegs').toBeDefined();
+        expect(anchors, 'khushtar tail anchors').toBeDefined();
+        expect(gap(sympathy!, guide!, 'z'), 'khushtar sympathetic strings float above guide').toBeLessThan(0.025);
+        expect(overlap(sympathy!, guide!, 'x'), 'khushtar sympathetic strings miss guide').toBeGreaterThan(0);
+        expect(gap(sympathy!, nut!, 'y'), 'khushtar sympathetic strings stop before nut').toBeLessThan(0.025);
+        expect(gap(sympathy!, sympatheticPegs!, 'y'), 'khushtar sympathetic strings stop before pegs').toBeLessThan(0.03);
+        expect(gap(sympathy!, anchors!, 'y'), 'khushtar sympathetic strings miss tail anchors').toBeLessThan(0.03);
+      }
+    }
+  });
 
   it('keeps qalun paired strings on the horizontal nut, bridge and tail posts', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-qalun')!;
