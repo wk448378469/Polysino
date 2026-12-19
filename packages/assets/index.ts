@@ -51,6 +51,7 @@ import * as yiFourString from './instruments/yi-four-string/index.ts';
 import * as dombra from './instruments/dombra/index.ts';
 import * as kazakhKobyz from './instruments/kazakh-kobyz/index.ts';
 import * as uyghurDutar from './instruments/uyghur-dutar/index.ts';
+import * as uyghurSatar from './instruments/uyghur-satar/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
 export const assets: readonly AssetModule[] = [
@@ -106,6 +107,7 @@ export const assets: readonly AssetModule[] = [
   dombra,
   kazakhKobyz,
   uyghurDutar,
+  uyghurSatar,
 ] as unknown as AssetModule[];
 
 /**
