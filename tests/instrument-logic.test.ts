@@ -51,7 +51,7 @@ const bridgePairs: Record<string, [string, string]> = {
   rawap: ['skin', 'bridge'],
   'tibetan-lute': ['skin', 'bridge'],
   sihu: ['skin', 'bridge'],
-  gayageum: ['soundboard', 'bridges'],
+  gayageum: ['soundboard', 'bridge_1'],
   'yi-four-string': ['soundboard', 'bridge'],
   dombra: ['soundboard', 'bridge'],
   'kazakh-kobyz': ['skin', 'bridge'],
@@ -68,7 +68,7 @@ const playingSurfaceParts: Record<string, string[]> = {
   'dai-elephant-drum': ['shell', 'drumhead'],
   janggu: ['body', 'low_head', 'high_head'],
   dap: ['frame', 'skin'],
-  gayageum: ['soundboard', 'strings'],
+  gayageum: ['soundboard'],
 };
 
 const tuningParts: Record<string, [string, string]> = {
@@ -176,7 +176,7 @@ describe('instrument structural logic', () => {
     for (const [id, [stringsName, tuningName]] of Object.entries(tuningParts)) {
       const asset = assets.find((candidate) => candidate.meta.id === id)!;
       const parts = meshes(asset.createAsset());
-      const strings = mergedBox(parts, (name) => name === stringsName || name.startsWith(`${stringsName}_`) || (stringsName === 'strings' && name.startsWith('string')));
+      const strings = mergedBox(parts, (name) => name === stringsName || name.startsWith(`${stringsName}_`) || (stringsName === 'strings' && (name === 'strings' || name.startsWith('string_'))));
       const tuning = mergedBox(parts, (name) => name === tuningName || name.startsWith(`${tuningName}_`) || (tuningName === 'peg' && name.startsWith('peg_')));
       expect(strings, `${id} strings`).toBeDefined();
       expect(tuning, `${id} tuning hardware`).toBeDefined();
@@ -190,7 +190,7 @@ describe('instrument structural logic', () => {
     const traditional = meshes(asset.createAsset());
     const modern = meshes(asset.createAsset({ strings: 'eighteen' }));
     for (const [label, parts, tailName] of [['traditional', traditional, 'string_knots'], ['modern', modern, 'tail_bridge']] as const) {
-      const strings = mergedBox(parts, (name) => name === 'strings');
+      const strings = mergedBox(parts, (name) => name === 'strings' || name.startsWith('string_'));
       const nut = mergedBox(parts, (name) => name === 'nut');
       const tail = mergedBox(parts, (name) => name === tailName);
       expect(strings, `gayageum ${label} strings`).toBeDefined();
@@ -199,6 +199,30 @@ describe('instrument structural logic', () => {
       expect(gap(strings!, nut!, 'x'), `gayageum ${label} strings miss nut`).toBeLessThan(0.02);
       expect(gap(strings!, tail!, 'x'), `gayageum ${label} strings miss tail support`).toBeLessThan(0.02);
       expect(gap(strings!, tail!, 'y'), `gayageum ${label} strings float above tail support`).toBeLessThan(0.03);
+    }
+  });
+
+  it('keeps each gayageum string on its own movable bridge', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'gayageum')!;
+    for (const input of [{}, { strings: 'eighteen' }] as const) {
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
+      const n = input.strings === 'eighteen' ? 18 : 12;
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const tail = mergedBox(parts, (name) => name === 'string_knots' || name === 'tail_bridge');
+      expect(root.userData.courseLayout).toEqual({ courses: n, stringsPerCourse: 1, totalStrings: n, traditional: n === 12 });
+      expect(nut, 'gayageum nut').toBeDefined();
+      expect(tail, 'gayageum tail support').toBeDefined();
+      for (let i = 1; i <= n; i++) {
+        const string = mergedBox(parts, (name) => name === `string_${i}`);
+        const bridge = mergedBox(parts, (name) => name === `bridge_${i}`);
+        expect(string, `gayageum string ${i}`).toBeDefined();
+        expect(bridge, `gayageum bridge ${i}`).toBeDefined();
+        expect(gap(string!, bridge!, 'y'), `gayageum string ${i} floats above bridge`).toBeLessThan(0.03);
+        expect(overlap(string!, bridge!, 'z'), `gayageum string ${i} misses its bridge`).toBeGreaterThan(0);
+        expect(gap(string!, nut!, 'x'), `gayageum string ${i} misses nut`).toBeLessThan(0.02);
+        expect(gap(string!, tail!, 'x'), `gayageum string ${i} misses tail support`).toBeLessThan(0.02);
+      }
     }
   });
 
@@ -269,7 +293,7 @@ describe('instrument structural logic', () => {
       }
       if (id === 'gayageum') {
         const top = parts.get('soundboard')!;
-        const strings = parts.get('strings')!;
+        const strings = mergedBox(meshes(asset.createAsset()), (name) => name.startsWith('string_'))!;
         expect(gap(top, strings, 'y'), `${id} strings gap`).toBeLessThan(0.07);
       }
       if (id === 'janggu') {

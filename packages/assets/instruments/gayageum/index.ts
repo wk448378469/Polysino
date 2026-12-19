@@ -234,8 +234,6 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
   if (!trad) {
     b.add('tail_bridge', loft([-0.95, -0.5, 0, 0.5, 0.95].map((k) => ({ at: [tailX, topY(tailX, k * half(tailX)) + 0.004, k * half(tailX)] as Vector3Tuple, rx: 0.006, ry: 0.007 })), { side: [1, 0, 0], rect: true }), 'bridges');
   }
-  const strings: BufferGeometry[] = [];
-  const bridges: BufferGeometry[] = [];
   const BH = 0.055; // bridge height
   for (let i = 0; i < n; i++) {
     // The lowest string is nearest the far side with its bridge toward the tail.
@@ -247,18 +245,21 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
     const zn = -spread(nut, i);
     const zt = -spread(tailX, i);
     const r = lerp(0.0016, 0.0009, 1 - k);
-    strings.push(rod([nut, topY(nut, zn) + 0.0115, zn], peak, r, 3), rod(peak, [tailX, topY(tailX, zt) + (trad ? 0.018 : 0.0115), zt], r, 3));
+    b.add(`string_${i + 1}`, combine([
+      rod([nut, topY(nut, zn) + 0.0115, zn], peak, r, 3),
+      rod(peak, [tailX, topY(tailX, zt) + (trad ? 0.018 : 0.0115), zt], r, 3),
+    ]), 'strings');
     // Fork: two legs across the string, a short neck and a tip.
     const leg = trad ? 0.0062 : 0.0045;
     const d = trad ? 0.026 : 0.02;
+    const bridgeParts: BufferGeometry[] = [];
     for (const s of [-1, 1]) {
       const fx = bx + s * d;
-      bridges.push(loft([{ at: [fx, topY(fx, z) + 0.002, z], rx: leg, ry: 0.006 }, { at: [bx + s * 0.003, y + BH * 0.58, z], rx: leg * 0.8, ry: 0.0055 }], { side: [0, 0, 1], rect: true, capStart: false, capEnd: false }));
+      bridgeParts.push(loft([{ at: [fx, topY(fx, z) + 0.002, z], rx: leg, ry: 0.006 }, { at: [bx + s * 0.003, y + BH * 0.58, z], rx: leg * 0.8, ry: 0.0055 }], { side: [0, 0, 1], rect: true, capStart: false, capEnd: false }));
     }
-    bridges.push(rod([bx, y + BH * 0.5, z], [bx, y + BH - 0.0005, z], 0.0055, 3, 0.003));
+    bridgeParts.push(rod([bx, y + BH * 0.5, z], [bx, y + BH - 0.0005, z], 0.0055, 3, 0.003));
+    b.add(`bridge_${i + 1}`, combine(bridgeParts), 'bridges');
   }
-  b.add('strings', combine(strings), 'strings');
-  b.add('bridges', combine(bridges), 'bridges');
 
   if (trad) {
     // Knotted loops, cords to the tail, and the spare cord coiled on top.
@@ -292,7 +293,11 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
   }
 
   b.centerOnGround();
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: n, stringsPerCourse: 1, totalStrings: n, traditional: trad },
+  });
 }
 
 export default createAsset;
