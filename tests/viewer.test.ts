@@ -147,3 +147,22 @@ describe('new textile assets', () => {
     expect(names).toEqual(expect.arrayContaining(['felt_ground', 'border_front', 'border_back', 'central_inlay', 'corner_inlays', 'stitched_cords', 'fringe']));
   });
 });
+
+describe('new clothing assets', () => {
+  it('keeps the deel closure, cuffs, riding slits, and sash semantic', () => {
+    const asset = getAsset('mongolian-deel')!;
+    const plain = asset.createAsset({ trimStyle: 'plain', sash: false });
+    const dressed = asset.createAsset({ trimStyle: 'gold', sash: true });
+    const names = (root: Mesh['parent']) => {
+      const out: string[] = [];
+      root?.traverse(object => { if (object instanceof Mesh) out.push(object.name); });
+      return out;
+    };
+    expect(names(plain)).toEqual(expect.arrayContaining([
+      'deel_body', 'high_collar', 'right_lapel', 'sleeve_left', 'sleeve_right',
+      'cuff_left', 'cuff_right', 'side_slit_left', 'side_slit_right',
+    ]));
+    expect(names(plain)).not.toContain('waist_sash');
+    expect(names(dressed)).toEqual(expect.arrayContaining(['hem_trim', 'waist_sash', 'sash_knot', 'sash_tail']));
+  });
+});

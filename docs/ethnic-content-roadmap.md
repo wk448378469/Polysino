@@ -4,7 +4,7 @@
 
 ## 已有首批内容
 
-- [x] 蒙古族 · `morin-khuur`、`tovshuur`、`ger`、`sulde` 等
+- [x] 蒙古族 · `morin-khuur`、`tovshuur`、`ger`、`mongolian-deel`、`sulde` 等
 - [x] 鄂伦春族 · `birch-bark-canoe`、`roe-deer-hat`、`oren` 等
 - [x] 达斡尔族 · `daur-house`、`daur-hockey`
 - [x] 鄂温克族 · `evenki-cradle`、`evenki-reindeer-saddle`、`evenki-sunflower`

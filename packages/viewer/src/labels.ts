@@ -200,6 +200,10 @@ const labels: Record<string, Localized> = {
     zh: '鱼皮先晒干、刮鳞、夯熟，再拼成下摆展开的长衣。转到衣襟和袖口，能看见鱼皮线收出的边和剪贴的卷草纹。',
     en: 'Fish skins are dried, softened, and stitched into a long coat that widens at the hem. Turn toward the placket and cuffs to see the thread edging and cut appliqué scrolls.',
   },
+  'mongolian-deel': {
+    zh: '右衽斜襟落在穿着者右侧，高领、长袖和腰间绸带让宽大的袍身适合草原风和骑马。',
+    en: 'The right-closing lapel sits on the wearer’s right. A high collar, long sleeves, and a waist sash make the loose robe ready for steppe wind and riding.',
+  },
   'uyghur-doppa': {
     zh: '四片帽坯在深色绒面上合成方帽，帽底和接缝用彩色滚边收住。转到顶部，可以看到巴旦木、花卉或十字对称纹样。',
     en: 'Four cap panels join into a squared skullcap on dark velvet, finished with coloured piping. Turn upward to see almond, floral, or cross-symmetric embroidery families.',
