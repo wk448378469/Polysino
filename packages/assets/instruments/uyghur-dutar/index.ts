@@ -151,16 +151,17 @@ export function createAsset(input: Partial<UyghurDutarParams> = {}) {
   b.add('tuning_pegs', combine(pegs), 'wood', { shade: 0.78 });
   b.add('nut', box([0.068, 0.012, 0.012], [0, neckTop - 0.005, 0.036]), 'inlay', { shade: 1.08 });
 
-  const strings: BufferGeometry[] = [];
   for (const side of [-1, 1] as const) {
     const x = side * 0.009;
     const tail: Vector3Tuple = [x, 0.042, front + 0.018];
     const bridge: Vector3Tuple = [x, 0.13, front + 0.026];
     const nut: Vector3Tuple = [side * 0.008, neckTop - 0.005, 0.05];
     const peg = side < 0 ? pegPositions[0]! : pegPositions[1]!;
-    strings.push(rod(tail, bridge, 0.0018, 4), rod(bridge, nut, 0.0018, 4), rod(nut, peg, 0.0018, 4));
+    const stringName = side < 0 ? 'string_low' : 'string_high';
+    b.add(`${stringName}_tail`, rod(tail, bridge, 0.0018, 4), 'strings');
+    b.add(`${stringName}_neck`, rod(bridge, nut, 0.0018, 4), 'strings');
+    b.add(`${stringName}_peg`, rod(nut, peg, 0.0018, 4), 'strings');
   }
-  b.add('strings', combine(strings), 'strings');
 
   const inlays: BufferGeometry[] = [];
   for (const side of [-1, 1] as const) {
@@ -171,7 +172,11 @@ export function createAsset(input: Partial<UyghurDutarParams> = {}) {
   }
   b.add('body_inlay', combine(inlays), 'inlay', { shade: 0.9 });
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: 2, stringsPerCourse: 1, totalStrings: 2 },
+  });
 }
 
 export default createAsset;

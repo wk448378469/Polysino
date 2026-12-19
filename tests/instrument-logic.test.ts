@@ -516,6 +516,33 @@ describe('instrument structural logic', () => {
     }
   });
 
+  it('keeps dutar low and high strings on bridge, nut, pegs and tailpiece', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-dutar')!;
+    for (const input of [{}, { body: 'gourd', frets: 'eighteen' }] as const) {
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
+      const tail = mergedBox(parts, (name) => name === 'tailpiece');
+      expect(root.userData.courseLayout).toEqual({ courses: 2, stringsPerCourse: 1, totalStrings: 2 });
+      expect(bridge, 'dutar bridge').toBeDefined();
+      expect(nut, 'dutar nut').toBeDefined();
+      expect(pegs, 'dutar tuning pegs').toBeDefined();
+      expect(tail, 'dutar tailpiece').toBeDefined();
+      for (const name of ['string_low', 'string_high']) {
+        const string = mergedBox(parts, (part) => part === name || part.startsWith(`${name}_`));
+        expect(string, `dutar ${name}`).toBeDefined();
+        expect(gap(string!, bridge!, 'z'), `dutar ${name} floats above bridge`).toBeLessThan(0.025);
+        expect(overlap(string!, bridge!, 'x'), `dutar ${name} misses bridge`).toBeGreaterThan(0);
+        expect(gap(string!, nut!, 'y'), `dutar ${name} stops before nut`).toBeLessThan(0.03);
+        expect(overlap(string!, nut!, 'x'), `dutar ${name} misses nut`).toBeGreaterThan(0);
+        expect(gap(string!, pegs!, 'y'), `dutar ${name} stops before pegs`).toBeLessThan(0.03);
+        expect(gap(string!, tail!, 'y'), `dutar ${name} misses tailpiece`).toBeLessThan(0.03);
+      }
+    }
+  });
+
   it('keeps Tibetan lute three paired courses on bridge, nut, pegs and tailpiece', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'tibetan-lute')!;
     for (const input of [{}, { head: 'plain' }, { soundbox: 0.48, skin: 'python' }] as const) {
