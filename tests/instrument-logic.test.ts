@@ -310,6 +310,31 @@ describe('instrument structural logic', () => {
 
 
 
+  it('keeps Tibetan lute three paired courses on bridge, nut, pegs and tailpiece', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'tibetan-lute')!;
+    for (const input of [{}, { head: 'plain' }, { soundbox: 0.48, skin: 'python' }] as const) {
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
+      const strings = mergedBox(parts, (name) => name === 'strings');
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const pegs = mergedBox(parts, (name) => name === 'peg_tips');
+      const tail = mergedBox(parts, (name) => name === 'tailpiece');
+      expect(root.userData.courseLayout).toEqual({ courses: 3, stringsPerCourse: 2, totalStrings: 6 });
+      expect(strings, 'tibetan lute six strings').toBeDefined();
+      expect(bridge, 'tibetan lute bridge').toBeDefined();
+      expect(nut, 'tibetan lute nut').toBeDefined();
+      expect(pegs, 'tibetan lute peg tips').toBeDefined();
+      expect(tail, 'tibetan lute tailpiece').toBeDefined();
+      expect(gap(strings!, bridge!, 'z'), 'tibetan lute strings float above bridge').toBeLessThan(0.025);
+      expect(overlap(strings!, bridge!, 'x'), 'tibetan lute strings miss bridge').toBeGreaterThan(0);
+      expect(gap(strings!, nut!, 'y'), 'tibetan lute strings stop before nut').toBeLessThan(0.025);
+      expect(overlap(strings!, nut!, 'x'), 'tibetan lute strings miss nut').toBeGreaterThan(0);
+      expect(gap(strings!, pegs!, 'y'), 'tibetan lute strings stop before peg tips').toBeLessThan(0.03);
+      expect(gap(strings!, tail!, 'y'), 'tibetan lute strings miss tailpiece').toBeLessThan(0.03);
+    }
+  });
+
   it('keeps rawap melody and sympathetic strings on their full hardware route', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'rawap')!;
     for (const input of [{ resonators: 'four' }, { resonators: 'six' }] as const) {

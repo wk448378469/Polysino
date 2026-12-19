@@ -288,7 +288,11 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
   b.add('strings', combine(strings), 'strings');
 
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: 3, stringsPerCourse: 2, totalStrings: 6 },
+  });
 }
 
 export default createAsset;
