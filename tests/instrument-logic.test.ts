@@ -312,7 +312,8 @@ describe('instrument structural logic', () => {
   it('keeps satar sympathetic strings on their dedicated supports', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-satar')!;
     for (const input of [{ sympatheticStrings: 'twelve' }, { sympatheticStrings: 'nine' }] as const) {
-      const parts = meshes(asset.createAsset(input));
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
       const sympathy = mergedBox(parts, (name) => name === 'sympathetic_strings');
       const guide = mergedBox(parts, (name) => name === 'sympathetic_bridge');
       const nut = mergedBox(parts, (name) => name === 'nut');
@@ -571,13 +572,22 @@ describe('instrument structural logic', () => {
   it('keeps rawap melody and sympathetic strings on their full hardware route', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'rawap')!;
     for (const input of [{ resonators: 'four' }, { resonators: 'six' }] as const) {
-      const parts = meshes(asset.createAsset(input));
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
       const main = mergedBox(parts, (name) => name === 'main_string');
       const sympathy = mergedBox(parts, (name) => name === 'sympathetic_strings');
       const bridge = mergedBox(parts, (name) => name === 'bridge');
       const nut = mergedBox(parts, (name) => name === 'nut');
       const pegs = mergedBox(parts, (name) => name === 'pegs');
       const tail = mergedBox(parts, (name) => name === 'string_holder');
+      const expectedTotal = input.resonators === 'six' ? 7 : 5;
+      expect(root.userData.courseLayout).toEqual({
+        courses: expectedTotal,
+        stringsPerCourse: 1,
+        totalStrings: expectedTotal,
+        melodyStrings: 1,
+        sympatheticStrings: expectedTotal - 1,
+      });
       expect(main, 'rawap melody string').toBeDefined();
       expect(sympathy, 'rawap sympathetic strings').toBeDefined();
       expect(bridge, 'rawap bridge').toBeDefined();

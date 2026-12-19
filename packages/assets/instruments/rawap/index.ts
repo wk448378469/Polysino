@@ -267,7 +267,17 @@ export function createAsset(input: Partial<RawapParams> = {}) {
   b.add('sympathetic_strings', combine(resonatorLines), 'strings');
 
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: {
+      courses: strings,
+      stringsPerCourse: 1,
+      totalStrings: strings,
+      melodyStrings: 1,
+      sympatheticStrings: strings - 1,
+    },
+  });
 }
 
 export default createAsset;
