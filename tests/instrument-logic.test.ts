@@ -310,6 +310,40 @@ describe('instrument structural logic', () => {
 
 
 
+  it('keeps morin khuur thick and thin strings on their full route', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'morin-khuur')!;
+    for (const input of [{}, { soundboard: 'skin', bow: true }, { headStyle: 'abstract', taper: 1, bow: true }] as const) {
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
+      expect(root.userData.courseLayout).toEqual({ courses: 2, stringsPerCourse: 1, totalStrings: 2, material: 'horsehair' });
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const pegs = mergedBox(parts, (name) => name.startsWith('peg_'));
+      const tail = mergedBox(parts, (name) => name === 'tailpiece');
+      expect(bridge, 'morin khuur bridge').toBeDefined();
+      expect(nut, 'morin khuur nut').toBeDefined();
+      expect(pegs, 'morin khuur pegs').toBeDefined();
+      expect(tail, 'morin khuur tailpiece').toBeDefined();
+      for (const name of ['string_thick', 'string_thin']) {
+        const strings = mergedBox(parts, (part) => part === name || part.startsWith(`${name}_`));
+        expect(strings, `morin khuur ${name}`).toBeDefined();
+        expect(gap(strings!, bridge!, 'z'), `morin khuur ${name} floats above bridge`).toBeLessThan(0.025);
+        expect(overlap(strings!, bridge!, 'x'), `morin khuur ${name} misses bridge`).toBeGreaterThan(0);
+        expect(gap(strings!, nut!, 'y'), `morin khuur ${name} stops before nut`).toBeLessThan(0.025);
+        expect(overlap(strings!, nut!, 'x'), `morin khuur ${name} misses nut`).toBeGreaterThan(0);
+        expect(gap(strings!, pegs!, 'y'), `morin khuur ${name} stops before pegs`).toBeLessThan(0.03);
+        expect(gap(strings!, tail!, 'y'), `morin khuur ${name} misses tailpiece`).toBeLessThan(0.03);
+      }
+      if (input.bow) {
+        const bow = mergedBox(parts, (name) => name === 'bow_hair');
+        const soundbox = mergedBox(parts, (name) => name === 'soundbox');
+        expect(bow, 'morin khuur bow hair').toBeDefined();
+        expect(soundbox, 'morin khuur soundbox').toBeDefined();
+        expect(gap(bow!, soundbox!, 'z'), 'morin khuur bow intersects soundbox').toBeGreaterThan(0.08);
+      }
+    }
+  });
+
   it('keeps Tibetan lute three paired courses on bridge, nut, pegs and tailpiece', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'tibetan-lute')!;
     for (const input of [{}, { head: 'plain' }, { soundbox: 0.48, skin: 'python' }] as const) {

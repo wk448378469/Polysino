@@ -174,6 +174,7 @@ export const presets = {
     headColor: '#2f5fa8',
     accentColor: '#2f5fa8',
   },
+  withBow: { bow: true },
 } satisfies Record<string, Partial<MorinKhuurParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
@@ -181,6 +182,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   ebony: { zh: '乌木', en: 'Ebony' },
   skinFace: { zh: '皮面', en: 'Skin face' },
   blueSky: { zh: '天蓝', en: 'Sky blue' },
+  withBow: { zh: '带琴弓', en: 'With bow' },
 };
 
 /** Side profile of the head as (forward, up), base centered on the neck. */
@@ -341,7 +343,11 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
   // Bake the overall scale into geometry so the root stays at identity.
   const scale = p.length / 1.15;
   if (scale !== 1) b.group.children.forEach((c) => (c as Mesh).geometry.scale(scale, scale, scale));
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: 2, stringsPerCourse: 1, totalStrings: 2, material: 'horsehair' },
+  });
 }
 
 export default createAsset;
