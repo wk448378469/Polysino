@@ -2,9 +2,9 @@
 
 ## Project Structure & Module Organization
 
-This is a pnpm TypeScript monorepo for the Polysino cultural 3D viewer.
+This is a pnpm TypeScript monorepo for the Polysino 3D viewer.
 
-- `packages/core/src` contains shared geometry helpers, asset builders, and parameter types.
+- `packages/core/src` contains shared geometry helpers and asset builders.
 - `packages/assets/<category>/<asset-id>` contains one published model per directory. Each asset keeps `index.ts` and `culture.md` together.
 - `packages/assets/index.ts` is the published registry and ethnic-group label map.
 - `packages/viewer/src` contains the Vite viewer, catalog, composition, labels, and source-note rendering.
@@ -29,7 +29,7 @@ Before committing model or viewer changes, run `pnpm typecheck && pnpm test && p
 
 ## Coding Style & Naming Conventions
 
-Use TypeScript with two-space indentation and single quotes. Keep asset IDs lowercase kebab-case, such as `mongolian-deel`, and use matching directory names. Use descriptive semantic mesh names such as `right_lapel` or `waist_sash`. Keep localized user-facing text in `{ zh, en }` objects. There is no separate formatter or linter configured, so preserve surrounding style and run `git diff --check`.
+Use TypeScript with two-space indentation and single quotes. Keep asset IDs lowercase kebab-case, such as `mongolian-deel`, with matching directory names. Use semantic mesh names such as `right_lapel` or `waist_sash`. Keep localized text in `{ zh, en }` objects. No separate formatter or linter is configured, so preserve surrounding style and run `git diff --check`.
 
 ## Testing Guidelines
 
