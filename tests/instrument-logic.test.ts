@@ -36,6 +36,7 @@ const surfacePairs: Record<string, [string, string]> = {
   'yi-four-string': ['body', 'soundboard'],
   dombra: ['soundbox', 'soundboard'],
   'kazakh-kobyz': ['resonator', 'skin'],
+  'uyghur-dutar': ['resonator', 'soundboard'],
 };
 
 const bridgePairs: Record<string, [string, string]> = {
@@ -49,6 +50,7 @@ const bridgePairs: Record<string, [string, string]> = {
   'yi-four-string': ['soundboard', 'bridge'],
   dombra: ['soundboard', 'bridge'],
   'kazakh-kobyz': ['skin', 'bridge'],
+  'uyghur-dutar': ['soundboard', 'bridge'],
 };
 
 const playingSurfaceParts: Record<string, string[]> = {
@@ -69,6 +71,7 @@ const tuningParts: Record<string, [string, string]> = {
   'yi-four-string': ['strings', 'tuning_pegs'],
   dombra: ['strings', 'tuning_pegs'],
   'kazakh-kobyz': ['strings', 'tuning_pegs'],
+  'uyghur-dutar': ['strings', 'tuning_pegs'],
 };
 
 const nutParts: Record<string, [string, string]> = {
@@ -82,6 +85,7 @@ const nutParts: Record<string, [string, string]> = {
   'yi-four-string': ['strings', 'nut'],
   dombra: ['strings', 'nut'],
   'kazakh-kobyz': ['strings', 'nut'],
+  'uyghur-dutar': ['strings', 'nut'],
 };
 
 const tailParts: Record<string, [string, string, 'y' | 'x']> = {
@@ -95,6 +99,7 @@ const tailParts: Record<string, [string, string, 'y' | 'x']> = {
   'yi-four-string': ['strings', 'tail_pins', 'y'],
   dombra: ['strings', 'tailpiece', 'y'],
   'kazakh-kobyz': ['strings', 'tailpiece', 'y'],
+  'uyghur-dutar': ['strings', 'tailpiece', 'y'],
 };
 
 const bowParts: Record<string, [string, string, 'threaded' | 'separate']> = {

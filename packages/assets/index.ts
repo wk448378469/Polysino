@@ -50,6 +50,7 @@ import * as baiTieDyeCloth from './household/bai-tie-dye-cloth/index.ts';
 import * as yiFourString from './instruments/yi-four-string/index.ts';
 import * as dombra from './instruments/dombra/index.ts';
 import * as kazakhKobyz from './instruments/kazakh-kobyz/index.ts';
+import * as uyghurDutar from './instruments/uyghur-dutar/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
 export const assets: readonly AssetModule[] = [
@@ -104,6 +105,7 @@ export const assets: readonly AssetModule[] = [
   yiFourString,
   dombra,
   kazakhKobyz,
+  uyghurDutar,
 ] as unknown as AssetModule[];
 
 /**
