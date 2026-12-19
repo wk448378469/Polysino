@@ -3,6 +3,26 @@
 const photos = import.meta.glob<string>('../../assets/*/*/refs/01-*.jpg', { query: '?url', import: 'default', eager: true });
 const notes = import.meta.glob<string>('../../assets/*/*/culture.md', { query: '?raw', import: 'default' });
 
+type SourceLink = { title: string; href: string };
+
+/** Read both ordinary Markdown links and the angle-bracket links used in the notes. */
+export function sourceLinks(markdown: string): SourceLink[] {
+  const bibliography = markdown.split('## 来源')[1]?.split('\n## ')[0] ?? '';
+  const links: SourceLink[] = [];
+  for (const line of bibliography.split('\n')) {
+    const markdownLink = line.match(/\[([^\]]+)\]\(((?:https?):\/\/[^)]+)\)/);
+    if (markdownLink) {
+      links.push({ title: markdownLink[1]!, href: markdownLink[2]! });
+      continue;
+    }
+    const angleLink = line.match(/<((?:https?):\/\/[^>]+)>/);
+    if (!angleLink) continue;
+    const title = line.replace(/^\s*[-*]\s*/, '').replace(angleLink[0], '').replace(/\s*[—–-]\s*$/, '').trim();
+    links.push({ title, href: angleLink[1]! });
+  }
+  return links;
+}
+
 export function firstPhoto(markdown: string) {
   const line = markdown.split('\n').find(s => s.startsWith('| `refs/01-'));
   if (!line) return;
@@ -22,16 +42,15 @@ export async function renderReference(path: string, figure: HTMLElement, zh: boo
 
   // Linked bibliographies can go straight to the institution, even when
   // previewing an unpublished model locally.
-  const bibliography = text.split('## 来源')[1]?.split('\n## ')[0] ?? '';
-  const links = [...bibliography.matchAll(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g)];
+  const links = sourceLinks(text);
   if (links.length) {
     const citations = document.getElementById('citations')!;
-    citations.replaceChildren(...links.map(([, title, href]) => {
+    citations.replaceChildren(...links.map(({ title, href }) => {
       const link = document.createElement('a');
-      link.href = href!;
+      link.href = href;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.textContent = zh ? title! : 'Source · ' + new URL(href!).hostname;
+      link.textContent = zh && title ? title : 'Source · ' + new URL(href).hostname;
       return link;
     }));
     // Keep the repository notes link available alongside the direct source links.

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { assets, ethnicGroups, getAsset } from '@polysino/assets';
 import { collection, matches } from '../packages/viewer/src/catalog.ts';
 import { composition, viewDirection } from '../packages/viewer/src/composition.ts';
-import { firstPhoto } from '../packages/viewer/src/references.ts';
+import { firstPhoto, sourceLinks } from '../packages/viewer/src/references.ts';
 
 describe('collection', () => {
   it('includes every model once and makes every ethnic tag discoverable', () => {
@@ -39,6 +39,18 @@ describe('collection', () => {
     for (const { meta } of assets) {
       const folder = new URL('../packages/assets/' + meta.category + '/' + meta.id + '/', import.meta.url);
       expect(existsSync(new URL('culture.md', folder)), meta.id).toBe(true);
+    }
+  });
+
+  it('extracts every external source link from culture notes', () => {
+    for (const { meta } of assets) {
+      const folder = new URL('../packages/assets/' + meta.category + '/' + meta.id + '/', import.meta.url);
+      const text = readFileSync(new URL('culture.md', folder), 'utf8');
+      const bibliography = text.split('## 来源')[1]?.split('\n## ')[0] ?? '';
+      const urls = [...bibliography.matchAll(/https?:\/\/[^ >)]+/g)];
+      const links = sourceLinks(text);
+      expect(links.length, meta.id).toBe(urls.length);
+      expect(links.every(link => /^https?:\/\//.test(link.href)), meta.id).toBe(true);
     }
   });
 
