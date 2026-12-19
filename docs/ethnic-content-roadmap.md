@@ -11,7 +11,7 @@
 - [x] 赫哲族 · `hezhen-sled`、`hezhen-fish-spear`、`hezhen-storehouse`
 - [x] 朝鲜族 · `gayageum`、`janggu`、`sangmo`
 - [x] 藏族 · `tibetan-lute`、`tibetan-prayer-wheel`、`tibetan-tea-churn`
-- [x] 维吾尔族 · `rawap`、`dutar`、`satar`、`dap`、`yengisar-knife`
+- [x] 维吾尔族 · `rawap`、`dutar`、`satar`、`tanbur`、`dap`、`yengisar-knife`
 - [x] 苗族 · `lusheng`、`miao-silver-horns`、`miao-silver-collar`、`miao-stilt-house`
 - [x] 侗族 · `dong-pipa`、`dong-drum-tower`、`dong-wind-rain-bridge`
 - [x] 壮族 · `zhuang-bronze-drum`
@@ -25,7 +25,7 @@
 
 ## 下一轮优先补充
 
-- [ ] 维吾尔族 · 弹布尔、热瓦普的形制与弦路复核
+- [ ] 维吾尔族 · 热瓦普的形制与弦路复核
 - [ ] 维吾尔族 · 萨塔尔的更多地方形制和弓法说明
 - [ ] 哈萨克族 · 库布孜的地区变体、马尾弦和琴弓细节
 - [ ] 藏族 · 扎木年、扬琴类和寺院法器的来源整理

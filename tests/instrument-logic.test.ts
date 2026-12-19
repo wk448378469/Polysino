@@ -38,6 +38,7 @@ const surfacePairs: Record<string, [string, string]> = {
   'kazakh-kobyz': ['resonator', 'skin'],
   'uyghur-dutar': ['resonator', 'soundboard'],
   'uyghur-satar': ['resonator', 'soundboard'],
+  'uyghur-tanbur': ['resonator', 'soundboard'],
 };
 
 const bridgePairs: Record<string, [string, string]> = {
@@ -53,6 +54,7 @@ const bridgePairs: Record<string, [string, string]> = {
   'kazakh-kobyz': ['skin', 'bridge'],
   'uyghur-dutar': ['soundboard', 'bridge'],
   'uyghur-satar': ['soundboard', 'bridge'],
+  'uyghur-tanbur': ['soundboard', 'bridge'],
 };
 
 const playingSurfaceParts: Record<string, string[]> = {
@@ -75,6 +77,7 @@ const tuningParts: Record<string, [string, string]> = {
   'kazakh-kobyz': ['strings', 'tuning_pegs'],
   'uyghur-dutar': ['strings', 'tuning_pegs'],
   'uyghur-satar': ['main_string', 'tuning_pegs'],
+  'uyghur-tanbur': ['strings', 'tuning_pegs'],
 };
 
 const nutParts: Record<string, [string, string]> = {
@@ -90,6 +93,7 @@ const nutParts: Record<string, [string, string]> = {
   'kazakh-kobyz': ['strings', 'nut'],
   'uyghur-dutar': ['strings', 'nut'],
   'uyghur-satar': ['main_string', 'nut'],
+  'uyghur-tanbur': ['strings', 'nut'],
 };
 
 const tailParts: Record<string, [string, string, 'y' | 'x']> = {
@@ -105,6 +109,7 @@ const tailParts: Record<string, [string, string, 'y' | 'x']> = {
   'kazakh-kobyz': ['strings', 'tailpiece', 'y'],
   'uyghur-dutar': ['strings', 'tailpiece', 'y'],
   'uyghur-satar': ['main_string', 'tailpiece', 'y'],
+  'uyghur-tanbur': ['strings', 'tailpiece', 'y'],
 };
 
 const bowParts: Record<string, [string, string, 'threaded' | 'separate']> = {
@@ -283,6 +288,30 @@ describe('instrument structural logic', () => {
       expect(overlap(sympathy!, nut!, 'x'), 'satar sympathetic strings miss nut').toBeGreaterThan(0);
       expect(gap(sympathy!, pegs!, 'y'), 'satar sympathetic strings stop before tuning pegs').toBeLessThan(0.03);
       expect(gap(sympathy!, tail!, 'y'), 'satar sympathetic strings miss tail anchors').toBeLessThan(0.03);
+    }
+  });
+
+
+  it('keeps tanbur five-string courses on bridge, nut, pegs and tail pins', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-tanbur')!;
+    for (const input of [{ frets: 'twentySix' }, {}, { frets: 'thirty' }] as const) {
+      const parts = meshes(asset.createAsset(input));
+      const strings = mergedBox(parts, (name) => name === 'strings');
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
+      const tail = mergedBox(parts, (name) => name === 'tail_pins');
+      expect(strings, 'tanbur strings').toBeDefined();
+      expect(bridge, 'tanbur bridge').toBeDefined();
+      expect(nut, 'tanbur nut').toBeDefined();
+      expect(pegs, 'tanbur tuning pegs').toBeDefined();
+      expect(tail, 'tanbur tail pins').toBeDefined();
+      expect(gap(strings!, bridge!, 'z'), 'tanbur strings float above bridge').toBeLessThan(0.025);
+      expect(overlap(strings!, bridge!, 'x'), 'tanbur strings miss bridge').toBeGreaterThan(0);
+      expect(gap(strings!, nut!, 'y'), 'tanbur strings stop before nut').toBeLessThan(0.025);
+      expect(overlap(strings!, nut!, 'x'), 'tanbur strings miss nut').toBeGreaterThan(0);
+      expect(gap(strings!, pegs!, 'y'), 'tanbur strings stop before pegs').toBeLessThan(0.03);
+      expect(gap(strings!, tail!, 'y'), 'tanbur strings miss tail pins').toBeLessThan(0.03);
     }
   });
 
