@@ -17,7 +17,7 @@
 | 弯角 | 琴杆与音箱连接处两侧各一只 | `horns` |
 | 琴杆 | 细长，缠二十八个丝弦品位 | `neck`、`frets`（28 道） |
 | 弦槽 | 文献说向后呈直角弯曲 | `pegbox`，默认后弯，可改平直 |
-| 琴弦 | 一根主奏弦，四至六根共鸣弦，钢丝弦 | `strings`、`resonators` |
+| 琴弦 | 一根主奏弦，四至六根共鸣弦，钢丝弦 | `main_string`、`sympathetic_strings` |
 | 装饰 | 琴杆、音箱镶驼骨、贝壳 | `neck_inlay`、`horn_inlay`；图案是自拟的 |
 
 ## 容易做错的地方

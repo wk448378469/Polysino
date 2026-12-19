@@ -70,7 +70,7 @@ const tuningParts: Record<string, [string, string]> = {
   tovshuur: ['strings', 'peg'],
   sihu: ['strings', 'peg'],
   'dong-pipa': ['strings', 'pegs'],
-  rawap: ['strings', 'pegs'],
+  rawap: ['main_string', 'pegs'],
   'tibetan-lute': ['strings', 'peg_tips'],
   'yi-four-string': ['strings', 'tuning_pegs'],
   dombra: ['strings', 'tuning_pegs'],
@@ -85,7 +85,7 @@ const nutParts: Record<string, [string, string]> = {
   tovshuur: ['strings', 'nut'],
   sihu: ['strings', 'qianjin'],
   'dong-pipa': ['strings', 'nut'],
-  rawap: ['strings', 'nut'],
+  rawap: ['main_string', 'nut'],
   'tibetan-lute': ['strings', 'nut'],
   gayageum: ['strings', 'nut'],
   'yi-four-string': ['strings', 'nut'],
@@ -101,7 +101,7 @@ const tailParts: Record<string, [string, string, 'y' | 'x']> = {
   tovshuur: ['strings', 'tailpiece', 'y'],
   sihu: ['strings', 'tail_anchor', 'y'],
   'dong-pipa': ['strings', 'tailpiece', 'y'],
-  rawap: ['strings', 'string_holder', 'y'],
+  rawap: ['main_string', 'string_holder', 'y'],
   'tibetan-lute': ['strings', 'tailpiece', 'y'],
   'gayageum': ['strings', 'string_knots', 'x'],
   'yi-four-string': ['strings', 'tail_pins', 'y'],
@@ -291,6 +291,34 @@ describe('instrument structural logic', () => {
     }
   });
 
+
+
+  it('keeps rawap melody and sympathetic strings on their full hardware route', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'rawap')!;
+    for (const input of [{ resonators: 'four' }, { resonators: 'six' }] as const) {
+      const parts = meshes(asset.createAsset(input));
+      const main = mergedBox(parts, (name) => name === 'main_string');
+      const sympathy = mergedBox(parts, (name) => name === 'sympathetic_strings');
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const pegs = mergedBox(parts, (name) => name === 'pegs');
+      const tail = mergedBox(parts, (name) => name === 'string_holder');
+      expect(main, 'rawap melody string').toBeDefined();
+      expect(sympathy, 'rawap sympathetic strings').toBeDefined();
+      expect(bridge, 'rawap bridge').toBeDefined();
+      expect(nut, 'rawap nut').toBeDefined();
+      expect(pegs, 'rawap tuning pegs').toBeDefined();
+      expect(tail, 'rawap tail holder').toBeDefined();
+      for (const [label, strings] of [['melody', main!], ['sympathetic', sympathy!]] as const) {
+        expect(gap(strings, bridge!, 'z'), `rawap ${label} strings float above bridge`).toBeLessThan(0.025);
+        expect(overlap(strings, bridge!, 'x'), `rawap ${label} strings miss bridge`).toBeGreaterThan(0);
+        expect(gap(strings, nut!, 'y'), `rawap ${label} strings stop before nut`).toBeLessThan(0.025);
+        expect(overlap(strings, nut!, 'x'), `rawap ${label} strings miss nut`).toBeGreaterThan(0);
+        expect(gap(strings, pegs!, 'y'), `rawap ${label} strings stop before pegs`).toBeLessThan(0.03);
+        expect(gap(strings, tail!, 'y'), `rawap ${label} strings miss tail holder`).toBeLessThan(0.03);
+      }
+    }
+  });
 
   it('keeps tanbur five-string courses on bridge, nut, pegs and tail pins', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-tanbur')!;

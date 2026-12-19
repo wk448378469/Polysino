@@ -246,7 +246,8 @@ export function createAsset(input: Partial<RawapParams> = {}) {
   b.add('bridge', box([0.05, 0.005, 0.014], [0, by, 0.013]), 'inlay', { shade: 0.92 });
   b.add('string_holder', box([0.022, 0.016, 0.01], [0, 0.007, 0.004]), 'wood', { shade: 0.7 });
   b.add('nut', box([0.027, 0.005, 0.008], [0, top - 0.003, nf + 0.002]), 'inlay');
-  const lines: BufferGeometry[] = [];
+  const mainLines: BufferGeometry[] = [];
+  const resonatorLines: BufferGeometry[] = [];
   for (let i = 0; i < strings; i++) {
     const k = i / (strings - 1) - 0.5;
     const r = i === 0 ? 0.0009 : 0.0006;
@@ -254,14 +255,16 @@ export function createAsset(input: Partial<RawapParams> = {}) {
     const c: Vector3Tuple = [k * 0.04, by, 0.0205];
     const d: Vector3Tuple = [k * 0.021, top - 0.003, nf + 0.0065];
     const [, y, z] = along(pegD(i), 0.003);
-    lines.push(rod(a, c, r, 3), rod(c, d, r, 3));
+    const route = [rod(a, c, r, 3), rod(c, d, r, 3)] as BufferGeometry[];
     const pegSide = i % 2 ? -1 : 1;
     if (bent) {
       const over: Vector3Tuple = [k * 0.015, top + 0.015, root[2] - 0.002];
-      lines.push(rod(d, over, r, 3), rod(over, [pegSide * 0.054, y, z], r, 3));
-    } else lines.push(rod(d, [pegSide * 0.054, y, z], r, 3));
+      route.push(rod(d, over, r, 3), rod(over, [pegSide * 0.054, y, z], r, 3));
+    } else route.push(rod(d, [pegSide * 0.054, y, z], r, 3));
+    (i === 0 ? mainLines : resonatorLines).push(...route);
   }
-  b.add('strings', combine(lines), 'strings');
+  b.add('main_string', combine(mainLines), 'strings');
+  b.add('sympathetic_strings', combine(resonatorLines), 'strings');
 
   b.centerOnGround({ x: false, z: false });
   return b.finish({ assetId: meta.id, params: p });
