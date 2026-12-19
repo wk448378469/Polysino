@@ -434,6 +434,36 @@ describe('instrument structural logic', () => {
     }
   });
 
+  it('keeps sihu paired strings on qianjin, bridge, pegs and tail', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'sihu')!;
+    for (const input of [{}, { size: 'bass', foot: false, bow: true }, { size: 'middle', body: 'round' }] as const) {
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
+      const skin = mergedBox(parts, (name) => name === 'skin');
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const qianjin = mergedBox(parts, (name) => name === 'qianjin');
+      const pegs = mergedBox(parts, (name) => name.startsWith('peg_') && !name.startsWith('peg_grip'));
+      const tail = mergedBox(parts, (name) => name === 'tail_anchor' || name === 'tail_cord');
+      expect(root.userData.courseLayout).toEqual({ courses: 2, stringsPerCourse: 2, totalStrings: 4 });
+      expect(skin, 'sihu skin').toBeDefined();
+      expect(bridge, 'sihu bridge').toBeDefined();
+      expect(qianjin, 'sihu qianjin').toBeDefined();
+      expect(pegs, 'sihu tuning pegs').toBeDefined();
+      expect(tail, 'sihu tail anchor').toBeDefined();
+      for (let i = 1; i <= 4; i++) {
+        const string = mergedBox(parts, (name) => name === `string_${i}` || name === `string_${i}_upper` || name === `string_${i}_tail`);
+        expect(string, `sihu string ${i}`).toBeDefined();
+        expect(gap(string!, skin!, 'z'), `sihu string ${i} floats above skin`).toBeLessThan(0.03);
+        expect(gap(string!, bridge!, 'z'), `sihu string ${i} misses bridge`).toBeLessThan(0.03);
+        expect(gap(string!, qianjin!, 'z'), `sihu string ${i} misses qianjin`).toBeLessThan(0.03);
+        expect(gap(string!, pegs!, 'y'), `sihu string ${i} stops before pegs`).toBeLessThan(0.03);
+        expect(gap(string!, tail!, 'y'), `sihu string ${i} misses tail anchor`).toBeLessThan(0.03);
+      }
+      const bow = mergedBox(parts, (name) => name === 'bow_hair_a' || name === 'bow_hair_b');
+      expect(bow, 'sihu bow hair').toBeDefined();
+    }
+  });
+
   it('keeps Tibetan lute three paired courses on bridge, nut, pegs and tailpiece', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'tibetan-lute')!;
     for (const input of [{}, { head: 'plain' }, { soundbox: 0.48, skin: 'python' }] as const) {

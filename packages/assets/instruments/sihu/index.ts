@@ -285,7 +285,11 @@ export function createAsset(input: Partial<SihuParams> = {}) {
   }
 
   b.centerOnGround({ z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: 2, stringsPerCourse: 2, totalStrings: 4 },
+  });
 }
 
 export default createAsset;
