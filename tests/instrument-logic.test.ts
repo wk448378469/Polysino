@@ -372,6 +372,40 @@ describe('instrument structural logic', () => {
     }
   });
 
+  it('keeps kobyz horsehair strings seated on the skin and routed to hardware', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'kazakh-kobyz')!;
+    for (const input of [{}, { body: 'round', pegs: 'three' }] as const) {
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
+      const skin = mergedBox(parts, (name) => name === 'skin');
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
+      const tail = mergedBox(parts, (name) => name === 'tailpiece');
+      const bow = mergedBox(parts, (name) => name === 'bow_hair');
+      expect(root.userData.courseLayout).toEqual({ courses: 2, stringsPerCourse: 1, totalStrings: 2, material: 'horsehair' });
+      expect(skin, 'kobyz skin').toBeDefined();
+      expect(bridge, 'kobyz bridge').toBeDefined();
+      expect(nut, 'kobyz nut').toBeDefined();
+      expect(pegs, 'kobyz tuning pegs').toBeDefined();
+      expect(tail, 'kobyz tailpiece').toBeDefined();
+      expect(bow, 'kobyz bow hair').toBeDefined();
+      for (let i = 1; i <= 2; i++) {
+        const string = mergedBox(parts, (name) => name === `string_${i}_tail` || name === `string_${i}_neck` || name === `string_${i}_peg`);
+        expect(string, `kobyz string ${i}`).toBeDefined();
+        expect(gap(string!, skin!, 'z'), `kobyz string ${i} floats above skin`).toBeLessThan(0.025);
+        expect(overlap(string!, bridge!, 'x'), `kobyz string ${i} misses bridge`).toBeGreaterThan(0);
+        expect(gap(string!, nut!, 'y'), `kobyz string ${i} stops before nut`).toBeLessThan(0.025);
+        expect(overlap(string!, nut!, 'x'), `kobyz string ${i} misses nut`).toBeGreaterThan(0);
+        expect(gap(string!, pegs!, 'y'), `kobyz string ${i} stops before tuning pegs`).toBeLessThan(0.03);
+        expect(gap(string!, tail!, 'y'), `kobyz string ${i} misses tailpiece`).toBeLessThan(0.03);
+      }
+      const firstString = mergedBox(parts, (name) => name.startsWith('string_1_'));
+      expect(firstString, 'kobyz first string').toBeDefined();
+      expect(overlap(firstString!, bow!, 'y'), 'kobyz bow misses string span').toBeGreaterThan(0);
+    }
+  });
+
   it('keeps Tibetan lute three paired courses on bridge, nut, pegs and tailpiece', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'tibetan-lute')!;
     for (const input of [{}, { head: 'plain' }, { soundbox: 0.48, skin: 'python' }] as const) {

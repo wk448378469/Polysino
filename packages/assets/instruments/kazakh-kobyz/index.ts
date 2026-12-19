@@ -129,11 +129,14 @@ export function createAsset(input: Partial<KazakhKobyzParams> = {}) {
   b.add('bridge', box([0.09, 0.014, 0.018], [0, 0.22, front + 0.008]), 'accent', { shade: 1.04 });
   b.add('tailpiece', box([0.07, 0.032, 0.016], [0, 0.055, front + 0.006]), 'wood', { shade: 0.72 });
 
-  b.add('neck', box([0.042, neckTop - neckBottom, 0.035], [0, (neckBottom + neckTop) / 2, 0.006]), 'wood', { shade: 1.06 });
-  b.add('nut', box([0.052, 0.01, 0.012], [0, neckTop - 0.005, 0.031]), 'accent', { shade: 1.08 });
+  // The neck rises to the same front plane as the skin and bridge. This keeps
+  // the strings seated on the playing surface through the open upper chamber.
+  const neckZ = 0.03;
+  b.add('neck', box([0.042, neckTop - neckBottom, 0.035], [0, (neckBottom + neckTop) / 2, neckZ]), 'wood', { shade: 1.06 });
+  b.add('nut', box([0.052, 0.01, 0.012], [0, neckTop - 0.005, 0.043]), 'accent', { shade: 1.08 });
 
   const head = extrudeFront([[-0.038, 0], [0.038, 0], [0.05, 0.05], [0.06, 0.1], [0.045, 0.12], [-0.045, 0.12], [-0.06, 0.1], [-0.05, 0.05]], 0.045);
-  head.translate(0, headBottom, 0.003);
+  head.translate(0, headBottom, 0.026);
   b.add('pegbox', head, 'wood', { shade: 0.92 });
   const pegPositions: Vector3Tuple[] = p.pegs === 'two'
     ? [[-0.022, 0.91, 0.042], [0.022, 0.95, 0.042]]
@@ -146,7 +149,6 @@ export function createAsset(input: Partial<KazakhKobyzParams> = {}) {
   }
   b.add('tuning_pegs', combine(pegParts), 'wood', { shade: 0.8 });
 
-  const strings: BufferGeometry[] = [];
   for (let i = 0; i < 2; i++) {
     const side = i === 0 ? -1 : 1;
     const x = side * 0.009;
@@ -154,9 +156,11 @@ export function createAsset(input: Partial<KazakhKobyzParams> = {}) {
     const bridge: Vector3Tuple = [x, 0.22, front + 0.022];
     const nut: Vector3Tuple = [side * 0.008, neckTop - 0.005, 0.043];
     const peg = pegPositions[Math.min(i, pegPositions.length - 1)]!;
-    strings.push(rod(tail, bridge, 0.002, 4), rod(bridge, nut, 0.002, 4), rod(nut, peg, 0.002, 4));
+    const stringName = `string_${i + 1}`;
+    b.add(`${stringName}_tail`, rod(tail, bridge, 0.002, 4), 'strings');
+    b.add(`${stringName}_neck`, rod(bridge, nut, 0.002, 4), 'strings');
+    b.add(`${stringName}_peg`, rod(nut, peg, 0.002, 4), 'strings');
   }
-  b.add('strings', combine(strings), 'strings');
 
   // A separate arched bow sits in front of the instrument, close enough to
   // read as an intentional playing accessory without intersecting the strings.
@@ -167,7 +171,11 @@ export function createAsset(input: Partial<KazakhKobyzParams> = {}) {
   b.add('bow_hair', rod([-0.145, 0.09, 0.15], [0.135, 0.69, 0.15], 0.0014, 4), 'strings');
 
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: 2, stringsPerCourse: 1, totalStrings: 2, material: 'horsehair' },
+  });
 }
 
 export default createAsset;
