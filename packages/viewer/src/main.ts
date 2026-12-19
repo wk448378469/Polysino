@@ -75,6 +75,9 @@ function build(reset = false) {
   const parts = group.children.length;
   const model = merged.checked ? mergeAsset(group) : group;
   studio?.show(current.meta.id, model, reset);
+  $('#model-meta').textContent = [
+    parts + ' ' + t('parts'), countTriangles(model) + ' ' + t('triangles'),
+  ].join(' · ');
   $('#stats').textContent = [
     shortName(current.meta.name[lang]), countTriangles(model) + ' ' + t('triangles'),
     parts + ' ' + t('parts'), (merged.checked ? 1 : parts) + ' ' + t('drawCalls'),
@@ -225,6 +228,7 @@ function renderStory() {
   native.hidden = !m.nativeName;
   native.classList.toggle('vertical', /[᠀-᢯]/.test(m.nativeName ?? ''));
   $('#summary').textContent = m.summary[lang];
+  $('#source-status').textContent = t('sourceStatus');
   $('#etiquette').textContent = m.etiquette?.[lang] ?? '';
   $('#etiquette').hidden = !m.etiquette;
   $('#citations').replaceChildren();
@@ -261,6 +265,7 @@ function filter() {
   }
   $('#catalog').scrollTop = 0;
   $('#matches').textContent = count ? total(count) : t('empty');
+  $('#coverage').textContent = count ? `${count} ${t('coverage')}` : '';
   $('#clear').hidden = !search.value && !groupFilter.value && !categoryFilter.value;
 }
 function total(count: number) {

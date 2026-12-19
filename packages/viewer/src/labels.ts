@@ -15,6 +15,7 @@ export const UI: Record<string, Localized> = {
   customize: { zh: '调整样式', en: 'Customize' },
   story: { zh: '器物故事', en: 'Read story' },
   source: { zh: '查看考据与来源', en: 'Notes and sources' },
+  sourceStatus: { zh: '已整理来源', en: 'Sources recorded' },
   defaults: { zh: '恢复默认', en: 'Reset all' },
   done: { zh: '收起样式', en: 'Close settings' },
   close: { zh: '关闭', en: 'Close' },
@@ -22,6 +23,7 @@ export const UI: Record<string, Localized> = {
   categories: { zh: '全部类别', en: 'All categories' },
   search: { zh: '搜索器物、民族或类别', en: 'Search objects, peoples or categories' },
   clear: { zh: '清空筛选', en: 'Clear filters' },
+  coverage: { zh: '已收录', en: 'catalogued' },
   empty: { zh: '没有匹配的器物，请试试其他关键词。', en: 'No matches. Try another search.' },
   export: { zh: '导出模型', en: 'Export model' },
   merge: { zh: '顶点色版本合并为单个网格', en: 'Merge the vertex color version into one mesh' },
@@ -193,6 +195,26 @@ const labels: Record<string, Localized> = {
   'yi-four-string': {
     zh: '圆琴箱、四根弦和向上探出的龙头，是滇南部分四弦琴的醒目组合。琴箱也可以做成八角形。',
     en: 'A round box, four strings and a dragon head make a striking southern-Yunnan form. The body can also be built as an octagon.',
+  },
+  'hezhen-fish-skin-coat': {
+    zh: '鱼皮先晒干、刮鳞、夯熟，再拼成下摆展开的长衣。转到衣襟和袖口，能看见鱼皮线收出的边和剪贴的卷草纹。',
+    en: 'Fish skins are dried, softened, and stitched into a long coat that widens at the hem. Turn toward the placket and cuffs to see the thread edging and cut appliqué scrolls.',
+  },
+  'uyghur-doppa': {
+    zh: '四片帽坯在深色绒面上合成方帽，帽底和接缝用彩色滚边收住。转到顶部，可以看到巴旦木、花卉或十字对称纹样。',
+    en: 'Four cap panels join into a squared skullcap on dark velvet, finished with coloured piping. Turn upward to see almond, floral, or cross-symmetric embroidery families.',
+  },
+  'uyghur-flower-felt': {
+    zh: '羊毛毡先染色、拼贴、擀制，再留下深色边框和鲜艳的几何或花卉纹样。旋转模型，可以看到边框、浮起的纹样和可选穗边。',
+    en: 'Dyed wool is collaged and felted into a textile with a dark frame and bright geometric or floral motifs. Rotate it to see the border, raised pattern layers, and optional fringe.',
+  },
+  'uyghur-atlas-silk': {
+    zh: '蚕丝经过捆扎、染色、拼图和手工织造，形成艾德莱斯绸的彩色条带。转到侧面，可以看见丝绸柔软的纵向波折和下摆流苏。',
+    en: 'Silk is tied, dyed, joined, and handwoven into atlas bands. Turn to the side to see the soft vertical drape and the optional fringe along the finished edge.',
+  },
+  'uyghur-aywan-house': {
+    zh: '土墙围出院子，面向院内的阿依旺廊架提供遮阴。院中高台和葡萄架把一家人的坐卧、待客和纳凉连在一起。',
+    en: 'Earthen walls enclose the court, while the inward-facing aywan provides shade. A raised supa and grape trellis connect sitting, hospitality, and summer cooling.',
   },
 };
 

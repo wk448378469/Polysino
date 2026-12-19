@@ -72,3 +72,50 @@ describe('initial camera', () => {
     }
   });
 });
+
+describe('new textile assets', () => {
+  it('keeps doppa panels and optional details semantic', () => {
+    const asset = getAsset('uyghur-doppa')!;
+    const plain = asset.createAsset({ embroidery: false, beads: false });
+    const detailed = asset.createAsset({ embroidery: true, beads: true, pattern: 'flower' });
+    const names = (root: Mesh['parent']) => {
+      const out: string[] = [];
+      root?.traverse(object => { if (object instanceof Mesh) out.push(object.name); });
+      return out;
+    };
+    expect(names(plain)).toEqual(expect.arrayContaining(['panel_front', 'panel_back', 'panel_left', 'panel_right', 'crown_top']));
+    expect(names(plain)).not.toContain('embroidery_front');
+    expect(names(detailed)).toEqual(expect.arrayContaining(['embroidery_front', 'embroidery_back', 'embroidery_crown', 'edge_beads']));
+  });
+
+  it('keeps flower felt motifs above the felt ground', () => {
+    const asset = getAsset('uyghur-flower-felt')!;
+    const root = asset.createAsset({ pattern: 'panel', border: true, fringe: true });
+    const parts = new Map<string, Box3>();
+    root.traverse(object => {
+      if (object instanceof Mesh) parts.set(object.name, new Box3().setFromObject(object));
+    });
+    expect(parts.get('felt_base')).toBeDefined();
+    expect(parts.get('border_front')).toBeDefined();
+    expect(parts.get('central_motif')).toBeDefined();
+    expect(parts.get('corner_motifs')).toBeDefined();
+    expect(parts.get('fringe_front_back')).toBeDefined();
+    expect(parts.get('central_motif')!.min.y).toBeGreaterThan(parts.get('felt_base')!.max.y - 0.001);
+    expect(parts.get('corner_motifs')!.min.y).toBeGreaterThan(parts.get('felt_base')!.max.y - 0.001);
+  });
+
+  it('keeps the aywan house spatial parts separate', () => {
+    const asset = getAsset('uyghur-aywan-house')!;
+    const open = asset.createAsset({ grapeTrellis: false, supa: false });
+    const shaded = asset.createAsset({ grapeTrellis: true, supa: true, aywan: 'deep' });
+    const names = (root: Mesh['parent']) => {
+      const out: string[] = [];
+      root?.traverse(object => { if (object instanceof Mesh) out.push(object.name); });
+      return out;
+    };
+    expect(names(open)).toEqual(expect.arrayContaining(['courtyard_walls', 'aywan_columns', 'aywan_beam', 'aywan_rafters']));
+    expect(names(open)).not.toContain('grape_trellis');
+    expect(names(open)).not.toContain('supa_platform');
+    expect(names(shaded)).toEqual(expect.arrayContaining(['grape_trellis', 'supa_platform', 'supa_edge']));
+  });
+});

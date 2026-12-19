@@ -35,6 +35,7 @@
         <div class="origin"><span id="people"></span><span id="category"></span></div>
         <h1></h1>
         <p id="translation"></p>
+        <p id="model-meta" aria-live="polite"></p>
         <p id="intro"></p>
         <div class="actions">
           <button class="primary" id="customize" data-icon="adjust" aria-controls="editor" aria-expanded="false"><span data-i18n="customize"></span></button>
@@ -67,7 +68,7 @@
         <select id="groups" data-label="groups"></select>
         <select id="categories" data-label="categories"></select>
       </div>
-      <div class="results"><span id="matches" role="status"></span><button id="clear" data-i18n="clear"></button></div>
+      <div class="results"><span id="matches" role="status"></span><span id="coverage"></span><button id="clear" data-i18n="clear"></button></div>
       <div id="catalog"></div>
     </dialog>
     <dialog id="story" aria-labelledby="story-title">
@@ -77,6 +78,7 @@
       <div class="reading">
         <div id="native" dir="auto"></div>
         <p id="summary"></p>
+        <p id="source-status" class="source-status" role="status"></p>
         <p id="etiquette"></p>
         <figure hidden><img alt="" /><figcaption></figcaption></figure>
         <div id="citations"></div>
