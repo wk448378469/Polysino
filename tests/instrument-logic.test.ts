@@ -614,7 +614,8 @@ describe('instrument structural logic', () => {
       { mainStrings: 'four', sympatheticStrings: 'eleven' },
       { mainStrings: 'four', sympatheticStrings: 'none' },
     ] as const) {
-      const parts = meshes(asset.createAsset(input));
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
       const main = mergedBox(parts, (name) => name === 'main_strings');
       const sympathy = mergedBox(parts, (name) => name === 'sympathetic_strings');
       const bridge = mergedBox(parts, (name) => name === 'bridge');
@@ -623,6 +624,9 @@ describe('instrument structural logic', () => {
       const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
       const tail = mergedBox(parts, (name) => name === 'tailpiece');
       const bow = mergedBox(parts, (name) => name === 'bow_hair');
+      const mainCount = input.mainStrings === 'two' ? 2 : 4;
+      const sympathyCount = input.sympatheticStrings === 'none' ? 0 : input.sympatheticStrings === 'eleven' ? 11 : 7;
+      expect(root.userData.courseLayout).toEqual({ courses: mainCount + sympathyCount, stringsPerCourse: 1, totalStrings: mainCount + sympathyCount, melodyStrings: mainCount, sympatheticStrings: sympathyCount });
       expect(main, 'khushtar melody strings').toBeDefined();
       expect(bridge, 'khushtar main bridge').toBeDefined();
       expect(nut, 'khushtar nut').toBeDefined();
@@ -655,7 +659,8 @@ describe('instrument structural logic', () => {
   it('keeps qalun paired strings on the horizontal nut, bridge and tail posts', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-qalun')!;
     for (const input of [{ courses: 'sixteen' }, { courses: 'eighteen' }] as const) {
-      const parts = meshes(asset.createAsset(input));
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
       const strings = mergedBox(parts, (name) => name === 'strings');
       const nut = mergedBox(parts, (name) => name === 'nut');
       const bridge = mergedBox(parts, (name) => name === 'bridge');
@@ -684,7 +689,8 @@ describe('instrument structural logic', () => {
       {},
       { mainStrings: 'three', sympatheticStrings: 'twelve' },
     ] as const) {
-      const parts = meshes(asset.createAsset(input));
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
       const main = mergedBox(parts, (name) => name === 'main_strings');
       const sympathy = mergedBox(parts, (name) => name === 'sympathetic_strings');
       const bridge = mergedBox(parts, (name) => name === 'bridge');
@@ -695,6 +701,9 @@ describe('instrument structural logic', () => {
       const tail = mergedBox(parts, (name) => name === 'tailpiece');
       const anchors = mergedBox(parts, (name) => name === 'tail_anchor');
       const bow = mergedBox(parts, (name) => name === 'bow_hair');
+      const mainCount = input.mainStrings === 'one' ? 1 : input.mainStrings === 'three' ? 3 : 2;
+      const sympathyCount = input.sympatheticStrings === 'six' ? 6 : input.sympatheticStrings === 'twelve' ? 12 : 8;
+      expect(root.userData.courseLayout).toEqual({ courses: mainCount + sympathyCount, stringsPerCourse: 1, totalStrings: mainCount + sympathyCount, melodyStrings: mainCount, sympatheticStrings: sympathyCount });
       expect(main, 'aijieke melody strings').toBeDefined();
       expect(sympathy, 'aijieke sympathetic strings').toBeDefined();
       expect(bridge, 'aijieke main bridge').toBeDefined();

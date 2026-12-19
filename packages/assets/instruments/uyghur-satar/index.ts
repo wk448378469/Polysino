@@ -205,7 +205,17 @@ export function createAsset(input: Partial<UyghurSatarParams> = {}) {
   b.add('bow_hair', rod([-0.17, 0.1, 0.17], [0.16, 0.91, 0.17], 0.0013, 4), 'strings');
 
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: {
+      courses: sympatheticCount + 1,
+      stringsPerCourse: 1,
+      totalStrings: sympatheticCount + 1,
+      melodyStrings: 1,
+      sympatheticStrings: sympatheticCount,
+    },
+  });
 }
 
 export default createAsset;

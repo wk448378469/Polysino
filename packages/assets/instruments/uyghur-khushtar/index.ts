@@ -211,7 +211,17 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
     rod([-0.065, -0.035, -0.055], [0.065, -0.035, -0.055], 0.006, 5),
   ]), 'wood', { shade: 0.72 });
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: {
+      courses: mainCount + sympathyCount,
+      stringsPerCourse: 1,
+      totalStrings: mainCount + sympathyCount,
+      melodyStrings: mainCount,
+      sympatheticStrings: sympathyCount,
+    },
+  });
 }
 
 export default createAsset;

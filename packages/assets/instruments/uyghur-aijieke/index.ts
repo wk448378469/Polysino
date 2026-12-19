@@ -225,7 +225,17 @@ export function createAsset(input: Partial<UyghurAijiekeParams> = {}) {
 
   b.add('sound_post', rod([0, 0.17, -0.045], [0, 0.17, front + 0.004], 0.004, 5), 'wood', { shade: 0.74 });
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: {
+      courses: mainCount + sympathyCount,
+      stringsPerCourse: 1,
+      totalStrings: mainCount + sympathyCount,
+      melodyStrings: mainCount,
+      sympatheticStrings: sympathyCount,
+    },
+  });
 }
 
 export default createAsset;
