@@ -51,6 +51,7 @@ describe('collection', () => {
       const links = sourceLinks(text);
       expect(links.length, meta.id).toBe(urls.length);
       expect(links.every(link => /^https?:\/\//.test(link.href)), meta.id).toBe(true);
+      expect(links.every(link => link.title.length > 0), meta.id).toBe(true);
     }
   });
 

@@ -9,16 +9,24 @@ type SourceLink = { title: string; href: string };
 export function sourceLinks(markdown: string): SourceLink[] {
   const bibliography = markdown.split('## 来源')[1]?.split('\n## ')[0] ?? '';
   const links: SourceLink[] = [];
+  let pendingTitle = '';
   for (const line of bibliography.split('\n')) {
     const markdownLink = line.match(/\[([^\]]+)\]\(((?:https?):\/\/[^)]+)\)/);
     if (markdownLink) {
       links.push({ title: markdownLink[1]!, href: markdownLink[2]! });
+      pendingTitle = '';
       continue;
     }
     const angleLink = line.match(/<((?:https?):\/\/[^>]+)>/);
-    if (!angleLink) continue;
-    const title = line.replace(/^\s*[-*]\s*/, '').replace(angleLink[0], '').replace(/\s*[—–-]\s*$/, '').trim();
+    if (!angleLink) {
+      const title = line.replace(/^\s*[-*]\s*/, '').trim();
+      if (title) pendingTitle = title;
+      continue;
+    }
+    const inlineTitle = line.replace(/^\s*[-*]\s*/, '').replace(angleLink[0], '').replace(/\s*[—–-]\s*$/, '').trim();
+    const title = inlineTitle || pendingTitle;
     links.push({ title, href: angleLink[1]! });
+    pendingTitle = '';
   }
   return links;
 }
