@@ -225,7 +225,6 @@ export function createAsset(input: Partial<DongPipaParams> = {}) {
   b.add('bridge', box([s.w * 0.4, 0.006, 0.014], [0, by, 0.004 + bz / 2 + 0.001]), 'wood', { shade: 1.25 });
   b.add('tailpiece', box([s.w * 0.25, 0.018, 0.008], [0, 0.03, 0.008]), 'wood', { shade: 0.65 });
   b.add('nut', box([halfW(yTop) * 2 + 0.002, 0.005, 0.006], [0, yTop - 0.002, nz + 0.003]), 'face', { shade: 1.2 });
-  const lines: BufferGeometry[] = [];
   for (let i = 0; i < n; i++) {
     const u = i / (n - 1) - 0.5;
     const pegSide = i % 2 ? -1 : 1;
@@ -233,9 +232,11 @@ export function createAsset(input: Partial<DongPipaParams> = {}) {
     const c: Vector3Tuple = [u * s.w * 0.3, by + 0.003, 0.0135 + bz / 2];
     const d: Vector3Tuple = [u * halfW(yTop) * 1.4, yTop - 0.002, nz + 0.0065];
     const peg: Vector3Tuple = H(pegSide * (hw + 0.05 * k + 0.015), pegV(i), 0.004);
-    lines.push(rod(a, c, 0.0007, 3), rod(c, d, 0.0007, 3), rod(d, peg, 0.0007, 3));
+    const stringName = `string_${i + 1}`;
+    b.add(`${stringName}_tail`, rod(a, c, 0.0007, 3), 'strings');
+    b.add(`${stringName}_neck`, rod(c, d, 0.0007, 3), 'strings');
+    b.add(`${stringName}_peg`, rod(d, peg, 0.0007, 3), 'strings');
   }
-  b.add('strings', combine(lines), 'strings');
 
   if (p.ribbon) {
     const c: Vector3Tuple = [0, yTop - 0.035 * k, nz + 0.004];
@@ -258,7 +259,11 @@ export function createAsset(input: Partial<DongPipaParams> = {}) {
   }
 
   b.centerOnGround({ x: false, z: false });
-  return b.finish({ assetId: meta.id, params: p });
+  return b.finish({
+    assetId: meta.id,
+    params: p,
+    courseLayout: { courses: n, stringsPerCourse: 1, totalStrings: n },
+  });
 }
 
 export default createAsset;

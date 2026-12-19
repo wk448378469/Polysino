@@ -464,6 +464,34 @@ describe('instrument structural logic', () => {
     }
   });
 
+  it('keeps Dong pipa strings on bridge, nut, pegs and tailpiece', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'dong-pipa')!;
+    for (const input of [{}, { strings: 'three', size: 'small' }, { strings: 'five', size: 'medium' }] as const) {
+      const root = asset.createAsset(input);
+      const parts = meshes(root);
+      const bridge = mergedBox(parts, (name) => name === 'bridge');
+      const nut = mergedBox(parts, (name) => name === 'nut');
+      const pegs = mergedBox(parts, (name) => name === 'pegs');
+      const tail = mergedBox(parts, (name) => name === 'tailpiece');
+      const n = input.strings === 'three' ? 3 : input.strings === 'five' ? 5 : 4;
+      expect(root.userData.courseLayout).toEqual({ courses: n, stringsPerCourse: 1, totalStrings: n });
+      expect(bridge, 'Dong pipa bridge').toBeDefined();
+      expect(nut, 'Dong pipa nut').toBeDefined();
+      expect(pegs, 'Dong pipa tuning pegs').toBeDefined();
+      expect(tail, 'Dong pipa tailpiece').toBeDefined();
+      for (let i = 1; i <= n; i++) {
+        const string = mergedBox(parts, (name) => name === `string_${i}_tail` || name === `string_${i}_neck` || name === `string_${i}_peg`);
+        expect(string, `Dong pipa string ${i}`).toBeDefined();
+        expect(gap(string!, bridge!, 'z'), `Dong pipa string ${i} floats above bridge`).toBeLessThan(0.025);
+        expect(overlap(string!, bridge!, 'x'), `Dong pipa string ${i} misses bridge`).toBeGreaterThan(0);
+        expect(gap(string!, nut!, 'y'), `Dong pipa string ${i} stops before nut`).toBeLessThan(0.03);
+        expect(overlap(string!, nut!, 'x'), `Dong pipa string ${i} misses nut`).toBeGreaterThan(0);
+        expect(gap(string!, pegs!, 'y'), `Dong pipa string ${i} stops before pegs`).toBeLessThan(0.03);
+        expect(gap(string!, tail!, 'y'), `Dong pipa string ${i} misses tailpiece`).toBeLessThan(0.03);
+      }
+    }
+  });
+
   it('keeps Tibetan lute three paired courses on bridge, nut, pegs and tailpiece', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'tibetan-lute')!;
     for (const input of [{}, { head: 'plain' }, { soundbox: 0.48, skin: 'python' }] as const) {
