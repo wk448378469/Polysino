@@ -1,0 +1,83 @@
+import { Box3, Mesh, Raycaster, Vector3, type Group } from 'three';
+import { describe, expect, it } from 'vitest';
+import { createAsset as bracelet } from '../packages/assets/adornment/miao-silver-bracelet/index.ts';
+import { createAsset as collar } from '../packages/assets/adornment/miao-silver-collar/index.ts';
+import { checkShell } from './mesh-assertions.ts';
+
+describe('Miao silver bracelet', () => {
+  it.each(['fine', 'broad', 'plain'] as const)('forms one unbroken %s band around the wrist', weave => {
+    for (const diameter of [.05, .055, .07]) {
+      const model = bracelet({ weave, diameter });
+      checkShell(model);
+      const patterned = weave !== 'plain';
+      expect(Boolean(model.getObjectByName('smooth_bridge'))).toBe(patterned);
+      expect(Boolean(model.getObjectByName('woven_folds'))).toBe(patterned);
+      const centre = new Box3().setFromObject(model).getCenter(new Vector3());
+      const down = new Raycaster(centre.clone().add(new Vector3(0, .1, 0)), new Vector3(0, -1, 0));
+      expect(down.intersectObjects(model.children)).toHaveLength(0);
+      const hits = new Set<string>();
+      for (let i = 0; i < 180; i++) {
+        const angle = Math.PI * (i + .27) / 90;
+        const dir = new Vector3(Math.cos(angle), 0, Math.sin(angle));
+        const ray = new Raycaster(centre, dir);
+        const hit = ray.intersectObjects(model.children)[0]!;
+        expect(hit.distance).toBeGreaterThan(diameter * .44);
+        hits.add(hit.object.name);
+      }
+      expect(hits).toEqual(new Set(model.children.map(m => m.name)));
+    }
+  });
+});
+
+function box(model: Group, name: string) {
+  return new Box3().setFromObject(model.getObjectByName(name)!);
+}
+
+describe('Miao silver collar', () => {
+  it.each([1, 2, 3, 4, 5])('anchors both ends and suspends the front bell on %i strands', coils => {
+    for (const innerCircumference of [.58, .68, .82]) {
+      const model = collar({ coils, innerCircumference, pendant: 'bell' });
+      const wire = box(model, 'interlaced_hoops');
+      const pin = box(model, 'clasp_pin');
+      const lugs = box(model, 'rear_clasp');
+      expect(pin.intersectsBox(lugs)).toBe(true);
+      expect(lugs.min.y).toBeGreaterThan(wire.max.y);
+      const claspY = pin.getCenter(new Vector3()).y;
+      for (const side of ['left', 'right']) {
+        const binding = box(model, side + '_binding');
+        expect(binding.intersectsBox(wire)).toBe(true);
+        expect(binding.intersectsBox(lugs)).toBe(true);
+        const sign = side === 'left' ? -1 : 1;
+        const ray = new Raycaster(new Vector3(sign * .013, claspY, .03), new Vector3(0, 0, -1));
+        const hits = ray.intersectObjects(model.children).map(hit => hit.object.name);
+        expect(hits).toContain(side + '_binding');
+        expect(hits).toContain('rear_clasp');
+        const pos = (model.getObjectByName('interlaced_hoops') as Mesh).geometry.getAttribute('position');
+        // All front wire ends must be inside their binding sleeves.
+        let count = 0;
+        for (let i = 0; i < pos.count; i++) {
+          const v = new Vector3().fromBufferAttribute(pos, i);
+          if (Math.abs(v.y - wire.max.y) < .000001 && sign * v.x > 0) {
+            expect(binding.containsPoint(v)).toBe(true);
+            count++;
+          }
+        }
+        expect(count).toBeGreaterThanOrEqual(6 * coils);
+      }
+      const bell = box(model, 'bell');
+      const loop = box(model, 'bell_loop');
+      expect(bell.intersectsBox(loop)).toBe(true);
+      expect(bell.max.y).toBeLessThan(wire.min.y);
+      const cast = new Raycaster(new Vector3(.0001, 0, .0001), new Vector3(0, 1, 0));
+      const order = cast.intersectObjects(model.children).map(hit => hit.object.name);
+      expect(order.slice(0, 3)).toEqual(['bell', 'bell_loop', 'interlaced_hoops']);
+      expect(order.lastIndexOf('bell_loop')).toBeGreaterThan(order.lastIndexOf('interlaced_hoops'));
+    }
+  });
+
+  it('removes the suspension loop together with the bell', () => {
+    const model = collar({ pendant: 'plain' });
+    expect(model.getObjectByName('bell')).toBeUndefined();
+    expect(model.getObjectByName('bell_loop')).toBeUndefined();
+  });
+});

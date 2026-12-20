@@ -279,6 +279,10 @@ figcaption { margin-top: 8px; line-height: 1.5; }
   #shelf { --gap: 6px; }
   .actions button, #customize { padding: 0 12px; min-height: 44px; }
 }
+@media (min-width: 731px) and (aspect-ratio > 1/1) {
+  #caption { container-type: inline-size; }
+  html:lang(zh) h1.long { font-size: clamp(29px, 94cqi / var(--title-chars, 7), 66px); }
+}
 /* Portrait puts the object above its label. The shelf stays in thumb reach. */
 @media (max-width: 730px), (max-aspect-ratio: 1/1) {
   :root { --mast: clamp(60px, 8dvh, 80px); --shelf: clamp(104px, 13dvh, 158px); --edge: 6vw; }

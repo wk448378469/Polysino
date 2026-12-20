@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { assets, ethnicGroups, getAsset } from '@polysino/assets';
 import { collection, matches } from '../packages/viewer/src/catalog.ts';
 import { composition, viewDirection } from '../packages/viewer/src/composition.ts';
+import { introduction } from '../packages/viewer/src/labels.ts';
 import { firstPhoto, sourceLinks } from '../packages/viewer/src/references.ts';
 
 describe('collection', () => {
@@ -21,6 +22,22 @@ describe('collection', () => {
     expect(matches(getAsset('hulusi')!, "De'ang 葫芦", 'achang', 'instruments')).toBe(true);
     expect(matches(getAsset('hulusi')!, 'Dai', 'dai', 'architecture')).toBe(false);
     expect(matches(getAsset('ger')!, '蒙古包', 'dong', '')).toBe(false);
+  });
+
+  it.each([
+    ['yengisar-pottery-jar', { lid: false }, '内壁', 'chamber'],
+    ['yengisar-pottery-jar', { glazed: false }, '素陶', 'bare clay'],
+    ['tibetan-wooden-bowl', { silverRim: true }, '银边', 'silver'],
+    ['tibetan-wooden-bowl', { grain: false }, '浅凹', 'recess'],
+    ['miao-silver-bracelet', { weave: 'plain' }, '素面', 'smooth'],
+    ['miao-silver-collar', { coils: 1 }, '一根', 'single'],
+    ['miao-silver-collar', { pendant: 'bell' }, '小铃', 'bell'],
+    ['yi-lacquer-dish', { painted: false }, '黑漆', 'black'],
+  ] as const)('describes the displayed variation of %s in both languages', (id, values, zh, en) => {
+    const asset = getAsset(id)!;
+    expect(introduction(asset, 'zh', values)).toContain(zh);
+    expect(introduction(asset, 'en', values)).toContain(en);
+    expect(introduction(asset, 'zh', values)).not.toBe(introduction(asset, 'zh'));
   });
 
   it('pairs displayed reference photos with the credits in their own notes', () => {

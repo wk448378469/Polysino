@@ -9,7 +9,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 - **poly**：多民族、多传统，也是 low-poly 的 poly
 - **Sino**：中国
 
-项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 65 件模型，涉及 18 个民族。同一件器物可以有多个民族标签。
+项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 68 件模型，涉及 18 个民族。同一件器物可以有多个民族标签。
 
 ## 特点
 
@@ -88,6 +88,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [手持转经筒（神圣）](packages/assets/ritual/tibetan-prayer-wheel/culture.md) | 礼俗 | 全长、经筒直径、转动/静止、镶嵌、木座 |
 | [酥油茶桶](packages/assets/household/tibetan-tea-churn/culture.md) | 生活用具 | 桶高、桶径、木板/竹筒、搅拌器位置、箍数、皮带 |
 | [扎木聂（扎念琴）](packages/assets/instruments/tibetan-lute/culture.md) | 乐器 | 全长、音箱长、羊皮/蟒皮、龙头/无饰、饰边 |
+| [藏族瘿木碗](packages/assets/vessels/tibetan-wooden-bowl/culture.md) | 饮食器具 | 口径、镶银边、瘿木纹理、木色 |
 
 ### 维吾尔族
 
@@ -96,6 +97,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [热瓦普](packages/assets/instruments/rawap/culture.md) | 乐器 | 全长、共鸣弦数、弦槽后弯/平直、骨贝镶嵌 |
 | [达甫（手鼓）](packages/assets/instruments/dap/culture.md) | 乐器 | 直径、铁环数、羊皮/蟒皮、摆放、鼓框镶嵌 |
 | [英吉沙小刀](packages/assets/tools/yengisar-knife/culture.md) | 工具 | 刃长、刀身式样、刀柄式样、入鞘/出鞘、彩石镶嵌 |
+| [英吉沙土陶盖罐](packages/assets/vessels/yengisar-pottery-jar/culture.md) | 饮食器具 | 腹径、尖钮盖、施釉、纹带与陶胎配色 |
 | [维吾尔族都塔尔](packages/assets/instruments/uyghur-dutar/culture.md) | 乐器 | 共鸣箱、丝弦品 |
 | [维吾尔族萨塔尔](packages/assets/instruments/uyghur-satar/culture.md) | 乐器 | 共鸣弦数量、共鸣箱 |
 | [维吾尔族弹布尔](packages/assets/instruments/uyghur-tanbur/culture.md) | 乐器 | 品位数量、共鸣箱 |
@@ -114,7 +116,8 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [芦笙（苗族、侗族等）](packages/assets/instruments/lusheng/culture.md) | 乐器 | 高度、管数、竹筒/竹篾喇叭、彩带 |
 | [苗族银角](packages/assets/adornment/miao-silver-horns/culture.md) | 饰品 | 宽、高、二龙戏珠、银扇片、白鸡羽、银帽 |
 | [苗族吊脚楼](packages/assets/dwellings/miao-stilt-house/culture.md) | 民居 | 开间、坡地/平地、底层围栏、青瓦/杉木皮、晾挂收成 |
-| [苗族银项圈](packages/assets/adornment/miao-silver-collar/culture.md) | 饰品 | 内周长、银线股数、连接处、银色 |
+| [苗族银项圈](packages/assets/adornment/miao-silver-collar/culture.md) | 饰品 | 内周长、银线股数、前坠、银色 |
+| [苗族编丝银手镯](packages/assets/adornment/miao-silver-bracelet/culture.md) | 饰品 | 内径、镯面编纹、银面与凹纹色 |
 
 ### 侗族
 

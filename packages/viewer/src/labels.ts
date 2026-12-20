@@ -1,4 +1,4 @@
-import type { AssetCategory, AssetModule, Localized } from '@polysino/core';
+import type { AnyParamValues, AssetCategory, AssetModule, Localized } from '@polysino/core';
 
 export const categories: Record<AssetCategory, Localized> = {
   instruments: { zh: '乐器', en: 'Music' }, architecture: { zh: '建筑', en: 'Architecture' },
@@ -174,9 +174,13 @@ const labels: Record<string, Localized> = {
     zh: '铜鼓的鼓面宽大，中央太阳芒纹向外放射。四只蛙饰蹲在鼓沿，鼓身的曲腰和四只鼓耳从侧面看得最清楚。',
     en: 'The bronze drum opens into a broad face with a radiating sun. Four frogs crouch around the rim. From the side, its waist and four handles come into view.',
   },
+  'miao-silver-bracelet': {
+    zh: '从宽处的编纹顺着镯身看，两边的银丝逐渐收紧，一圈圈缠住背面那截光亮的银弧。',
+    en: 'Follow the chevrons towards either end. The weave narrows into two coils that meet a smooth arc of silver at the back.',
+  },
   'miao-silver-collar': {
-    zh: '银线交错成圈，后方用活扣接起。戴上盛装时，项圈会和胸前的压领、银链一起发出细碎的声响。',
-    en: 'Silver wires interlace into hoops and meet at a hinged clasp. With full dress, a collar joins the chest pieces and chains in a quiet shimmer.',
+    zh: '银线沿着前半圈互相旋绕，到了两侧，粗股收进密密的缠丝。转到颈后，可以看见两端相接的活扣。',
+    en: 'The strands twist around each other at the front and disappear into closely wrapped wire on each side. Turn the collar to see where the two ends fasten.',
   },
   'dai-elephant-drum': {
     zh: '鼓腰细长，鼓尾张开如喇叭。舞者肩挎长鼓，膝盖随着鼓点一起一伏，模仿大象缓步行走。',
@@ -197,6 +201,14 @@ const labels: Record<string, Localized> = {
   'hezhen-fish-skin-coat': {
     zh: '鱼皮先晒干、刮鳞、夯熟，再拼成下摆展开的长衣。转到衣襟和袖口，能看见鱼皮线收出的边和剪贴的卷草纹。',
     en: 'Fish skins are dried, softened, and stitched into a long coat that widens at the hem. Turn toward the placket and cuffs to see the thread edging and cut appliqué scrolls.',
+  },
+  'tibetan-wooden-bowl': {
+    zh: '木纹绕过低低的碗腹，一直收进碗心。翻过碗来，足底微微拱起，只有一圈窄边落在桌面上。',
+    en: 'Bands of walnut curl across the shallow bowl. Turn it over to see how the base arches away from the table, leaving only a narrow ring in contact.',
+  },
+  'yengisar-pottery-jar': {
+    zh: '一圈细长的菱格围住罐腹。顺着罐肩往上，细颈托起圆盖，盖顶收成一枚小小的尖钮。',
+    en: 'Slender diamonds circle the belly. Above the rounded shoulder, a narrow neck supports a domed lid with a pointed knob.',
   },
   'yi-lacquer-dish': {
     zh: '黑漆打底，红黄两色沿盘壁绕成一圈。把视角转到盘口上方，可以看见内壁的红线朝盘心收拢。',
@@ -228,8 +240,55 @@ const labels: Record<string, Localized> = {
   },
 };
 
-export function introduction(asset: AssetModule, lang: keyof Localized) {
-  const label = labels[asset.meta.id];
+// Keep the exhibit label in sync with the visible parts. The longer
+// cultural note still describes the full family of forms.
+const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'yengisar-pottery-jar': p => {
+    if (p.lid === false) return {
+      zh: '罐口外翻，向下收成细颈。把视角移到正上方，沿着内壁能看见罐腹怎样向两侧展开。',
+      en: 'Look down through the flared mouth. The narrow neck opens into a much wider chamber below the shoulder.',
+    };
+    if (p.glazed === false) return {
+      zh: '素陶露出胎土本色。转动罐身，斜光下还能看见罐腹上一圈凹下去的菱格。',
+      en: 'The bare clay reveals the surface relief. Rotate the jar to catch the light along the recessed diamonds.',
+    };
+  },
+  'tibetan-wooden-bowl': p => {
+    if (p.silverRim) return {
+      zh: '一圈薄银包过碗沿，内外都向下折了一小段。侧过碗身，可以看见银边与木胎交接的细线。',
+      en: 'A thin strip of silver folds over the lip. Tilt the bowl to see where the edging meets the wood on both sides.',
+    };
+    if (p.grain === false) return {
+      zh: '碗口微微外撇，碗腹低而圆。翻到背面，可以看见碗足围住的一处浅凹。',
+      en: 'The flared rim meets a low, rounded body. Turn the bowl over to see the shallow recess inside its foot.',
+    };
+  },
+  'miao-silver-bracelet': p => {
+    if (p.weave === 'plain') return {
+      zh: '这款素面银镯通体圆润，粗细均匀。慢慢转动时，一道亮光会沿着银弧移动。',
+      en: 'The smooth band has an even, rounded section. Rotate the bracelet to follow a highlight along its curve.',
+    };
+  },
+  'miao-silver-collar': p => {
+    if (p.pendant === 'bell') return {
+      zh: '小铃挂在项圈最下方。转到侧面，可以看见一道银环怎样套过圈身，托住铃顶。',
+      en: 'A small bell hangs at the lowest point. Turn the collar sideways to see the loop around the band and the top of the bell.',
+    };
+    if (p.coils === 1) return {
+      zh: '一根银线弯成前半圈，两端收入缠丝。顺着两侧往上看，活扣把两端接在颈后。',
+      en: 'A single silver wire curves across the front and slips into the bindings. Follow the two sides up to the clasp at the back.',
+    };
+  },
+  'yi-lacquer-dish': p => {
+    if (p.painted === false) return {
+      zh: '单看黑漆的轮廓，盘腹向下收进圈足。翻到盘底，可以看见圈足内侧留出的空腔。',
+      en: 'Follow the black lacquer down from the bowl to the narrow stem. Turn the dish over to see the hollow inside its foot.',
+    };
+  },
+};
+
+export function introduction(asset: AssetModule, lang: keyof Localized, values: AnyParamValues = {}) {
+  const label = variations[asset.meta.id]?.(values) ?? labels[asset.meta.id];
   if (label) return label[lang];
   const summary = asset.meta.summary[lang];
   const sentences = summary.split(lang === 'zh' ? /(?<=。)/ : /(?<=[.!?])\s+/);

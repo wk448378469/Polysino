@@ -3,12 +3,13 @@ import { Box3, Mesh, Object3D, PerspectiveCamera, Vector3 } from 'three';
 // Azimuth and elevation in degrees. Face details need a shallower angle than
 // roofs, horizontal instruments and open containers.
 const angles: Record<string, [number, number]> = {
+  'tibetan-wooden-bowl': [19, 30], 'yengisar-pottery-jar': [-16, 24],
   'yi-lacquer-dish': [11, 18], 'dong-drum-tower': [32, 13], 'dong-wind-rain-bridge': [-32, 16],
   'miao-stilt-house': [35, 20], ger: [32, 21], 'daur-house': [-29, 19],
   'morin-khuur': [26, 9], 'miao-silver-horns': [16, 9], 'ordos-headdress': [18, 11],
   'lele-cart': [62, 24], 'hezhen-sled': [58, 23], 'evenki-cradle': [48, 32],
   'birch-bark-canoe': [32, 26], gayageum: [28, 36], dap: [28, 15],
-  'dai-elephant-drum': [28, 19], 'zhuang-bronze-drum': [26, 24], 'miao-silver-collar': [26, 12], 'tibetan-tea-churn': [26, 18],
+  'dai-elephant-drum': [28, 19], 'zhuang-bronze-drum': [26, 24], 'miao-silver-collar': [19, 12], 'miao-silver-bracelet': [28, 38], 'tibetan-tea-churn': [26, 18],
   'hani-mushroom-house': [34, 24], 'bai-tie-dye-cloth': [18, 12], 'yi-four-string': [24, 14], 'mongolian-deel': [-19, 14],
   tulga: [32, 32], ovoo: [34, 20], 'jingxi-ball': [22, 8], hulusi: [16, 9], 'hezhen-fish-skin-coat': [22, 12], 'uyghur-doppa': [28, 24], 'uyghur-flower-felt': [30, 48], 'uyghur-atlas-silk': [22, 14], 'uyghur-aywan-house': [34, 28], 'kazakh-syrmak-felt': [28, 48],
 };

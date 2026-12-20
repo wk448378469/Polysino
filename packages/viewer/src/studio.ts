@@ -15,6 +15,8 @@ function lighting(scene: THREE.Scene) {
 
 function materialProfile(zone: string) {
   const name = zone.toLowerCase();
+  if (name.startsWith('glaze')) return { roughness: .32, metalness: .04 };
+  if (name === 'polished_silver') return { roughness: .46, metalness: .48 };
   if (/(silver|metal|iron|bronze|brass|copper)/.test(name)) return { roughness: 0.34, metalness: 0.72 };
   if (/(skin|leather|fur|cloth|felt|hide|bark)/.test(name)) return { roughness: 0.92, metalness: 0 };
   if (/(strings|shadow)/.test(name)) return { roughness: 0.58, metalness: 0.12 };

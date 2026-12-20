@@ -40,7 +40,10 @@ import * as dongDrumTower from './architecture/dong-drum-tower/index.ts';
 import * as dongWindRainBridge from './architecture/dong-wind-rain-bridge/index.ts';
 import * as dongPipa from './instruments/dong-pipa/index.ts';
 import * as zhuangBronzeDrum from './instruments/zhuang-bronze-drum/index.ts';
+import * as miaoSilverBracelet from './adornment/miao-silver-bracelet/index.ts';
 import * as miaoSilverCollar from './adornment/miao-silver-collar/index.ts';
+import * as tibetanWoodenBowl from './vessels/tibetan-wooden-bowl/index.ts';
+import * as yengisarPotteryJar from './vessels/yengisar-pottery-jar/index.ts';
 import * as yiLacquerDish from './vessels/yi-lacquer-dish/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 import * as hulusi from './instruments/hulusi/index.ts';
@@ -110,6 +113,7 @@ export const assets: readonly AssetModule[] = [
   dongPipa,
   zhuangBronzeDrum,
   miaoSilverCollar,
+  miaoSilverBracelet,
   hulusi,
   elephantDrum,
   jingxiBall,
@@ -132,6 +136,8 @@ export const assets: readonly AssetModule[] = [
   uyghurAywanHouse,
   kazakhSyrmakFelt,
   yiLacquerDish,
+  yengisarPotteryJar,
+  tibetanWoodenBowl,
 ] as unknown as AssetModule[];
 
 /**

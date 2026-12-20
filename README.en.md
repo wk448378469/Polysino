@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 65 models across 18 ethnic groups. The viewer lists shared traditions under each relevant group.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 68 models across 18 ethnic groups. The viewer lists shared traditions under each relevant group.
 
 ## Features
 
@@ -88,6 +88,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Hand prayer wheel (sacred)](packages/assets/ritual/tibetan-prayer-wheel/culture.md) | Ritual | length, drum diameter, turning/at rest, inlay, stand |
 | [Butter-tea churn](packages/assets/household/tibetan-tea-churn/culture.md) | Household | height, diameter, staves/bamboo, plunger position, hoops, strap |
 | [Tibetan six-string lute](packages/assets/instruments/tibetan-lute/culture.md) | Instruments | length, body length, goatskin/python, dragon/plain head, trim |
+| [Tibetan burl bowl](packages/assets/vessels/tibetan-wooden-bowl/culture.md) | Food and drink | rim diameter, silver edging, burl figure, wood tones |
 
 ### Uyghur
 
@@ -96,6 +97,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Rawap (lute)](packages/assets/instruments/rawap/culture.md) | Instruments | length, resonating strings, peg box bent/straight, inlay |
 | [Dap (frame drum)](packages/assets/instruments/dap/culture.md) | Instruments | diameter, rings, goatskin/python, pose, frame inlay |
 | [Yengisar knife](packages/assets/tools/yengisar-knife/culture.md) | Tools | blade length, blade shape, handle shape, sheathed/drawn, inlay |
+| [Yengisar lidded jar](packages/assets/vessels/yengisar-pottery-jar/culture.md) | Food and drink | body diameter, lid, glaze, bands and clay colour |
 | [Uyghur dutar](packages/assets/instruments/uyghur-dutar/culture.md) | Instruments | resonator, frets |
 | [Uyghur satar](packages/assets/instruments/uyghur-satar/culture.md) | Instruments | sympathetic strings, resonator |
 | [Uyghur tanbur](packages/assets/instruments/uyghur-tanbur/culture.md) | Instruments | frets, resonator |
@@ -114,7 +116,8 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Lusheng (mouth organ; also Dong)](packages/assets/instruments/lusheng/culture.md) | Instruments | height, pipes, tube/cone resonator, ribbon |
 | [Miao silver horns](packages/assets/adornment/miao-silver-horns/culture.md) | Adornment | width, height, dragons, silver fan, feathers, crown |
 | [Miao stilt house](packages/assets/dwellings/miao-stilt-house/culture.md) | Dwellings | bays, slope/level, pen below, tile/bark roof, harvest |
-| [Miao silver collar](packages/assets/adornment/miao-silver-collar/culture.md) | Adornment | inner circumference, wire strands, clasp, silver tone |
+| [Miao silver collar](packages/assets/adornment/miao-silver-collar/culture.md) | Adornment | inner circumference, wire strands, pendant, silver tone |
+| [Miao woven silver bracelet](packages/assets/adornment/miao-silver-bracelet/culture.md) | Adornment | inside diameter, weave, silver and recess tones |
 
 ### Dong
 

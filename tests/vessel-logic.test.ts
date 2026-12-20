@@ -1,29 +1,9 @@
 import { Box3, Mesh, Raycaster, Vector3, type Group } from 'three';
 import { describe, expect, it } from 'vitest';
 import { createAsset } from '../packages/assets/vessels/yi-lacquer-dish/index.ts';
-
-// Colour zones are separate meshes. Weld positions virtually, then require
-// each directed triangle edge to have one counterpart in the other direction.
-function checkShell(group: Group) {
-  const edges = new Set<string>();
-  let duplicates = 0;
-  for (const mesh of group.children) {
-    if (!(mesh instanceof Mesh)) continue;
-    const pos = mesh.geometry.getAttribute('position');
-    const key = (i: number) => new Vector3().fromBufferAttribute(pos, i).toArray()
-      .map(v => Math.round(v * 1e6)).join(',');
-    for (let i = 0; i < pos.count; i += 3) {
-      const a = key(i), b = key(i + 1), c = key(i + 2);
-      for (const e of [a + '/' + b, b + '/' + c, c + '/' + a]) {
-        if (edges.has(e)) duplicates++;
-        edges.add(e);
-      }
-    }
-  }
-  expect(duplicates).toBe(0);
-  const unmatched = [...edges].filter(e => !edges.has(e.split('/').reverse().join('/')));
-  expect(unmatched).toEqual([]);
-}
+import { createAsset as bowl } from '../packages/assets/vessels/tibetan-wooden-bowl/index.ts';
+import { createAsset as jar } from '../packages/assets/vessels/yengisar-pottery-jar/index.ts';
+import { checkShell } from './mesh-assertions.ts';
 
 describe.each(['high', 'low'] as const)('Yi lacquer dish, %s foot', foot => {
   it.each([true, false])('joins the entire shell across the paint boundaries (painted=%s)', painted => {
@@ -53,5 +33,82 @@ describe.each(['high', 'low'] as const)('Yi lacquer dish, %s foot', foot => {
     expect(footCavity.point.y).toBeGreaterThan(0);
     expect(well.point.y).toBeGreaterThan(footCavity.point.y);
     expect(well.point.y).toBeLessThan(rim.min.y);
+  });
+});
+
+const bounds = (model: Group, name: string) => new Box3().setFromObject(model.getObjectByName(name)!);
+
+// From inside a vessel the inner face is front-facing. Cast back
+// from outside to measure the other side independently.
+function wallThickness(model: Group, y: number, angle: number) {
+  const dir = new Vector3(Math.cos(angle), 0, Math.sin(angle));
+  const origin = new Vector3(0, y, 0);
+  const outward = new Raycaster(origin, dir).intersectObjects(model.children);
+  const inward = new Raycaster(origin.clone().add(dir), dir.clone().negate()).intersectObjects(model.children);
+  const outside = inward[0]!;
+  const inside = outward[0]!;
+  return outside.point.clone().sub(inside.point).dot(dir);
+}
+
+describe('Tibetan burl bowl', () => {
+  it.each([true, false])('keeps the recorded dimensions across rim treatments (silver=%s)', silverRim => {
+    for (const grain of [true, false]) {
+      const model = bowl({ silverRim, grain });
+      checkShell(model);
+      const lip = bounds(model, silverRim ? 'silver_rim' : 'wood_rim');
+      expect(lip.max.y).toBeCloseTo(.043, 6);
+      expect(lip.max.x - lip.min.x).toBeCloseTo(.144, 6);
+      expect(bounds(model, 'foot_ring').max.x).toBeCloseTo(.051, 6);
+      expect(bounds(model, 'well').min.y).toBeGreaterThan(bounds(model, 'recessed_base').max.y);
+      expect(Boolean(model.getObjectByName('inner_grain'))).toBe(grain);
+      for (const y of [.0101, .0152, .0231, .0301, .0368, .0391, .0426]) {
+        for (let i = 0; i < 28; i++) {
+          expect(wallThickness(model, y, (i + .37) * Math.PI / 14)).toBeGreaterThan(.001);
+        }
+      }
+    }
+  });
+});
+
+describe('Yengisar pottery jar', () => {
+  it.each([.12, .152, .24])('seats the lid over an open neck at %s m body diameter', diameter => {
+    const open = jar({ diameter, lid: false }), closed = jar({ diameter });
+    checkShell(open);
+    checkShell(closed);
+    const lip = bounds(closed, 'lip');
+    const flange = bounds(closed, 'lid_flange');
+    const band = bounds(closed, 'lid_band');
+    expect(band.min.y).toBeCloseTo(lip.max.y, 6);
+    expect(flange.min.y).toBeLessThan(lip.max.y);
+    const plug = closed.getObjectByName('lid_flange') as Mesh;
+    const pos = plug.geometry.getAttribute('position');
+    const scale = diameter / 152;
+    let inserted = 0;
+    for (let i = 0; i < pos.count; i++) {
+      if (pos.getY(i) >= lip.max.y - 1e-6) continue;
+      const r = Math.hypot(pos.getX(i), pos.getZ(i));
+      // Probe just inside a facet, away from the lathe's 0/2π seam.
+      const a = Math.atan2(pos.getZ(i), pos.getX(i)) + .001;
+      const probe = new Raycaster(new Vector3(0, pos.getY(i), 0), new Vector3(Math.cos(a), 0, Math.sin(a)));
+      const wall = probe.intersectObject(open.getObjectByName('inside')!)[0]!;
+      expect(wall.distance - r).toBeGreaterThan(.8 * scale);
+      inserted++;
+    }
+    expect(inserted).toBeGreaterThan(0);
+    const ray = new Raycaster(new Vector3(.002, 1, .003), new Vector3(0, -1, 0));
+    const hit = ray.intersectObjects(open.children)[0]!;
+    expect(hit.object.name).toBe('inside');
+    expect(hit.point.y).toBeCloseTo(15 * scale, 6);
+    expect(ray.intersectObjects(closed.children)[0]!.object.name).toBe('knob');
+  });
+
+  it('keeps the carved diamonds outside the cavity even without glaze', () => {
+    const model = jar({ glazed: false, lid: false });
+    expect(model.children.every(child => child.userData.zone === 'clay')).toBe(true);
+    for (const y of [23.4, 44.1, 47.5, 59.1, 65.2, 86.5, 91.3, 126.4, 151.2, 181.3, 201.2]) {
+      for (const f of [.01, .25, .42, .499, .6, .77]) {
+        expect(wallThickness(model, .001 * y, Math.PI * f / 9), String(y)).toBeGreaterThan(.002);
+      }
+    }
   });
 });

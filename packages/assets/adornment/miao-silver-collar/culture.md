@@ -5,8 +5,8 @@
 ## 看点与建模依据
 
 - 一件红河州博物馆藏现代苗族银项圈，内周长约 68 厘米，外周长约 87 厘米，质量 575 克。模型以 68 厘米作为默认内周长，质量没有做成参数。
-- 前半部用三根银线交错扭成圆圈，后半部用累丝银线圈缠绕。模型以一至五道低多边形银圈表现股数和间距。
-- 活扣放在背面。小铃是可选展示件，因为铃饰可见于苗族颈饰和胸饰，但不是所有地区的固定配置。
+- 前半部用三根银线交错扭成圆圈，后半部用累丝银线圈缠绕。默认三股银线沿前半圈旋扭，两端收入缠丝段。其余股数供观察绞合方式。
+- 两段缠丝在颈后以活扣相接。内周长按前半圈名义内径换算。销轴结构和缠丝节距为建模简化。可选小铃以挂环套住前半圈中段，作为搭配示意，未见于所引红河州馆藏说明。
 - 项圈可以和压领、银链、银锁等一起佩戴。模型只表现项圈，没有把服装或其他饰品混入同一资产。
 
 ## 使用与礼俗
@@ -20,4 +20,4 @@
 
 ## English summary
 
-This collar represents one family of Miao neck ornaments made from interlaced silver wire. A Red River Museum record gives an inner circumference of about 68 cm and describes three wires twisted at the front with a filigree loop at the back. Regional forms and combinations with chest pieces vary, so the model keeps those choices explicit.
+This collar represents one family of Miao neck ornaments made from interlaced silver wire. A Red River Museum record gives an inner circumference of about 68 cm and describes three wires twisted at the front with wrapped silver wire and a clasp at the back. The pin and optional bell suspended at the front are illustrative. Regional forms and combinations with chest pieces vary, so the model keeps those choices explicit.

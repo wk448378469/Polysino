@@ -1,16 +1,17 @@
 /** Miao silver collar, modeled as interlaced wire hoops with a hinged clasp. */
-import type { BufferGeometry } from 'three';
+import { Mesh } from 'three';
+import { band, section } from '../silverwork.ts';
 import { AssetBuilder, combine, defineParams, lathe, resolveParams, ring, rod, type AssetMeta, type Localized, type ParamValues } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'miao-silver-collar', version: '0.1.0', category: 'adornment', ethnicGroups: ['miao'],
+  id: 'miao-silver-collar', version: '0.2.0', category: 'adornment', ethnicGroups: ['miao'],
   name: { zh: '苗族银项圈', en: 'Miao silver collar' },
   summary: {
-    zh: '苗族盛装中的颈饰。银线绕成多道圈，前后两半通过活扣连接；有的项圈还会和压领、银链、银锁一起佩戴。这里专门表现项圈本身，不把它做成一套服装。',
-    en: 'A neck ornament worn with Miao full dress. Silver wire forms several interlaced hoops, joined by a clasp at the back. Collars may be worn with chest pieces, chains and locks, while this model keeps the collar itself in view.',
+    zh: '苗族盛装中的颈饰。前半圈的银线交错旋扭，两侧逐渐收束成缠丝，在颈后用活扣相接。有的项圈还会和压领、银链、银锁一起佩戴。这里专门表现项圈本身，不把它做成一套服装。',
+    en: 'A neck ornament worn with Miao full dress. Twisted silver strands meet wrapped wire on either side and a clasp at the back. Collars may be worn with chest pieces, chains and locks, while this model keeps the collar itself in view.',
   },
-  tags: ['adornment', 'silver', 'neck', 'full dress', 'guizhou', 'yunnan'],
-  dimensions: [0.30, 0.15, 0.30], triangleBudget: 2000, license: 'CC-BY-4.0',
+  tags: ['adornment', 'silver', '银饰', 'neck', 'full dress', 'guizhou', 'yunnan'],
+  dimensions: [.25, .24, .02], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -26,9 +27,9 @@ export const params = defineParams({
   },
   pendant: {
     type: 'choice', default: 'plain', options: ['plain', 'bell'], affects: 'geometry',
-    optionLabels: { plain: { zh: '素面活扣', en: 'Plain clasp' }, bell: { zh: '带小铃', en: 'With small bell' } },
-    label: { zh: '连接处', en: 'Clasp' },
-    describe: { zh: '后方的活扣保持素面，或加一枚小铃，铃饰不是所有地区的固定形式。', en: 'Keep the rear clasp plain or add a small bell. Bells vary by region.' },
+    optionLabels: { plain: { zh: '无坠', en: 'No pendant' }, bell: { zh: '带小铃', en: 'With small bell' } },
+    label: { zh: '前坠', en: 'Pendant' },
+    describe: { zh: '在前半圈中点挂一枚小铃，作为搭配示意。', en: 'Suspend an optional illustrative bell from the front of the collar.' },
   },
   silverColor: {
     type: 'color', default: '#d7dde0', label: { zh: '银色', en: 'Silver' },
@@ -55,33 +56,69 @@ export const presets = {
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   three: { zh: '三股', en: 'Three strands' },
   five: { zh: '五股', en: 'Five strands' },
-  bell: { zh: '小铃', en: 'Bell clasp' },
+  bell: { zh: '小铃', en: 'Bell pendant' },
 };
 
 export function createAsset(input: Partial<MiaoSilverCollarParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id).zone('silver', p.silverColor).zone('shadow', p.shadowColor).zone('bell', p.bellColor);
-  const R = p.innerCircumference / (Math.PI * 2);
-  const wire = Math.max(0.0045, R * 0.035);
-  const hoops: BufferGeometry[] = [];
-  for (let i = 0; i < p.coils; i++) {
-    const offset = (i - (p.coils - 1) / 2) * wire * 1.45;
-    const ringGeometry = ring(R - wire, R + wire, offset + 0.09, offset + 0.09 + wire * 2.1, 16);
-    ringGeometry.rotateX(Math.PI / 2);
-    ringGeometry.rotateZ(i % 2 ? 0.07 : -0.07);
-    hoops.push(ringGeometry);
+  const b = new AssetBuilder(meta.id).zone('polished_silver', p.silverColor).zone('shadow', p.shadowColor).zone('bell', p.bellColor);
+  // Work in the XZ plane, then stand the whole assembly up together.
+  const strands = Math.round(p.coils);
+  const core = strands === 1 ? 0 : 5.6;
+  const wire = strands === 1 ? 7 : core * Math.sin(Math.PI / strands) * 1.06;
+  const outer = core + wire;
+  const radius = p.innerCircumference * 1000 / (2 * Math.PI) + outer;
+  const join = Math.PI / 2;
+  const steps = strands === 5 ? 18 : strands === 4 ? 22 : 30;
+  const wires = Array.from({ length: strands }, (_, k) => {
+    // Keep an inward-facing vertex at the centre, where the loop bears
+    // on the wire. Both end caps sit inside the binding sleeves.
+    const strand = (a: number, r: number) => {
+      const phase = Math.PI + 6 * a + 2 * Math.PI * k / strands;
+      const row = section(radius + core * Math.cos(phase), a, r, 6);
+      for (const point of row) point[1] += core * Math.sin(phase);
+      return row;
+    };
+    const rows = Array.from({ length: steps + 1 }, (_, i) => strand((i / steps - .5) * Math.PI, wire));
+    return band(strand(-join, 0), ...rows, strand(join, 0));
+  });
+  b.add('interlaced_hoops', combine(wires), 'polished_silver');
+  const row = (a: number, r: number) => section(radius, a, r, 8);
+  const gap = Math.asin(12 / radius);
+  for (const sign of [-1, 1]) {
+    const part = sign === 1 ? 'right' : 'left';
+    const rows = [
+      row(join - .055, 0), row(join - .055, outer + .8), row(join + .04, outer + .8),
+      ...Array.from({ length: 15 }, (_, i) => {
+        const a = join + .065 + (join - gap - .065) * i / 14;
+        return row(a, 8 - 3.5 * i / 14 + (i % 2) * 1.6);
+      }),
+      row(Math.PI - gap, 0),
+    ];
+    const wrap = band(...rows);
+    if (sign < 0) wrap.rotateZ(Math.PI);
+    b.add(part + '_binding', wrap, 'polished_silver', { shade: .92 });
   }
-  b.add('interlaced_hoops', combine(hoops), 'silver');
-  const clasp = combine([
-    ring(R * 0.03, R * 0.075, -wire * 2, wire * 2, 8),
-    rod([-R * 0.04, 0, 0], [R * 0.04, 0, 0], wire * 0.75, 5),
-  ]);
-  clasp.rotateX(Math.PI / 2).translate(0, 0, -R);
-  b.add('rear_clasp', clasp, 'shadow');
+  // The two end lugs meet at different heights on one transverse pin.
+  const back = -Math.cos(gap) * radius;
+  b.add('rear_clasp', combine([
+    rod([-14, 0, back], [0, -2.1, back], 3, 6, 2.1),
+    rod([14, 0, back], [0, 2.1, back], 3, 6, 2.1),
+  ]), 'shadow');
+  b.add('clasp_pin', rod([0, -5, back], [0, 5, back], 2.6, 8), 'polished_silver');
   if (p.pendant === 'bell') {
-    b.add('bell', lathe([[0, -R * 0.34], [R * 0.09, -R * 0.27], [R * 0.12, -R * 0.18], [R * 0.065, -R * 0.09], [0, -R * 0.08]], 8), 'bell');
-    b.add('bell_loop', ring(R * 0.02, R * 0.045, -R * 0.1, -R * 0.06, 8), 'bell');
+    // Use the apothem for the bearing surface. A flat inner facet rests
+    // against the innermost strand while the rest of the loop hangs free.
+    const bore = (outer + 2) / Math.cos(Math.PI / 10);
+    const z = radius + 2;
+    b.add('bell_loop', ring(bore, bore + 2.6, -1.6, 1.6, 10, Math.PI / 10).rotateZ(Math.PI / 2).translate(0, 0, z), 'polished_silver');
+    b.add('bell', lathe([[0, -23], [5, -22], [11, -16], [12, -10], [8, -4], [3, 0], [0, 0]], 8)
+      .rotateX(-Math.PI / 2).translate(0, 0, z + outer + 3), 'bell');
   }
+  for (const obj of b.group.children) {
+    if (obj instanceof Mesh) obj.geometry.rotateX(Math.PI / 2);
+  }
+  b.scale(.001);
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }

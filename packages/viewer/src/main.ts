@@ -75,6 +75,7 @@ function build(reset = false) {
   const parts = group.children.length;
   const model = merged.checked ? mergeAsset(group) : group;
   studio?.show(current.meta.id, model, reset);
+  $('#intro').textContent = introduction(current, lang, values);
   $('#model-meta').textContent = [
     parts + ' ' + t('parts'), countTriangles(model) + ' ' + t('triangles'),
   ].join(' · ');
@@ -208,13 +209,13 @@ function renderCaption() {
   const title = shortName(m.name[lang]);
   const other = lang === 'zh' ? 'en' : 'zh';
   $('h1').textContent = title;
+  $('h1').style.setProperty('--title-chars', String(title.length));
   $('h1').classList.toggle('long', title.length > (lang === 'zh' ? 5 : 15));
   document.title = title + ' · Polysino';
   $('#people').textContent = m.ethnicGroups.map(g => ethnicGroups[g]![lang]).join(lang === 'zh' ? '、' : ', ');
   $('#category').textContent = categories[m.category][lang];
   $('#translation').textContent = m.name[other];
   $('#translation').lang = other;
-  $('#intro').textContent = introduction(current, lang);
   $('#export-note').hidden = !m.sacred;
   $('#export-note').textContent = m.sacred ? m.etiquette![lang] : '';
   stage.setAttribute('aria-label', studio ? title + ' · ' + t('gesture') : t('noWebgl'));

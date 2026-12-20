@@ -10,9 +10,9 @@
 - [x] 鄂温克族 · `xianrenzhu`、`birch-bark-canoe`、`evenki-reindeer-saddle`、`evenki-cradle`、`evenki-sunflower`
 - [x] 赫哲族 · `hezhen-sled`、`hezhen-fish-spear`、`hezhen-storehouse`、`hezhen-fish-skin-coat`
 - [x] 朝鲜族 · `janggu`、`gayageum`、`sangmo`
-- [x] 藏族 · `tibetan-prayer-wheel`、`tibetan-tea-churn`、`tibetan-lute`
-- [x] 维吾尔族 · `rawap`、`dap`、`yengisar-knife`、`uyghur-dutar`、`uyghur-satar`、`uyghur-tanbur`、`uyghur-aijieke`、`uyghur-qalun`、`uyghur-khushtar`、`uyghur-doppa`、`uyghur-flower-felt`、`uyghur-atlas-silk`、`uyghur-aywan-house`
-- [x] 苗族 · `lusheng`、`miao-silver-horns`、`miao-stilt-house`、`zhuang-bronze-drum`、`miao-silver-collar`
+- [x] 藏族 · `tibetan-prayer-wheel`、`tibetan-tea-churn`、`tibetan-lute`、`tibetan-wooden-bowl`
+- [x] 维吾尔族 · `rawap`、`dap`、`yengisar-knife`、`yengisar-pottery-jar`、`uyghur-dutar`、`uyghur-satar`、`uyghur-tanbur`、`uyghur-aijieke`、`uyghur-qalun`、`uyghur-khushtar`、`uyghur-doppa`、`uyghur-flower-felt`、`uyghur-atlas-silk`、`uyghur-aywan-house`
+- [x] 苗族 · `lusheng`、`miao-silver-horns`、`miao-stilt-house`、`zhuang-bronze-drum`、`miao-silver-collar`、`miao-silver-bracelet`
 - [x] 侗族 · `lusheng`、`dong-drum-tower`、`dong-wind-rain-bridge`、`dong-pipa`、`zhuang-bronze-drum`
 - [x] 壮族 · `zhuang-bronze-drum`、`jingxi-ball`
 - [x] 傣族 · `hulusi`、`dai-elephant-drum`
@@ -25,6 +25,9 @@
 
 ## 本轮完成
 
+- [x] 2026-12-20 · 苗族编丝银手镯，补齐编纹、缠丝和光面银弧，修复银项圈后扣、银线与小铃挂环的连接
+- [x] 2026-12-20 · 藏族瘿木碗，核对馆藏尺寸、凹足和镶银边
+- [x] 2026-12-20 · 英吉沙土陶盖罐，补充釉色、菱格、开盖内腔和盖沿止口
 - [x] 2026-12-20 · 彝族彩绘漆盘，增加高足、矮足形制和黑漆素胎预设
 - [x] 2026-12-20 · 蒙古袍右衽、开裾与腰带，维吾尔族花帽帽片与刺绣，维吾尔族和哈萨克族花毡纹样与穗边连接复核
 - [x] 2026-12-20 · 补充火撑子、蒙古刀的直接来源，所有已收录器物检查来源链接与标题
