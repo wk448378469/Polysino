@@ -198,6 +198,10 @@ const labels: Record<string, Localized> = {
     zh: '鱼皮先晒干、刮鳞、夯熟，再拼成下摆展开的长衣。转到衣襟和袖口，能看见鱼皮线收出的边和剪贴的卷草纹。',
     en: 'Fish skins are dried, softened, and stitched into a long coat that widens at the hem. Turn toward the placket and cuffs to see the thread edging and cut appliqué scrolls.',
   },
+  'yi-lacquer-dish': {
+    zh: '黑漆打底，红黄两色沿盘壁绕成一圈。把视角转到盘口上方，可以看见内壁的红线朝盘心收拢。',
+    en: 'Red and yellow bands circle the black lacquer. Tilt the dish towards you to see the red lines converge on the centre.',
+  },
   'mongolian-deel': {
     zh: '从立领沿着纽扣往下看，衣襟向穿着者右侧斜去。转到背面，可以看到绸带怎样收住腰间的布料。',
     en: 'Follow the buttons from the collar to the wearer’s right. Turn the robe around to see how the sash gathers the fabric.',

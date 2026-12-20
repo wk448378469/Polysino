@@ -4,24 +4,30 @@
 
 ## 已有首批内容
 
-- [x] 蒙古族 · `morin-khuur`、`tovshuur`、`ger`、`mongolian-deel`、`sulde` 等
-- [x] 鄂伦春族 · `birch-bark-canoe`、`roe-deer-hat`、`oren` 等
-- [x] 达斡尔族 · `daur-house`、`daur-hockey`
-- [x] 鄂温克族 · `evenki-cradle`、`evenki-reindeer-saddle`、`evenki-sunflower`
+- [x] 蒙古族 · `morin-khuur`、`tovshuur`、`sihu`、`ger`、`tulga`、`milk-tea-pot`、`mongolian-knife`、`urga`、`ordos-headdress`、`lele-cart`、`ovoo`、`sulde`、`mongolian-deel`
+- [x] 鄂伦春族 · `xianrenzhu`、`birch-bark-canoe`、`oren`、`birch-bark-vessel`、`roe-deer-hat`
+- [x] 达斡尔族 · `daur-house`、`daur-hockey`、`mukulian`
+- [x] 鄂温克族 · `xianrenzhu`、`birch-bark-canoe`、`evenki-reindeer-saddle`、`evenki-cradle`、`evenki-sunflower`
 - [x] 赫哲族 · `hezhen-sled`、`hezhen-fish-spear`、`hezhen-storehouse`、`hezhen-fish-skin-coat`
-- [x] 朝鲜族 · `gayageum`、`janggu`、`sangmo`
-- [x] 藏族 · `tibetan-lute`、`tibetan-prayer-wheel`、`tibetan-tea-churn`
-- [x] 维吾尔族 · `rawap`、`dutar`、`satar`、`tanbur`、`aijieke`、`qalun`、`khushtar`、`dap`、`yengisar-knife`、`uyghur-doppa`、`uyghur-flower-felt`、`uyghur-atlas-silk`、`uyghur-aywan-house`
-- [x] 苗族 · `lusheng`、`miao-silver-horns`、`miao-silver-collar`、`miao-stilt-house`
-- [x] 侗族 · `dong-pipa`、`dong-drum-tower`、`dong-wind-rain-bridge`
-- [x] 壮族 · `zhuang-bronze-drum`
-- [x] 傣族 · `dai-elephant-drum`
+- [x] 朝鲜族 · `janggu`、`gayageum`、`sangmo`
+- [x] 藏族 · `tibetan-prayer-wheel`、`tibetan-tea-churn`、`tibetan-lute`
+- [x] 维吾尔族 · `rawap`、`dap`、`yengisar-knife`、`uyghur-dutar`、`uyghur-satar`、`uyghur-tanbur`、`uyghur-aijieke`、`uyghur-qalun`、`uyghur-khushtar`、`uyghur-doppa`、`uyghur-flower-felt`、`uyghur-atlas-silk`、`uyghur-aywan-house`
+- [x] 苗族 · `lusheng`、`miao-silver-horns`、`miao-stilt-house`、`zhuang-bronze-drum`、`miao-silver-collar`
+- [x] 侗族 · `lusheng`、`dong-drum-tower`、`dong-wind-rain-bridge`、`dong-pipa`、`zhuang-bronze-drum`
+- [x] 壮族 · `zhuang-bronze-drum`、`jingxi-ball`
+- [x] 傣族 · `hulusi`、`dai-elephant-drum`
 - [x] 德昂族 · `hulusi`（跨民族使用，文化说明需继续细分）
 - [x] 阿昌族 · `hulusi`（跨民族使用，文化说明需继续细分）
 - [x] 哈尼族 · `hani-mushroom-house`
 - [x] 白族 · `bai-tie-dye-cloth`
-- [x] 彝族 · `yi-four-string`
+- [x] 彝族 · `yi-four-string`、`yi-lacquer-dish`
 - [x] 哈萨克族 · `dombra`、`kazakh-kobyz`、`kazakh-syrmak-felt`
+
+## 本轮完成
+
+- [x] 2026-12-20 · 彝族彩绘漆盘，增加高足、矮足形制和黑漆素胎预设
+- [x] 2026-12-20 · 蒙古袍右衽、开裾与腰带，维吾尔族花帽帽片与刺绣，维吾尔族和哈萨克族花毡纹样与穗边连接复核
+- [x] 2026-12-20 · 补充火撑子、蒙古刀的直接来源，所有已收录器物检查来源链接与标题
 
 ## 下一轮优先补充
 

@@ -183,6 +183,7 @@ small, .hint, figcaption, .results { font-size: 13px; color: var(--muted); font-
 #shelf button, #catalog button { flex-direction: column; border: 1px solid transparent; gap: 4px; padding: 5px 6px; font-size: 14px; border-radius: 9px; }
 #shelf button { flex: none; width: calc((100% + var(--gap)) / var(--visible, 7) - var(--gap)); scroll-snap-align: center; }
 #shelf img, #catalog img { width: 100%; object-fit: contain; height: clamp(62px, 9dvh, 118px); }
+img[data-preview]:not([src]) { visibility: hidden; }
 #shelf span { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #shelf button[aria-current=true], #catalog button[aria-current=true] { color: var(--accent); background: rgba(238,246,242,.72); border-color: #62938d; box-shadow: 0 4px 12px rgba(50, 95, 88, .08); }
 #shelf button:hover, #catalog button:hover { background: var(--pale); transform: translateY(-2px); }

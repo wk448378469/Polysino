@@ -9,7 +9,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 - **poly**：多民族、多传统，也是 low-poly 的 poly
 - **Sino**：中国
 
-项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 49 件模型，涉及 17 个民族。同一件器物可以有多个民族标签。
+项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 65 件模型，涉及 18 个民族。同一件器物可以有多个民族标签。
 
 ## 特点
 
@@ -24,92 +24,105 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 马头琴 | 乐器 | 全长、琴箱收分、马头样式、面板（木/皮）、装饰、琴弓 |
-| 托布秀尔 | 乐器 | 全长、琴箱形状（椭圆/梨形/梯形）、琴头（天鹅头/卷头/马头）、面板（皮/木）、镶边 |
-| 四胡 | 乐器 | 类型（高音/中音/低音）、琴筒（八角/六角/圆筒）、琴头（弯月/平顶）、琴托、螺钿、琴弓 |
-| 蒙古包 | 居所 | 哈那数（4–12）、围毡（放下/夏季掀起/冬季加厚）、天窗盖毡、烟囱、装饰带 |
-| 火撑子 | 生活器具 | 铁圈数、支腿数、铁锅（盛奶茶）、火（牛粪/木柴/无） |
-| 铜奶茶壶 | 饮食器具 | 壶形（东布壶/提梁壶）、大小、饰带数、壶嘴 |
-| 蒙古刀 | 工具·佩饰 | 刀与筷子同鞘、火镰、银饰/素面、入鞘/半出鞘、全长 |
-| 套马杆 | 工具 | 全长（3.5–8 米）、两节/三节、平持/斜立、杆尾疙瘩、梢头马尾 |
-| 鄂尔多斯头饰 | 饰品 | 后帘（无/小/大）、两鬓垂串长度、额前珠帘、希布阁、立檐帽、展示头模 |
-| 勒勒车 | 交通 | 车型（敞车/篷车/水车）、载物、车轮直径、辐条数 |
-| 敖包 | 宗教礼俗（神圣） | 层数、树枝束/木杆、哈达数、经幡绳 |
-| 苏力德 | 宗教礼俗（神圣） | 高度、三叉/单矛、石座、哈达；黑/白苏力德预设 |
+| [马头琴](packages/assets/instruments/morin-khuur/culture.md) | 乐器 | 全长、琴箱收分、马头样式、面板（木/皮）、装饰、琴弓 |
+| [托布秀尔](packages/assets/instruments/tovshuur/culture.md) | 乐器 | 全长、琴箱形状（椭圆/梨形/梯形）、琴头（天鹅头/卷头/马头）、面板（皮/木）、镶边 |
+| [四胡](packages/assets/instruments/sihu/culture.md) | 乐器 | 类型（高音/中音/低音）、琴筒（八角/六角/圆筒）、琴头（弯月/平顶）、琴托、螺钿、琴弓 |
+| [蒙古包](packages/assets/dwellings/ger/culture.md) | 居所 | 哈那数（4–12）、围毡（放下/夏季掀起/冬季加厚）、天窗盖毡、烟囱、装饰带 |
+| [火撑子](packages/assets/household/tulga/culture.md) | 生活器具 | 铁圈数、支腿数、铁锅（盛奶茶）、火（牛粪/木柴/无） |
+| [铜奶茶壶](packages/assets/vessels/milk-tea-pot/culture.md) | 饮食器具 | 壶形（东布壶/提梁壶）、大小、饰带数、壶嘴 |
+| [蒙古刀](packages/assets/tools/mongolian-knife/culture.md) | 工具·佩饰 | 刀与筷子同鞘、火镰、银饰/素面、入鞘/半出鞘、全长 |
+| [套马杆](packages/assets/tools/urga/culture.md) | 工具 | 全长（3.5–8 米）、两节/三节、平持/斜立、杆尾疙瘩、梢头马尾 |
+| [鄂尔多斯头饰](packages/assets/adornment/ordos-headdress/culture.md) | 饰品 | 后帘（无/小/大）、两鬓垂串长度、额前珠帘、希布阁、立檐帽、展示头模 |
+| [勒勒车](packages/assets/vehicles/lele-cart/culture.md) | 交通 | 车型（敞车/篷车/水车）、载物、车轮直径、辐条数 |
+| [敖包](packages/assets/ritual/ovoo/culture.md) | 宗教礼俗（神圣） | 层数、树枝束/木杆、哈达数、经幡绳 |
+| [苏力德](packages/assets/ritual/sulde/culture.md) | 宗教礼俗（神圣） | 高度、三叉/单矛、石座、哈达；黑/白苏力德预设 |
+| [蒙古袍](packages/assets/clothing/mongolian-deel/culture.md) | 服饰 | 袍长、下摆宽度、滚边样式、两侧开裾、腰带 |
 
 ### 鄂伦春族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 斜仁柱（撮罗子，鄂温克族也用） | 居所 | 底径、木杆数、围子（桦皮/狍皮/只留骨架）、门帘 |
-| 桦皮船（鄂温克族也用） | 交通 | 船长、船宽、两头翘起、松脂接缝、双叶桨与撑杆 |
-| 奥伦 | 建筑 | 离地高度、仓体（小木仓/桦皮拱棚）、立柱（截断的活树/木柱）、独木梯（放倒/靠门） |
-| 桦皮器 | 生活器具 | 器型（桶/盒/碗/篓）、大小、纹样 |
-| 狍头皮帽 | 饰品 | 狍角、帽耳（翻起/放下）、额前饰块、展示头模 |
+| [斜仁柱（撮罗子，鄂温克族也用）](packages/assets/dwellings/xianrenzhu/culture.md) | 居所 | 底径、木杆数、围子（桦皮/狍皮/只留骨架）、门帘 |
+| [桦皮船（鄂温克族也用）](packages/assets/vehicles/birch-bark-canoe/culture.md) | 交通 | 船长、船宽、两头翘起、松脂接缝、双叶桨与撑杆 |
+| [奥伦](packages/assets/architecture/oren/culture.md) | 建筑 | 离地高度、仓体（小木仓/桦皮拱棚）、立柱（截断的活树/木柱）、独木梯（放倒/靠门） |
+| [桦皮器](packages/assets/household/birch-bark-vessel/culture.md) | 生活器具 | 器型（桶/盒/碗/篓）、大小、纹样 |
+| [狍头皮帽](packages/assets/adornment/roe-deer-hat/culture.md) | 饰品 | 狍角、帽耳（翻起/放下）、额前饰块、展示头模 |
 
 ### 达斡尔族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 达斡尔族民居 | 居所 | 两间/三间、东屋开窗、苫草厚度、压草木条、窗棂（直棂/方格/菱形）、柳条篱笆 |
-| 达斡尔曲棍球 | 游艺 | 一根/两根球棍、棍长、弯头角度、球（木球/毛球/火球）、火球点燃 |
-| 木库莲（口弦琴） | 乐器 | 通长、琴架圈宽、簧与架的缝隙、簧尖弯头 |
+| [达斡尔族民居](packages/assets/dwellings/daur-house/culture.md) | 居所 | 两间/三间、东屋开窗、苫草厚度、压草木条、窗棂（直棂/方格/菱形）、柳条篱笆 |
+| [达斡尔曲棍球](packages/assets/games/daur-hockey/culture.md) | 游艺 | 一根/两根球棍、棍长、弯头角度、球（木球/毛球/火球）、火球点燃 |
+| [木库莲（口弦琴）](packages/assets/instruments/mukulian/culture.md) | 乐器 | 通长、琴架圈宽、簧与架的缝隙、簧尖弯头 |
 
 ### 鄂温克族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 驯鹿鞍 | 工具 | 长、鞍桥高、鞍桥纹样（鹿角/几何/素面）、后鞧皮条 |
-| 鄂温克族摇篮 | 生活器具 | 木制/桦皮、宽、边高、折起角度、半圆撑杆、骨饰与串珠、挂绳 |
-| 太阳花 | 饰品 | 直径、珠圈数、毛边比例、花心（彩石/素皮心）、挂绳 |
+| [驯鹿鞍](packages/assets/tools/evenki-reindeer-saddle/culture.md) | 工具 | 长、鞍桥高、鞍桥纹样（鹿角/几何/素面）、后鞧皮条 |
+| [鄂温克族摇篮](packages/assets/household/evenki-cradle/culture.md) | 生活器具 | 木制/桦皮、宽、边高、折起角度、半圆撑杆、骨饰与串珠、挂绳 |
+| [太阳花](packages/assets/adornment/evenki-sunflower/culture.md) | 饰品 | 直径、珠圈数、毛边比例、花心（彩石/素皮心）、挂绳 |
 
 ### 赫哲族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 狗拉雪橇（拖日乞） | 交通 | 长、宽、座高、铺面（柳条/木板）、停车棍（放在橇上/交叉撑地）、套绳狗数 |
-| 赫哲鱼叉 | 工具 | 活柄/连柄、叉头脱开、柄长、叉头长、叉齿 |
-| 鱼楼子（塔克吐） | 建筑 | 柱脚（四根/六根）、离地高度、墙（原木/柳条篱笆）、木梯、晾鱼架、鱼坯数 |
+| [狗拉雪橇（拖日乞）](packages/assets/vehicles/hezhen-sled/culture.md) | 交通 | 长、宽、座高、铺面（柳条/木板）、停车棍（放在橇上/交叉撑地）、套绳狗数 |
+| [赫哲鱼叉](packages/assets/tools/hezhen-fish-spear/culture.md) | 工具 | 活柄/连柄、叉头脱开、柄长、叉头长、叉齿 |
+| [鱼楼子（塔克吐）](packages/assets/architecture/hezhen-storehouse/culture.md) | 建筑 | 柱脚（四根/六根）、离地高度、墙（原木/柳条篱笆）、木梯、晾鱼架、鱼坯数 |
+| [赫哲族鱼皮衣](packages/assets/clothing/hezhen-fish-skin-coat/culture.md) | 服饰 | 衣长、下摆宽度、贴花纹样、腰带 |
 
 ### 朝鲜族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 朝鲜族长鼓 | 乐器 | 鼓长、鼓面直径、鼓身口径、皮套位置、鼓槌与鼓鞭 |
-| 伽倻琴 | 乐器 | 弦数（12/18/21）、琴长、雁柱斜度、琴首镶嵌 |
-| 象帽 | 饰品 | 飘带/羽毛、甩动/静止、飘带长、帽架 |
+| [朝鲜族长鼓](packages/assets/instruments/janggu/culture.md) | 乐器 | 鼓长、鼓面直径、鼓身口径、皮套位置、鼓槌与鼓鞭 |
+| [伽倻琴](packages/assets/instruments/gayageum/culture.md) | 乐器 | 弦数（12/18/21）、琴长、雁柱斜度、琴首镶嵌 |
+| [象帽](packages/assets/adornment/sangmo/culture.md) | 饰品 | 飘带/羽毛、甩动/静止、飘带长、帽架 |
 
 ### 藏族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 手持转经筒（神圣） | 礼俗 | 全长、经筒直径、转动/静止、镶嵌、木座 |
-| 酥油茶桶 | 生活用具 | 桶高、桶径、木板/竹筒、搅拌器位置、箍数、皮带 |
-| 扎木聂（扎念琴） | 乐器 | 全长、音箱长、羊皮/蟒皮、龙头/无饰、饰边 |
+| [手持转经筒（神圣）](packages/assets/ritual/tibetan-prayer-wheel/culture.md) | 礼俗 | 全长、经筒直径、转动/静止、镶嵌、木座 |
+| [酥油茶桶](packages/assets/household/tibetan-tea-churn/culture.md) | 生活用具 | 桶高、桶径、木板/竹筒、搅拌器位置、箍数、皮带 |
+| [扎木聂（扎念琴）](packages/assets/instruments/tibetan-lute/culture.md) | 乐器 | 全长、音箱长、羊皮/蟒皮、龙头/无饰、饰边 |
 
 ### 维吾尔族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 热瓦普 | 乐器 | 全长、共鸣弦数、弦槽后弯/平直、骨贝镶嵌 |
-| 达甫（手鼓） | 乐器 | 直径、铁环数、羊皮/蟒皮、摆放、鼓框镶嵌 |
-| 英吉沙小刀 | 工具 | 刃长、刀身式样、刀柄式样、入鞘/出鞘、彩石镶嵌 |
+| [热瓦普](packages/assets/instruments/rawap/culture.md) | 乐器 | 全长、共鸣弦数、弦槽后弯/平直、骨贝镶嵌 |
+| [达甫（手鼓）](packages/assets/instruments/dap/culture.md) | 乐器 | 直径、铁环数、羊皮/蟒皮、摆放、鼓框镶嵌 |
+| [英吉沙小刀](packages/assets/tools/yengisar-knife/culture.md) | 工具 | 刃长、刀身式样、刀柄式样、入鞘/出鞘、彩石镶嵌 |
+| [维吾尔族都塔尔](packages/assets/instruments/uyghur-dutar/culture.md) | 乐器 | 共鸣箱、丝弦品 |
+| [维吾尔族萨塔尔](packages/assets/instruments/uyghur-satar/culture.md) | 乐器 | 共鸣弦数量、共鸣箱 |
+| [维吾尔族弹布尔](packages/assets/instruments/uyghur-tanbur/culture.md) | 乐器 | 品位数量、共鸣箱 |
+| [维吾尔族艾捷克](packages/assets/instruments/uyghur-aijieke/culture.md) | 乐器 | 主奏弦、共鸣弦、共鸣箱 |
+| [维吾尔族卡龙琴](packages/assets/instruments/uyghur-qalun/culture.md) | 乐器 | 弦组数量、琴箱轮廓 |
+| [维吾尔族胡西塔尔](packages/assets/instruments/uyghur-khushtar/culture.md) | 乐器 | 主奏弦、共鸣弦、共鸣箱 |
+| [维吾尔族花帽](packages/assets/clothing/uyghur-doppa/culture.md) | 服饰 | 帽面纹样、帽高、刺绣纹样、边缘串珠 |
+| [维吾尔族花毡](packages/assets/household/uyghur-flower-felt/culture.md) | 生活器具 | 中心纹样、深色边框、穗边 |
+| [维吾尔族艾德莱斯绸](packages/assets/household/uyghur-atlas-silk/culture.md) | 生活器具 | 纹样家族、展示长度、垂坠褶皱、下摆流苏 |
+| [维吾尔族阿依旺赛来民居](packages/assets/dwellings/uyghur-aywan-house/culture.md) | 居所 | 院落深度、阿依旺廊深、高台、葡萄架 |
 
 ### 苗族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 芦笙（苗族、侗族等） | 乐器 | 高度、管数、竹筒/竹篾喇叭、彩带 |
-| 苗族银角 | 饰品 | 宽、高、二龙戏珠、银扇片、白鸡羽、银帽 |
-| 苗族吊脚楼 | 民居 | 开间、坡地/平地、底层围栏、青瓦/杉木皮、晾挂收成 |
+| [芦笙（苗族、侗族等）](packages/assets/instruments/lusheng/culture.md) | 乐器 | 高度、管数、竹筒/竹篾喇叭、彩带 |
+| [苗族银角](packages/assets/adornment/miao-silver-horns/culture.md) | 饰品 | 宽、高、二龙戏珠、银扇片、白鸡羽、银帽 |
+| [苗族吊脚楼](packages/assets/dwellings/miao-stilt-house/culture.md) | 民居 | 开间、坡地/平地、底层围栏、青瓦/杉木皮、晾挂收成 |
+| [苗族银项圈](packages/assets/adornment/miao-silver-collar/culture.md) | 饰品 | 内周长、银线股数、连接处、银色 |
 
 ### 侗族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| 侗族鼓楼 | 建筑 | 重檐层数（单数）、四角/八角/四角变八角、蜂窝斗拱、火塘、檐板彩绘 |
-| 侗族风雨桥 | 建筑 | 桥孔数、孔跨、桥亭檐层、桥身披檐 |
-| 侗族琵琶 | 乐器 | 大中小、音箱形状、三至五弦、红绸花 |
+| [侗族鼓楼](packages/assets/architecture/dong-drum-tower/culture.md) | 建筑 | 重檐层数（单数）、四角/八角/四角变八角、蜂窝斗拱、火塘、檐板彩绘 |
+| [侗族风雨桥](packages/assets/architecture/dong-wind-rain-bridge/culture.md) | 建筑 | 桥孔数、孔跨、桥亭檐层、桥身披檐 |
+| [侗族琵琶](packages/assets/instruments/dong-pipa/culture.md) | 乐器 | 大中小、音箱形状、三至五弦、红绸花 |
 
 ### 傣族、德昂族、阿昌族
 
@@ -123,14 +136,34 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [靖西绣球](packages/assets/adornment/jingxi-ball/culture.md) | 饰品 | 球径、侧穗、绣瓣与滚边配色 |
+| [壮族铜鼓](packages/assets/instruments/zhuang-bronze-drum/culture.md)（兼有侗、苗标签） | 乐器 | 鼓面直径、鼓身曲线、太阳芒数、蛙饰 |
 
-
-### 壮族与苗族
+### 哈尼族
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [壮族铜鼓](packages/assets/instruments/zhuang-bronze-drum/culture.md)（兼有侗、苗标签） | 乐器 | 鼓面直径、鼓身曲线、太阳芒数、蛙饰 |
-| [苗族银项圈](packages/assets/adornment/miao-silver-collar/culture.md) | 饰品 | 内周长、银线股数、连接处、银色 |
+| [哈尼族蘑菇房](packages/assets/dwellings/hani-mushroom-house/culture.md) | 居所 | 楼层、屋顶、火塘、粮仓 |
+
+### 白族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [白族扎染布](packages/assets/household/bai-tie-dye-cloth/culture.md) | 生活器具 | 纹样、布面褶皱、流苏 |
+
+### 彝族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [彝族龙头四弦](packages/assets/instruments/yi-four-string/culture.md) | 乐器 | 琴箱、琴首、弦数 |
+| [彝族彩绘漆盘](packages/assets/vessels/yi-lacquer-dish/culture.md) | 饮食器具 | 器形、盘口直径、彩绘纹带 |
+
+### 哈萨克族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [哈萨克族冬不拉](packages/assets/instruments/dombra/culture.md) | 乐器 | 音箱、品位 |
+| [哈萨克族库布孜](packages/assets/instruments/kazakh-kobyz/culture.md) | 乐器 | 琴体、弦轴 |
+| [哈萨克族花毡](packages/assets/household/kazakh-syrmak-felt/culture.md) | 生活器具 | 中心纹样、四边边框、穗边 |
 
 ## 浏览图鉴
 

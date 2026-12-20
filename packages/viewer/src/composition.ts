@@ -3,7 +3,7 @@ import { Box3, Mesh, Object3D, PerspectiveCamera, Vector3 } from 'three';
 // Azimuth and elevation in degrees. Face details need a shallower angle than
 // roofs, horizontal instruments and open containers.
 const angles: Record<string, [number, number]> = {
-  'dong-drum-tower': [32, 13], 'dong-wind-rain-bridge': [-32, 16],
+  'yi-lacquer-dish': [11, 18], 'dong-drum-tower': [32, 13], 'dong-wind-rain-bridge': [-32, 16],
   'miao-stilt-house': [35, 20], ger: [32, 21], 'daur-house': [-29, 19],
   'morin-khuur': [26, 9], 'miao-silver-horns': [16, 9], 'ordos-headdress': [18, 11],
   'lele-cart': [62, 24], 'hezhen-sled': [58, 23], 'evenki-cradle': [48, 32],

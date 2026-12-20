@@ -37,7 +37,7 @@ Tests use Vitest. Name tests after observable behavior, for example `keeps the d
 
 ## Commit & Pull Request Guidelines
 
-Use short imperative commit subjects, such as `Add Mongolian deel clothing asset` or `Fix culture source link parsing`. A change should include its model, `culture.md`, registry updates, viewer metadata, and tests when applicable. Pull requests should explain the cultural or UI change, list validation commands, link related issues, and include screenshots or a deployed preview for visible viewer changes.
+Use short imperative subjects like `Add Mongolian deel clothing asset`. Include the model, `culture.md`, registry entry, viewer metadata, and tests. Update both README catalogs and counts. List the ID under each relevant group in `docs/ethnic-content-roadmap.md`. In pull requests, explain the change, list validation commands, link related issues, and include screenshots or a deployed preview for UI changes.
 
 ## Cultural and Source Notes
 

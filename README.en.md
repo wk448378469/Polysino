@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 49 models across 17 ethnic groups. Shared traditions appear under each relevant group.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 65 models across 18 ethnic groups. The viewer lists shared traditions under each relevant group.
 
 ## Features
 
@@ -24,92 +24,105 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| Morin khuur (horse-head fiddle) | Instruments | length, soundbox taper, head style, soundboard (wood/skin), ornament, bow |
-| Tovshuur | Instruments | length, body shape (oval/pear/trapezoid), head (swan/scroll/horse), soundboard (skin/wood), trim |
-| Sihu | Instruments | size (treble/middle/bass), resonator (octagonal/hexagonal/round), head (crescent/flat), foot block, inlay, bow |
-| Ger | Dwellings | wall sections (4–12), wall felt (down / rolled up for summer / doubled for winter), roof flap, stove pipe, ornament bands |
-| Hearth stand | Household | rings, legs, cauldron of milk tea, fire (dung/wood/none) |
-| Copper milk-tea pot | Vessels | shape (tall jug / round kettle), size, bands, spout |
-| Mongolian knife set | Tools / adornment | knife and chopsticks in one sheath, fire steel, silver/plain, sheathed/half drawn, length |
-| Lasso pole | Tools | length (3.5–8 m), two/three pieces, held/leaning, butt knob, horsehair braid |
-| Ordos headdress | Adornment | back panel (none/small/large), side pendant length, forehead fringe, braid sheaths, cap, display head |
-| Lele cart | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
-| Ovoo | Ritual (sacred) | tiers, branches/pole, khadags, prayer flag lines |
-| Sülde | Ritual (sacred) | height, trident/single blade, stone base, khadag; black/white presets |
+| [Morin khuur (horse-head fiddle)](packages/assets/instruments/morin-khuur/culture.md) | Instruments | length, soundbox taper, head style, soundboard (wood/skin), ornament, bow |
+| [Tovshuur](packages/assets/instruments/tovshuur/culture.md) | Instruments | length, body shape (oval/pear/trapezoid), head (swan/scroll/horse), soundboard (skin/wood), trim |
+| [Sihu](packages/assets/instruments/sihu/culture.md) | Instruments | size (treble/middle/bass), resonator (octagonal/hexagonal/round), head (crescent/flat), foot block, inlay, bow |
+| [Ger](packages/assets/dwellings/ger/culture.md) | Dwellings | wall sections (4–12), wall felt (down / rolled up for summer / doubled for winter), roof flap, stove pipe, ornament bands |
+| [Hearth stand](packages/assets/household/tulga/culture.md) | Household | rings, legs, cauldron of milk tea, fire (dung/wood/none) |
+| [Copper milk-tea pot](packages/assets/vessels/milk-tea-pot/culture.md) | Vessels | shape (tall jug / round kettle), size, bands, spout |
+| [Mongolian knife set](packages/assets/tools/mongolian-knife/culture.md) | Tools / adornment | knife and chopsticks in one sheath, fire steel, silver/plain, sheathed/half drawn, length |
+| [Lasso pole](packages/assets/tools/urga/culture.md) | Tools | length (3.5–8 m), two/three pieces, held/leaning, butt knob, horsehair braid |
+| [Ordos headdress](packages/assets/adornment/ordos-headdress/culture.md) | Adornment | back panel (none/small/large), side pendant length, forehead fringe, braid sheaths, cap, display head |
+| [Lele cart](packages/assets/vehicles/lele-cart/culture.md) | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
+| [Ovoo](packages/assets/ritual/ovoo/culture.md) | Ritual (sacred) | tiers, branches/pole, khadags, prayer flag lines |
+| [Sülde](packages/assets/ritual/sulde/culture.md) | Ritual (sacred) | height, trident/single blade, stone base, khadag; black/white presets |
+| [Mongolian deel](packages/assets/clothing/mongolian-deel/culture.md) | Clothing | robe length, hem width, trim style, side vents, sash |
 
 ### Oroqen
 
 | Model | Category | Main params |
 |---|---|---|
-| Conical pole lodge (also Evenki) | Dwellings | diameter, poles, cover (birch bark / roe-deer hide / bare frame), door curtain |
-| Birch-bark canoe (also Evenki) | Vehicles | length, beam, end rise, resin seams, double paddle and pole |
-| Raised storehouse | Architecture | height, store (log store / bark arch), posts (cut trees / set posts), ladder (laid down / at the door) |
-| Birch-bark vessel | Household | form (bucket/box/bowl/basket), size, pattern |
-| Roe-deer head hat | Adornment | antlers, ear flaps (up/down), forehead patch, display head |
+| [Conical pole lodge (also Evenki)](packages/assets/dwellings/xianrenzhu/culture.md) | Dwellings | diameter, poles, cover (birch bark / roe-deer hide / bare frame), door curtain |
+| [Birch-bark canoe (also Evenki)](packages/assets/vehicles/birch-bark-canoe/culture.md) | Vehicles | length, beam, end rise, resin seams, double paddle and pole |
+| [Raised storehouse](packages/assets/architecture/oren/culture.md) | Architecture | height, store (log store / bark arch), posts (cut trees / set posts), ladder (laid down / at the door) |
+| [Birch-bark vessel](packages/assets/household/birch-bark-vessel/culture.md) | Household | form (bucket/box/bowl/basket), size, pattern |
+| [Roe-deer head hat](packages/assets/adornment/roe-deer-hat/culture.md) | Adornment | antlers, ear flaps (up/down), forehead patch, display head |
 
 ### Daur
 
 | Model | Category | Main params |
 |---|---|---|
-| Daur farmhouse | Dwellings | two/three rooms, east room windows, thatch thickness, roof battens, window lattice (bars/grid/diamond), willow fence |
-| Daur hockey sticks and balls | Games | one/two sticks, length, bend, ball (wood/hair/fire), fire ball lit |
-| Daur jaw harp | Instruments | length, bow width, tongue gap, tip bend |
+| [Daur farmhouse](packages/assets/dwellings/daur-house/culture.md) | Dwellings | two/three rooms, east room windows, thatch thickness, roof battens, window lattice (bars/grid/diamond), willow fence |
+| [Daur hockey sticks and balls](packages/assets/games/daur-hockey/culture.md) | Games | one/two sticks, length, bend, ball (wood/hair/fire), fire ball lit |
+| [Daur jaw harp](packages/assets/instruments/mukulian/culture.md) | Instruments | length, bow width, tongue gap, tip bend |
 
 ### Evenki
 
 | Model | Category | Main params |
 |---|---|---|
-| Evenki reindeer saddle | Tools | length, bridge height, bridge pattern (antler/geometric/plain), rear strap |
-| Evenki cradle | Household | wood/birch bark, width, side height, bend angle, hoop, bones and beads, hanging rope |
-| Evenki sunflower pendant | Adornment | diameter, bead rings, fur length, center (stone/plain hide), cord |
+| [Evenki reindeer saddle](packages/assets/tools/evenki-reindeer-saddle/culture.md) | Tools | length, bridge height, bridge pattern (antler/geometric/plain), rear strap |
+| [Evenki cradle](packages/assets/household/evenki-cradle/culture.md) | Household | wood/birch bark, width, side height, bend angle, hoop, bones and beads, hanging rope |
+| [Evenki sunflower pendant](packages/assets/adornment/evenki-sunflower/culture.md) | Adornment | diameter, bead rings, fur length, center (stone/plain hide), cord |
 
 ### Hezhen
 
 | Model | Category | Main params |
 |---|---|---|
-| Hezhen dog sled | Vehicles | length, width, deck height, deck (willow/boards), braking poles (stowed/crossed), dog traces |
-| Hezhen fish spear | Tools | detachable/fixed head, head released, shaft length, head length, tines |
-| Hezhen fish storehouse | Architecture | posts (four/six), floor height, walls (logs/wattle), ladder, drying rack, fish per pole |
+| [Hezhen dog sled](packages/assets/vehicles/hezhen-sled/culture.md) | Vehicles | length, width, deck height, deck (willow/boards), braking poles (stowed/crossed), dog traces |
+| [Hezhen fish spear](packages/assets/tools/hezhen-fish-spear/culture.md) | Tools | detachable/fixed head, head released, shaft length, head length, tines |
+| [Hezhen fish storehouse](packages/assets/architecture/hezhen-storehouse/culture.md) | Architecture | posts (four/six), floor height, walls (logs/wattle), ladder, drying rack, fish per pole |
+| [Hezhen fish-skin coat](packages/assets/clothing/hezhen-fish-skin-coat/culture.md) | Clothing | coat length, hem width, appliqué pattern, belt |
 
 ### Korean
 
 | Model | Category | Main params |
 |---|---|---|
-| Janggu (hourglass drum) | Instruments | length, head diameter, body diameter, sleeve position, mallet and whip |
-| Gayageum (zither) | Instruments | strings (12/18/21), length, bridge slant, head inlay |
-| Sangmo (ribbon hat) | Adornment | ribbon/feathers, whirling/still, ribbon length, stand |
+| [Janggu (hourglass drum)](packages/assets/instruments/janggu/culture.md) | Instruments | length, head diameter, body diameter, sleeve position, mallet and whip |
+| [Gayageum (zither)](packages/assets/instruments/gayageum/culture.md) | Instruments | strings (12/18/21), length, bridge slant, head inlay |
+| [Sangmo (ribbon hat)](packages/assets/adornment/sangmo/culture.md) | Adornment | ribbon/feathers, whirling/still, ribbon length, stand |
 
 ### Tibetan
 
 | Model | Category | Main params |
 |---|---|---|
-| Hand prayer wheel (sacred) | Ritual | length, drum diameter, turning/at rest, inlay, stand |
-| Butter-tea churn | Household | height, diameter, staves/bamboo, plunger position, hoops, strap |
-| Tibetan six-string lute | Instruments | length, body length, goatskin/python, dragon/plain head, trim |
+| [Hand prayer wheel (sacred)](packages/assets/ritual/tibetan-prayer-wheel/culture.md) | Ritual | length, drum diameter, turning/at rest, inlay, stand |
+| [Butter-tea churn](packages/assets/household/tibetan-tea-churn/culture.md) | Household | height, diameter, staves/bamboo, plunger position, hoops, strap |
+| [Tibetan six-string lute](packages/assets/instruments/tibetan-lute/culture.md) | Instruments | length, body length, goatskin/python, dragon/plain head, trim |
 
 ### Uyghur
 
 | Model | Category | Main params |
 |---|---|---|
-| Rawap (lute) | Instruments | length, resonating strings, peg box bent/straight, inlay |
-| Dap (frame drum) | Instruments | diameter, rings, goatskin/python, pose, frame inlay |
-| Yengisar knife | Tools | blade length, blade shape, handle shape, sheathed/drawn, inlay |
+| [Rawap (lute)](packages/assets/instruments/rawap/culture.md) | Instruments | length, resonating strings, peg box bent/straight, inlay |
+| [Dap (frame drum)](packages/assets/instruments/dap/culture.md) | Instruments | diameter, rings, goatskin/python, pose, frame inlay |
+| [Yengisar knife](packages/assets/tools/yengisar-knife/culture.md) | Tools | blade length, blade shape, handle shape, sheathed/drawn, inlay |
+| [Uyghur dutar](packages/assets/instruments/uyghur-dutar/culture.md) | Instruments | resonator, frets |
+| [Uyghur satar](packages/assets/instruments/uyghur-satar/culture.md) | Instruments | sympathetic strings, resonator |
+| [Uyghur tanbur](packages/assets/instruments/uyghur-tanbur/culture.md) | Instruments | frets, resonator |
+| [Uyghur aijieke (gijak)](packages/assets/instruments/uyghur-aijieke/culture.md) | Instruments | melody strings, sympathetic strings, resonator |
+| [Uyghur qalun](packages/assets/instruments/uyghur-qalun/culture.md) | Instruments | string courses, box outline |
+| [Uyghur khushtar](packages/assets/instruments/uyghur-khushtar/culture.md) | Instruments | melody strings, sympathetic strings, resonator |
+| [Uyghur doppa cap](packages/assets/clothing/uyghur-doppa/culture.md) | Clothing | crown pattern, cap height, embroidery, beaded edge |
+| [Uyghur flower felt](packages/assets/household/uyghur-flower-felt/culture.md) | Household | main pattern, dark border, fringe |
+| [Uyghur atlas silk](packages/assets/household/uyghur-atlas-silk/culture.md) | Household | pattern family, display length, drape folds, lower fringe |
+| [Uyghur aywan courtyard house](packages/assets/dwellings/uyghur-aywan-house/culture.md) | Homes | courtyard depth, aywan depth, supa platform, grape trellis |
 
 ### Miao
 
 | Model | Category | Main params |
 |---|---|---|
-| Lusheng (mouth organ; also Dong) | Instruments | height, pipes, tube/cone resonator, ribbon |
-| Miao silver horns | Adornment | width, height, dragons, silver fan, feathers, crown |
-| Miao stilt house | Dwellings | bays, slope/level, pen below, tile/bark roof, harvest |
+| [Lusheng (mouth organ; also Dong)](packages/assets/instruments/lusheng/culture.md) | Instruments | height, pipes, tube/cone resonator, ribbon |
+| [Miao silver horns](packages/assets/adornment/miao-silver-horns/culture.md) | Adornment | width, height, dragons, silver fan, feathers, crown |
+| [Miao stilt house](packages/assets/dwellings/miao-stilt-house/culture.md) | Dwellings | bays, slope/level, pen below, tile/bark roof, harvest |
+| [Miao silver collar](packages/assets/adornment/miao-silver-collar/culture.md) | Adornment | inner circumference, wire strands, clasp, silver tone |
 
 ### Dong
 
 | Model | Category | Main params |
 |---|---|---|
-| Dong drum tower | Architecture | tiers of eaves (odd), four/eight/changing plan, honeycomb brackets, hearth, painted frieze |
-| Dong wind-and-rain bridge | Architecture | spans, span length, pavilion tiers, skirt roof |
-| Dong pipa (lute) | Instruments | size, box shape, three to five strings, red silk |
+| [Dong drum tower](packages/assets/architecture/dong-drum-tower/culture.md) | Architecture | tiers of eaves (odd), four/eight/changing plan, honeycomb brackets, hearth, painted frieze |
+| [Dong wind-and-rain bridge](packages/assets/architecture/dong-wind-rain-bridge/culture.md) | Architecture | spans, span length, pavilion tiers, skirt roof |
+| [Dong pipa (lute)](packages/assets/instruments/dong-pipa/culture.md) | Instruments | size, box shape, three to five strings, red silk |
 
 ### Dai, De’ang and Achang
 
@@ -123,14 +136,34 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Jingxi embroidered ball](packages/assets/adornment/jingxi-ball/culture.md) | Adornment | diameter, side tassels, fabric and thread colors |
+| [Zhuang bronze drum](packages/assets/instruments/zhuang-bronze-drum/culture.md) (also tagged Dong and Miao) | Instruments | face diameter, body profile, sun rays, frogs |
 
-
-### Zhuang and Miao
+### Hani
 
 | Model | Category | Main params |
 |---|---|---|
-| [Zhuang bronze drum](packages/assets/instruments/zhuang-bronze-drum/culture.md) (also tagged Dong and Miao) | Instruments | face diameter, body profile, sun rays, frogs |
-| [Miao silver collar](packages/assets/adornment/miao-silver-collar/culture.md) | Adornment | inner circumference, wire strands, clasp, silver tone |
+| [Hani mushroom house](packages/assets/dwellings/hani-mushroom-house/culture.md) | Homes | storeys, roof, hearth, grain store |
+
+### Bai
+
+| Model | Category | Main params |
+|---|---|---|
+| [Bai tie-dye cloth](packages/assets/household/bai-tie-dye-cloth/culture.md) | Household | pattern, folds, fringe |
+
+### Yi
+
+| Model | Category | Main params |
+|---|---|---|
+| [Yi dragon-head four-string lute](packages/assets/instruments/yi-four-string/culture.md) | Instruments | body, pegbox, strings |
+| [Yi lacquer dish](packages/assets/vessels/yi-lacquer-dish/culture.md) | Food and drink | profile, diameter, painted bands |
+
+### Kazakh
+
+| Model | Category | Main params |
+|---|---|---|
+| [Kazakh dombra](packages/assets/instruments/dombra/culture.md) | Instruments | soundbox, frets |
+| [Kazakh kobyz](packages/assets/instruments/kazakh-kobyz/culture.md) | Instruments | body, pegs |
+| [Kazakh syrmak felt carpet](packages/assets/household/kazakh-syrmak-felt/culture.md) | Household | central motif, perimeter border, fringe |
 
 ## Explore the collection
 
