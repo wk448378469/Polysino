@@ -53,16 +53,14 @@ export async function renderReference(path: string, figure: HTMLElement, zh: boo
   const links = sourceLinks(text);
   if (links.length) {
     const citations = document.getElementById('citations')!;
-    citations.replaceChildren(...links.map(({ title, href }) => {
+    citations.replaceChildren(...links.map(({ title, href }, i) => {
       const link = document.createElement('a');
       link.href = href;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.textContent = zh && title ? title : 'Source · ' + new URL(href).hostname;
+      link.textContent = zh && title ? title : `Source ${i + 1} · ${new URL(href).hostname}`;
       return link;
     }));
-    // Keep the repository notes link available alongside the direct source links.
-    document.getElementById('source')!.hidden = false;
   }
   const row = firstPhoto(text);
   if (!row || !photos[base + row.file]) return;

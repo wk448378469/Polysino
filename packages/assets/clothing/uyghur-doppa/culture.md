@@ -8,10 +8,10 @@
 
 | 部位 | 资料中的形制 | 模型里的处理 |
 |---|---|---|
-| 帽体 | 花帽状如无舌圆帽头，常由四片或五片帽坯连缀 | `panel_front`、`panel_back`、`panel_left`、`panel_right` 和 `cap_core` 保留四片结构 |
+| 帽体 | 花帽状如无舌圆帽头，常由四片或五片帽坯连缀 | `panel_front`、`panel_back`、`panel_left`、`panel_right` 在四角相接，`crown_top` 向中央收拢，帽底开口 |
 | 面料 | 常见深色绒面或布面 | `velvetColor` 控制帽体主色 |
 | 纹样 | 几何图案和花卉图形，常见巴旦木、满地散花、十字对称等家族 | `pattern` 提供巴旦木、花卉和十字对称三个观察变体 |
-| 滚边 | 帽底和帽片连接处有彩色边线 | `edge_*` 和 `seam_front_*` 表现四边滚边与前片接缝 |
+| 滚边 | 帽底和帽片连接处有彩色边线 | `edge_*` 和 `seam_*` 沿帽片边线走，`crown_piping` 连到帽顶 |
 | 装饰 | 男帽相对简洁，女帽可以缀串珠、亮片或银片 | `embroidery` 与 `beads` 分别控制刺绣片和边缘串珠 |
 
 ## 容易做错的地方
@@ -23,6 +23,7 @@
 
 ## 来源
 
+- [新疆维吾尔自治区人民政府 · 新疆第十三怪 男人爱把花帽戴](https://www.xinjiang.gov.cn/xinjiang/msfq/201305/a95527ccd2da4407910bfecce765794e.shtml)
 - 中央民族大学民族博物馆：《少数民族头饰》
   <https://bwg.muc.edu.cn/info/1021/1159.htm>
 - 吐鲁番市人民政府：《维吾尔族绣花帽技艺》

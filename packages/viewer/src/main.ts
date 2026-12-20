@@ -228,7 +228,6 @@ function renderStory() {
   native.hidden = !m.nativeName;
   native.classList.toggle('vertical', /[᠀-᢯]/.test(m.nativeName ?? ''));
   $('#summary').textContent = m.summary[lang];
-  $('#source-status').textContent = t('sourceStatus');
   $('#etiquette').textContent = m.etiquette?.[lang] ?? '';
   $('#etiquette').hidden = !m.etiquette;
   $('#citations').replaceChildren();
@@ -265,10 +264,9 @@ function filter() {
   }
   $('#catalog').scrollTop = 0;
   $('#matches').textContent = count ? total(count) : t('empty');
-  $('#coverage').textContent = count ? `${count} ${t('coverage')}` : '';
   for (const item of Array.from($('#category-tabs').children)) {
     const button = item as HTMLButtonElement;
-    button.setAttribute('aria-selected', String(button.dataset.category === categoryFilter.value));
+    button.setAttribute('aria-pressed', String(button.dataset.category === categoryFilter.value));
   }
   $('#clear').hidden = !search.value && !groupFilter.value && !categoryFilter.value;
 }
@@ -286,7 +284,7 @@ function renderCategoryTabs(kinds: string[]) {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.category = category;
-    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-controls', 'catalog');
     button.textContent = category ? categories[category as keyof typeof categories][lang] : t('categories');
     button.onclick = () => {
       categoryFilter.value = category;

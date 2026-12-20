@@ -9,7 +9,7 @@ const angles: Record<string, [number, number]> = {
   'lele-cart': [62, 24], 'hezhen-sled': [58, 23], 'evenki-cradle': [48, 32],
   'birch-bark-canoe': [32, 26], gayageum: [28, 36], dap: [28, 15],
   'dai-elephant-drum': [28, 19], 'zhuang-bronze-drum': [26, 24], 'miao-silver-collar': [26, 12], 'tibetan-tea-churn': [26, 18],
-  'hani-mushroom-house': [34, 24], 'bai-tie-dye-cloth': [18, 12], 'yi-four-string': [24, 14], 'mongolian-deel': [22, 13],
+  'hani-mushroom-house': [34, 24], 'bai-tie-dye-cloth': [18, 12], 'yi-four-string': [24, 14], 'mongolian-deel': [-19, 14],
   tulga: [32, 32], ovoo: [34, 20], 'jingxi-ball': [22, 8], hulusi: [16, 9], 'hezhen-fish-skin-coat': [22, 12], 'uyghur-doppa': [28, 24], 'uyghur-flower-felt': [30, 48], 'uyghur-atlas-silk': [22, 14], 'uyghur-aywan-house': [34, 28], 'kazakh-syrmak-felt': [28, 48],
 };
 

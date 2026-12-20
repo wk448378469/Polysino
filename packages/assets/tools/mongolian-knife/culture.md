@@ -52,8 +52,8 @@
 
 ## 来源
 
-- 维基百科：中文、英文维基百科暂无蒙古刀条目
-- 参考图片：见下方「参考图片」一节
+- [中国民族博物馆 · 鄂尔多斯部蒙古族服饰考析](https://www.cnmuseum.com/cn/category/2509/0258-1.htm)，文中记述鄂尔多斯男子腰带右挂刀、左挂火镰的佩法。模型采用另一种并挂构图。
+- [大都会艺术博物馆 · 刀、鞘、筷子与腰带挂环](https://www.metmuseum.org/art/collection/search/31578)，馆方将藏品 36.25.988a–d 的文化归属列为中国满洲地区或蒙古。此处只据图观察刀筷同鞘的结构。
 
 
 ## 参考图片
@@ -62,7 +62,7 @@
 
 | 文件 | 内容 | 作者 | 许可证 | 来源 |
 |---|---|---|---|---|
-| `refs/01-set-met.jpg` | 刀、筷、火镰整套（大都会艺术博物馆藏） | 见来源页 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Knife_with_Sheath,_Chopsticks_and_Belt_Loop_MET_36.25.988a-d_002july2014.jpg) |
+| `refs/01-set-met.jpg` | 刀、鞘、筷子与腰带挂环（大都会艺术博物馆藏） | 见来源页 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Knife_with_Sheath,_Chopsticks_and_Belt_Loop_MET_36.25.988a-d_002july2014.jpg) |
 | `refs/02-set-met-drawn.jpg` | 同一套，刀出鞘 | 见来源页 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Knife_with_Sheath,_Chopsticks_and_Belt_Loop_MET_36.25.988a-d_003july2014.jpg) |
 | `refs/03-set-helsinki.jpg` | 刀与筷子（赫尔辛基文化博物馆藏） | Daderot | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Knife_and_chopsticks,_Mongolia_-_Museum_of_Cultures_(Helsinki)_-_DSC05027.JPG) |
 | `refs/04-belt-hermitage.jpg` | 腰带上的火镰、刀和筷子（冬宫博物馆藏） | Netelo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hermitage_hall_365_-_13.jpg) |

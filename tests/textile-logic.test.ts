@@ -1,0 +1,153 @@
+import { Box3, Mesh, Raycaster, Triangle, Vector3, type Object3D } from 'three';
+import { describe, expect, it } from 'vitest';
+import { getAsset } from '@polysino/assets';
+
+function bounds(root: Object3D, name: string) {
+  const part = root.getObjectByName(name);
+  expect(part, name).toBeInstanceOf(Mesh);
+  return new Box3().setFromObject(part!);
+}
+
+// Parts like fringe combine independent pieces into one draw call. An overall
+// bounding box could hide a gap between every single tuft and the fabric.
+function vertices(root: Object3D, name: string) {
+  const positions = (root.getObjectByName(name) as Mesh).geometry.getAttribute('position');
+  return Array.from({ length: positions.count }, (_, i) => new Vector3().fromBufferAttribute(positions, i));
+}
+
+for (const [id, ground, main, corners, fringe] of [
+  ['uyghur-flower-felt', 'felt_base', 'central_motif', 'corner_motifs', 'fringe_front_back'],
+  ['kazakh-syrmak-felt', 'felt_ground', 'central_inlay', 'corner_inlays', 'fringe'],
+] as const) {
+  const asset = getAsset(id)!;
+  const patterns = asset.params.pattern!;
+  if (patterns.type !== 'choice') throw new Error(id);
+  describe(id, () => {
+    it.each(patterns.options)('seats the %s pattern, four corners and frame on the felt', pattern => {
+      const root = asset.createAsset({ pattern, border: true, fringe: true });
+      const base = bounds(root, ground);
+      expect(base.min.y).toBeCloseTo(0, 6);
+      expect(new Box3().setFromObject(root).max.y).toBeLessThan(.04);
+      for (const name of [main, corners, 'border_left', 'border_right', 'border_front', 'border_back']) {
+        const part = bounds(root, name);
+        expect(part.min.y, name).toBeCloseTo(base.max.y, 6);
+        expect(part.max.y, name).toBeGreaterThan(base.max.y);
+      }
+      const innerX = bounds(root, 'border_right').min.x;
+      const innerZ = bounds(root, 'border_back').min.z;
+      for (const part of root.children) {
+        if (part.name === ground || part.name === fringe || part.name.startsWith('border_')) continue;
+        const box = bounds(root, part.name);
+        expect(Math.max(-box.min.x, box.max.x), part.name).toBeLessThan(innerX);
+        expect(Math.max(-box.min.z, box.max.z), part.name).toBeLessThan(innerZ);
+      }
+      const points = vertices(root, corners);
+      for (const x of [-1, 1]) for (const z of [-1, 1]) {
+        expect(points.some(v => v.x * x > .35 && v.z * z > .18)).toBe(true);
+      }
+      if (pattern === 'panel') {
+        const size = bounds(root, main).getSize(new Vector3());
+        expect(size.x).toBeGreaterThan(1);
+        expect(size.z).toBeLessThan(.35);
+      }
+    });
+
+    it('anchors each tuft inside the edge, including when the border is hidden', () => {
+      const root = asset.createAsset({ fringe: true, border: false });
+      const base = bounds(root, ground);
+      const tips = vertices(root, fringe);
+      for (const side of [-1, 1]) {
+        const edge = tips.filter(v => v.z * side > 0);
+        const anchors = edge.filter(v => base.containsPoint(v));
+        expect(anchors.length).toBeGreaterThan(0);
+        const ends = edge.filter(v => v.z * side > base.max.z + .02);
+        expect(ends.length).toBeGreaterThan(0);
+        expect(ends.every(tip => anchors.some(v => Math.abs(v.x - tip.x) < .02))).toBe(true);
+      }
+      expect(asset.createAsset({ fringe: false }).getObjectByName(fringe)).toBeUndefined();
+    });
+  });
+}
+
+it('follows every cut edge of the syrmak with raised cord', () => {
+  for (const pattern of ['horn', 'floral', 'diamond']) {
+    const root = getAsset('kazakh-syrmak-felt')!.createAsset({ pattern });
+    const cuts = [...vertices(root, 'central_inlay'), ...vertices(root, 'corner_inlays')];
+    const top = bounds(root, 'central_inlay').max.y;
+    const crest = vertices(root, 'stitched_cords').filter(v => v.y > top);
+    const overlaps = (a: Vector3, b: Vector3) => Math.hypot(a.x - b.x, a.z - b.z) < 1e-6;
+    expect(cuts.every(a => crest.some(b => overlaps(a, b))), pattern).toBe(true);
+    expect(crest.every(a => cuts.some(b => overlaps(a, b))), pattern).toBe(true);
+  }
+});
+
+// Measure against the actual triangles. A bounding box cannot tell whether
+// embroidery touches a sloped panel or hangs in front of it.
+function distanceTo(root: Object3D, name: string) {
+  const points = vertices(root, name);
+  const faces: Triangle[] = [];
+  for (let i = 0; i < points.length; i += 3) {
+    faces.push(new Triangle(points[i]!, points[i + 1]!, points[i + 2]!));
+  }
+  const closest = new Vector3();
+  return (v: Vector3) => Math.min(...faces.map(t => t.closestPointToPoint(v, closest).distanceTo(v)));
+}
+
+describe('doppa construction', () => {
+  it.each([.07, .082, .1])('keeps the four embroidered panels on the cloth at height %s', height => {
+    for (const pattern of ['almond', 'flower', 'cross']) {
+      const root = getAsset('uyghur-doppa')!.createAsset({ height, pattern, beads: true });
+      for (const side of ['front', 'back', 'left', 'right', 'crown']) {
+        const cloth = distanceTo(root, side === 'crown' ? 'crown_top' : 'panel_' + side);
+        const distances = vertices(root, 'embroidery_' + side).map(cloth);
+        expect(Math.max(...distances), side).toBeLessThan(.0016);
+        expect(Math.min(...distances), side).toBeLessThan(.0002);
+        if (side === 'crown') continue;
+        expect(Math.max(...vertices(root, 'edge_' + side).map(cloth)), side).toBeLessThan(.003);
+      }
+      const front = bounds(root, 'panel_front'), back = bounds(root, 'panel_back');
+      expect(front.min.z).toBeGreaterThan(.07);
+      expect(back.max.z).toBeLessThan(-.07);
+      expect(bounds(root, 'panel_left').max.x).toBeLessThan(-.07);
+      expect(bounds(root, 'panel_right').min.x).toBeGreaterThan(.07);
+      const up = new Raycaster(new Vector3(0, -.1, 0), new Vector3(0, 1, 0));
+      expect(up.intersectObjects(root.children)[0]?.point.y).toBeGreaterThanOrEqual(height - .001);
+    }
+  });
+});
+
+describe('deel construction', () => {
+  it.each([[.78, .42], [.92, .34], [1.08, .28]])('closes on the wearer’s right at length %s and half-width %s', (coatLength, hemWidth) => {
+    const root = getAsset('mongolian-deel')!.createAsset({ coatLength, hemWidth });
+    const lapel = bounds(root, 'right_lapel');
+    expect(lapel.min.x).toBeLessThan(-.14);
+    expect(lapel.max.x).toBeLessThan(.01);
+    expect(lapel.intersectsBox(bounds(root, 'high_collar'))).toBe(true);
+    expect(lapel.intersectsBox(bounds(root, 'right_front_edge'))).toBe(true);
+    expect(Math.max(...vertices(root, 'right_lapel').map(distanceTo(root, 'deel_body')))).toBeLessThan(.0091);
+    for (const side of ['right', 'left']) {
+      const cuff = distanceTo(root, 'cuff_' + side);
+      const join = vertices(root, 'sleeve_' + side).filter(v => cuff(v) < 1e-5);
+      expect(new Set(join.map(v => v.toArray().join(','))).size, side).toBe(12);
+      expect(bounds(root, 'side_slit_' + side).max.y).toBeGreaterThan(.25 * coatLength);
+    }
+    const belt = bounds(root, 'waist_sash');
+    expect(belt.min.z).toBeLessThan(-.115);
+    expect(belt.max.z).toBeGreaterThan(.115);
+    const knot = bounds(root, 'sash_knot');
+    expect(knot.max.z).toBeLessThan(0);
+    expect(belt.intersectsBox(knot) && knot.intersectsBox(bounds(root, 'sash_tail'))).toBe(true);
+  });
+
+  it('opens real vents below the side seams and closes them on the unbelted preset', () => {
+    const asset = getAsset('mongolian-deel')!;
+    const open = asset.createAsset();
+    const closed = asset.createAsset(asset.presets.plain);
+    const across = new Raycaster(new Vector3(-1, .1, 0), new Vector3(1, 0, 0));
+    expect(across.intersectObject(open.getObjectByName('deel_body')!)).toHaveLength(0);
+    expect(across.intersectObject(closed.getObjectByName('deel_body')!).length).toBeGreaterThan(0);
+    for (const name of ['side_slit_left', 'side_slit_right', 'waist_sash', 'sash_tail', 'sash_knot', 'hem_trim']) {
+      expect(closed.getObjectByName(name), name).toBeUndefined();
+    }
+  });
+});

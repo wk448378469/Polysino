@@ -15,7 +15,6 @@ export const UI: Record<string, Localized> = {
   customize: { zh: '调整样式', en: 'Customize' },
   story: { zh: '器物故事', en: 'Read story' },
   source: { zh: '查看考据与来源', en: 'Notes and sources' },
-  sourceStatus: { zh: '已整理来源', en: 'Sources recorded' },
   defaults: { zh: '恢复默认', en: 'Reset all' },
   done: { zh: '收起样式', en: 'Close settings' },
   close: { zh: '关闭', en: 'Close' },
@@ -23,7 +22,6 @@ export const UI: Record<string, Localized> = {
   categories: { zh: '全部类别', en: 'All categories' },
   search: { zh: '搜索器物、民族或类别', en: 'Search objects, peoples or categories' },
   clear: { zh: '清空筛选', en: 'Clear filters' },
-  coverage: { zh: '已收录', en: 'catalogued' },
   empty: { zh: '没有匹配的器物，请试试其他关键词。', en: 'No matches. Try another search.' },
   export: { zh: '导出模型', en: 'Export model' },
   merge: { zh: '顶点色版本合并为单个网格', en: 'Merge the vertex color version into one mesh' },
@@ -201,16 +199,16 @@ const labels: Record<string, Localized> = {
     en: 'Fish skins are dried, softened, and stitched into a long coat that widens at the hem. Turn toward the placket and cuffs to see the thread edging and cut appliqué scrolls.',
   },
   'mongolian-deel': {
-    zh: '右衽斜襟落在穿着者右侧，高领、长袖和腰间绸带让宽大的袍身适合草原风和骑马。',
-    en: 'The right-closing lapel sits on the wearer’s right. A high collar, long sleeves, and a waist sash make the loose robe ready for steppe wind and riding.',
+    zh: '从立领沿着纽扣往下看，衣襟向穿着者右侧斜去。转到背面，可以看到绸带怎样收住腰间的布料。',
+    en: 'Follow the buttons from the collar to the wearer’s right. Turn the robe around to see how the sash gathers the fabric.',
   },
   'uyghur-doppa': {
     zh: '四片帽坯在深色绒面上合成方帽，帽底和接缝用彩色滚边收住。转到顶部，可以看到巴旦木、花卉或十字对称纹样。',
     en: 'Four cap panels join into a squared skullcap on dark velvet, finished with coloured piping. Turn upward to see almond, floral, or cross-symmetric embroidery families.',
   },
   'uyghur-flower-felt': {
-    zh: '羊毛毡先染色、拼贴、擀制，再留下深色边框和鲜艳的几何或花卉纹样。旋转模型，可以看到边框、浮起的纹样和可选穗边。',
-    en: 'Dyed wool is collaged and felted into a textile with a dark frame and bright geometric or floral motifs. Rotate it to see the border, raised pattern layers, and optional fringe.',
+    zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
+    en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
   'uyghur-atlas-silk': {
     zh: '蚕丝经过捆扎、染色、拼图和手工织造，形成艾德莱斯绸的彩色条带。转到侧面，可以看见丝绸柔软的纵向波折和下摆流苏。',

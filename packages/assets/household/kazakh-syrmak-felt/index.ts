@@ -6,24 +6,22 @@
  *
  * Meters, Y up, origin at bottom-center. The patterned face points +Y.
  */
-import type { BufferGeometry } from 'three';
+import { BufferAttribute, BufferGeometry } from 'three';
 import {
   AssetBuilder,
-  box,
   combine,
   defineParams,
-  extrudeFront,
   resolveParams,
-  rod,
   type AssetMeta,
   type Localized,
   type ParamValues,
   type Point2,
 } from '@polysino/core';
+import { diamond, feltFrame, feltGround, fringe, patch, relief, rosette, surface } from '../felt.ts';
 
 export const meta: AssetMeta = {
   id: 'kazakh-syrmak-felt',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'household',
   ethnicGroups: ['kazakh'],
   name: { zh: '哈萨克族花毡', en: 'Kazakh syrmak felt carpet' },
@@ -33,7 +31,7 @@ export const meta: AssetMeta = {
     en: 'Kazakh syrmak is made from wool felt. Contrasting sheets are cut, joined, and stitched along the cut edge to form mirrored horn, floral, or geometric motifs for floors, platforms, and seating pads.',
   },
   tags: ['felt', 'carpet', 'syrmak', 'wool', 'mosaic', 'kazakh'],
-  dimensions: [1.5, 0.06, 0.95],
+  dimensions: [1.42, 0.03, 0.884],
   triangleBudget: 2200,
   license: 'CC-BY-4.0',
 };
@@ -75,43 +73,75 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   horn: { zh: '羊角纹', en: 'Horn scroll' }, floral: { zh: '植物纹', en: 'Floral' }, diamond: { zh: '几何菱纹', en: 'Geometric' }, plain: { zh: '素底穗边', en: 'Plain with fringe' },
 };
 
-function motif(points: readonly Point2[], y: number, z: number, depth = 0.012): BufferGeometry {
-  const g = extrudeFront(points, depth);
-  g.rotateX(-Math.PI / 2);
-  g.translate(0, y, z);
-  return g;
+// Trace a single curled horn, then reflect its cut edge across both axes.
+// The four lobes share a central throat, so each seam is one closed loop.
+function horns(): Point2[] {
+  const quarter: Point2[] = [
+    [0, .058], [.028, .094], [.055, .196], [.106, .249], [.182, .265],
+    [.254, .234], [.285, .166], [.268, .096], [.212, .061], [.155, .077],
+    [.132, .121], [.15, .169], [.194, .176], [.214, .145], [.179, .139],
+    [.197, .116], [.226, .125], [.236, .162], [.207, .201], [.151, .209],
+    [.109, .175], [.085, .093], [.052, .038], [.088, 0],
+  ];
+  const top = [...quarter, ...quarter.slice(1, -1).reverse().map(([x, z]): Point2 => [x, -z])];
+  return [...top, [0, -.058], ...top.slice(1).reverse().map(([x, z]): Point2 => [-x, z])];
 }
-const diamond = (s: number): Point2[] => [[0, s], [s, 0], [0, -s], [-s, 0]];
-const flower = (s: number): Point2[] => [[0, s], [s * .32, s * .32], [s, 0], [s * .32, -s * .32], [0, -s], [-s * .32, -s * .32], [-s, 0], [-s * .32, s * .32]];
-const horn = (s: number): Point2[] => [[-s, 0], [-s * .45, s * .62], [0, s], [s * .45, s * .62], [s, 0], [s * .55, -s * .26], [s * .18, -s * .18], [0, -s * .58], [-s * .18, -s * .18], [-s * .55, -s * .26]];
+
+// A continuous triangular welt follows the same polygon as the inlay. Its
+// foot sits on the felt and its crest just clears the coloured cut edge.
+function welt(points: Point2[], x: number, z: number) {
+  const positions: number[] = [];
+  const indices: number[] = [];
+  const n = points.length;
+  for (let i = 0; i < n; i++) {
+    const [u, v] = points[i]!;
+    const [px, py] = points[(i + n - 1) % n]!;
+    const [nx, ny] = points[(i + 1) % n]!;
+    const angle = Math.atan2(ny - py, nx - px);
+    const dx = .004 * Math.sin(angle), dz = .004 * Math.cos(angle);
+    positions.push(x + u - dx, surface, z - v - dz, x + u, surface + relief + .003, z - v,
+      x + u + dx, surface, z - v + dz);
+    const a = i * 3, b = (i + 1) % n * 3;
+    indices.push(a, a + 1, b, b, a + 1, b + 1, a + 1, a + 2, b + 1, b + 1, a + 2, b + 2);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(positions), 3));
+  return geometry.setIndex(indices);
+}
 
 export function createAsset(input: Partial<KazakhSyrmakParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id).zone('felt', p.baseColor).zone('inlay', p.contrastColor).zone('border', p.borderColor).zone('cord', p.cordColor).zone('fringe', p.borderColor);
-  const w = 1.42; const d = 0.88;
-  b.add('felt_ground', box([w, 0.045, d], [0, 0.025, 0]), 'felt');
-  if (p.border) {
-    b.add('border_front', box([w, 0.018, 0.07], [0, 0.058, -d / 2 + 0.035]), 'border');
-    b.add('border_back', box([w, 0.018, 0.07], [0, 0.058, d / 2 - 0.035]), 'border');
-    b.add('border_left', box([0.07, 0.018, d - 0.14], [-w / 2 + 0.035, 0.058, 0]), 'border');
-    b.add('border_right', box([0.07, 0.018, d - 0.14], [w / 2 - 0.035, 0.058, 0]), 'border');
+  const b = new AssetBuilder(meta.id)
+    .zone('felt', p.baseColor).zone('inlay', p.contrastColor).zone('border', p.borderColor)
+    .zone('cord', p.cordColor).zone('fringe', p.borderColor);
+  const width = 1.42, depth = .88;
+  feltGround(b, 'felt_ground', width, depth);
+  if (p.border) feltFrame(b, width, depth, .072, 'cord');
+
+  const shape = p.pattern === 'horn' ? horns() : p.pattern === 'floral' ? rosette(.31, 8, .57) : diamond(.32);
+  b.add('central_inlay', patch(shape, 0, 0), 'inlay');
+  const cords = [welt(shape, 0, 0)];
+  const corners: BufferGeometry[] = [];
+  const centers: BufferGeometry[] = [];
+  for (const x of [-.465, .465]) {
+    for (const z of [-.218, .218]) {
+      const corner = p.pattern === 'diamond' ? diamond(.113) : rosette(.115, 4, .48);
+      corners.push(patch(corner, x, z));
+      cords.push(welt(corner, x, z));
+      centers.push(patch(diamond(.042), x, z, surface + relief));
+    }
+    const side = diamond(.089);
+    corners.push(patch(side, x, 0));
+    cords.push(welt(side, x, 0));
+    centers.push(patch(rosette(.062, 4, .48), x, 0, surface + relief));
   }
-  const shape = p.pattern === 'horn' ? horn(.22) : p.pattern === 'floral' ? flower(.2) : diamond(.2);
-  const main: BufferGeometry[] = []; const side: BufferGeometry[] = [];
-  main.push(motif(shape, 0.064, 0));
-  for (const x of [-0.42, 0.42]) for (const z of [-0.22, 0.22]) side.push(motif(p.pattern === 'floral' ? diamond(.08) : flower(.07), 0.07, z).translate(x, 0, 0));
-  b.add('central_inlay', combine(main), 'inlay');
-  b.add('corner_inlays', combine(side), 'inlay');
-  const cord: BufferGeometry[] = [];
-  cord.push(rod([-0.42, 0.07, 0], [0.42, 0.07, 0], 0.004, 4));
-  cord.push(rod([0, 0.07, -0.28], [0, 0.07, 0.28], 0.004, 4));
-  b.add('stitched_cords', combine(cord), 'cord');
-  if (p.fringe) {
-    const tufts: BufferGeometry[] = [];
-    for (let i = 0; i < 17; i++) { const x = -w / 2 + .03 + i * ((w - .06) / 16); tufts.push(rod([x, .035, -d / 2 - .03], [x, .006, -d / 2 - .09 - (i % 2) * .01], .0035, 4)); tufts.push(rod([x, .035, d / 2 + .03], [x, .006, d / 2 + .09 + (i % 2) * .01], .0035, 4)); }
-    b.add('fringe', combine(tufts), 'fringe');
-  }
+  centers.push(patch(diamond(p.pattern === 'horn' ? .042 : .12), 0, 0, surface + relief));
+  b.add('corner_inlays', combine(corners), 'inlay');
+  b.add('inlay_centers', combine(centers), 'border');
+  b.add('stitched_cords', combine(cords), 'cord');
+  if (p.fringe) b.add('fringe', fringe(width, depth), 'fringe');
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }
+
 export default createAsset;

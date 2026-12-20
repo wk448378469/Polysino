@@ -47,10 +47,14 @@ describe('collection', () => {
       const folder = new URL('../packages/assets/' + meta.category + '/' + meta.id + '/', import.meta.url);
       const text = readFileSync(new URL('culture.md', folder), 'utf8');
       const bibliography = text.split('## 来源')[1]?.split('\n## ')[0] ?? '';
-      const urls = [...bibliography.matchAll(/https?:\/\/[^ >)]+/g)];
+      const urls = bibliography.match(/https?:\/\//g) ?? [];
       const links = sourceLinks(text);
+      expect(links.length, meta.id).toBeGreaterThan(0);
       expect(links.length, meta.id).toBe(urls.length);
-      expect(links.every(link => /^https?:\/\//.test(link.href)), meta.id).toBe(true);
+      for (const { href } of links) {
+        expect(['http:', 'https:'], meta.id).toContain(new URL(href).protocol);
+        expect(bibliography.includes('<' + href + '>') || bibliography.includes('](' + href + ')'), href).toBe(true);
+      }
       expect(links.every(link => link.title.length > 0), meta.id).toBe(true);
     }
   });
@@ -94,7 +98,7 @@ describe('initial camera', () => {
   });
 });
 
-describe('new textile assets', () => {
+describe('garments and dwellings', () => {
   it('keeps doppa panels and optional details semantic', () => {
     const asset = getAsset('uyghur-doppa')!;
     const plain = asset.createAsset({ embroidery: false, beads: false });
@@ -107,22 +111,6 @@ describe('new textile assets', () => {
     expect(names(plain)).toEqual(expect.arrayContaining(['panel_front', 'panel_back', 'panel_left', 'panel_right', 'crown_top']));
     expect(names(plain)).not.toContain('embroidery_front');
     expect(names(detailed)).toEqual(expect.arrayContaining(['embroidery_front', 'embroidery_back', 'embroidery_crown', 'edge_beads']));
-  });
-
-  it('keeps flower felt motifs above the felt ground', () => {
-    const asset = getAsset('uyghur-flower-felt')!;
-    const root = asset.createAsset({ pattern: 'panel', border: true, fringe: true });
-    const parts = new Map<string, Box3>();
-    root.traverse(object => {
-      if (object instanceof Mesh) parts.set(object.name, new Box3().setFromObject(object));
-    });
-    expect(parts.get('felt_base')).toBeDefined();
-    expect(parts.get('border_front')).toBeDefined();
-    expect(parts.get('central_motif')).toBeDefined();
-    expect(parts.get('corner_motifs')).toBeDefined();
-    expect(parts.get('fringe_front_back')).toBeDefined();
-    expect(parts.get('central_motif')!.min.y).toBeGreaterThan(parts.get('felt_base')!.max.y - 0.001);
-    expect(parts.get('corner_motifs')!.min.y).toBeGreaterThan(parts.get('felt_base')!.max.y - 0.001);
   });
 
   it('keeps the aywan house spatial parts separate', () => {
@@ -138,32 +126,5 @@ describe('new textile assets', () => {
     expect(names(open)).not.toContain('grape_trellis');
     expect(names(open)).not.toContain('supa_platform');
     expect(names(shaded)).toEqual(expect.arrayContaining(['grape_trellis', 'supa_platform', 'supa_edge']));
-  });
-
-  it('keeps syrmak inlay, border, and fringe parts separate', () => {
-    const asset = getAsset('kazakh-syrmak-felt')!;
-    const root = asset.createAsset({ pattern: 'horn', border: true, fringe: true });
-    const names: string[] = [];
-    root.traverse(object => { if (object instanceof Mesh) names.push(object.name); });
-    expect(names).toEqual(expect.arrayContaining(['felt_ground', 'border_front', 'border_back', 'central_inlay', 'corner_inlays', 'stitched_cords', 'fringe']));
-  });
-});
-
-describe('new clothing assets', () => {
-  it('keeps the deel closure, cuffs, riding slits, and sash semantic', () => {
-    const asset = getAsset('mongolian-deel')!;
-    const plain = asset.createAsset({ trimStyle: 'plain', sash: false });
-    const dressed = asset.createAsset({ trimStyle: 'gold', sash: true });
-    const names = (root: Mesh['parent']) => {
-      const out: string[] = [];
-      root?.traverse(object => { if (object instanceof Mesh) out.push(object.name); });
-      return out;
-    };
-    expect(names(plain)).toEqual(expect.arrayContaining([
-      'deel_body', 'high_collar', 'right_lapel', 'sleeve_left', 'sleeve_right',
-      'cuff_left', 'cuff_right', 'side_slit_left', 'side_slit_right',
-    ]));
-    expect(names(plain)).not.toContain('waist_sash');
-    expect(names(dressed)).toEqual(expect.arrayContaining(['hem_trim', 'waist_sash', 'sash_knot', 'sash_tail']));
   });
 });

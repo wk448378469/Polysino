@@ -7,7 +7,6 @@
  */
 import {
   AssetBuilder,
-  box,
   combine,
   defineParams,
   extrudeFront,
@@ -18,11 +17,11 @@ import {
   type ParamValues,
   type Point2,
 } from '@polysino/core';
-import type { BufferGeometry } from 'three';
+import { BufferAttribute, BufferGeometry, OctahedronGeometry, type Vector3Tuple } from 'three';
 
 export const meta: AssetMeta = {
   id: 'uyghur-doppa',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'clothing',
   ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族花帽', en: 'Uyghur doppa cap' },
@@ -32,7 +31,7 @@ export const meta: AssetMeta = {
     en: 'A traditional Uyghur doppa is assembled from four or five cap panels. Geometric or floral embroidery sits on a dark velvet ground. Men’s caps are often restrained, while women’s versions may add beads, sequins, or silver pieces.',
   },
   tags: ['clothing', 'cap', 'doppa', 'embroidery', 'velvet', 'xinjiang'],
-  dimensions: [0.2, 0.1, 0.2],
+  dimensions: [0.186, 0.086, 0.186],
   triangleBudget: 1800,
   license: 'CC-BY-4.0',
 };
@@ -96,13 +95,13 @@ export const params = defineParams({
   },
   embroideryColor: {
     type: 'color',
-    default: '#d1a64e',
+    default: '#f0d9a1',
     label: { zh: '刺绣', en: 'Embroidery' },
     describe: { zh: '绣线或贴片的金黄主色。', en: 'The warm gold used for thread or appliqué pieces.' },
   },
   edgeColor: {
     type: 'color',
-    default: '#a83c3a',
+    default: '#c0553e',
     label: { zh: '滚边', en: 'Piping' },
     describe: { zh: '帽底和四片帽坯连接处的彩色滚边。', en: 'Colourful piping along the lower edge and panel seams.' },
   },
@@ -118,7 +117,7 @@ export type UyghurDoppaParams = ParamValues<typeof params>;
 
 export const presets = {
   almond: {},
-  flower: { pattern: 'flower', embroideryColor: '#c64e42', edgeColor: '#e1b54e' },
+  flower: { pattern: 'flower', velvetColor: '#185347', embroideryColor: '#fee1a3', edgeColor: '#bd523b' },
   cross: { pattern: 'cross', embroideryColor: '#e4d7a2', edgeColor: '#3b6f73' },
   women: { pattern: 'flower', beads: true, embroideryColor: '#d6b052', edgeColor: '#b74146' },
   plain: { embroidery: false, beads: false, velvetColor: '#3c3034' },
@@ -126,103 +125,108 @@ export const presets = {
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   almond: { zh: '巴旦木', en: 'Almond' },
-  flower: { zh: '花卉', en: 'Flower' },
+  flower: { zh: '绿地花卉', en: 'Green floral' },
   cross: { zh: '十字对称', en: 'Cross symmetry' },
   women: { zh: '串珠女帽', en: 'Beaded women’s cap' },
   plain: { zh: '素面', en: 'Plain' },
 };
 
-const frontPanel = (width: number, y0: number, height: number, depth: number, z: number) => {
-  const points: Point2[] = [
-    [-width * 0.5, y0], [width * 0.5, y0], [width * 0.43, y0 + height], [-width * 0.43, y0 + height],
-  ];
-  const g = extrudeFront(points, depth);
-  g.translate(0, 0, z);
-  return g;
-};
+const almond: Point2[] = [
+  [0, 1], [.23, .65], [.52, .14], [.54, -.42], [.36, -.82],
+  [0, -1], [-.36, -.82], [-.54, -.42], [-.52, .14], [-.23, .65],
+];
+const cross: Point2[] = [
+  [-.28, 1], [.28, 1], [.28, .28], [1, .28], [1, -.28], [.28, -.28],
+  [.28, -1], [-.28, -1], [-.28, -.28], [-1, -.28], [-1, .28], [-.28, .28],
+];
+const flower: Point2[] = Array.from({ length: 12 }, (_, i) => {
+  const r = i % 2 ? .44 : 1;
+  return [Math.sin(i * Math.PI / 6) * r, Math.cos(i * Math.PI / 6) * r];
+});
+const lozenge: Point2[] = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 
-const motifShape = (pattern: UyghurDoppaParams['pattern'], size: number): Point2[] => {
-  if (pattern === 'flower') return [
-    [0, size], [size * 0.28, size * 0.28], [size, 0], [size * 0.28, -size * 0.28],
-    [0, -size], [-size * 0.28, -size * 0.28], [-size, 0], [-size * 0.28, size * 0.28],
-  ];
-  if (pattern === 'cross') return [
-    [-size * 0.25, size], [size * 0.25, size], [size * 0.25, size * 0.25],
-    [size, size * 0.25], [size, -size * 0.25], [size * 0.25, -size * 0.25],
-    [size * 0.25, -size], [-size * 0.25, -size], [-size * 0.25, -size * 0.25],
-    [-size, -size * 0.25], [-size, size * 0.25], [-size * 0.25, size * 0.25],
-  ];
-  return [[0, size], [size * 0.72, size * 0.28], [size * 0.58, -size * 0.48], [0, -size], [-size * 0.58, -size * 0.48], [-size * 0.72, size * 0.28]];
-};
+function stitch(shape: Point2[], size: number, angle = 0) {
+  return extrudeFront(shape.map(([x, y]) => [x * size, y * size]), .0016).rotateZ(angle);
+}
+
+// One quarter of a softened square in plan. Split each corner on the
+// diagonal so the four sloping facets meet exactly at their shared seams.
+const outline: Point2[] = [[-.935, .935], [-.76, 1], [.76, 1], [.935, .935]];
+const half = .09, inset = .008;
+const sides = ['front', 'right', 'back', 'left'] as const;
+
+function fabric(bottom: Vector3Tuple[], top: Vector3Tuple[]) {
+  const faces: Vector3Tuple[] = [];
+  for (let i = 1; i < bottom.length; i++) {
+    const a = bottom[i - 1]!, b = bottom[i]!, c = top[i - 1]!, d = top[i]!;
+    faces.push(a, b, c, b, d, c, c, b, a, c, d, b);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(faces.flat()), 3));
+  return geometry;
+}
 
 export function createAsset(input: Partial<UyghurDoppaParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id)
-    .zone('velvet', p.velvetColor)
-    .zone('embroidery', p.embroideryColor)
-    .zone('edge', p.edgeColor)
-    .zone('bead', p.beadColor);
+    .zone('velvet', p.velvetColor).zone('embroidery', p.embroideryColor)
+    .zone('edge', p.edgeColor).zone('bead', p.beadColor);
+  const band = p.height * .73, rise = p.height - band;
+  const pitch = Math.atan2(inset, band);
+  const slope = Math.atan2(rise, half - inset);
+  const pattern = { almond, flower, cross }[p.pattern];
+  const rim = (y: number) => half - inset * y / band;
+  const row = (y: number): Vector3Tuple[] => outline.map(([x, z]) => [x * rim(y), y, z * rim(y)]);
+  const crowns: BufferGeometry[] = [], crownThread: BufferGeometry[] = [];
+  const highlights: BufferGeometry[] = [], beads: BufferGeometry[] = [], seams: BufferGeometry[] = [];
 
-  const width = 0.18;
-  const y0 = 0.025;
-  const h = p.height;
-  const panelHeight = h * 0.86;
-  const depth = 0.014;
-  const half = width / 2;
+  sides.forEach((side, i) => {
+    const yaw = i * Math.PI / 2;
+    const bottom = row(0), upper = row(band);
+    const eaves = upper.map(([x, , z]): Vector3Tuple => [x, p.height - z * Math.tan(slope), z]);
+    const center: Vector3Tuple = [0, p.height, 0];
+    b.add('panel_' + side, fabric(bottom, eaves).rotateY(yaw), 'velvet');
+    crowns.push(fabric(eaves, eaves.map(() => center)).rotateY(yaw));
+    const piping = bottom.slice(1).map((point, j) => rod(bottom[j]!, point, .0028, 5));
+    b.add('edge_' + side, combine(piping).rotateY(yaw), 'edge');
+    const corner = eaves[0]!;
+    b.add('seam_' + side, rod(bottom[0]!, corner, .0014, 4).rotateY(yaw), 'edge');
+    seams.push(rod(corner, center, .0012, 4).rotateY(yaw));
+    for (let j = 1; j < eaves.length; j++) {
+      seams.push(rod(eaves[j - 1]!, eaves[j]!, .0013, 4).rotateY(yaw));
+    }
 
-  // Four connected panels keep the doppa visibly square rather than turning it
-  // into a generic round cap. The top is inset to make the crown read as sewn.
-  b.add('cap_core', box([width * 0.86, panelHeight * 0.82, width * 0.86], [0, y0 + panelHeight * 0.43, 0]), 'velvet');
-  b.add('panel_front', frontPanel(width, y0, panelHeight, depth, width * 0.43), 'velvet');
-  const back = frontPanel(width, y0, panelHeight, depth, -width * 0.43);
-  back.rotateY(Math.PI);
-  b.add('panel_back', back, 'velvet');
-  const left = frontPanel(width, y0, panelHeight, depth, 0);
-  left.rotateY(Math.PI / 2).translate(-width * 0.43, 0, 0);
-  b.add('panel_left', left, 'velvet');
-  const right = frontPanel(width, y0, panelHeight, depth, 0);
-  right.rotateY(-Math.PI / 2).translate(width * 0.43, 0, 0);
-  b.add('panel_right', right, 'velvet');
-  b.add('crown_top', box([width * 0.78, 0.012, width * 0.78], [0, y0 + panelHeight * 0.9, 0]), 'velvet');
-
-  // Colored piping marks the four sewn panel joins and the lower edge.
-  const top = y0 + panelHeight;
-  const pipe = 0.003;
-  b.add('edge_front', rod([-half, y0, half + 0.004], [half, y0, half + 0.004], pipe, 4), 'edge');
-  b.add('edge_back', rod([-half, y0, -half - 0.004], [half, y0, -half - 0.004], pipe, 4), 'edge');
-  b.add('edge_left', rod([-half - 0.004, y0, -half], [-half - 0.004, y0, half], pipe, 4), 'edge');
-  b.add('edge_right', rod([half + 0.004, y0, -half], [half + 0.004, y0, half], pipe, 4), 'edge');
-  b.add('seam_front_left', rod([-half * 0.94, y0, half + 0.012], [-half * 0.82, top, half + 0.012], pipe * 0.7, 4), 'edge');
-  b.add('seam_front_right', rod([half * 0.94, y0, half + 0.012], [half * 0.82, top, half + 0.012], pipe * 0.7, 4), 'edge');
-
+    // Stitch in the plane of the fabric. Raise the second colour by just
+    // one thread thickness. Changing the height also changes both slopes.
+    const onBand = (g: BufferGeometry, x: number, y: number, offset = .00065) =>
+      g.translate(x, 0, offset).rotateX(-pitch).translate(0, y, rim(y)).rotateY(yaw);
+    const onCrown = (g: BufferGeometry, offset = .00065) =>
+      g.translate(0, 0, offset).rotateX(-Math.PI / 2 + slope)
+        .translate(0, p.height - .046 * Math.tan(slope), .046).rotateY(yaw);
+    if (p.embroidery) {
+      const thread = [onBand(stitch(pattern, band * .36), 0, band * .5)];
+      highlights.push(onBand(stitch(lozenge, band * .116), 0, band * .46, .0021));
+      for (const sign of [-1, 1]) {
+        thread.push(onBand(stitch(almond, band * .28, sign * .56), sign * .038, band * .49));
+        thread.push(onBand(stitch(lozenge, .005), sign * .055, band * .69));
+      }
+      b.add('embroidery_' + side, combine(thread), 'embroidery');
+      crownThread.push(onCrown(stitch(pattern, .031)));
+      highlights.push(onCrown(stitch(lozenge, .009), .0021));
+    }
+    if (p.beads) {
+      for (let j = -4; j <= 4; j++) {
+        beads.push(new OctahedronGeometry(.0038).translate(j * .015, .002, half + .002).rotateY(yaw));
+      }
+    }
+  });
+  b.add('crown_top', combine(crowns), 'velvet', { shade: 1.14 });
+  b.add('crown_piping', combine(seams), 'edge');
   if (p.embroidery) {
-    const motif = motifShape(p.pattern, width * 0.22);
-    const frontMotif = extrudeFront(motif, 0.006);
-    frontMotif.translate(0, y0 + panelHeight * 0.49, half + 0.018);
-    b.add('embroidery_front', frontMotif, 'embroidery');
-    const backMotif = extrudeFront(motif, 0.006);
-    backMotif.rotateY(Math.PI).translate(0, y0 + panelHeight * 0.49, -half - 0.018);
-    b.add('embroidery_back', backMotif, 'embroidery');
-    const sideMotif = extrudeFront(motif, 0.006);
-    sideMotif.rotateY(Math.PI / 2).translate(-half - 0.018, y0 + panelHeight * 0.49, 0);
-    b.add('embroidery_left', sideMotif, 'embroidery');
-    const otherMotif = extrudeFront(motif, 0.006);
-    otherMotif.rotateY(-Math.PI / 2).translate(half + 0.018, y0 + panelHeight * 0.49, 0);
-    b.add('embroidery_right', otherMotif, 'embroidery');
-    const crownMotif = extrudeFront(motif, 0.006);
-    crownMotif.rotateX(-Math.PI / 2).translate(0, top + 0.01, 0);
-    b.add('embroidery_crown', crownMotif, 'embroidery');
+    b.add('embroidery_crown', combine(crownThread), 'embroidery');
+    b.add('thread_centers', combine(highlights), 'edge');
   }
-
-  if (p.beads) {
-    const beads: BufferGeometry[] = [];
-    const positions: [number, number, number][] = [];
-    for (const x of [-0.052, 0, 0.052]) positions.push([x, y0 - 0.006, half + 0.014], [x, y0 - 0.006, -half - 0.014]);
-    for (const z of [-0.052, 0, 0.052]) positions.push([-half - 0.014, y0 - 0.006, z], [half + 0.014, y0 - 0.006, z]);
-    for (const [x, y, z] of positions) beads.push(box([0.009, 0.009, 0.009], [x, y, z]));
-    b.add('edge_beads', combine(beads), 'bead');
-  }
-
+  if (p.beads) b.add('edge_beads', combine(beads), 'bead');
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }

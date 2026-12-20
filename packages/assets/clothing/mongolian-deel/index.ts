@@ -5,32 +5,33 @@
  *
  * Meters, Y up, origin at bottom-center. The front faces +Z.
  */
+import { BufferAttribute, BufferGeometry, Color, IcosahedronGeometry, type Vector3Tuple } from 'three';
 import {
   AssetBuilder,
-  box,
+  combine,
   defineParams,
-  extrudeFront,
+  loft,
+  ring,
   resolveParams,
   rod,
   type AssetMeta,
   type Localized,
   type ParamValues,
-  type Point2,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
   id: 'mongolian-deel',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'clothing',
   ethnicGroups: ['mongol'],
   name: { zh: '蒙古袍', en: 'Mongolian deel' },
   nativeName: 'дээл',
   summary: {
-    zh: '蒙古族传统长袍以右衽、高领、长袖和宽大的衣身适应草原寒风与骑乘。腰间系绸带或布带，领口、襟边、袖口常用不同颜色的滚边装饰。模型展示一件悬挂的蒙古袍，不附着人物或特定部落的唯一式样。',
-    en: 'The Mongolian deel is a long robe with a right-closing front, high collar, long sleeves, and a generous body suited to steppe wind and riding. A sash or cloth belt gathers the waist, while the collar, placket, and cuffs often carry contrasting edging. This display model is a general robe form, not one clan’s single standard.',
+    zh: '顺着立领往下看，衣襟斜着扣到穿着者右侧。腰带把宽松的长袍拢在腰间，余下的布料在身前和背后自然垂落。鄂尔多斯男袍可见两侧开裾，也有下摆连成一圈的蒙古袍。',
+    en: 'The fastening runs from the standing collar to the wearer’s right. A sash gathers the wide robe and the folds fall away below it. Some Ordos men’s robes have side vents. Other forms of the deel have a continuous hem.',
   },
   tags: ['clothing', 'robe', 'deel', 'steppe', 'sash', 'mongol'],
-  dimensions: [1.28, 1.3, 0.18],
+  dimensions: [1.24, 0.99, 0.37],
   triangleBudget: 2400,
   license: 'CC-BY-4.0',
 };
@@ -48,9 +49,13 @@ export const params = defineParams({
   },
   trimStyle: {
     type: 'choice', default: 'gold', options: ['plain', 'dark', 'gold'],
-    optionLabels: { plain: { zh: '素边', en: 'Plain edge' }, dark: { zh: '深色滚边', en: 'Dark trim' }, gold: { zh: '金色滚边', en: 'Gold trim' } },
+    optionLabels: { plain: { zh: '素边', en: 'Plain edge' }, dark: { zh: '深色滚边', en: 'Dark trim' }, gold: { zh: '彩色滚边', en: 'Coloured trim' } },
     affects: 'geometry', label: { zh: '滚边样式', en: 'Trim style' },
     describe: { zh: '领口、襟边和袖口的展示配色。不同地区与场合会使用不同的滚边宽度和颜色。', en: 'Display colour for the collar, placket, and cuffs. Trim width and colour vary by region and occasion.' },
+  },
+  slits: {
+    type: 'toggle', default: true, affects: 'geometry', label: { zh: '两侧开裾', en: 'Side vents' },
+    describe: { zh: '开裾参考鄂尔多斯男袍。关闭后可以观察连成一圈的下摆。', en: 'The side vents follow an Ordos example. Turn them off for a continuous hem.' },
   },
   sash: {
     type: 'toggle', default: true, affects: 'geometry', label: { zh: '腰带', en: 'Sash' },
@@ -74,75 +79,117 @@ export type MongolianDeelParams = ParamValues<typeof params>;
 
 export const presets = {
   classic: {},
-  winter: { robeColor: '#4b3d4d', trimColor: '#d2b15a', sashColor: '#294d59' },
-  plain: { trimStyle: 'plain', sash: false, robeColor: '#806548' },
+  winter: { slits: false, trimStyle: 'dark', robeColor: '#4b3d4d', trimColor: '#d2b15a', sashColor: '#294d59' },
+  plain: { trimStyle: 'plain', slits: false, sash: false, robeColor: '#806548' },
 } satisfies Record<string, Partial<MongolianDeelParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   classic: { zh: '经典滚边', en: 'Classic trim' },
-  winter: { zh: '冬季深色', en: 'Winter colours' },
-  plain: { zh: '素面日常', en: 'Plain everyday' },
+  winter: { zh: '深边连摆', en: 'Dark trim, closed hem' },
+  plain: { zh: '素面无带', en: 'Plain, no sash' },
 };
 
-const mirror = (points: readonly Point2[], side: 1 | -1): Point2[] => points.map(([x, y]) => [x * side, y]);
+// A row runs from the wearer's right (-X) to left (+X). The two halves
+// separate only below the vent apex. The opening is visible in side view.
+type Row = { y: number; width: number; depth: number; gap?: number; fold?: number };
+
+function point(row: Row, i: number, face = 1): Vector3Tuple {
+  const a = (i - 4) * Math.PI / 8;
+  const ripple = (i % 2 ? -1 : 1) * (row.fold ?? 0);
+  const z = i === 0 || i === 8 ? row.gap ?? 0 : Math.cos(a) * (row.depth + ripple);
+  return [Math.sin(a) * row.width, row.y, face * z];
+}
+
+function shell(rows: Row[]) {
+  const vertices: Vector3Tuple[] = [];
+  for (const face of [1, -1]) {
+    for (let j = 1; j < rows.length; j++) for (let i = 0; i < 8; i++) {
+      const a = point(rows[j - 1]!, i, face), b = point(rows[j - 1]!, i + 1, face);
+      const c = point(rows[j]!, i, face), d = point(rows[j]!, i + 1, face);
+      // Mirror the diagonal so the two halves drape alike. The lapel
+      // uses the same edges on its way down the wearer's right.
+      if (i < 4) vertices.push(a, b, d, a, d, c, d, b, a, c, d, a);
+      else vertices.push(a, b, c, b, d, c, c, b, a, c, d, b);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new BufferAttribute(new Float32Array(vertices.flat()), 3));
+  return geometry;
+}
+
+function cord(path: Vector3Tuple[], radius: number) {
+  return combine(path.slice(1).map((v, i) => rod(path[i]!, v, radius, 4)));
+}
 
 export function createAsset(input: Partial<MongolianDeelParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id)
-    .zone('robe', p.robeColor)
-    .zone('trim', p.trimColor)
-    .zone('sash', p.sashColor);
+  const trim = p.trimStyle === 'dark' ? new Color(p.robeColor).multiplyScalar(.28) :
+    new Color(p.trimStyle === 'plain' ? p.robeColor : p.trimColor);
+  const b = new AssetBuilder(meta.id).zone('robe', p.robeColor)
+    .zone('trim', '#' + trim.getHexString()).zone('sash', p.sashColor);
+  const top = p.coatLength, waist = top * .55;
+  const neck = { y: top, width: .095, depth: .075 };
+  const shoulders = { y: top - .039, width: .226, depth: .113 };
+  const chest = { y: top - .109, width: .254, depth: .14 };
+  const ribs = { y: top - .19, width: .245, depth: .148 };
+  const upperWaist = { y: waist + .046, width: p.sash ? .206 : .241, depth: p.sash ? .115 : .143 };
+  const lowerWaist = { ...upperWaist, y: waist - .046 };
+  const vent = { y: .29 * top, width: .244 + (p.hemWidth - .28) * .53, depth: .14, fold: .011 };
+  const hem = { y: 0, width: p.hemWidth, depth: .163, fold: .021, gap: p.slits ? .031 : 0 };
+  const hemTop = { ...hem, y: .025, gap: hem.gap * (1 - .025 / vent.y) };
+  const rows = [hem, hemTop, vent, lowerWaist, upperWaist, ribs, chest, shoulders, neck];
+  b.add('deel_body', shell(p.trimStyle === 'plain' ? rows : rows.slice(1)), 'robe');
 
-  const top = 1.08;
-  const bottom = top - p.coatLength;
-  const waist = bottom + p.coatLength * 0.52;
-  const hem = p.hemWidth;
-  const body: Point2[] = [
-    [-hem, bottom], [-hem - 0.014, bottom + 0.07], [-0.29, waist],
-    [-0.25, top - 0.08], [-0.16, top], [0.16, top],
-    [0.25, top - 0.08], [0.29, waist], [hem + 0.014, bottom + 0.07], [hem, bottom],
-  ];
-  b.add('deel_body', extrudeFront(body, 0.11), 'robe');
-
-  const sleeve: Point2[] = [
-    [0.15, top - 0.04], [0.27, top - 0.1], [0.5, top - 0.25],
-    [0.62, bottom + 0.26], [0.55, bottom + 0.2], [0.39, bottom + 0.25],
-    [0.24, waist + 0.1], [0.16, top - 0.23],
-  ];
-  b.add('sleeve_left', extrudeFront(mirror(sleeve, -1), 0.08), 'robe');
-  b.add('sleeve_right', extrudeFront(sleeve, 0.08), 'robe');
-
-  const collar: Point2[] = [
-    [-0.17, top], [-0.1, top + 0.045], [0.1, top + 0.045], [0.17, top],
-    [0.12, top - 0.12], [0, top - 0.15], [-0.12, top - 0.12],
-  ];
-  b.add('high_collar', extrudeFront(collar, 0.016).translate(0, 0, 0.064), 'trim');
-
-  // The right-closing front is kept as a visible overlapping lapel, rather
-  // than a line drawn through the centre of the robe.
-  b.add('right_lapel', rod([0.11, top - 0.035, 0.068], [0.22, waist + 0.1, 0.068], 0.009, 4), 'trim');
-  b.add('left_front_edge', rod([-0.18, bottom + 0.08, 0.065], [-0.16, top - 0.06, 0.065], 0.004, 4), 'trim');
-  b.add('right_front_edge', rod([0.2, bottom + 0.08, 0.065], [0.22, waist + 0.1, 0.065], 0.004, 4), 'trim');
-
-  // Lower side lines mark the open riding slits without turning the robe into
-  // two disconnected panels.
-  b.add('side_slit_left', rod([-hem + 0.012, bottom + 0.02, 0.064], [-0.29, waist - 0.02, 0.064], 0.003, 4), 'trim');
-  b.add('side_slit_right', rod([hem - 0.012, bottom + 0.02, 0.064], [0.29, waist - 0.02, 0.064], 0.003, 4), 'trim');
-
-  for (const side of [-1, 1] as const) {
-    const suffix = side < 0 ? 'left' : 'right';
-    b.add(`cuff_${suffix}`, rod([side * 0.55, bottom + 0.21, 0.05], [side * 0.62, bottom + 0.27, 0.05], 0.01, 4), 'trim');
+  // Fasten the front on the wearer’s right (-X), following the cloth edges.
+  const lapel = [point(neck, 4), point(shoulders, 3), point(chest, 2), point(ribs, 2)];
+  b.add('right_lapel', cord(lapel, .009), 'trim');
+  b.add('right_front_edge', cord(rows.slice(0, 6).map(row => point(row, 2)), .006), 'trim');
+  const fasteners: BufferGeometry[] = [];
+  for (const [x, y, z] of lapel) {
+    fasteners.push(new IcosahedronGeometry(.011).translate(x, y, z + .008));
+    fasteners.push(rod([x, y, z + .007], [x + .023, y, z + (x < -.1 ? .013 : .003)], .004, 4));
   }
+  b.add('lapel_buttons', combine(fasteners), 'trim');
+  const collar = (lo: number, hi: number) => ring(.087, .095, top + lo, top + hi, 16).scale(1, 1, .075 / .095);
+  b.add('high_collar', collar(0, .062), 'robe');
+  b.add('collar_piping', collar(.062, .071), 'trim');
 
   if (p.trimStyle !== 'plain') {
-    b.add('hem_trim', rod([-hem + 0.012, bottom + 0.02, 0.064], [hem - 0.012, bottom + 0.02, 0.064], 0.005, 4), 'trim');
+    b.add('hem_trim', shell([hem, hemTop]), 'trim');
+  }
+  for (const sign of [-1, 1]) {
+    const side = sign < 0 ? 'right' : 'left';
+    const at = (x: number, drop: number, rx: number, ry: number) =>
+      ({ at: [x * sign, top - drop, 0] as Vector3Tuple, rx, ry });
+    const sleeve = [at(.155, .139, .082, .113), at(.262, .159, .107, .125),
+      at(.385, .282, .091, .108), at(.474, .441, .076, .094), at(.525, .54, .069, .087)];
+    // Carry the sleeve direction through the cuff so the shared ring matches.
+    const last = sleeve[4]!;
+    const sweep = { sides: 12, side: [0, 0, 1] as Vector3Tuple, capStart: false, capEnd: false };
+    b.add('sleeve_' + side, loft(sleeve, sweep), 'robe');
+    // The rolled cuff is open at the wrist. A single annular profile
+    // avoids twisting the fabric as the inner wall returns up the sleeve.
+    const cuff = ring(.059, .069, 0, Math.hypot(.017, .033), 12)
+      .scale(.087 / .069, 1, 1).rotateZ(Math.atan2(-.017 * sign, -.033)).translate(...last.at);
+    b.add('cuff_' + side, cuff, 'trim');
+    if (p.slits) {
+      const i = sign < 0 ? 0 : 8;
+      b.add('side_slit_' + side, cord([point(hem, i), point(vent, i), point(hem, i, -1)], .004), 'trim');
+    }
   }
   if (p.sash) {
-    b.add('waist_sash', rod([-0.31, waist, 0.077], [0.31, waist, 0.077], 0.013, 4), 'sash');
-    b.add('sash_knot', box([0.075, 0.075, 0.018], [0.31, waist - 0.012, 0.082]), 'sash');
-    b.add('sash_tail', rod([0.31, waist - 0.03, 0.078], [0.28, waist - 0.22, 0.078], 0.007, 4), 'sash');
+    // The closed wrap covers the full waist, with enough clearance for the lapel.
+    const wrap = (lo: number, hi: number, r: number) =>
+      ring(.201, r, waist + lo, waist + hi, 16).scale(1, 1, .115 / .206);
+    b.add('waist_sash', wrap(-.045, .045, .218), 'sash');
+    b.add('sash_folds', combine([wrap(-.035, -.027, .222), wrap(.007, .021, .221)]), 'sash', { shade: .74 });
+    b.add('sash_knot', new IcosahedronGeometry(.045).scale(1.32, 1, .67).translate(0, waist, -.13), 'sash');
+    b.add('sash_tail', combine([-1, 1].map(sign => loft([
+      { at: [0, waist, -.133], rx: .024, ry: .006 },
+      { at: [sign * .042, waist - .088, -.147], rx: .027, ry: .006 },
+      { at: [sign * .073, waist - (sign < 0 ? .235 : .18), -.166], rx: .029, ry: .006 },
+    ], { rect: true }))), 'sash');
   }
-
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }

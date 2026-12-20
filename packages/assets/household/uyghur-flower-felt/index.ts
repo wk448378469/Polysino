@@ -9,21 +9,18 @@
 import type { BufferGeometry } from 'three';
 import {
   AssetBuilder,
-  box,
   combine,
   defineParams,
-  extrudeFront,
   resolveParams,
-  rod,
   type AssetMeta,
   type Localized,
   type ParamValues,
-  type Point2,
 } from '@polysino/core';
+import { diamond, feltFrame, feltGround, fringe, patch, relief, rosette, surface } from '../felt.ts';
 
 export const meta: AssetMeta = {
   id: 'uyghur-flower-felt',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'household',
   ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族花毡', en: 'Uyghur flower felt' },
@@ -33,7 +30,7 @@ export const meta: AssetMeta = {
     en: 'Uyghur flower felt uses a wool ground with a dark border and bright geometric or floral motifs made by coloured wool, pressed patterns, or appliqué. It can cover a floor, kang platform, or wall.',
   },
   tags: ['felt', 'textile', 'rug', 'wool', 'applique', 'xinjiang'],
-  dimensions: [1.36, 0.055, 0.96],
+  dimensions: [1.3, 0.03, 1.016],
   triangleBudget: 2200,
   license: 'CC-BY-4.0',
 };
@@ -123,66 +120,46 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   plain: { zh: '素底展示', en: 'Plain ground' },
 };
 
-function horizontalMotif(points: readonly Point2[], y: number, z: number, height = 0.012): BufferGeometry {
-  const g = extrudeFront(points, height);
-  g.rotateX(-Math.PI / 2);
-  g.translate(0, y, z);
-  return g;
-}
-
-const diamond = (size: number): Point2[] => [[0, size], [size, 0], [0, -size], [-size, 0]];
-const flower = (size: number): Point2[] => [
-  [0, size], [size * 0.35, size * 0.35], [size, 0], [size * 0.35, -size * 0.35],
-  [0, -size], [-size * 0.35, -size * 0.35], [-size, 0], [-size * 0.35, size * 0.35],
-];
-
 export function createAsset(input: Partial<UyghurFlowerFeltParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id)
-    .zone('felt', p.baseColor)
-    .zone('border', p.borderColor)
-    .zone('motif', p.motifColor)
-    .zone('accent', p.accentColor)
-    .zone('fringe', p.fringeColor);
+    .zone('felt', p.baseColor).zone('border', p.borderColor)
+    .zone('motif', p.motifColor).zone('accent', p.accentColor).zone('fringe', p.fringeColor);
+  const width = 1.3, depth = .9;
+  feltGround(b, 'felt_base', width, depth);
+  if (p.border) feltFrame(b, width, depth, .065, 'motif');
 
-  const width = 1.3;
-  const depth = 0.9;
-  b.add('felt_base', box([width, 0.045, depth], [0, 0.028, 0]), 'felt');
-
-  if (p.border) {
-    b.add('border_front', box([width, 0.018, 0.055], [0, 0.063, -depth / 2 + 0.03]), 'border');
-    b.add('border_back', box([width, 0.018, 0.055], [0, 0.063, depth / 2 - 0.03]), 'border');
-    b.add('border_left', box([0.055, 0.018, depth - 0.1], [-width / 2 + 0.03, 0.063, 0]), 'border');
-    b.add('border_right', box([0.055, 0.018, depth - 0.1], [width / 2 - 0.03, 0.063, 0]), 'border');
-  }
-
-  const shape = p.pattern === 'rosette' ? flower(0.19) : diamond(0.19);
+  const medallions: BufferGeometry[] = [];
+  const corners: BufferGeometry[] = [];
   const motifs: BufferGeometry[] = [];
   const accents: BufferGeometry[] = [];
-  if (p.pattern === 'panel') {
-    for (const x of [-0.43, 0, 0.43]) {
-      motifs.push(horizontalMotif(diamond(0.15), 0.066, x, 0.014));
-      accents.push(horizontalMotif(flower(0.07), 0.073, x, 0.01));
-    }
-  } else {
-    motifs.push(horizontalMotif(shape, 0.066, 0, 0.014));
-    for (const x of [-0.42, 0.42]) for (const z of [-0.25, 0.25]) {
-      accents.push(horizontalMotif(p.pattern === 'rosette' ? diamond(0.075) : flower(0.065), 0.072, x, z));
-    }
+  const centers: BufferGeometry[] = [];
+  const panels = p.pattern === 'panel';
+  const floral = p.pattern === 'rosette';
+  for (const x of panels ? [-.37, 0, .37] : [0]) {
+    const r = panels ? .165 : .31;
+    medallions.push(patch(floral ? rosette(r, 8, .64) : diamond(r), x, 0));
+    centers.push(patch(floral ? rosette(.16, 8, .63) : diamond(.7 * r), x, 0, surface + relief));
+    accents.push(patch(rosette(.39 * r, 8, .6), x, 0, surface + 2 * relief));
+    motifs.push(patch(diamond(.17 * r), x, 0, surface + 3 * relief));
   }
-  b.add('central_motif', combine(motifs), 'motif');
-  b.add('corner_motifs', combine(accents), 'accent');
-
-  if (p.fringe) {
-    const tufts: BufferGeometry[] = [];
-    for (let i = 0; i < 17; i++) {
-      const x = -width / 2 + 0.04 + i * ((width - 0.08) / 16);
-      tufts.push(rod([x, 0.035, -depth / 2 - 0.026], [x, 0.006, -depth / 2 - 0.09 - (i % 2) * 0.012], 0.004, 4));
-      tufts.push(rod([x, 0.035, depth / 2 + 0.026], [x, 0.006, depth / 2 + 0.09 + (i % 2) * 0.012], 0.004, 4));
-    }
-    b.add('fringe_front_back', combine(tufts), 'fringe');
+  for (const x of [-.42, .42]) for (const z of [-.255, .255]) {
+    corners.push(patch(floral ? rosette(.103, 6, .56) : diamond(.092), x, z));
+    motifs.push(patch(diamond(.044), x, z, surface + relief));
   }
-
+  for (const side of [-1, 1]) {
+    if (!panels) {
+      motifs.push(patch(rosette(.105, 4, .56), .435 * side, 0));
+      accents.push(patch(diamond(.046), .435 * side, 0, surface + relief));
+    }
+    for (const x of [-.196, .196]) motifs.push(patch(diamond(.045), x, side * .277));
+  }
+  b.add('central_motif', combine(medallions), 'motif');
+  b.add('petal_details', combine(motifs), 'motif');
+  b.add('medallion_ground', combine(centers), 'border');
+  b.add('corner_motifs', combine(corners), 'accent');
+  b.add('flower_centers', combine(accents), 'accent');
+  if (p.fringe) b.add('fringe_front_back', fringe(width, depth), 'fringe');
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }
