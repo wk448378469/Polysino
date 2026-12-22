@@ -334,6 +334,10 @@ const labels: Record<string, Localized> = {
     zh: '青石桥墩托起一条长廊，亭子沿河面一字排开。过河的人可以在檐下避雨，也可以坐一会儿再赶路。',
     en: 'Stone piers support a roofed walkway across the river. Travelers pause in its pavilions to rest or wait out the rain.',
   },
+  sihu: {
+    zh: '四根长弦轴从背后穿过琴杆，弦绕在前面的细端。弓毛分成两股，一直夹在弦与弦之间，放下琴也不取出来。',
+    en: 'Four long pegs run through the neck from behind, with the strings wound on their front tips. The bow’s two hanks of hair stay threaded between the strings even at rest.',
+  },
   tovshuur: {
     zh: '琴箱肩窄底宽，像一只酸奶壶，音孔外画着一个轮子。两根弦，没有品，一弹起来，人们就跳起萨吾尔登。',
     en: 'The body narrows at the shoulder like a yogurt jar, with a wheel drawn around its sound hole. Two strings and no frets are enough to set people dancing.',
@@ -450,6 +454,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.soundboard === 'skin') return {
       zh: '老式的琴在箱口绷一张皮，不开音孔。弯颈的马头下面，两只粗大的弦轴各管一根马尾弦。',
       en: 'Older fiddles have a skin stretched over the box and no sound holes. Below the arched horse’s head, each stout peg tunes one horsehair string.',
+    };
+    return undefined;
+  },
+  sihu: p => {
+    if (p.size === 'bass') return {
+      zh: '说书艺人的大四胡，琴筒又粗又长，声音低沉。老式琴杆能拆成两截，方便骑马时带着走。',
+      en: 'This big, deep-voiced fiddle belongs to the storyteller. The old kind has a neck that comes apart in two, to travel on horseback.',
+    };
+    if (p.bow === false) return {
+      zh: '四根长弦轴从背后穿过琴杆，弦绕在前面的细端。琴杆中间的一圈线绳把四根弦拢向琴杆。',
+      en: 'Four long pegs run through the neck from behind, with the strings wound on their front tips. A loop of cord halfway down draws the strings toward the neck.',
     };
     return undefined;
   },

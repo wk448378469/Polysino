@@ -26,7 +26,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 |---|---|---|
 | [Morin khuur (horse-head fiddle)](packages/assets/instruments/morin-khuur/culture.md) | Instruments | length, soundbox taper, head style, soundboard (wood/skin), ornament, bow |
 | [Tovshuur](packages/assets/instruments/tovshuur/culture.md) | Instruments | length, body shape (yogurt jar/oval/pear/trapezoid), head (flared/swan/scroll/horse), soundboard (wood/skin), face ornament |
-| [Sihu](packages/assets/instruments/sihu/culture.md) | Instruments | size (treble/middle/bass), resonator (octagonal/hexagonal/round), head (crescent/flat), foot block, inlay, bow |
+| [Sihu](packages/assets/instruments/sihu/culture.md) | Instruments | size (treble/middle/bass), resonator (octagonal/hexagonal/round), head (crescent/flat), foot block, fittings, bow |
 | [Ger](packages/assets/dwellings/ger/culture.md) | Dwellings | wall sections (4–12), wall felt (down / rolled up for summer / doubled for winter), roof flap, stove pipe, ornament bands |
 | [Hearth stand](packages/assets/household/tulga/culture.md) | Household | style (plain hoops/openwork), rings, legs, cauldron of milk tea, fire (dung/wood/none) |
 | [Copper milk-tea pot](packages/assets/vessels/milk-tea-pot/culture.md) | Vessels | shape (tall jug / round kettle), mouth, size, bands, spout |

@@ -10,10 +10,13 @@ import type { Vector3Tuple } from 'three';
 import {
   AssetBuilder,
   box,
+  combine,
   defineParams,
+  extrudeFront,
   extrudeSide,
   lathe,
   lerp,
+  loft,
   resolveParams,
   rod,
   type AssetMeta,
@@ -24,7 +27,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'sihu',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'instruments',
   ethnicGroups: ['mongol'],
   name: { zh: '四胡', en: 'Sihu' },
@@ -34,7 +37,7 @@ export const meta: AssetMeta = {
     en: 'Mongolian four-string fiddle: a long upright neck through an octagonal resonator faced with python skin. The strings are tuned in pairs and the bow hair is split into two hanks threaded between them. It comes in treble, middle and bass sizes; the bass sihu accompanies uliger storytelling.',
   },
   tags: ['instrument', 'bowed', 'fiddle', 'string', 'horqin', 'storytelling', 'ich'],
-  dimensions: [0.24, 0.8, 0.25],
+  dimensions: [0.324, 0.801, 0.229],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -101,8 +104,8 @@ export const params = defineParams({
     type: 'toggle',
     default: true,
     affects: 'geometry',
-    label: { zh: '螺钿镶嵌', en: 'Inlay' },
-    describe: { zh: '琴杆和琴筒上镶的螺钿或骨片。', en: 'Mother-of-pearl or bone inlay on the neck and resonator.' },
+    label: { zh: '镶饰', en: 'Fittings' },
+    describe: { zh: '琴头、弦轴端的骨片，琴杆中段和下段的包箍，琴筒后口的边圈。', en: 'Bone on the head and peg ends, sleeves around the middle and foot of the neck, and a rim at the back of the resonator.' },
   },
   bow: {
     type: 'toggle',
@@ -110,8 +113,8 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '琴弓', en: 'Bow' },
     describe: {
-      zh: '细竹弓杆，两股马尾弓毛夹在弦间，不拉时也不取下。',
-      en: 'A thin bamboo bow whose two hanks of hair stay threaded between the strings.',
+      zh: '细竹弓杆，两头弯起；两股马尾弓毛夹在弦间，不拉时也不取下。',
+      en: 'A thin bamboo bow with bent ends, whose two hanks of hair stay threaded between the strings.',
     },
   },
   woodColor: {
@@ -162,16 +165,16 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
 
 /** [overall length, tube length (front-back), tube radius (to the corners)] in meters. */
 const SIZES = {
-  treble: [0.8, 0.14, 0.047],
+  treble: [0.8, 0.138, 0.048],
   middle: [0.9, 0.16, 0.052],
   bass: [1.08, 0.25, 0.075],
 } as const;
 
 const CRESCENT: Point2[] = [
-  [-0.012, 0], [0.012, 0], [0.012, 0.03], [0.006, 0.055], [-0.006, 0.072], [-0.02, 0.08],
-  [-0.024, 0.072], [-0.012, 0.058], [-0.012, 0.03],
+  [-0.0125, 0], [0.0125, 0], [0.0125, 0.03], [0.007, 0.052], [-0.006, 0.068], [-0.024, 0.077],
+  [-0.03, 0.057], [-0.018, 0.05], [-0.0125, 0.034],
 ];
-const FLAT: Point2[] = [[-0.013, 0], [0.013, 0], [0.014, 0.05], [0.01, 0.056], [-0.01, 0.056], [-0.014, 0.05]];
+const FLAT: Point2[] = [[-0.0125, 0], [0.0125, 0], [0.014, 0.048], [0.0125, 0.053], [-0.0125, 0.053], [-0.014, 0.048]];
 
 export function createAsset(input: Partial<SihuParams> = {}) {
   const p = resolveParams(params, input);
@@ -185,102 +188,135 @@ export function createAsset(input: Partial<SihuParams> = {}) {
   const [L, tubeLen, R] = SIZES[p.size];
   const sides = { octagonal: 8, hexagonal: 6, round: 14 }[p.body];
   const phi = Math.PI / sides; // a flat face toward the player and the floor
+  const flat = R * Math.cos(phi);
 
-  // Foot block (or the bare neck tail) at the bottom, then the tube on top of it.
   const footH = p.foot ? 0.03 : 0;
-  const tail = 0.03; // neck below the tube
-  const tubeY = (p.foot ? footH : tail) + R * Math.cos(Math.PI / sides); // tube axis height
-  const z0 = -0.03; // back rim of the tube; the neck pierces it near the back
-  const z1 = z0 + tubeLen; // front rim, covered with skin
+  const tail = 0.034; // neck below the tube
+  const tubeY = (p.foot ? footH : tail) + flat; // tube axis height
+  // The neck (z = 0) pierces the tube a little over a third of the way back from the skin.
+  const z1 = tubeLen * 0.38;
+  const z0 = z1 - tubeLen;
 
-  const tubeAlongZ = (profile: Point2[], segs = sides) => {
-    const g = lathe(profile, segs, phi);
-    g.rotateX(Math.PI / 2); // lathe Y axis -> +Z
-    g.translate(0, tubeY, 0);
-    return g;
-  };
-  // Outer wall (open at the back), with the inside showing through the back rim.
-  b.add('resonator', tubeAlongZ([[R * 0.86, z0], [R, z0], [R, z1], [R * 0.94, z1]]), 'body');
-  b.add('resonator_inside', tubeAlongZ([[R * 0.86, z1 - 0.01], [R * 0.86, z0]]), 'body', { shade: 0.45 });
-  b.add('skin', tubeAlongZ([[R * 0.94, z1], [0, z1 + 0.001]]), 'skin');
-  if (p.inlay) b.add('resonator_band', tubeAlongZ([[R * 1.02, z1 - 0.022], [R * 1.02, z1 - 0.012]]), 'inlay');
-  if (p.foot) b.add('foot', box([0.05, footH, tubeLen * 0.7], [0, footH / 2, (z0 + z1) / 2]), 'wood', { shade: 0.8 });
+  const tubeAlongZ = (profile: Point2[]) => lathe(profile, sides, phi).rotateX(Math.PI / 2).translate(0, tubeY, 0);
+  const Ri = R * 0.87;
+  b.add('resonator', tubeAlongZ([[Ri, z0], [R, z0], [R, z1], [0, z1]]), 'body');
+  b.add('resonator_inside', tubeAlongZ([[0, z1 - 0.003], [Ri, z1 - 0.003], [Ri, z0]]), 'body', { shade: 0.45 });
+  // The skin is glued down over the front edge.
+  b.add('skin', tubeAlongZ([[R, z1 - 0.02], [R * 1.018, z1 - 0.02], [R * 1.018, z1 - 0.001], [R * 0.99, z1 + 0.001], [0, z1 + 0.001]]), 'skin');
+  if (p.inlay) b.add('resonator_band', tubeAlongZ([[R, z0 + 0.002], [R * 1.025, z0 + 0.002], [R * 1.025, z0 + 0.009], [R, z0 + 0.009]]), 'inlay', { shade: 0.9 });
+  if (p.foot) {
+    b.add('foot', loft([
+      { at: [0, 0, (z1 + z0 * 0.55) / 2], rx: 0.032, ry: (z1 - z0 * 0.55) / 2 },
+      { at: [0, footH + 0.001, (z1 + z0 * 0.55) / 2], rx: Math.min(0.022, R * Math.sin(phi)), ry: (z1 - z0 * 0.55) / 2 - 0.002 },
+    ], { rect: true }), 'wood', { shade: 0.8 });
+  }
 
-  // Neck: from the bottom (tail or top of the foot) up to the peg box.
-  const neckY0 = p.foot ? footH : 0;
-  const headH = p.head === 'crescent' ? 0.08 : 0.056;
-  const pegBoxH = 0.15;
+  // Oval neck, square where the four pegs pass through it.
+  const headH = p.head === 'crescent' ? 0.0785 : 0.0555;
+  const pegBoxH = 0.158;
   const pegTop = L - headH;
   const pegBot = pegTop - pegBoxH;
-  b.add('neck', rod([0, neckY0, 0], [0, pegBot, 0], 0.011, 6, 0.0095), 'wood');
-  b.add('peg_box', box([0.022, pegBoxH, 0.025], [0, (pegBot + pegTop) / 2, 0]), 'wood', { shade: 0.9 });
-  const head = extrudeSide(p.head === 'crescent' ? CRESCENT : FLAT, 0.02, { bevel: 0.002 });
-  head.translate(0, pegTop, 0);
-  b.add('head', head, 'wood', { shade: 1.08 });
+  b.add('neck', loft([
+    { at: [0, p.foot ? footH - 0.004 : 0, 0], rx: 0.0095, ry: 0.0105 },
+    { at: [0, tubeY + flat, 0], rx: 0.0105, ry: 0.012 },
+    { at: [0, pegBot + 0.004, 0], rx: 0.0095, ry: 0.011 },
+  ], { sides: 8 }), 'wood');
+  b.add('peg_box', loft([
+    { at: [0, pegBot - 0.012, 0], rx: 0.0095, ry: 0.0105 },
+    { at: [0, pegBot + 0.004, 0], rx: 0.012, ry: 0.0125 },
+    { at: [0, pegTop + 0.001, 0], rx: 0.012, ry: 0.0125 },
+  ], { rect: true }), 'wood', { shade: 0.92 });
+  b.add('head', extrudeSide(p.head === 'crescent' ? CRESCENT : FLAT, 0.024, { bevel: 0.002 }).translate(0, pegTop, 0), 'wood', { shade: 1.06 });
+  const qy = tubeY + R + (pegBot - tubeY - R) * 0.7;
   if (p.inlay) {
-    b.add('head_inlay', box([0.022, 0.006, 0.026], [0, pegTop + 0.004, 0]), 'inlay');
-    for (let i = 0; i < 3; i++) {
-      const y = lerp(tubeY + R + 0.12, pegBot - 0.06, i / 2);
-      b.add(`neck_inlay_${i}`, box([0.006, 0.02, 0.022], [0, y, 0.001]), 'inlay');
-    }
+    const cap: Point2[] = p.head === 'crescent'
+      ? [[-0.0235, 0.0765], [-0.0265, 0.0785], [-0.0335, 0.0565], [-0.0295, 0.0565]]
+      : [[-0.0135, 0.0525], [0.0135, 0.0525], [0.0135, 0.0555], [-0.0135, 0.0555]];
+    b.add('head_inlay', extrudeSide(cap, 0.025).translate(0, pegTop, 0), 'inlay');
+    const sleeve = (y: number, h: number) => lathe([[0.01, 0], [0.0135, 0.0015], [0.0135, h - 0.0015], [0.01, h]], 8).translate(0, y, 0);
+    b.add('neck_sleeves', combine([
+      sleeve(tubeY + flat - 0.001, 0.03),
+      ...(p.size === 'bass' ? [] : [sleeve((tubeY + R + qy) / 2, 0.022)]),
+    ]), 'inlay', { shade: 0.85 });
   }
   if (p.size === 'bass') {
     // The pastoral bass sihu comes apart in two; a brass sleeve covers the joint.
-    const jy = (tubeY + pegBot) / 2;
-    b.add('neck_joint', rod([0, jy - 0.025, 0], [0, jy + 0.025, 0], 0.0135, 6), 'inlay', { shade: 0.85 });
+    b.add('neck_joint', rod([0, (tubeY + R + qy) / 2 - 0.03, 0], [0, (tubeY + R + qy) / 2 + 0.03, 0], 0.014, 8), 'inlay', { shade: 0.8 });
   }
 
-  // Four pegs pierce the peg box front-to-back in one row; grips at the back.
-  const pegYs = [0, 1, 2, 3].map((i) => pegTop - 0.025 - i * 0.033);
-  pegYs.forEach((y, i) => {
-    b.add(`peg_${i + 1}`, rod([0, y, 0.02], [0, y, -0.09], 0.0045, 5, 0.006), 'wood', { shade: 0.85 });
-    b.add(`peg_grip_${i + 1}`, box([0.022, 0.016, 0.012], [0, y, -0.094]), 'wood', { shade: 0.8 });
-  });
-
-  // Cord "qianjin" pulling the strings to the neck, the bridge on the skin.
-  const qy = tubeY + R + (L - tubeY - R) * 0.42;
-  b.add('qianjin', rod([0, qy - 0.006, 0], [0, qy + 0.006, 0], 0.0135, 6), 'strings', { shade: 0.85 });
-  const bridgeY = tubeY + R * 0.1;
-  b.add('bridge', box([0.026, 0.01, 0.006], [0, bridgeY, z1 + 0.004]), 'inlay', { shade: 0.9 });
-
-  // The strings hook on below the front rim: on the foot, or on a cord tied to the neck tail.
-  const anchorY = p.foot ? footH * 0.6 : 0.008;
-  const anchorZ = p.foot ? (z0 + z1) / 2 + tubeLen * 0.35 : z1 - 0.004;
-  if (p.foot) {
-    // The modern foot carries a visible tail anchor at its front edge.
-    b.add('tail_anchor', box([0.026, 0.012, 0.01], [0, anchorY, anchorZ]), 'wood', { shade: 0.72 });
+  // Four long tapering pegs, 17 cm, pushed in from the back. The strings wind on the
+  // front tips, which stand further out the higher the peg.
+  const pegY = (i: number) => pegBot + 0.022 + i * 0.038;
+  const tipZ = (i: number) => 0.044 + i * 0.007;
+  for (let i = 0; i < 4; i++) {
+    const end = tipZ(i) - 0.17;
+    const along = (g: ReturnType<typeof lathe>) => g.rotateX(Math.PI / 2).translate(0, pegY(i), 0);
+    b.add(`peg_${i + 1}`, along(lathe([[0, end], [0.0115, end], [0.012, end + 0.01], [0.0062, -0.013], [0.004, tipZ(i)], [0, tipZ(i)]], 7)), 'wood', { shade: 0.85 });
+    if (p.inlay) b.add(`peg_cap_${i + 1}`, along(lathe([[0, end - 0.004], [0.0095, end - 0.004], [0.0105, end + 0.0005], [0, end + 0.0005]], 7)), 'inlay');
   }
-  if (!p.foot) b.add('tail_cord', rod([0, anchorY, 0], [0, anchorY, z1 - 0.004], 0.002, 4), 'strings', { shade: 0.8 });
 
-  // Strings: pegs -> qianjin -> bridge -> tail. Paired 1&3, 2&4.
-  const xs = [-0.0075, -0.0025, 0.0025, 0.0075];
+  // Bridge: a long, low arch of bone in the middle of the skin.
+  const bridgeY = tubeY - R * 0.05;
+  const bh = 0.011;
+  b.add('bridge', extrudeFront([[-0.019, 0], [-0.011, 0], [-0.007, 0.0045], [0.007, 0.0045], [0.011, 0], [0.019, 0], [0.013, bh], [-0.013, bh]], 0.006)
+    .rotateX(Math.PI / 2).translate(0, bridgeY, z1 + 0.0006), 'inlay', { shade: 0.92 });
+
+  // Below the skin the strings turn the lower rim and hook to the foot or to the bare end of the neck.
+  const rimY = tubeY - flat * 1.018;
+  if (p.foot) b.add('tail_anchor', box([0.03, 0.01, 0.007], [0, 0.0165, z1 + 0.002]), 'wood', { shade: 0.65 });
+  else b.add('tail_cord', lathe([[0.009, 0.007], [0.0125, 0.0085], [0.0125, 0.0175], [0.009, 0.019]], 8), 'strings', { shade: 0.8 });
+
+  // Strings 1 and 3, and 2 and 4, are tuned alike. Each leaves the side of its own peg.
+  const xs = [-0.0085, -0.003, 0.003, 0.0085];
+  const zq = 0.034; // the cord loop draws the strings in to here
+  const row = [3, 1, 0, 2]; // string -> peg, counted from the bottom; the outer strings take the upper pegs and pass outside the lower ones
   xs.forEach((x, i) => {
-    const peg: Vector3Tuple = [x * 0.6, pegYs[i]!, 0.014];
-    const q: Vector3Tuple = [x * 0.4, qy, 0.014];
-    const br: Vector3Tuple = [x * 1.3, bridgeY + 0.005, z1 + 0.008];
-    const tl: Vector3Tuple = [x * 0.8, anchorY, anchorZ];
-    const r = i % 2 ? 0.0008 : 0.0011;
-    b.add(`string_${i + 1}_upper`, rod(peg, q, r, 3), 'strings');
-    b.add(`string_${i + 1}`, rod(q, br, r, 3), 'strings');
-    b.add(`string_${i + 1}_tail`, rod(br, tl, r, 3), 'strings');
+    const r = i % 2 ? 0.0008 : 0.001;
+    const k = row[i]!;
+    const side = Math.sign(x);
+    const wz = tipZ(k) - 0.006;
+    const peg: Vector3Tuple = [side * 0.0062, pegY(k), wz];
+    const q: Vector3Tuple = [x * 0.8, qy, zq];
+    const over: Vector3Tuple = [x, bridgeY, z1 + 0.0006 + bh + r * 0.6];
+    const rim: Vector3Tuple = [x * 0.9, rimY, z1 + 0.002];
+    b.add(`string_${i + 1}_upper`, combine([
+      rod(peg, q, r, 3),
+      lathe([[0.003, wz - 0.003], [0.0064, wz - 0.002], [0.0064, wz + 0.002], [0.003, wz + 0.003]], 7).rotateX(Math.PI / 2).translate(0, pegY(k), 0),
+    ]), 'strings');
+    b.add(`string_${i + 1}`, rod(q, over, r, 3), 'strings');
+    b.add(`string_${i + 1}_tail`, p.foot
+      ? rod(over, [x * 0.9, 0.018, z1 + 0.0045], r, 3)
+      : combine([rod(over, rim, r, 3), rod(rim, [x * 0.8, 0.013, 0.0095], r, 3)]), 'strings');
   });
+  b.add('qianjin', combine([
+    lathe([[0.009, -0.007], [0.0135, -0.006], [0.0135, 0.006], [0.009, 0.007]], 8).translate(0, qy, 0),
+    rod([-0.0095, qy, 0.004], [-0.0082, qy, zq + 0.0020], 0.0016, 4),
+    rod([0.0095, qy, 0.004], [0.0082, qy, zq + 0.0020], 0.0016, 4),
+    rod([-0.0088, qy, zq + 0.0020], [0.0088, qy, zq + 0.0020], 0.0016, 4),
+  ]), 'inlay', { shade: 0.75 });
 
   if (p.bow) {
-    // Bow crossing the strings just above the resonator, stick in front.
-    const len = L * 0.85;
-    const a: Vector3Tuple = [-len * 0.16, tubeY + R + 0.03, z1 + 0.012];
-    const c: Vector3Tuple = [a[0] + len * 0.32, a[1] + len * 0.95, 0.03];
-    const n = 4;
-    const pts = Array.from({ length: n + 1 }, (_, i): Vector3Tuple => {
-      const t = i / n;
-      return [lerp(a[0], c[0], t), lerp(a[1], c[1], t), lerp(a[2], c[2], t) + 0.018 + 0.01 * Math.sin(Math.PI * t)];
-    });
-    pts.slice(0, -1).forEach((q, i) => b.add(`bow_stick_${i}`, rod(q, pts[i + 1]!, 0.0035, 4), 'wood', { shade: 0.95 }));
-    b.add('bow_wrap', rod(pts[1]!, [lerp(pts[1]![0], pts[2]![0], 0.3), lerp(pts[1]![1], pts[2]![1], 0.3), lerp(pts[1]![2], pts[2]![2], 0.3)], 0.0045, 4), 'inlay', { shade: 0.8 });
-    b.add('bow_knob', rod(pts[0]!, [pts[0]![0] - 0.006, pts[0]![1] - 0.02, pts[0]![2]], 0.006, 5), 'inlay', { shade: 0.85 });
-    // Two hanks of hair, one each side of the middle strings.
-    for (const [k, dx] of [['a', -0.0025], ['b', 0.0025]] as const) {
-      b.add(`bow_hair_${k}`, rod([a[0] + dx, a[1], a[2]], [c[0] + dx, c[1], c[2]], 0.0012, 3), 'strings');
+    // At rest the bow hangs on the strings: each hank passes in front of the string on its left and behind the next.
+    const len = p.size === 'bass' ? 0.8 : 0.76;
+    const dir: Point2 = [0.42, Math.sqrt(1 - 0.42 ** 2)];
+    const crossY = tubeY + R + 0.045;
+    const t = (crossY - bridgeY) / (qy - bridgeY);
+    const zAt = (d: number) => lerp(z1 + bh + 0.001, zq, (crossY + dir[1] * d - bridgeY) / (qy - bridgeY)); // depth of the strings
+    const low = 0.13;
+    const at = (d: number, z: number): Vector3Tuple => [dir[0] * d, crossY + dir[1] * d, z];
+    const from = at(-low, z1 + 0.026), to = at(len - low, zq + 0.004);
+    const stick: Vector3Tuple[] = [[0, 0], [0.05, 0.55], [0.11, 1], [0.5, 1.12], [0.86, 1], [0.95, 0.5], [1, 0]].map(([k, o]) => [
+      lerp(from[0], to[0], k!) - dir[1] * 0.024 * o!, lerp(from[1], to[1], k!) + dir[0] * 0.024 * o!, lerp(from[2], to[2], k!) + 0.022 * o!,
+    ]);
+    b.add('bow_stick', loft(stick.map((q, i) => ({ at: q, rx: i % 6 ? 0.0036 : 0.003, ry: i % 6 ? 0.0036 : 0.003 })), { sides: 5 }), 'wood', { shade: 1.25 });
+    const mid = (k: number): Vector3Tuple => [0, 1, 2].map((a) => lerp(stick[2]![a]!, stick[3]![a]!, k)) as Vector3Tuple;
+    b.add('bow_wrap', rod(mid(0.45), mid(0.85), 0.0048, 5), 'inlay', { shade: 0.8 });
+    const past = 0.0105 / dir[0]; // clear of the last string
+    const gap = (i: number) => lerp(1, 0.8, t) * (xs[i]! + xs[i + 1]!) / 2;
+    for (const [name, i] of [['a', 0], ['b', 2]] as const) {
+      const x = gap(i), d = x / dir[0], e = 0.0012;
+      const path: Vector3Tuple[] = [from, at(d - e / dir[0], zAt(d - e / dir[0]) + 0.0024), at(d + e / dir[0], zAt(d + e / dir[0]) - 0.0024), at(past, zAt(past) - 0.0024), to];
+      b.add(`bow_hair_${name}`, combine(path.slice(1).map((q, j) => rod(path[j]!, q, 0.0011, 3))), 'strings', { shade: 1.05 });
     }
   }
 

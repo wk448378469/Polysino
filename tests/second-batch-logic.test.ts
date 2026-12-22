@@ -429,3 +429,41 @@ describe('Tovshuur', () => {
     expect(touches(part(g, 'string_high_peg'), part(g, 'peg_r'))).toBe(true);
   });
 });
+
+describe('Sihu', () => {
+  const box = (g: ReturnType<typeof make>, n: string) => new Box3().setFromObject(part(g, n));
+
+  it.each([{}, { foot: false }, { size: 'bass', foot: false, body: 'round', head: 'flat' }, { size: 'middle', body: 'hexagonal', inlay: false }])('joins every part on %j', input => {
+    expect(floatingParts(make('sihu', input), .0014)).toEqual([]);
+  });
+
+  it('passes the neck through the front half of an open tube', () => {
+    for (const size of ['treble', 'middle', 'bass']) {
+      const g = make('sihu', { size }), tube = box(g, 'resonator'), neck = box(g, 'neck');
+      const back = (tube.max.z - (neck.min.z + neck.max.z) / 2) / (tube.max.z - tube.min.z);
+      expect(back).toBeGreaterThan(.33);
+      expect(back).toBeLessThan(.43);
+    }
+    // From behind, a ray enters the open tube and stops at the skin.
+    const g = make('sihu', { bow: false }), tube = box(g, 'resonator'), y = (tube.min.y + tube.max.y) / 2, x = (tube.min.x + tube.max.x) / 2 + .025;
+    expect(hits(only(g, 'resonator', 'resonator_inside'), [x, y, -1], [0, 0, 1])[0]!.point.z).toBeGreaterThan(tube.max.z - .01);
+  });
+
+  it('winds every string on its own 17 cm peg, clear of the pegs it passes', () => {
+    const g = make('sihu'), pegs = [1, 2, 3, 4].map(n => `peg_${n}`);
+    for (const n of pegs) { const b = box(g, n); expect(b.max.z - b.min.z).toBeCloseTo(.17, 3); }
+    const wound = [1, 2, 3, 4].map(i => pegs.filter(n => touches(part(g, `string_${i}_upper`), part(g, n))));
+    expect(wound.every(w => w.length === 1)).toBe(true);
+    expect(new Set(wound.flat()).size).toBe(4);
+  });
+
+  it('threads the hair between the strings without cutting them', () => {
+    for (const size of ['treble', 'middle', 'bass']) {
+      const g = make('sihu', { size });
+      for (const h of ['a', 'b']) {
+        expect(touches(part(g, `bow_hair_${h}`), part(g, 'bow_stick'))).toBe(true);
+        for (const i of [1, 2, 3, 4]) expect(touches(part(g, `bow_hair_${h}`), part(g, `string_${i}`)), `${size} ${h}${i}`).toBe(false);
+      }
+    }
+  });
+});
