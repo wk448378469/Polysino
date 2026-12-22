@@ -46,7 +46,7 @@
 - [x] 水族 · `shui-baby-carrier`
 - [x] 仡佬族 · `gelao-bamboo-ball`
 - [x] 仫佬族 · `mulao-coal-pot`
-- [x] 纳西族 · `naxi-star-cape`
+- [x] 纳西族 · `naxi-star-cape`、`naxi-hand-drum`
 - [x] 布朗族 · `blang-ding`
 - [x] 普米族 · `pumi-goat-lute`
 - [x] 怒族 · `nu-dabiya`、`nu-bamboo-cup`

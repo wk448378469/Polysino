@@ -90,6 +90,10 @@ const labels: Record<string, Localized> = {
     zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
     en: 'The lugs and pot are one stone, with no joins to find. The wall is thinner at the lip and thicker below. Three hearth stones hold it.',
   },
+  'naxi-hand-drum': {
+    zh: '两张羊皮在鼓腰缝合，鼓面画着海螺，是男子用的鼓。转动手柄，皮条上的鼓坠会甩起来敲响两面。',
+    en: 'Two sheepskins are sewn together round the waist. The conch marks a man’s drum. Twist the handle and the pellets swing on their thongs to strike both heads.',
+  },
   'lisu-waist-fiddle': {
     zh: '两根弦系在尾柱根部，越过琴码和面板上的九个小孔，各绕上一只弦轴。弯竹弓的马尾搭在两根弦上。',
     en: 'Two strings are tied to the tail post, cross the bridge and a diamond of nine small holes, and each runs to its own peg. The horsehair of the bent bamboo bow lies across both.',
@@ -712,6 +716,21 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '离开灶石，平平的锅底看得更清楚。两只锅耳和锅身本是一块石头。',
       en: 'Away from the hearth, the flat base is easier to see. Both lugs belong to the same block as the pot.',
     };
+  },
+  'naxi-hand-drum': p => {
+    if (p.painting === 'flower') return {
+      zh: '鼓面画着八瓣花，是女子用的鼓。跳勒巴舞时，另一只手挥着牦牛尾。',
+      en: 'An eight-petalled flower marks a woman’s drum. In the Leba dance, the other hand waves a yak tail.',
+    };
+    if (p.painting === 'none') return {
+      zh: '鼓面没有彩绘，羊皮的底色和鼓腰上那圈皮线更显眼。',
+      en: 'With no painting, the bare sheepskin and the thong stitched round its waist stand out.',
+    };
+    if (p.handle === 'long') return {
+      zh: '鼓柄长 46 厘米，要用两只手转动。鼓面画着海螺。',
+      en: 'The handle is 46 cm long and takes two hands to twist. A conch is painted on the head.',
+    };
+    return undefined;
   },
   'lisu-waist-fiddle': p => {
     if (p.holes === 'triangle') return {

@@ -731,3 +731,14 @@ describe('Lisu waist fiddle', () => {
     expect(ends).toBeGreaterThan(20);
   });
 });
+
+describe('Naxi hand drum', () => {
+  it.each([{}, { painting: 'flower', depth: .12 }, { painting: 'none', depth: .07 }, { handle: 'long' }])('ties the pellets, handle and loop to the drum on %j', input => {
+    const g = make('naxi-hand-drum', input);
+    for (const n of ['handle', 'thongs', 'hanging_loop', 'seam_thong']) expect(touches(part(g, n), part(g, 'drum')), n).toBe(true);
+    expect(touches(part(g, 'thongs'), part(g, 'pellets'))).toBe(true);
+    expect(touches(part(g, 'handle'), part(g, 'seam_thong'))).toBe(false);
+    expect(floatingParts(g, .001)).toEqual([]);
+    for (const n of ['drum', 'pellets']) expect(new Box3().setFromObject(part(g, n)).min.y, n).toBeCloseTo(0, 4);
+  });
+});
