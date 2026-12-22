@@ -468,6 +468,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return undefined;
   },
+  'birch-bark-canoe': p => {
+    if (p.paddle === false) return {
+      zh: '空船里看得清骨架：顺条贴着桦皮，肋条一根根横压在上面，四根横撑拉住船帮，全用木钉固定。',
+      en: 'The empty hull shows its frame. Long strips lie on the bark, ribs cross them, and four thwarts hold the sides, all fixed with wooden pegs.',
+    };
+    return undefined;
+  },
   rawap: p => {
     if (p.pegbox === 'straight') return {
       zh: '弦槽顺着琴杆平直伸出，T 形弦轴分在左右。琴杆根部的一对月牙弯角，弯向蒙皮的小音箱。',

@@ -49,6 +49,7 @@ describe('collection', () => {
     ['miao-silver-horns', { crown: false }, '两根细针', 'two thin pins'],
     ['miao-silver-horns', { fan: false }, '两角之间空着', 'nothing set between'],
     ['sulde', { tip: 'trident' }, '火焰', 'flames'],
+    ['birch-bark-canoe', { paddle: false }, '横撑', 'thwarts'],
     ['rawap', { pegbox: 'straight' }, '平直伸出', 'runs straight on'],
     ['sihu', { size: 'bass' }, '说书艺人', 'storyteller'],
     ['sihu', { bow: false }, '一圈线绳', 'loop of cord'],

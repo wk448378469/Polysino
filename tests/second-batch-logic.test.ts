@@ -528,3 +528,29 @@ describe('Sülde', () => {
     }
   });
 });
+
+describe('Birch-bark canoe', () => {
+  it.each([{}, { length: 3, tipRise: .35 }, { length: 7.7 }, { length: 8, width: 1, tipRise: .08 }, { length: 3, width: .6 }])('fastens every part on %j', input => {
+    expect(floatingParts(make('birch-bark-canoe', input), .001)).toEqual([]);
+  });
+
+  it('has close ribs, four thwarts and three bark joins', () => {
+    const names: string[] = [];
+    make('birch-bark-canoe').traverse(o => names.push(o.name));
+    const count = (re: RegExp) => names.filter(n => re.test(n)).length;
+    expect(count(/^rib_/)).toBe(17);
+    expect(count(/^floor_strip_/)).toBe(4);
+    expect(count(/^thwart_/)).toBe(4);
+    expect(count(/^seam_/)).toBe(3);
+  });
+
+  it('lays the paddle and pole on the middle thwarts, clear of the outer ones', () => {
+    for (const length of [3, 5, 8]) for (const tipRise of [.08, .35]) {
+      const g = make('birch-bark-canoe', { length, tipRise });
+      for (const n of ['paddle_shaft', 'push_pole']) {
+        for (const t of ['thwart_2', 'thwart_3']) expect(touches(part(g, n), part(g, t))).toBe(true);
+        for (const t of ['thwart_1', 'thwart_4']) expect(touches(part(g, n), part(g, t))).toBe(false);
+      }
+    }
+  });
+});

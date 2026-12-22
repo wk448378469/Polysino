@@ -11,6 +11,7 @@ import {
   AssetBuilder,
   box,
   defineParams,
+  lerp,
   loft,
   resolveParams,
   rod,
@@ -22,7 +23,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'birch-bark-canoe',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'vehicles',
   ethnicGroups: ['oroqen', 'evenki'],
   name: { zh: '桦皮船', en: 'Birch-bark canoe' },
@@ -31,7 +32,7 @@ export const meta: AssetMeta = {
     en: 'The small boat the Oroqen use in summer to cross rivers, fish and hunt on the water: a pine frame covered with birch bark, seams sealed with pine resin, without a single iron nail. The hull is low and flat, pointed and slightly raised at both ends, the same fore and aft, and light enough for one person to carry.',
   },
   tags: ['vehicle', 'boat', 'canoe', 'birch-bark', 'hunting', 'fishing', 'ich'],
-  dimensions: [5, 0.45, 0.8],
+  dimensions: [5.031, 0.4, 0.744],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -53,14 +54,14 @@ export const params = defineParams({
   },
   width: {
     type: 'range',
-    default: 0.8,
+    default: 0.72,
     min: 0.6,
     max: 1,
     step: 0.01,
     unit: 'm',
     affects: 'geometry',
     label: { zh: '船宽', en: 'Beam' },
-    describe: { zh: '最宽处一般 0.8 米左右，不到 1 米。', en: 'Usually about 0.8 m at the widest, never more than 1 m.' },
+    describe: { zh: '最宽处一般 0.7–0.8 米，不到 1 米。', en: 'Usually 0.7–0.8 m at the widest, always under 1 m.' },
   },
   tipRise: {
     type: 'range',
@@ -121,17 +122,21 @@ export type BirchBarkCanoeParams = ParamValues<typeof params>;
 export const presets = {
   classic: {},
   weathered: { barkColor: '#a88d63', frameColor: '#8a6a44' },
-  hunter: { length: 4, width: 0.72, tipRise: 0.14 },
+  hunter: { length: 4, width: 0.66, tipRise: 0.14 },
+  long: { length: 7.7, width: 0.72 },
 } satisfies Record<string, Partial<BirchBarkCanoeParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   classic: { zh: '经典', en: 'Classic' },
   weathered: { zh: '旧船', en: 'Weathered' },
   hunter: { zh: '小型猎船', en: 'Small hunting canoe' },
+  long: { zh: '长船', en: 'Long canoe' },
 };
 
 const ROWS = 14; // stations along the hull
 const PHI = [-90, -60, -30, 0, 30, 60, 90].map((d) => (d * Math.PI) / 180); // around the section
+
+const add = (a: Vector3Tuple, d: Vector3Tuple): Vector3Tuple => [a[0] + d[0], a[1] + d[1], a[2] + d[2]];
 
 export function createAsset(input: Partial<BirchBarkCanoeParams> = {}) {
   const p = resolveParams(params, input);
@@ -141,7 +146,7 @@ export function createAsset(input: Partial<BirchBarkCanoeParams> = {}) {
     .zone('resin', p.resinColor);
 
   const L = p.length;
-  const D = 0.22; // depth amidships
+  const D = 0.2; // depth amidships
   const thick = 0.012;
   const xAt = (t: number) => (t * L) / 2; // t in [-1, 1]
   // Leaf-shaped plan: widest amidships, drawn to a point at each end.
@@ -184,50 +189,69 @@ export function createAsset(input: Partial<BirchBarkCanoeParams> = {}) {
   b.add('hull', skin(0, false), 'bark');
   b.add('hull_inside', skin(thick, true), 'bark', { shade: 0.82 });
 
-  // Gunwales: pine strips clamping the bark edge all around.
+  // The faceted hull as drawn: everything fixed to the bark follows this, not the curve.
+  const onHull = (t: number, phi: number, inset: number): Vector3Tuple => {
+    const u = ((t + 1) / 2) * ROWS, i = Math.min(ROWS - 1, Math.floor(u));
+    const v = (phi - PHI[0]!) / (PHI[1]! - PHI[0]!), j = Math.min(PHI.length - 2, Math.max(0, Math.floor(v)));
+    const mix = (a: Vector3Tuple, c: Vector3Tuple, k: number) => a.map((q, n) => lerp(q, c[n]!, k)) as Vector3Tuple;
+    const row = (n: number) => mix(point(ts[n]!, PHI[j]!, inset), point(ts[n]!, PHI[j + 1]!, inset), v - j);
+    return mix(row(i), row(i + 1), u - i);
+  };
+
+  // Gunwales: pine boards clamping the bark edge all around.
   for (const [side, phi] of [['l', PHI[0]!], ['r', PHI[PHI.length - 1]!]] as const) {
-    const secs: LoftSection[] = ts.map((t) => ({ at: point(t, phi, thick / 2), rx: 0.022, ry: 0.016 }));
-    b.add(`gunwale_${side}`, loft(secs, { sides: 4, side: [0, 0, 1] }), 'frame');
+    const secs: LoftSection[] = ts.map((t) => ({ at: add(point(t, phi, thick / 2), [0, -0.016, 0]), rx: 0.018, ry: 0.024 }));
+    b.add(`gunwale_${side}`, loft(secs, { rect: true, side: [0, 0, 1] }), 'frame');
   }
 
-  // Ribs across the floor, and four thwarts between the gunwales.
-  const ribN = Math.max(6, Math.round(L / 0.45));
-  for (let k = 1; k < ribN; k++) {
-    const t = -0.85 + (1.7 * k) / ribN;
-    const secs: LoftSection[] = PHI.map((phi) => ({ at: point(t, phi, thick + 0.008), rx: 0.03, ry: 0.006 }));
-    b.add(`rib_${k}`, loft(secs, { sides: 4, side: [1, 0, 0], rect: true }), 'frame', { shade: 0.9 });
+  // Lengthwise floor strips on the bark, close-set ribs over them, four thwarts.
+  const stripTs = ts.filter((t) => Math.abs(t) < 0.8);
+  [-24, -9, 9, 24].forEach((deg, k) => {
+    const phi = (deg * Math.PI) / 180;
+    const secs: LoftSection[] = stripTs.filter((_, i) => i % 2 === 1 || i === 0 || i === stripTs.length - 1).map((t) => {
+      // Thick enough to carry the ribs, which run level across the shallow V of the floor.
+      const lift = point(t, PHI[4]!)[1] - point(t, 0)[1];
+      const h = (1 - Math.abs(deg) / 30) * lift + 0.012;
+      return { at: add(onHull(t, phi, thick), [0, h / 2 - 0.002, 0]), rx: 0.018, ry: h / 2 };
+    });
+    b.add(`floor_strip_${k + 1}`, loft(secs, { rect: true, side: [0, 0, 1] }), 'frame', { shade: 0.86 });
+  });
+  const ribN = Math.min(17, Math.round(L / 0.29));
+  const RIB_PHI = [-90, -60, -30, 30, 60, 90].map((d) => (d * Math.PI) / 180);
+  for (let k = 0; k < ribN; k++) {
+    const t = -0.8 + (1.6 * k) / (ribN - 1);
+    const secs: LoftSection[] = RIB_PHI.map((phi) => ({ at: onHull(t, phi, thick + 0.012), rx: 0.024, ry: 0.004 }));
+    b.add(`rib_${k + 1}`, loft(secs, { side: [1, 0, 0], rect: true }), 'frame', { shade: k % 2 ? 0.92 : 0.98 });
   }
-  const thwartTs = [-0.55, -0.18, 0.18, 0.55];
-  thwartTs.forEach((t, k) => {
-    const w = halfW(t) * 2 - 0.02;
-    const y = rim(t) - 0.03;
-    b.add(`thwart_${k + 1}`, box([0.05, 0.02, w], [xAt(t), y, 0]), 'frame', { shade: 0.95 });
+  [-0.55, -0.18, 0.18, 0.55].forEach((t, k) => {
+    b.add(`thwart_${k + 1}`, box([0.05, 0.02, halfW(t) * 2 - 0.02], [xAt(t), rim(t) - 0.03, 0]), 'frame', { shade: 0.95 });
   });
 
-  // Resin: bands over the bark joins, and the bound ends.
-  if (p.seams) {
-    for (const [k, t] of [[1, -0.34], [2, 0.34]] as const) {
-      const secs: LoftSection[] = PHI.map((phi) => ({ at: point(t, phi, -0.004), rx: 0.045, ry: 0.003 }));
-      b.add(`seam_${k}`, loft(secs, { sides: 4, side: [1, 0, 0], rect: true }), 'resin');
-    }
+  // Solid pine tips where the two gunwales meet.
+  for (const [k, e] of [['a', -1], ['b', 1]] as const) {
+    const secs: LoftSection[] = [0.93, 1.004].map((q) => ({ at: [xAt(q * e), rim(q) - 0.014, 0] as Vector3Tuple, rx: halfW(Math.min(1, q)) + 0.019, ry: 0.027 }));
+    b.add(`tip_${k}`, loft(secs, { rect: true, side: [0, 0, 1] }), 'frame', { shade: 1.04 });
   }
-  for (const [k, t] of [['a', -1], ['b', 1]] as const) {
-    const s = Math.sign(t);
-    const top: Vector3Tuple = [xAt(t) - s * 0.03, rim(t) + 0.01, 0];
-    const bottom: Vector3Tuple = [xAt(t) - s * 0.3, keel(t * 0.94) + 0.01, 0];
-    b.add(`stem_binding_${k}`, rod(bottom, top, 0.02, 4), 'resin');
+
+  // Resin over the joins of the four bark sheets.
+  if (p.seams) {
+    [-0.43, 0, 0.43].forEach((t, k) => {
+      const secs: LoftSection[] = PHI.map((phi) => ({ at: onHull(t, phi, -0.002), rx: 0.03, ry: 0.003 }));
+      b.add(`seam_${k + 1}`, loft(secs, { side: [1, 0, 0], rect: true }), 'resin');
+    });
   }
 
   if (p.paddle) {
-    // Double-bladed paddle and a pushing pole lying on the thwarts.
-    const y = rim(0.18) - 0.005;
-    const pl = Math.min(2.8, L * 0.6);
-    b.add('paddle_shaft', rod([-pl / 2, y, 0.08], [pl / 2, y, 0.06], 0.018, 5), 'frame', { shade: 1.1 });
-    for (const s of [-1, 1] as const) {
-      b.add(`paddle_blade_${s < 0 ? 'a' : 'b'}`, box([0.42, 0.012, 0.13], [s * (pl / 2 - 0.2), y, 0.07]), 'frame', { shade: 1.1 });
+    // Double-bladed paddle and a pushing pole lying on the two middle thwarts.
+    const top = rim(0.18) - 0.02;
+    const pl = Math.min(2.6, L * 0.52); // short enough to clear the higher outer thwarts
+    const bl = pl * 0.22;
+    b.add('paddle_shaft', rod([-pl / 2 + bl * 0.6, top + 0.016, 0.07], [pl / 2 - bl * 0.6, top + 0.016, 0.07], 0.017, 5), 'frame', { shade: 1.1 });
+    for (const e of [-1, 1] as const) {
+      const secs: LoftSection[] = ([[1, 0.018], [0.7, 0.05], [0.1, 0.055], [0, 0.035]] as const).map(([q, w]) => ({ at: [e * (pl / 2 - bl * q), top + 0.016, 0.07] as Vector3Tuple, rx: w, ry: 0.008 }));
+      b.add(`paddle_blade_${e < 0 ? 'a' : 'b'}`, loft(secs, { rect: true, side: [0, 0, 1] }), 'frame', { shade: 1.1 });
     }
-    const poleL = Math.min(3.2, L * 0.7);
-    b.add('push_pole', rod([-poleL / 2, y + 0.02, -0.12], [poleL / 2, y + 0.02, -0.15], 0.016, 5, 0.012), 'frame', { shade: 0.8 });
+    b.add('push_pole', rod([-pl / 2, top + 0.013, -0.12], [pl / 2, top + 0.013, -0.15], 0.016, 5, 0.014), 'frame', { shade: 0.8 });
   }
 
   b.centerOnGround();
