@@ -475,6 +475,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return undefined;
   },
+  'lele-cart': p => {
+    if (p.type === 'covered') return {
+      zh: '车架上罩起拱形毡篷，前面开一扇小门。迁徙路上，老人孩子和贵重物品都在篷里。',
+      en: 'An arched felt hood covers the frame, with a small door in front. On the move it shelters people and valuables.',
+    };
+    if (p.type === 'water') return {
+      zh: '车架上横卧一只大木桶，上面有注水口，后面有出水嘴。草原上取水路远，全靠它拉水。',
+      en: 'A large wooden barrel lies on the frame, filled from the top and drained at the back. It carries water home across the steppe.',
+    };
+    return undefined;
+  },
   rawap: p => {
     if (p.pegbox === 'straight') return {
       zh: '弦槽顺着琴杆平直伸出，T 形弦轴分在左右。琴杆根部的一对月牙弯角，弯向蒙皮的小音箱。',

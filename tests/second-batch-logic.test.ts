@@ -554,3 +554,32 @@ describe('Birch-bark canoe', () => {
     }
   });
 });
+
+describe('Lele cart', () => {
+  it.each([{}, { type: 'covered', shafts: 'propped' }, { type: 'water', wheelSize: 1.2 }, { cargo: false, wheelSize: 1.6, spokes: 22 }, { shafts: 'propped', wheelSize: 1.2 }])('fastens every part on %j', input => {
+    expect(floatingParts(make('lele-cart', input), .001)).toEqual([]);
+  });
+
+  it('follows the parts list of the listed craft', () => {
+    const names: string[] = [];
+    make('lele-cart').traverse(o => names.push(o.name));
+    const count = (re: RegExp) => names.filter(n => re.test(n)).length;
+    expect([/^shaft_/, /^crossbar_/, /^stake_/, /^side_rail_/, /^felloe_/, /^wheel_spoke_/, /^axle_saddle_/].map(count)).toEqual([2, 9, 8, 2, 12, 36, 2]);
+  });
+
+  it('rests on its wheels and both shaft tips', () => {
+    for (const wheelSize of [1.2, 1.5, 1.6]) {
+      const g = make('lele-cart', { wheelSize });
+      for (const n of ['shaft_l', 'shaft_r']) expect(new Box3().setFromObject(part(g, n)).min.y).toBeLessThan(.012);
+    }
+  });
+
+  it('keeps the load clear of the wheels', () => {
+    for (const type of ['open', 'covered', 'water']) {
+      const g = make('lele-cart', { type });
+      const rim = new Box3().setFromObject(part(g, 'felloe_r0')).min.x;
+      for (const n of type === 'open' ? ['side_rail_r', 'chest_lid'] : type === 'covered' ? ['hood', 'floor', 'hood_band_0'] : ['barrel', 'barrel_hoop_1'])
+        expect(new Box3().setFromObject(part(g, n)).max.x).toBeLessThan(rim);
+    }
+  });
+});

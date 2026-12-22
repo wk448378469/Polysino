@@ -11,6 +11,8 @@ import {
   defineParams,
   extrudeShape,
   lathe,
+  lerp,
+  loft,
   resolveParams,
   ring,
   rod,
@@ -23,7 +25,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'lele-cart',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'vehicles',
   ethnicGroups: ['mongol'],
   name: { zh: '勒勒车', en: 'Lele cart' },
@@ -33,7 +35,7 @@ export const meta: AssetMeta = {
     en: 'High-wheeled wooden cart drawn by oxen or camels, used to move gers, household goods and water between pastures.',
   },
   tags: ['vehicle', 'cart', 'wood', 'nomad', 'migration', 'steppe'],
-  dimensions: [1.75, 1.75, 3.9],
+  dimensions: [1.96, 1.622, 4.044],
   triangleBudget: 3000,
   license: 'CC-BY-4.0',
 };
@@ -67,7 +69,7 @@ export const params = defineParams({
   },
   wheelSize: {
     type: 'range',
-    default: 1.4,
+    default: 1.5,
     min: 1.2,
     max: 1.6,
     step: 0.05,
@@ -147,11 +149,14 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   painted: { zh: '彩漆', en: 'Painted' },
 };
 
-function circle(r: number, n: number): Point2[] {
-  return Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * Math.PI * 2;
+/** One of the six bent felloes of a wheel, centered on angle zero. */
+function felloe(rOut: number, rIn: number): Point2[] {
+  const N = 4;
+  const arc = (r: number) => Array.from({ length: N + 1 }, (_, i) => {
+    const a = ((i / N - 0.5) * Math.PI) / 3;
     return [r * Math.cos(a), r * Math.sin(a)] as Point2;
   });
+  return [...arc(rOut), ...arc(rIn).reverse()];
 }
 
 export function createAsset(input: Partial<LeleCartParams> = {}) {
@@ -165,90 +170,103 @@ export function createAsset(input: Partial<LeleCartParams> = {}) {
 
   const Rw = p.wheelSize / 2;
   const spokes = Math.round(p.spokes);
-  const bedY = Rw + 0.08; // top of the axle / underside of the rails
-  const railX = 0.45;
-  const wheelX = 0.7;
+  const railX = 0.42;
+  const hubIn = 0.49; // inner end of the hub, just clear of the axle saddle
+  const hubLen = 0.4;
+  const wheelX = hubIn + hubLen / 2;
   const zBack = -1.1;
   const zBed = 0.9;
-  const zTip = 2.6;
+  const zTip = 3.1; // each shaft is one 4.2 m pole from tail to tip
+  const railY = Rw + 0.2;
+  const shaftX = (z: number) => lerp(railX, 0.34, (z - zBack) / (zTip - zBack));
 
-  // Wheels: rim (annulus extruded along X), hub, spokes
+  // Wheels: six felloes, eighteen spokes and a barrel-shaped hub, thicker inside.
   for (const side of [-1, 1] as const) {
     const s = side < 0 ? 'l' : 'r';
-    const sides = Math.max(16, spokes + 4);
-    const rim = extrudeShape(shapeFrom(circle(Rw, sides), [circle(Rw - 0.08, sides).reverse()]), 0.08);
-    rim.rotateY(Math.PI / 2);
-    rim.translate(side * wheelX, Rw, 0);
-    b.add(`wheel_rim_${s}`, rim, 'wood', { shade: 0.85 });
-    b.add(`wheel_hub_${s}`, rod([side * (wheelX - 0.16), Rw, 0], [side * (wheelX + 0.14), Rw, 0], 0.12, 8), 'wood', {
-      shade: 0.75,
-    });
-    for (let i = 0; i < spokes; i++) {
-      const a = (i / spokes) * Math.PI * 2;
-      const inner: Vector3Tuple = [side * wheelX, Rw + 0.11 * Math.sin(a), 0.11 * Math.cos(a)];
-      const outer: Vector3Tuple = [side * wheelX, Rw + (Rw - 0.07) * Math.sin(a), (Rw - 0.07) * Math.cos(a)];
-      b.add(`wheel_spoke_${s}${i}`, rod(inner, outer, 0.022, 4), 'wood', { shade: 0.9 });
+    for (let k = 0; k < 6; k++) {
+      const g = extrudeShape(shapeFrom(felloe(Rw, Rw - 0.085)), 0.065);
+      g.rotateZ(((k + 0.5) * Math.PI) / 3).rotateY(Math.PI / 2).translate(side * wheelX, Rw, 0);
+      b.add(`felloe_${s}${k}`, g, 'wood', { shade: k % 2 ? 0.8 : 0.88 });
     }
+    const hub = lathe([[0, 0], [0.147, 0], [0.147, 0.05], [0.155, 0.2], [0.12, hubLen], [0, hubLen]], 10);
+    hub.rotateZ(-side * Math.PI / 2).translate(side * hubIn, Rw, 0);
+    b.add(`wheel_hub_${s}`, hub, 'wood', { shade: 0.75 });
+    for (let i = 0; i < spokes; i++) {
+      const a = ((i + 0.5) / spokes) * Math.PI * 2;
+      const at = (r: number): Vector3Tuple => [side * wheelX, Rw + r * Math.sin(a), r * Math.cos(a)];
+      b.add(`wheel_spoke_${s}${i}`, rod(at(0.14), at(Rw - 0.075), 0.022, 4), 'wood', { shade: 0.95 });
+    }
+    const end = side * (hubIn + hubLen + 0.09);
+    b.add(`linchpin_${s}`, box([0.025, 0.17, 0.025], [side * (hubIn + hubLen + 0.0125), Rw, 0]), 'wood', { shade: 0.6 });
+    b.add(`axle_end_${s}`, rod([side * (hubIn + hubLen - 0.02), Rw, 0], [end, Rw, 0], 0.04, 6), 'wood', { shade: 0.7 });
+    // Saddle block that joins the axle to the cart frame.
+    b.add(`axle_saddle_${s}`, box([0.1, 0.16, 0.34], [side * shaftX(0), Rw + 0.085, 0]), 'wood', { shade: 0.78 });
   }
-  b.add('axle', rod([-wheelX - 0.18, Rw, 0], [wheelX + 0.18, Rw, 0], 0.05, 6), 'wood', { shade: 0.7 });
+  b.add('axle', box([2 * hubIn + 0.02, 0.1, 0.1], [0, Rw, 0]), 'wood', { shade: 0.7 });
 
-  // Two long rails that run the full bed and continue forward as shafts
+  // Two long poles: bed frame and shafts in one, tied by nine through-tenoned crossbars.
   for (const side of [-1, 1] as const) {
     const s = side < 0 ? 'l' : 'r';
-    const back: Vector3Tuple = [side * railX, bedY + 0.05, zBack];
-    const front: Vector3Tuple = [side * railX, bedY + 0.05, zBed];
-    const tip: Vector3Tuple = [side * 0.3, bedY + 0.05, zTip];
-    b.add(`rail_${s}`, rod(back, front, 0.05, 4), 'wood');
-    b.add(`shaft_${s}`, rod(front, tip, 0.045, 4, 0.035), 'wood');
+    const at = (z: number): Vector3Tuple => [side * shaftX(z), railY, z];
+    b.add(`shaft_${s}`, rod(at(zBack), at(zTip), 0.052, 6, 0.036), 'wood');
   }
-  [zBack + 0.05, -0.6, -0.1, 0.4, zBed - 0.05].forEach((z, i) =>
-    b.add(`crossbar_${i}`, box([2 * railX + 0.1, 0.07, 0.07], [0, bedY + 0.05, z]), 'wood', { shade: 0.85 }),
-  );
-  // Yoke bar at the shaft tips, and a prop stick so the cart stands level unhitched
-  b.add('yoke', box([0.9, 0.06, 0.08], [0, bedY + 0.1, zTip - 0.12]), 'wood', { shade: 0.8 });
-  if (p.shafts === 'propped') {
-    b.add('prop', rod([0, 0, zTip - 0.45], [0, bedY + 0.08, zTip - 0.15], 0.03, 4), 'wood', { shade: 0.7 });
+  for (let i = 0; i < 9; i++) {
+    const z = lerp(zBack + 0.08, zBed + 0.12, i / 8);
+    b.add(`crossbar_${i}`, box([2 * shaftX(z) + 0.15, 0.045, 0.05], [0, railY, z]), 'wood', { shade: 0.85 });
   }
 
-  const deckY = bedY + 0.1;
+  // Curved ox yoke, laid over the shaft tips and tied on with hide thongs.
+  const zYoke = zTip - 0.14;
+  const yx = shaftX(zYoke);
+  b.add('yoke', loft(([-1.22, -1, -0.5, 0, 0.5, 1, 1.22] as const).map((t) => ({
+    at: [t * yx, railY + 0.068 + 0.13 * Math.max(0, 1 - t * t), zYoke] as Vector3Tuple, rx: 0.034, ry: 0.036,
+  })), { sides: 6, side: [0, 0, 1] }), 'wood', { shade: 0.8 });
+  for (const side of [-1, 1] as const) {
+    b.add(`yoke_thong_${side < 0 ? 'l' : 'r'}`, box([0.05, 0.15, 0.09], [side * yx, railY + 0.034, zYoke]), 'rope');
+  }
+  if (p.shafts === 'propped') {
+    b.add('prop', rod([0, 0, zTip - 0.7], [0, railY + 0.18, zYoke - 0.01], 0.028, 5), 'wood', { shade: 0.7 });
+  }
+
+  const deckY = railY + 0.042;
   const bedLen = zBed - zBack;
   const bedZ = (zBed + zBack) / 2;
 
   if (p.type !== 'covered') {
     // Slatted deck
     for (let i = 0; i < 5; i++) {
-      const x = -railX + 0.05 + (i * (2 * railX - 0.1)) / 4;
-      b.add(`deck_${i}`, box([0.14, 0.03, bedLen], [x, deckY + 0.015, bedZ]), 'wood', { shade: 0.95 });
+      b.add(`deck_${i}`, box([0.13, 0.036, bedLen], [(i - 2) * 0.15, railY + 0.038, bedZ]), 'wood', { shade: 0.95 });
     }
   }
 
   if (p.type === 'open') {
-    // Low side ladders
+    // Eight uprights carry the two side rails.
     for (const side of [-1, 1] as const) {
       const s = side < 0 ? 'l' : 'r';
-      [zBack + 0.1, bedZ, zBed - 0.1].forEach((z, i) =>
-        b.add(`stake_${s}${i}`, rod([side * railX, deckY, z], [side * railX, deckY + 0.35, z], 0.025, 4), 'wood'),
-      );
-      b.add(`side_rail_${s}`, rod([side * railX, deckY + 0.35, zBack + 0.05], [side * railX, deckY + 0.35, zBed - 0.05], 0.025, 4), 'wood');
+      const top = (z: number): Vector3Tuple => [side * (shaftX(z) + 0.04), railY + 0.36, z];
+      for (let i = 0; i < 4; i++) {
+        const z = lerp(zBack + 0.18, zBed - 0.12, i / 3);
+        b.add(`stake_${s}${i}`, rod([side * shaftX(z), railY, z], top(z), 0.022, 4), 'wood', { shade: 0.92 });
+      }
+      b.add(`side_rail_${s}`, rod(top(zBack + 0.02), top(zBed + 0.04), 0.028, 5), 'wood');
     }
     if (p.cargo) {
-      const top = deckY + 0.03;
-      const roll = new CylinderGeometry(0.22, 0.22, 0.8, 7);
-      roll.rotateZ(Math.PI / 2);
-      roll.translate(0, top + 0.22, -0.6);
+      const top = railY + 0.055;
+      const roll = lathe([[0, -0.33], [0.22, -0.33], [0.22, 0.33], [0, 0.33]], 8).rotateZ(Math.PI / 2).translate(0, top + 0.2, -0.62);
       b.add('felt_roll', roll, 'felt', { shade: 0.95 });
-      b.add('felt_bundle', box([0.8, 0.35, 0.55], [0, top + 0.175, -0.05]), 'felt', { shade: 0.88 });
-      b.add('chest', box([0.62, 0.38, 0.4], [0, top + 0.19, 0.55]), 'paint');
-      b.add('chest_lid', box([0.66, 0.05, 0.44], [0, top + 0.405, 0.55]), 'paint', { shade: 0.8 });
-      for (const [i, z] of [-0.6, -0.05].entries()) {
-        b.add(`cargo_rope_${i}`, box([0.84, 0.025, 0.03], [0, top + (i === 0 ? 0.445 : 0.355), z]), 'rope');
-      }
+      b.add('felt_bundle', box([0.66, 0.35, 0.55], [0, top + 0.174, -0.05]), 'felt', { shade: 0.88 });
+      b.add('chest', box([0.6, 0.38, 0.4], [0, top + 0.189, 0.55]), 'paint');
+      b.add('chest_lid', box([0.64, 0.05, 0.44], [0, top + 0.404, 0.55]), 'paint', { shade: 0.8 });
+      [-0.18, 0.18].forEach((x, i) => {
+        b.add(`roll_rope_${i}`, ring(0.21, 0.232, -0.014, 0.014, 8).rotateZ(Math.PI / 2).translate(x, top + 0.2, -0.62), 'rope');
+        b.add(`bundle_rope_${i}`, box([0.028, 0.362, 0.574], [x, top + 0.18, -0.05]), 'rope');
+      });
     }
   }
 
   if (p.type === 'covered') {
     // Floor, arched felt hood along Z, closed back, small painted door at the front
-    b.add('floor', box([2 * railX + 0.1, 0.04, bedLen], [0, deckY + 0.02, bedZ]), 'wood', { shade: 0.9 });
+    b.add('floor', box([2 * railX + 0.2, 0.04, bedLen], [0, deckY + 0.02, bedZ]), 'wood', { shade: 0.9 });
     const r = railX + 0.08;
     const hoodY = deckY + 0.35;
     const hood = new CylinderGeometry(r, r, bedLen - 0.1, 8, 1, true, Math.PI / 2, Math.PI);
@@ -268,7 +286,10 @@ export function createAsset(input: Partial<LeleCartParams> = {}) {
     b.add('hood_front_low', box([2 * r, 0.35, 0.03], [0, deckY + 0.175, zBed - 0.05]), 'felt', { shade: 0.85 });
     b.add('hood_door', box([0.4, 0.55, 0.02], [0, deckY + 0.3, zBed - 0.03]), 'paint');
     [-0.5, 0.1].forEach((z, i) =>
-      b.add(`hood_band_${i}`, ring(r, r + 0.015, z - 0.025, z + 0.025, 8, 0).rotateX(Math.PI / 2).translate(0, hoodY, 0), 'rope'),
+      b.add(`hood_band_${i}`, loft(Array.from({ length: 9 }, (_, k) => {
+        const a = (k / 8) * Math.PI; // same facets as the hood
+        return { at: [(r + 0.004) * Math.cos(a), hoodY + (r + 0.004) * Math.sin(a), z] as Vector3Tuple, rx: 0.025, ry: 0.008 };
+      }), { rect: true, side: [0, 0, 1] }), 'rope'),
     );
   }
 
@@ -278,11 +299,12 @@ export function createAsset(input: Partial<LeleCartParams> = {}) {
       10,
     );
     barrel.rotateX(Math.PI / 2);
-    const by = deckY + 0.03 + 0.45;
+    const by = railY + 0.055 + 0.46;
     barrel.translate(0, by, bedZ);
     b.add('barrel', barrel, 'wood', { shade: 0.8 });
     [-0.42, 0, 0.42].forEach((z, i) => {
-      const hoop = ring(0.43, 0.465, z - 0.025, z + 0.025, 10);
+      const br = z ? 0.404 : 0.45; // barrel radius under this hoop
+      const hoop = ring(br - 0.012, br + 0.014, z - 0.025, z + 0.025, 10);
       hoop.rotateX(Math.PI / 2);
       hoop.translate(0, by, bedZ);
       b.add(`barrel_hoop_${i}`, hoop, 'rope');
@@ -294,7 +316,7 @@ export function createAsset(input: Partial<LeleCartParams> = {}) {
   if (p.shafts === 'ground') {
     // Tip the whole cart forward about the axle until the shaft tips touch
     // the ground. Wheels are circles around the axle, so they stay planted.
-    const a = bedY + 0.05 - 0.035 - Rw; // underside of the shaft tip, relative to the axle
+    const a = railY - 0.036 - Rw; // underside of the shaft tip, relative to the axle
     const r0 = Math.hypot(a, zTip);
     const tilt = Math.acos((-Rw + 0.004) / r0) - Math.atan2(zTip, a);
     for (const c of b.group.children) {

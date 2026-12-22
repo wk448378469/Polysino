@@ -4,16 +4,18 @@
 - 民族：蒙古族；达斡尔族也有相近的高轮木车（「达斡尔车」），以后可单独做或作为地区变体
 - 类别：交通工具
 
-> 状态：v0.2，已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
+> 状态：模型 v0.2，2026-12-23 按阿鲁科尔沁旗国家级项目的构件表和东乌珠穆沁旗一带的制作报道重做车架和车轮；文字已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
 
 ## 形制要点（建模依据）
 
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
 | 车轮 | 很高，直径多在 1.4–1.6 米（约 1.5 米最常见），用桦木、榆木、柞木等硬木；牧区传统做法不用铁件，靠榫卯、木楔和皮绳连接，但达斡尔大轮车和一些轿车会在轴孔、轮辋上加铁件 | `wheelSize` 1.2–1.6 m |
-| 辐条 | 传统做法是「六辋十八辐」：每个车轮六段车辋、十八根辐条（整车两轮共 36 根）；呼伦贝尔一带也有每轮 17–21 根的 | `spokes` 16–22，默认 18 |
-| 车辕 | 两根长约 4 米的长木从车身一直伸向前方，中间用车撑固定，前端套牛或骆驼；整车自重约 50 公斤，可载货 300–500 多公斤 | `rail_*` 与 `shaft_*` 连为一体 |
-| 车身 | 简单的木框和车板 | `deck_*`、`crossbar_*` |
+| 车毂 | 粗短的木毂，里粗外细，中间打通轴孔；达斡尔车的车毂长约 40 厘米、直径约 30 厘米。轴头用木辖卡住 | `wheel_hub_*` 长 40 厘米，`linchpin_*`；车毂尺寸借用达斡尔车 |
+| 辐条 | 传统做法是「六辋十八辐」：每个车轮六段车辋、十八根辐条（整车两轮共 36 根）；呼伦贝尔一带也有每轮 17–21 根的 | `spokes` 16–22，默认 18；`felloe_*` 每轮六段 |
+| 轴鞍 | 两块，把车架子和车轴连起来 | `axle_saddle_*` |
+| 车辕 | 两根长约 4 米（有报道写 4.2 米）的长木从车身一直伸向前方，中间用八九根横撑固定；辕头钻孔系皮绳，连着套在牛脖子上的牛轭；整车自重约 50 公斤，可载货 300–500 多公斤 | `shaft_*` 是整根 4.2 m 直木，`crossbar_*` 九根，`yoke` 搭在辕头上 |
+| 车身 | 车架子由 2 根辕木、9 根横撑、8 根竖撑和 2 根车厢盖构成 | `stake_*` 八根、`side_rail_*` 两根，另铺车板 `deck_*` |
 | 类型 | 敞车（运家什）、篷车（带拱形毡篷，可坐人或放贵重物品）、水车（载木水桶） | `type` |
 
 迁徙时，多辆勒勒车首尾相连，组成车队，由一个人赶车。
@@ -22,6 +24,8 @@
 
 - 卸套停放时，车辕前端常直接放在地上，车身前倾（默认，`shafts: ground`）；也有临时用木棍支平的（`shafts: propped`），但没有找到文献说明这是固定做法。
 - 本模型车辕指向 +Z。
+- 车宽、轮距、车辋和辐条的粗细、牛轭的弯度没有查到蒙古族实物的尺寸，按照片估计。
+- `refs/` 里 01、02、04 是蒙古国的车：车轮小而厚，用横档不用辐条，只用来看车架和车辕，不作为本模型车轮的依据。呼伦贝尔的牧民自制车，车轮也比达斡尔大轮车小。
 
 ## 来源
 
@@ -60,10 +64,12 @@
 - 北疆行｜内蒙古：寻觅勒勒车的前世今生…… - 人民网内蒙古频道 — <http://nm.people.com.cn/n2/2026/0111/c192247-41469388.html>
 - Technological advances bring sweeping changes to China's Inner Mongoli — <https://www.chinaservicesinfo.com/s/201812/10/WS5c0dc0a8498eefb3fe46e774/technological-advances-bring-sweeping-changes-to-chinas-inner-mongolia-over-past-40-years_8.html>
 - 达斡尔族 - 黑龙江省人民政府 — <https://www.hlj.gov.cn/hlj/c108504/202503/c00_31820375.shtml>
+- 达斡尔族传统运输工具勒勒车 - 澎湃号 — <https://www.thepaper.cn/newsDetail_forward_8712681>
+- 话说游牧老物件：勒勒车 - 搜狐 — <https://www.sohu.com/a/661477521_225576>
 - 百度百科：勒勒车 — <https://baike.baidu.com/item/%E5%8B%92%E5%8B%92%E8%BD%A6/2260922>（词条说「车辐条一般有 36 根左右」，指整车两个轮子合计；信息栏「轮高 4 米多」明显有误）
 
 ---
 
 ## English summary
 
-The lele cart is the tall-wheeled wooden cart of the Mongolian steppe, traditionally all wood (birch, elm or oak, joined with tenons, wedges and rawhide) and drawn by oxen or camels. The traditional wheel has six felloes and eighteen spokes, and is about 1.5 m across. Unhitched, the shafts usually rest on the ground. The tall wheels roll over grass, marsh and snow. Long rails form both the bed frame and the shafts. Open carts carry goods; hooded carts carry people or valuables; water carts carry a wooden barrel. During a migration, several carts are tied into a train that one person drives.
+The lele cart is the tall-wheeled wooden cart of the Mongolian steppe, traditionally all wood (birch, elm or oak, joined with tenons, wedges and rawhide) and drawn by oxen or camels. The traditional wheel has six felloes and eighteen spokes, and is about 1.5 m across. Two straight poles about 4.2 m long, joined by nine crossbars, serve as both frame and shafts. An ox yoke is tied to the tips with hide thongs. Unhitched, the shafts usually rest on the ground. The tall wheels roll over grass, marsh and snow. Long rails form both the bed frame and the shafts. Open carts carry goods; hooded carts carry people or valuables; water carts carry a wooden barrel. During a migration, several carts are tied into a train that one person drives.
