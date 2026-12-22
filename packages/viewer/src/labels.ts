@@ -457,6 +457,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return undefined;
   },
+  rawap: p => {
+    if (p.pegbox === 'straight') return {
+      zh: '弦槽顺着琴杆平直伸出，T 形弦轴分在左右。琴杆根部的一对月牙弯角，弯向蒙皮的小音箱。',
+      en: 'The peg box runs straight on from the neck, with T-shaped pegs on either side. At the other end, two crescent horns curve back toward the skin-covered bowl.',
+    };
+    return undefined;
+  },
   sihu: p => {
     if (p.size === 'bass') return {
       zh: '说书艺人的大四胡，琴筒又粗又长，声音低沉。老式琴杆能拆成两截，方便骑马时带着走。',

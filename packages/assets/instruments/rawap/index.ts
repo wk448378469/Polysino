@@ -1,5 +1,5 @@
 /**
- * Kashgar rawap (喀什热瓦普): a small skin-faced bowl, a very long fretted neck
+ * Kashgar rawap (喀什热瓦普): a small skin-faced bowl, a long fretted neck
  * with two curved horns at its root, one melody string and several resonators.
  * Cultural notes and sources: ./culture.md
  *
@@ -17,6 +17,7 @@ import {
   loft,
   resolveParams,
   rod,
+  surfaceRibbon,
   type AssetMeta,
   type Localized,
   type ParamValues,
@@ -25,7 +26,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'rawap',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'instruments',
   ethnicGroups: ['uyghur'],
   name: { zh: '热瓦普', en: 'Rawap (Uyghur lute)' },
@@ -35,7 +36,7 @@ export const meta: AssetMeta = {
     en: 'The long-necked plucked lute of the Uyghurs, here in its Kashgar form: a small half-round bowl faced with skin, a slender neck with tied frets, and a pair of curved horns at its root, inlaid with bone and shell. One string carries the melody; the other four to six ring in sympathy.',
   },
   tags: ['instrument', 'plucked', 'lute', 'string', 'inlay', 'kashgar'],
-  dimensions: [0.2, 1.24, 0.2],
+  dimensions: [0.179, 0.881, 0.163],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -43,14 +44,14 @@ export const meta: AssetMeta = {
 export const params = defineParams({
   length: {
     type: 'range',
-    default: 1.3,
-    min: 0.9,
+    default: 1,
+    min: 0.8,
     max: 1.4,
     step: 0.02,
     unit: 'm',
     affects: 'geometry',
     label: { zh: '全长', en: 'Overall length' },
-    describe: { zh: '含弦槽的总长，喀什热瓦普约 130 厘米。', en: 'Total length including the peg box; about 130 cm for the Kashgar form.' },
+    describe: { zh: '含弦槽的总长。实物多在 80–100 厘米，也有资料说民间喀什热瓦普长约 130 厘米。', en: 'Total length including the peg box. Most run 80–100 cm; some descriptions give about 130 cm for the folk Kashgar form.' },
   },
   resonators: {
     type: 'choice',
@@ -108,7 +109,7 @@ export type RawapParams = ParamValues<typeof params>;
 export const presets = {
   kashgar: {},
   dark: { woodColor: '#33211a', resonators: 'six' },
-  plain: { inlay: false, pegbox: 'straight', length: 1, woodColor: '#95643a' },
+  plain: { inlay: false, pegbox: 'straight', length: 0.9, woodColor: '#95643a' },
 } satisfies Record<string, Partial<RawapParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
@@ -119,17 +120,28 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
 
 /** Right half of the face, bottom to top: a disc drawn up into the neck. */
 const HALF: Point2[] = [
-  [0, 0], [0.045, 0.009], [0.08, 0.037], [0.098, 0.078], [0.093, 0.122], [0.066, 0.158], [0.036, 0.185], [0.021, 0.215],
+  [0, 0], [0.042, 0.009], [0.073, 0.032], [0.0895, 0.07], [0.0885, 0.108], [0.071, 0.14], [0.046, 0.165], [0.029, 0.187], [0.0215, 0.208],
+];
+/** Right horn, a crescent sawn from a board: out from the root of the neck, then back toward the bowl. */
+const HORN: Point2[] = [
+  [0.018, 0.213], [0.034, 0.223], [0.047, 0.213], [0.056, 0.193], [0.06, 0.17], [0.07, 0.17], [0.077, 0.208], [0.067, 0.238], [0.046, 0.255], [0.018, 0.258],
 ];
 
 export function createAsset(input: Partial<RawapParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id)
+  // A longer lute is stretched mostly in the neck. Everything below is laid out for a face
+  // 18 cm across and scaled by `k0` as it is added.
+  const k0 = Math.sqrt(p.length);
+  const total = p.length / k0;
+  const builder = new AssetBuilder(meta.id)
     .zone('wood', p.woodColor)
     .zone('skin', p.skinColor)
     .zone('inlay', p.inlayColor)
     .zone('strings', p.stringColor)
     .zone('shadow', '#1c130d');
+  const b = {
+    add: (name: string, g: BufferGeometry, zone: string, opts?: { shade?: number }) => builder.add(name, g.scale(k0, k0, k0), zone, opts),
+  };
 
   const depth = 0.105;
   const face: Point2[] = [...HALF, ...HALF.slice(1).reverse().map(([x, y]) => [-x, y] as Point2)];
@@ -139,7 +151,7 @@ export function createAsset(input: Partial<RawapParams> = {}) {
   const pos: number[] = [];
   for (const t of levels) {
     const s = Math.sqrt(1 - t * t);
-    for (const [x, y] of face) pos.push(x * s, 0.095 + (y - 0.095) * s, -depth * t);
+    for (const [x, y] of face) pos.push(x * s, 0.092 + (y - 0.092) * s, -depth * t);
   }
   const idx: number[] = [];
   for (let l = 0; l < levels.length - 1; l++) {
@@ -158,29 +170,25 @@ export function createAsset(input: Partial<RawapParams> = {}) {
   b.add('skin', skin, 'skin');
 
   // Neck
-  const boxL = 0.14;
+  const boxL = 0.136;
   const bent = p.pegbox === 'bent';
-  const top = p.length - boxL;
+  const top = total - boxL;
   const nf = 0.012; // the neck's front plane
   const nd = 0.024;
-  const y0 = 0.195;
+  const y0 = 0.2;
   const w = (y: number) => lerp(0.02, 0.0135, (y - y0) / (top - y0));
   b.add('neck', loft([{ at: [0, y0, nf - nd / 2], rx: w(y0), ry: nd / 2 }, { at: [0, top, nf - nd / 2], rx: w(top), ry: nd / 2 }], { rect: true }), 'wood', { shade: 1.08 });
   b.add('neck_heel', loft([{ at: [0, 0.15, -0.035], rx: 0.026, ry: 0.03 }, { at: [0, 0.215, -0.018], rx: 0.02, ry: 0.016 }, { at: [0, 0.27, -0.01], rx: 0.015, ry: 0.004 }], { sides: 6 }), 'wood');
 
-  // Horns: out from the root of the neck, then curling down beside the bowl.
-  const horn = (s: number): { at: Vector3Tuple; rx: number; ry: number }[] => [
-    { at: [s * 0.014, 0.236, -0.002], rx: 0.014, ry: 0.009 },
-    { at: [s * 0.05, 0.243, -0.002], rx: 0.0135, ry: 0.009 },
-    { at: [s * 0.08, 0.23, -0.002], rx: 0.0125, ry: 0.0085 },
-    { at: [s * 0.094, 0.203, -0.002], rx: 0.0105, ry: 0.0075 },
-    { at: [s * 0.092, 0.178, -0.002], rx: 0.0075, ry: 0.006 },
-    { at: [s * 0.083, 0.16, -0.002], rx: 0.003, ry: 0.003 },
-  ];
-  b.add('horns', combine([-1, 1].map((s) => loft(horn(s), { sides: 6, side: [0, 1, 0] }))), 'wood', { shade: 0.9 });
+  // Horns: a flat board, tenoned into a block at the root of the neck.
+  const hz = nf - 0.012;
+  b.add('horns', combine([
+    ...[-1, 1].map((s) => extrudeFront(HORN.map(([x, y]) => [s * x, y] as Point2), 0.018, { bevel: 0.002 }).translate(0, 0, hz)),
+    box([0.043, 0.058, 0.027], [0, 0.233, nf - 0.0118]),
+  ]), 'wood', { shade: 0.9 });
 
   // 28 tied frets, closer together toward the bowl
-  const yF = 0.275;
+  const yF = 0.282;
   const frets: BufferGeometry[] = [];
   const fretY = (i: number) => lerp(top - 0.02, yF, (1 - 2 ** (-(i + 1) / 16)) / (1 - 2 ** (-28 / 16)));
   for (let i = 0; i < 28; i++) {
@@ -201,21 +209,15 @@ export function createAsset(input: Partial<RawapParams> = {}) {
       gems.push(g);
     }
     b.add('neck_inlay', combine(gems), 'inlay');
-    const bands: BufferGeometry[] = [];
-    for (const s of [-1, 1]) {
-      const h = horn(s);
-      for (let i = 0; i < 4; i++) {
-        const [p0, p1] = [h[i]!, h[i + 1]!];
-        const at = (t: number) => ({
-          at: p0.at.map((v, k) => lerp(v, p1.at[k]!, t)) as Vector3Tuple,
-          rx: lerp(p0.rx, p1.rx, t) + 0.0012,
-          ry: lerp(p0.ry, p1.ry, t) + 0.0012,
-        });
-        bands.push(loft([at(0.5), at(0.72)], { sides: 6, side: [0, 1, 0], capStart: false, capEnd: false }));
-      }
-    }
-    b.add('horn_inlay', combine(bands), 'inlay');
-    b.add('neck_collar', box([w(yF) * 2 + 0.003, 0.012, nd + 0.003], [0, yF - 0.014, nf - nd / 2]), 'inlay');
+    const onHorn = (x: number, y: number): Vector3Tuple => [x, y, hz + 0.009];
+    const stripes: readonly (readonly [Point2, Point2])[] = [
+      [[0.039, 0.222], [0.048, 0.251]], [[0.049, 0.212], [0.066, 0.233]], [[0.055, 0.198], [0.074, 0.209]], [[0.059, 0.183], [0.071, 0.186]],
+    ];
+    b.add('horn_inlay', combine([-1, 1].flatMap((s) => stripes.map((line) =>
+      surfaceRibbon(onHorn, line.map(([x, y]) => [s * x, y] as const), 0.005, 0.0006)))), 'inlay');
+    const plate = extrudeFront([[0, 0.212], [0.013, 0.233], [0, 0.254], [-0.013, 0.233]], 0.0016);
+    plate.translate(0, 0, nf + 0.002);
+    b.add('neck_collar', combine([plate, box([w(yF) * 2 + 0.003, 0.006, nd + 0.003], [0, 0.264, nf - nd / 2])]), 'inlay');
   }
 
   // Open peg box: two cheeks, with the pegs passing through them.
@@ -235,39 +237,45 @@ export function createAsset(input: Partial<RawapParams> = {}) {
   const pegD = (i: number) => lerp(0.022, boxL - 0.03, i / (strings - 1));
   const pegs: BufferGeometry[] = [];
   for (let i = 0; i < strings; i++) {
-    const s = i % 2 ? -1 : 1;
+    const s = i % 2 ? 1 : -1; // three on the left and two on the right
     const [, y, z] = along(pegD(i));
-    pegs.push(rod([-s * 0.016, y, z], [s * 0.034, y, z], 0.0032, 5), rod([s * 0.034, y, z], [s * 0.054, y, z], 0.004, 5, 0.0075));
+    // T-shaped: a round shaft that flares into a flat grip.
+    const grip = strings === 5 ? 0.0115 : 0.0095;
+    pegs.push(rod([-s * 0.0165, y, z], [s * 0.026, y, z], 0.0036, 6), loft([
+      { at: [s * 0.024, y, z], rx: 0.0046, ry: 0.0046 }, { at: [s * 0.036, y, z], rx: 0.0065, ry: 0.004 },
+      { at: [s * 0.05, y, z], rx: grip, ry: 0.0042 }, { at: [s * 0.063, y, z], rx: grip, ry: 0.0036 },
+    ], { sides: 6, side: bent ? [0, 0, 1] : [0, 1, 0] }));
   }
   b.add('pegs', combine(pegs), p.inlay ? 'inlay' : 'wood', { shade: 0.9 });
 
   // Bridge on the skin, nut, strings
-  const by = 0.066;
-  b.add('bridge', box([0.05, 0.005, 0.014], [0, by, 0.013]), 'inlay', { shade: 0.92 });
-  b.add('string_holder', box([0.022, 0.016, 0.01], [0, 0.007, 0.004]), 'wood', { shade: 0.7 });
+  const by = 0.065;
+  b.add('bridge', loft([{ at: [0, by, 0.0055], rx: 0.033, ry: 0.005 }, { at: [0, by, 0.0205], rx: 0.03, ry: 0.0016 }], { rect: true }), 'inlay', { shade: 0.92 });
+  b.add('string_holder', box([0.026, 0.014, 0.012], [0, 0.0072, 0.004]), 'wood', { shade: 0.7 });
   b.add('nut', box([0.027, 0.005, 0.008], [0, top - 0.003, nf + 0.002]), 'inlay');
   const mainLines: BufferGeometry[] = [];
   const resonatorLines: BufferGeometry[] = [];
   for (let i = 0; i < strings; i++) {
     const k = i / (strings - 1) - 0.5;
     const r = i === 0 ? 0.0009 : 0.0006;
-    const a: Vector3Tuple = [k * 0.016, 0.012, 0.0095];
+    const a: Vector3Tuple = [k * 0.018, 0.011, 0.0098];
     const c: Vector3Tuple = [k * 0.04, by, 0.0205];
     const d: Vector3Tuple = [k * 0.021, top - 0.003, nf + 0.0065];
-    const [, y, z] = along(pegD(i), 0.003);
-    const route = [rod(a, c, r, 3), rod(c, d, r, 3)] as BufferGeometry[];
-    const pegSide = i % 2 ? -1 : 1;
+    // Up to the peg and onto its shaft, between the cheeks.
+    const [, y, z] = along(pegD(i), 0.0028);
+    const end: Vector3Tuple = [k * 0.01, y, z];
+    const route: BufferGeometry[] = [rod(a, c, r, 3), rod(c, d, r, 3)];
     if (bent) {
-      const over: Vector3Tuple = [k * 0.015, top + 0.015, root[2] - 0.002];
-      route.push(rod(d, over, r, 3), rod(over, [pegSide * 0.054, y, z], r, 3));
-    } else route.push(rod(d, [pegSide * 0.054, y, z], r, 3));
+      const over: Vector3Tuple = [k * 0.014, top + 0.0135, root[2] + 0.004];
+      route.push(rod(d, over, r, 3), rod(over, end, r, 3));
+    } else route.push(rod(d, end, r, 3));
     (i === 0 ? mainLines : resonatorLines).push(...route);
   }
   b.add('main_string', combine(mainLines), 'strings');
   b.add('sympathetic_strings', combine(resonatorLines), 'strings');
 
-  b.centerOnGround({ x: false, z: false });
-  return b.finish({
+  builder.centerOnGround({ x: false, z: false });
+  return builder.finish({
     assetId: meta.id,
     params: p,
     courseLayout: {

@@ -4,7 +4,7 @@
 - 民族：维吾尔族；乌孜别克族、塔吉克族也有同源而形制不同的乐器
 - 类别：乐器 · 弹拨乐器
 
-> 状态：v0.1，形制读过原文，并与开放授权照片对照；全长数字见于搜索摘录。
+> 状态：v0.2，2026-12-23 按两张开放授权照片的比例重做琴身、弯角和弦轴，默认全长改为 100 厘米。
 
 ## 形制要点（建模依据）
 
@@ -12,11 +12,12 @@
 
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
-| 大小 | 全长约 130 厘米 | `length`，默认 1.30 m；音箱尺寸按照片比例推定 |
+| 大小 | 几种说法并存：民间喀什热瓦普全长 130 厘米；常用琴全长 80–90 厘米；改良琴 90–100 厘米、面宽 18 厘米。参考照片里面径约占全长的 0.175 | `length`，默认 1.00 m，面径 18 cm；加长时主要加长琴杆 |
 | 音箱 | 半球形，整块桑木挖成，蒙羊皮或驴皮 | `bowl`、`skin` |
-| 弯角 | 琴杆与音箱连接处两侧各一只 | `horns` |
+| 弯角 | 琴杆与音箱连接处两侧各一只，是用平板削成的月牙，先向外伸，再弯回音箱一侧 | `horns` |
 | 琴杆 | 细长，缠二十八个丝弦品位 | `neck`、`frets`（28 道） |
 | 弦槽 | 文献说向后呈直角弯曲 | `pegbox`，默认后弯，可改平直 |
+| 弦轴 | T 形，穿过弦槽两壁；五弦的琴左三右二，七弦的左四右三 | `pegs`；弦绕在槽内的轴上 |
 | 琴弦 | 一根主奏弦，四至六根共鸣弦，钢丝弦 | `main_string`、`sympathetic_strings` |
 | 装饰 | 琴杆、音箱镶驼骨、贝壳 | `neck_inlay`、`horn_inlay`；图案是自拟的 |
 
@@ -51,10 +52,18 @@
 - 洪啸音乐教育工作站：热瓦普（音箱、弯角、品位、弦制；页面上的尺寸数字缺失） — <https://2004.hongxiao.com/YQKU/141REWAPU.HTM>
 - 维基百科（英文）：Rawap（维吾尔文写法） — <https://en.wikipedia.org/wiki/Rawap>
 
-分歧：文献说弦槽向后弯成直角，而参考照片里的弦槽看上去是平直的，所以两种都能选。
+2026-12-23 又读过：
+
+- 中亚研究网：中亚的热瓦普乐器（全长、面宽、弯角、弦轴） — <http://euroasia.cssn.cn/zyyjw/zyyj/zhyj/zyshwh/201108/t20110801_1875578.shtml>
+- 中音在线：热瓦普（全长 80–90 厘米一说、T 形弦轴） — <http://www.musiceol.com/news/html/2011-7/20117281891396190163.html>
+
+分歧：
+
+- 文献说弦槽向后弯成直角，艺人手中的琴（`refs/02`）正是这样；`refs/01` 正面拍摄，弦槽看上去平直。两种都能选。
+- 全长 130 厘米与照片比例、多数实物数字不合。中音在线说的 80–90 厘米，原文混在一段描述无品琴的文字里，可能指塔吉克族的热布普，只作旁证。
 
 ---
 
 ## English summary
 
-The rawap modeled here is the Kashgar form, about 130 cm long. Its small half-round bowl is carved from one block of mulberry and faced with goat or donkey skin. Two curved horns stand at the root of a long, slender neck with 28 tied frets. One steel string carries the melody and four to six more ring in sympathy. The neck and horns are inlaid with camel bone and shell. Written descriptions have the peg box bent back at a right angle, while the reference photograph appears to show a straight one, so both can be chosen. The size of the bowl and the inlay pattern are inferred.
+The rawap modeled here is the Kashgar form, about a meter long, although some descriptions give 130 cm. Its small half-round bowl is carved from one block of mulberry and faced with goat or donkey skin. Two crescent horns, sawn from flat boards, stand at the root of a long, slender neck with 28 tied frets. One steel string carries the melody and four to six more ring in sympathy. The neck and horns are inlaid with camel bone and shell. Written descriptions have the peg box bent back at a right angle, as on the lute played in one reference photograph, while the other appears to show a straight one, so both can be chosen. The proportions follow the photographs, and the inlay pattern is invented.

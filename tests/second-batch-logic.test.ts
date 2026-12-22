@@ -467,3 +467,32 @@ describe('Sihu', () => {
     }
   });
 });
+
+describe('Rawap', () => {
+  const box = (g: ReturnType<typeof make>, n: string) => new Box3().setFromObject(part(g, n));
+
+  it.each([{}, { pegbox: 'straight', resonators: 'six' }, { length: 1.4, inlay: false }, { length: .8, resonators: 'six' }])('joins every part on %j', input => {
+    expect(floatingParts(make('rawap', input), .0012)).toEqual([]);
+  });
+
+  it('keeps the photographed proportion of face to length', () => {
+    const g = make('rawap', { pegbox: 'straight' }), all = new Box3().setFromObject(g), skin = box(g, 'skin');
+    expect(all.max.y - all.min.y).toBeCloseTo(1, 2);
+    expect(skin.max.x - skin.min.x).toBeCloseTo(.179, 2);
+    // Horns spread almost as wide as the bowl, and curl back past its shoulder.
+    const horns = box(g, 'horns');
+    expect((horns.max.x - horns.min.x) / (skin.max.x - skin.min.x)).toBeGreaterThan(.8);
+    expect(horns.min.y).toBeLessThan(skin.max.y - .03);
+  });
+
+  it('ends every string on a peg inside the peg box, not on a grip', () => {
+    for (const pegbox of ['bent', 'straight']) for (const resonators of ['four', 'six']) {
+      const g = make('rawap', { pegbox, resonators }), cheeks = box(g, 'peg_box');
+      for (const n of ['main_string', 'sympathetic_strings']) {
+        expect(touches(part(g, n), part(g, 'pegs'))).toBe(true);
+        const p = part(g, n).geometry.getAttribute('position');
+        for (let i = 0; i < p.count; i++) if (p.getY(i) > .84) expect(Math.abs(p.getX(i))).toBeLessThan(cheeks.max.x);
+      }
+    }
+  });
+});
