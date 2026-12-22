@@ -12,14 +12,16 @@ import type { BufferGeometry } from 'three';
 import { Vector3, type Vector3Tuple } from 'three';
 import {
   AssetBuilder,
+  box,
+  combine,
   defineParams,
   extrudeFront,
-  extrudeSide,
   lathe,
   lerp,
+  quadMesh,
   resolveParams,
-  ring,
   rod,
+  triMesh,
   type AssetMeta,
   type Localized,
   type ParamValues,
@@ -28,16 +30,16 @@ import {
 
 export const meta: AssetMeta = {
   id: 'ordos-headdress',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'adornment',
   ethnicGroups: ['mongol'],
   name: { zh: '鄂尔多斯头饰', en: 'Ordos headdress' },
   summary: {
-    zh: '鄂尔多斯蒙古族已婚妇女的盛装头饰：额箍上镶珊瑚、松石，额前垂珠帘，两鬓垂下约 40 厘米的珠串、银花环和银铃，脑后有后帘，胸前两侧垂着包住发辫的「希布阁」。重 2–7 公斤，被称为蒙古族「头饰之冠」。',
-    en: 'The festive headdress of married Ordos Mongol women: a headband set with coral and turquoise, a beaded forehead fringe, 40 cm side pendants of beads, silver discs and bells, a back panel, and two chest pieces that sheathe the braids. Weighing 2–7 kg, it is called the crown of Mongolian headdresses.',
+    zh: '鄂尔多斯蒙古族已婚妇女的盛装头饰：一圈银箍镶着珊瑚、松石，上下压着珊瑚珠；额前垂珠帘，两鬓垂下约 40 厘米的珠串、银花环和银铃；脑后是“凸”字形的珊瑚后帘，胸前两侧垂着包住发辫的「希布阁」。重 2–7 公斤，被称为蒙古族「头饰之冠」。',
+    en: 'The festive headdress of married Ordos Mongol women: a silver headband set with coral and turquoise and edged with coral beads, a beaded forehead fringe, 40 cm side pendants of beads, silver discs and bells, a stepped coral panel behind, and two chest pieces that sheathe the braids. Weighing 2–7 kg, it is called the crown of Mongolian headdresses.',
   },
   tags: ['adornment', 'headdress', 'jewelry', 'silver', 'coral', 'ordos', 'wedding'],
-  dimensions: [0.26, 0.6, 0.26],
+  dimensions: [0.233, 0.57, 0.227],
   etiquette: {
     zh: '只有已婚妇女佩戴，婚礼「分发」后才戴上；不要给未婚少女角色佩戴，也不要做成可拾取、拆卖的战利品。',
     en: 'Worn only by married women, put on after the wedding parting of the hair. Do not put it on unmarried girls, and do not make it loot to be picked up or broken up and sold.',
@@ -83,8 +85,8 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '额前珠帘', en: 'Forehead fringe' },
     describe: {
-      zh: '额箍前面中间长、两边短的珠帘，最下面一颗大珠落在眉心。',
-      en: 'A fringe of beads in front of the headband, longest at the middle, ending in a large bead between the brows.',
+      zh: '额箍前面用小银珠串成的网帘，中间长、两边短，像鹰翅；最下面一颗大松石落在眉心。',
+      en: 'A net of small silver beads in front of the headband, longest at the middle like a hawk’s spread wings, ending in a large turquoise between the brows.',
     },
   },
   shibeg: {
@@ -93,8 +95,8 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '希布阁（胸前发套）', en: 'Braid sheaths' },
     describe: {
-      zh: '出嫁「分发」后，两束发辫缠在木棒上、套进绣花锥形布套，上段是缀满珊瑚的扁圆垫，垂在胸前左右两侧。',
-      en: 'After the wedding parting of the hair, each braid is wound on a wooden rod inside an embroidered conical sleeve below a coral-covered pad, hanging on either side of the chest.',
+      zh: '出嫁「分发」后，两束发辫缠在木棒上、套进绣花锥形布套，上段是缀满珊瑚的厚布垫，下沿垂银珠网，末端接一片菱形银饰，垂在胸前左右两侧。',
+      en: 'After the wedding parting of the hair, each braid is wound on a wooden rod inside an embroidered conical sleeve below a coral-covered pad with a fringe of silver beads, ending in a pointed silver plate, hanging on either side of the chest.',
     },
   },
   cap: {
@@ -103,8 +105,8 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '立檐帽', en: 'Cap' },
     describe: {
-      zh: '盛装时头顶不能露着，要在额箍上加戴圆顶立檐帽或包头巾。博物馆常单独陈列头饰，所以默认不戴。',
-      en: 'In full dress the crown of the head is never bare: a round cap with an upright brim, or a headscarf, goes on above the band. Museums often show the headdress alone, so it is off by default.',
+      zh: '盛装时头顶不能露着，要在额箍上加戴立檐帽或包头巾。博物馆常单独陈列头饰，所以默认不戴。',
+      en: 'In full dress the crown of the head is never bare: a cap with an upright brim, or a headscarf, goes on above the band. Museums often show the headdress alone, so it is off by default.',
     },
   },
   stand: {
@@ -139,7 +141,7 @@ export const params = defineParams({
     type: 'color',
     default: '#24212a',
     label: { zh: '布底', en: 'Cloth' },
-    describe: { zh: '额箍和发套的布底颜色。', en: 'Color of the cloth base of the band and the braid sleeves.' },
+    describe: { zh: '额箍衬里、后帘底布和发套的颜色。', en: 'Color of the band’s lining, the back panel’s ground and the braid sleeves.' },
   },
   capColor: {
     type: 'color',
@@ -175,26 +177,84 @@ const HY = 0.11; // half height
 const RX = 0.078; // half width
 const RZ = 0.095; // half depth
 const KZ = RZ / RX;
-// Headband
-const BAND_Y0 = HC + 0.025;
-const BAND_Y1 = HC + 0.055;
-const BAND_R = 0.08; // outer half width; depth scaled by KZ
+// Headband: a tall silver strip between two pairs of coral bead rows.
+const BAND_R = 0.082; // outer half width of the silver; depth scaled by KZ
+const BAND_Y0 = HC + 0.018;
+const BAND_Y1 = HC + 0.07;
+const ROWS = 0.012; // height of each pair of coral rows
+const SEG = 11;
 
-/** A point on the outside of the band at angle a (0 = front, +PI/2 = +X), and its outward normal. */
+/** A point outside the band at angle a (0 = front, +PI/2 = +X), and its outward normal. */
 function onBand(a: number, y: number, out = 0): [Vector3Tuple, Vector3] {
   const nrm = new Vector3(Math.sin(a) / BAND_R, 0, Math.cos(a) / (BAND_R * KZ)).normalize();
   const p = new Vector3(Math.sin(a) * BAND_R, y, Math.cos(a) * BAND_R * KZ).addScaledVector(nrm, out);
   return [[p.x, p.y, p.z], nrm];
 }
 
-/** A small double cone (bead), pointing along Y. */
-function bead(r: number, at: Vector3Tuple, sides = 4): BufferGeometry {
-  const g = lathe([[0, -r], [r, 0], [0, r]], sides);
-  g.translate(...at);
+const plus = (a: Vector3Tuple, n: Vector3, d: number): Vector3Tuple => [a[0] + n.x * d, a[1] + n.y * d, a[2] + n.z * d];
+const mix = (a: Vector3Tuple, b: Vector3Tuple, t: number): Vector3Tuple => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+
+/** Beads threaded from a down to b, as one closed ridged shell. */
+function beads(a: Vector3Tuple, b: Vector3Tuple, count: number, r: number, sides = 4): BufferGeometry {
+  const h = a[1] - b[1];
+  const prof: Point2[] = [[0, 0]];
+  for (let i = 0; i < count; i++) {
+    prof.push([r, ((i + 0.5) / count) * h]);
+    if (i < count - 1) prof.push([r * 0.45, ((i + 1) / count) * h]);
+  }
+  prof.push([0, h]);
+  const g = lathe(prof, sides);
+  const pos = g.getAttribute('position');
+  for (let i = 0; i < pos.count; i++) {
+    const t = pos.getY(i) / h;
+    pos.setXYZ(i, pos.getX(i) + lerp(b[0], a[0], t), b[1] + pos.getY(i), pos.getZ(i) + lerp(b[2], a[2], t));
+  }
   return g;
 }
 
-const plus = (a: Vector3Tuple, n: Vector3, d: number): Vector3Tuple => [a[0] + n.x * d, a[1] + n.y * d, a[2] + n.z * d];
+/** A thin chain that opens into a small bell at its lower end; the top is hidden in what it hangs from. */
+function dangle(a: Vector3Tuple, e: Vector3Tuple, r: number, bell: number): BufferGeometry {
+  const quads: Vector3Tuple[][] = [];
+  const rings = [[a, r], [e, r * 0.8], [[e[0], e[1] - bell * 2.4, e[2]], bell]] as [Vector3Tuple, number][];
+  const at = (k: number, i: number): Vector3Tuple => {
+    const [c, w] = rings[k]!, t = (i / 3) * Math.PI * 2;
+    return [c[0] + Math.sin(t) * w, c[1], c[2] + Math.cos(t) * w];
+  };
+  for (let k = 0; k < 2; k++) for (let i = 0; i < 3; i++) quads.push([at(k + 1, i), at(k + 1, i + 1), at(k, i + 1), at(k, i)]);
+  return combine([quadMesh(quads), triMesh([[at(2, 2), at(2, 1), at(2, 0)]])]);
+}
+
+/** A setting (or stone) standing on a face: base polygon, smaller top, open where it meets the face. A hollow one is a frame closed by its stone. */
+function stud(at: Vector3Tuple, n: Vector3, w: number, h: number, height: number, top = 0.6, sides = 4, hollow = false): BufferGeometry {
+  const u = new Vector3(0, 1, 0).cross(n).normalize();
+  const v = n.clone().cross(u);
+  const corner = (i: number, k: number, d: number): Vector3Tuple => {
+    const a = ((i + 0.5) / sides) * Math.PI * 2;
+    const f = sides === 4 ? Math.SQRT2 : 1;
+    const q = new Vector3(...at).addScaledVector(u, Math.cos(a) * w * f * k).addScaledVector(v, Math.sin(a) * h * f * k).addScaledVector(n, d);
+    return [q.x, q.y, q.z];
+  };
+  const tris: Vector3Tuple[][] = [];
+  const tip = plus(at, n, height);
+  for (let i = 0; i < sides; i++) {
+    const [a, b, c, d] = [corner(i, 1, -0.001), corner(i + 1, 1, -0.001), corner(i + 1, top, height), corner(i, top, height)];
+    tris.push([a, b, c], [a, c, d]);
+    if (!hollow && sides !== 4) tris.push([d, c, tip]);
+  }
+  if (!hollow && sides === 4) tris.push([corner(0, top, height), corner(1, top, height), corner(2, top, height)], [corner(0, top, height), corner(2, top, height), corner(3, top, height)]);
+  return triMesh(tris);
+}
+
+/** Rows of beads laid side by side on a face: a corrugated sheet from edge to edge. */
+function beadRows(corner: (u: number, v: number) => Vector3Tuple, n: Vector3, rows: number, depth: number): BufferGeometry {
+  const quads: Vector3Tuple[][] = [];
+  for (let i = 0; i < rows * 2; i++) {
+    const [v0, v1] = [i / (rows * 2), (i + 1) / (rows * 2)];
+    const [d0, d1] = i % 2 ? [depth, 0] : [0, depth];
+    quads.push([plus(corner(0, v0), n, d0), plus(corner(1, v0), n, d0), plus(corner(1, v1), n, d1), plus(corner(0, v1), n, d1)]);
+  }
+  return quadMesh(quads);
+}
 
 export function createAsset(input: Partial<OrdosHeaddressParams> = {}) {
   const p = resolveParams(params, input);
@@ -208,142 +268,152 @@ export function createAsset(input: Partial<OrdosHeaddressParams> = {}) {
 
   // Display head on a neck and round base.
   if (p.stand) {
-    const prof: Point2[] = [0, 1, 2, 3, 4, 5, 6].map((i) => {
-      const t = -Math.PI / 2 + (i / 6) * Math.PI;
+    const prof: Point2[] = [0, 1, 2, 3, 4].map((i) => {
+      const t = -Math.PI / 2 + (i / 4) * Math.PI;
       return [RX * Math.cos(t), HC + HY * Math.sin(t)] as Point2;
     });
     const head = lathe(prof, 8);
     head.translate(0, -HC, 0).scale(1, 1, KZ).translate(0, HC, 0);
     b.add('display_head', head, 'stand');
-    b.add('display_neck', lathe([[0.034, HC - 0.17], [0.032, HC - 0.08]], 8), 'stand', { shade: 0.92 });
-    b.add('display_post', lathe([[0.012, 0.02], [0.012, HC - 0.17]], 6), 'stand', { shade: 0.8 });
-    b.add('display_base', lathe([[0.075, 0], [0.075, 0.012], [0.05, 0.02], [0, 0.021]], 10), 'stand', { shade: 0.85 });
+    b.add('display_neck', lathe([[0, HC - 0.17], [0.034, HC - 0.17], [0.034, HC - 0.07]], 6), 'stand', { shade: 0.92 });
+    b.add('display_post', lathe([[0.012, 0.012], [0.012, HC - 0.17]], 5), 'stand', { shade: 0.8 });
+    b.add('display_base', lathe([[0, 0], [0.075, 0], [0.075, 0.012], [0, 0.02]], 7), 'stand', { shade: 0.85 });
   }
 
-  // Headband: cloth base with silver-set coral and turquoise mounts across the front.
-  const band = ring(BAND_R - 0.008, BAND_R, BAND_Y0, BAND_Y1, 12);
-  band.scale(1, 1, KZ);
-  b.add('headband', band, 'cloth');
-  const mounts = 9;
-  const bandMid = (BAND_Y0 + BAND_Y1) / 2;
+  // Headband: silver all round, edged above and below with two rows of coral beads.
+  const around = (g: BufferGeometry) => g.scale(1, 1, KZ);
+  const rows = (y: number) => around(lathe([[BAND_R - 0.004, y], [BAND_R + 0.004, y + ROWS / 4], [BAND_R + 0.0005, y + ROWS / 2], [BAND_R + 0.004, y + (ROWS * 3) / 4], [BAND_R - 0.004, y + ROWS]], SEG));
+  b.add('headband', around(lathe([[BAND_R, BAND_Y0 + ROWS / 2], [BAND_R, BAND_Y1 - ROWS / 2]], SEG)), 'silver', { shade: 0.82 });
+  b.add('headband_lining', around(lathe([[BAND_R - 0.004, BAND_Y1], [BAND_R - 0.004, BAND_Y0]], SEG)), 'cloth');
+  b.add('headband_beads_lower', rows(BAND_Y0), 'coral');
+  b.add('headband_beads_upper', rows(BAND_Y1 - ROWS), 'coral');
+  const mid = (BAND_Y0 + BAND_Y1) / 2;
+  const settings: BufferGeometry[] = [], corals: BufferGeometry[] = [], greens: BufferGeometry[] = [];
+  const mounts = 10;
   for (let i = 0; i < mounts; i++) {
-    const a = lerp(-1.45, 1.45, i / (mounts - 1));
-    const [at, nrm] = onBand(a, bandMid);
-    const big = i === 4;
-    b.add(`mount_${i + 1}`, rod(at, plus(at, nrm, 0.005), big ? 0.013 : 0.011, 4), 'silver');
-    const stone = rod(plus(at, nrm, 0.005), plus(at, nrm, big ? 0.014 : 0.012), big ? 0.009 : 0.0075, 3, 0.003);
-    b.add(`mount_stone_${i + 1}`, stone, i === 0 || i === 4 || i === mounts - 1 ? 'turquoise' : 'coral');
+    const a = (i / mounts) * Math.PI * 2;
+    // Sink the setting by the chord error of the low-poly band.
+    const [at, nrm] = onBand(a, mid, -0.0025);
+    settings.push(stud(at, nrm, 0.0135, 0.0135, 0.006, 0.7, 5, true));
+    (i % 2 ? greens : corals).push(stud(plus(at, nrm, 0.0055), nrm, 0.0098, 0.0098, 0.0085, 0.6, 5));
   }
+  b.add('mounts', combine(settings), 'silver');
+  b.add('mount_corals', combine(corals), 'coral', { shade: 1.08 });
+  b.add('mount_turquoises', combine(greens), 'turquoise');
 
-  // Forehead fringe: longest at the middle, a large bead between the brows.
+  // Forehead curtain: a net of small silver beads cut like a hawk's wings, ending in stones.
   if (p.fringe) {
-    const n = 5;
-    for (let i = 0; i < n; i++) {
-      const t = i / (n - 1) - 0.5; // -0.5 .. 0.5
-      const [top] = onBand(t * 0.75, BAND_Y0, 0.003);
-      const len = lerp(0.045, 0.016, Math.abs(t) * 2);
-      const bot: Vector3Tuple = [top[0], top[1] - len, top[2] + 0.002];
-      b.add(`fringe_${i + 1}`, rod(top, bot, 0.0016, 3), 'coral');
-      b.add(`fringe_bead_${i + 1}`, bead(i === 2 ? 0.0065 : 0.004, bot), i === 2 ? 'turquoise' : 'coral');
+    const n = 7;
+    const net: BufferGeometry[] = [], drops: BufferGeometry[] = [];
+    const len = (i: number) => lerp(0.042, 0.022, Math.abs(i / (n - 1) - 0.5) * 2);
+    const top = (i: number, out: number) => onBand((i / (n - 1) - 0.5) * 1.05, BAND_Y0 + 0.003, out)[0];
+    const front: Vector3Tuple[][] = [];
+    for (let i = 0; i < n * 2 - 2; i++) {
+      const [a, c] = [i / 2, (i + 1) / 2];
+      const [oa, oc] = i % 2 ? [0.0015, 0.004] : [0.004, 0.0015];
+      const [ta, tc] = [top(a, oa), top(c, oc)];
+      front.push([[ta[0], ta[1] - len(a), ta[2]], [tc[0], tc[1] - len(c), tc[2]], tc, ta]);
     }
+    net.push(quadMesh(front), quadMesh(front.map((q) => [...q].reverse())));
+    for (let i = 0; i < n; i++) {
+      const t = top(i, 0.003), big = i === (n - 1) / 2, y = t[1] - len(i) + 0.002;
+      drops.push(beads([t[0], y, t[2]], [t[0], y - (big ? 0.016 : 0.01), t[2]], 1, big ? 0.006 : 0.0045, 3));
+    }
+    b.add('fringe_net', combine(net), 'silver', { shade: 0.9 });
+    b.add('fringe_drops', combine(drops), 'turquoise');
   }
 
-  // Side pendants from the temples: bead strands -> three silver discs -> tassels with bells.
+  // Side pendants in three stages: large beads, three silver flowers, bead-and-chain strings with bells.
   const PL = p.pendantLength;
-  const upper = PL * 0.42;
-  const lower = PL * 0.5;
   for (const s of [-1, 1] as const) {
     const side = s < 0 ? 'l' : 'r';
-    const x0 = s * (BAND_R + 0.006);
-    const top = BAND_Y0 + 0.004;
-    const discY = top - upper;
-    for (let i = 0; i < 4; i++) {
-      const z = lerp(-0.026, 0.026, i / 3);
-      const zd = lerp(-0.032, 0.032, Math.round((i / 3) * 2) / 2);
-      const a: Vector3Tuple = [x0, top, z * 0.6];
-      const c: Vector3Tuple = [x0 + s * 0.004, discY + 0.014, zd];
-      b.add(`pendant_${side}_strand_${i + 1}`, rod(a, c, 0.0018, 3), i % 2 ? 'turquoise' : 'coral');
-      if (i % 3 === 0) b.add(`pendant_${side}_bead_${i + 1}`, bead(0.0045, [lerp(a[0], c[0], 0.5), lerp(a[1], c[1], 0.5), lerp(a[2], c[2], 0.5)]), i % 2 ? 'coral' : 'turquoise');
-    }
-    [-0.032, 0, 0.032].forEach((z, d) => {
-      const cx = x0 + s * 0.004;
-      b.add(`pendant_${side}_disc_${d + 1}`, rod([cx - 0.002, discY, z], [cx + 0.002, discY, z], 0.014, 5), 'silver');
-      b.add(`pendant_${side}_disc_stone_${d + 1}`, rod([cx + s * 0.002, discY, z], [cx + s * 0.005, discY, z], 0.006, 3), 'coral');
-      [-0.006, 0.006].forEach((dz, k) => {
-        const a: Vector3Tuple = [cx, discY - 0.013, z + dz];
-        const e: Vector3Tuple = [cx, discY - 0.013 - lower * (k === 1 ? 1 : 0.88), z + dz * 1.4];
-        b.add(`pendant_${side}_tassel_${d + 1}_${k + 1}`, rod(a, e, 0.0014, 3), k === 1 ? 'coral' : 'turquoise');
-        b.add(`pendant_${side}_bell_${d + 1}_${k + 1}`, rod([e[0], e[1] - 0.008, e[2]], [e[0], e[1] + 0.002, e[2]], 0.0045, 3, 0.0015), 'silver');
-      });
-    });
-
-    // Tongue-shaped coral plates behind the ears, each with one silver-set stone.
-    const tongue = extrudeSide([[-0.02, 0], [0.02, 0], [0.022, -0.045], [0.012, -0.068], [-0.012, -0.068], [-0.022, -0.045]], 0.005);
-    tongue.translate(s * (BAND_R + 0.004), BAND_Y0 + 0.004, -0.05);
-    b.add(`ear_plate_${side}`, tongue, 'coral', { shade: 0.95 });
-    const ex = s * (BAND_R + 0.0065);
-    b.add(`ear_plate_mount_${side}`, rod([ex, BAND_Y0 - 0.03, -0.05], [ex + s * 0.005, BAND_Y0 - 0.03, -0.05], 0.009, 5), 'silver');
-    b.add(`ear_plate_stone_${side}`, rod([ex + s * 0.005, BAND_Y0 - 0.03, -0.05], [ex + s * 0.009, BAND_Y0 - 0.03, -0.05], 0.006, 4, 0.002), 'turquoise');
-
-    if (p.shibeg) {
-      // Braid cord from the band, then the coral pad and the conical sleeve.
-      const [c0] = onBand(s * 1.05, BAND_Y0, 0.002);
-      const c1: Vector3Tuple = [s * 0.09, HC - 0.06, 0.06];
-      const padTop = HC - 0.125;
-      const c2: Vector3Tuple = [s * 0.08, padTop, 0.07];
-      b.add(`braid_${side}_upper`, rod(c0, c1, 0.004, 4), 'cloth');
-      b.add(`braid_${side}`, rod(c1, c2, 0.004, 4), 'cloth');
-      const pad = extrudeFront([[-0.026, 0], [0.026, 0], [0.032, -0.03], [0.026, -0.065], [0.012, -0.08], [-0.012, -0.08], [-0.026, -0.065], [-0.032, -0.03]], 0.022);
-      pad.translate(c2[0], padTop, c2[2]);
-      b.add(`shibeg_pad_${side}`, pad, 'coral');
-      b.add(`shibeg_pad_stone_${side}`, rod([c2[0], padTop - 0.04, c2[2] + 0.011], [c2[0], padTop - 0.04, c2[2] + 0.017], 0.01, 5, 0.006), 'silver');
-      const sleeveTop = padTop - 0.08;
-      b.add(`shibeg_sleeve_${side}`, rod([c2[0], sleeveTop - 0.17, c2[2]], [c2[0], sleeveTop, c2[2]], 0.009, 6, 0.019), 'cloth');
-      b.add(`shibeg_sleeve_band_${side}`, rod([c2[0], sleeveTop - 0.03, c2[2]], [c2[0], sleeveTop - 0.015, c2[2]], 0.0175, 6, 0.0185), 'silver', { shade: 0.9 });
-      // Silver tassels with bells along the bottom of the pad.
-      for (let k = 0; k < 3; k++) {
-        const x = c2[0] + lerp(-0.022, 0.022, k / 2);
-        const a: Vector3Tuple = [x, sleeveTop + 0.004, c2[2] + 0.014];
-        const e: Vector3Tuple = [x * (1 + 0.04 * s * (k - 1)), sleeveTop - 0.06, c2[2] + 0.022];
-        b.add(`shibeg_tassel_${side}_${k + 1}`, rod(a, e, 0.0013, 3), 'silver');
-        b.add(`shibeg_bell_${side}_${k + 1}`, rod([e[0], e[1] - 0.008, e[2]], [e[0], e[1] + 0.002, e[2]], 0.004, 3, 0.0015), 'silver', { shade: 0.85 });
+    const coral: BufferGeometry[] = [], green: BufferGeometry[] = [], strings: BufferGeometry[] = [], flowers: BufferGeometry[] = [];
+    const out = new Vector3(s * 0.8, 0, 0.6);
+    for (let i = 0; i < 3; i++) {
+      const [top] = onBand(s * lerp(0.92, 1.6, i / 2), BAND_Y0 + 0.006, 0.003);
+      const x = s * 0.103, z = lerp(0.07, -0.004, i / 2);
+      const disc: Vector3Tuple = [x, BAND_Y0 - PL * 0.4 - (i === 1 ? 0.012 : 0), z];
+      const head: Vector3Tuple = [x, disc[1] + 0.013, z];
+      coral.push(beads(top, mix(top, head, 0.41), 2, 0.0105), beads(mix(top, head, 0.59), head, 2, 0.0105));
+      green.push(beads(mix(top, head, 0.38), mix(top, head, 0.62), 1, 0.0125));
+      flowers.push(rod(plus(disc, out, -0.0025), plus(disc, out, 0.0025), 0.019, 5));
+      coral.push(stud(plus(disc, out, 0.0025), out, 0.0085, 0.0085, 0.005, 0.6, 3));
+      for (let k = 0; k < 2; k++) {
+        const w = k ? 1 : -1;
+        const a: Vector3Tuple = [x, disc[1] - 0.012, z + w * 0.0075];
+        const e: Vector3Tuple = [x + s * 0.006, BAND_Y0 - PL + 0.012 + (k ? 0 : 0.012), z + w * 0.012];
+        strings.push(dangle(a, e, 0.0024, 0.006));
+        (k ? green : coral).push(beads(mix(a, e, 0.14), mix(a, e, 0.27), 1, 0.0065, 3));
       }
     }
-  }
+    b.add(`pendant_${side}_corals`, combine(coral), 'coral');
+    b.add(`pendant_${side}_turquoises`, combine(green), 'turquoise');
+    b.add(`pendant_${side}_flowers`, combine(flowers), 'silver');
+    b.add(`pendant_${side}_strings`, combine(strings), 'silver', { shade: 0.85 });
 
-  // Back panel: narrow upper part, wide lower part, set with turquoise mounts.
-  if (p.backPanel !== 'none') {
-    const h = p.backPanel === 'large' ? 0.36 : 0.22;
-    const pts: Point2[] = [
-      [-0.045, 0], [0.045, 0], [0.045, -h * 0.35], [0.08, -h * 0.42], [0.08, -h], [-0.08, -h], [-0.08, -h * 0.42], [-0.045, -h * 0.35],
-    ];
-    const panel = extrudeFront(pts, 0.006);
-    const zb = -(BAND_R * KZ + 0.006);
-    panel.translate(0, BAND_Y1, zb);
-    b.add('back_panel', panel, 'coral', { shade: 0.92 });
-    [[0, -h * 0.18], [-0.042, -h * 0.65], [0.042, -h * 0.65]].forEach(([x, dy], i) => {
-      const y = BAND_Y1 + dy!;
-      b.add(`back_mount_${i + 1}`, rod([x!, y, zb - 0.003], [x!, y, zb - 0.008], 0.013, 4), 'silver');
-      b.add(`back_stone_${i + 1}`, rod([x!, y, zb - 0.008], [x!, y, zb - 0.013], 0.008, 3, 0.003), 'turquoise');
-    });
-    // A row of short strands along the bottom edge.
-    for (let k = 0; k < 3; k++) {
-      const x = lerp(-0.06, 0.06, k / 2);
-      const y = BAND_Y1 - h;
-      b.add(`back_tassel_${k + 1}`, rod([x, y, zb], [x, y - 0.05, zb], 0.0015, 3), k % 2 ? 'turquoise' : 'coral');
+    // Tongue-shaped plate behind the ear, covered in coral, with one stone.
+    const ea = s * 2.02;
+    const [eTop, eN] = onBand(ea, BAND_Y0 + 0.004, 0.001);
+    const plate = extrudeFront([[-0.02, -0.055], [-0.01, -0.07], [0.01, -0.07], [0.02, -0.055], [0.02, 0], [-0.02, 0]], 0.006);
+    plate.rotateY(Math.atan2(eN.x, eN.z)).translate(...eTop);
+    b.add(`ear_plate_${side}`, plate, 'coral', { shade: 0.95 });
+    const face = plus([eTop[0], eTop[1] - 0.045, eTop[2]], eN, 0.003);
+    b.add(`ear_plate_stone_${side}`, stud(face, eN, 0.009, 0.009, 0.005), 'turquoise');
+
+    if (p.shibeg) {
+      // Braid from the band, then the coral pad, bead net, cloth sleeve and silver tip.
+      const n = new Vector3(s * 0.55, 0, 0.835).normalize();
+      const u = new Vector3(0, 1, 0).cross(n).normalize();
+      const c: Vector3Tuple = [s * 0.066, HC - 0.112, 0.066];
+      const at = (x: number, y: number, d = 0): Vector3Tuple => [c[0] + u.x * x + n.x * d, c[1] + y, c[2] + u.z * x + n.z * d];
+      const [c0] = onBand(s * 1.12, BAND_Y0 + 0.006, -0.004);
+      b.add(`braid_${side}`, rod(at(0, -0.006), c0, 0.009, 3, 0.005), 'cloth');
+      const pad = box([0.072, 0.07, 0.018], [0, -0.035, 0]);
+      pad.rotateY(Math.atan2(n.x, n.z)).translate(...c);
+      b.add(`shibeg_pad_${side}`, pad, 'cloth');
+      b.add(`shibeg_corals_${side}`, beadRows((x, y) => at(lerp(-0.032, 0.032, x), lerp(-0.066, -0.004, y), 0.009), n, 5, 0.0035), 'coral');
+      b.add(`shibeg_setting_${side}`, stud(at(0, -0.035, 0.0095), n, 0.0135, 0.0175, 0.005, 0.7, 4, true), 'silver');
+      b.add(`shibeg_stone_${side}`, stud(at(0, -0.035, 0.0135), n, 0.0098, 0.0127, 0.004, 0.75), 'turquoise');
+      // The sleeve holds the braid's end wound round its rod.
+      b.add(`shibeg_sleeve_${side}`, rod(at(0, -0.22), at(0, -0.064), 0.011, 5, 0.0215), 'cloth', { shade: 1.25 });
+      const tip = extrudeFront([[0, -0.062], [0.017, -0.026], [0.009, 0], [-0.009, 0], [-0.017, -0.026]], 0.004);
+      tip.rotateY(Math.atan2(n.x, n.z)).translate(...at(0, -0.215));
+      b.add(`shibeg_tip_${side}`, tip, 'silver', { shade: 0.9 });
+      const net: BufferGeometry[] = [];
+      for (let k = 0; k < 4; k++) {
+        const x = lerp(-0.03, 0.03, k / 3);
+        net.push(dangle(at(x, -0.066, 0.006), at(x * 1.05, -0.125 - (k % 3 ? 0.012 : 0), 0.016), 0.0032, 0.0062));
+      }
+      b.add(`shibeg_net_${side}`, combine(net), 'silver', { shade: 0.82 });
     }
   }
 
-  // Round cap with an upright brim above the band.
+  // Back panel: strings of coral run down the narrow top and across the wide foot.
+  if (p.backPanel !== 'none') {
+    const h = p.backPanel === 'large' ? 0.36 : 0.22;
+    const y0 = BAND_Y0 + 0.006, yn = y0 - h * 0.46, y1 = y0 - h;
+    const zb = -(BAND_R * KZ + 0.003), n = new Vector3(0, 0, -1);
+    const wt = 0.04, wf = p.backPanel === 'large' ? 0.1 : 0.082, ws = wf * 0.82;
+    const cloth = extrudeFront([[-wt, y0], [-wt, yn], [-ws, yn], [-wf, y1], [wf, y1], [ws, yn], [wt, yn], [wt, y0]], 0.006);
+    cloth.translate(0, 0, zb);
+    b.add('back_panel', cloth, 'cloth');
+    const zf = zb - 0.003;
+    b.add('back_corals_upper', beadRows((u, v) => [lerp(-wt, wt, v) * 0.95, lerp(yn, y0 - 0.004, u), zf], n, 6, 0.004), 'coral');
+    b.add('back_corals_lower', beadRows((u, v) => [lerp(1, -1, u) * lerp(wf, ws, v) * 0.96, lerp(y1 + 0.004, yn - 0.004, v), zf], n, 6, 0.004), 'coral');
+    const spots: [number, number][] = [[0, (y0 + yn) / 2], [-wf * 0.42, (y1 + yn) / 2], [wf * 0.42, (y1 + yn) / 2]];
+    b.add('back_mounts', combine(spots.map(([x, y]) => stud([x, y, zf], n, 0.018, 0.022, 0.006, 0.7, 4, true))), 'silver');
+    b.add('back_stones', combine(spots.map(([x, y]) => stud([x, y, zf - 0.005], n, 0.0132, 0.0162, 0.005, 0.75))), 'turquoise');
+    const drops: BufferGeometry[] = [];
+    for (let k = 0; k < 6; k++) drops.push(beads([lerp(-wf, wf, k / 5) * 0.88, y1 + 0.005, zb], [lerp(-wf, wf, k / 5) * 0.88, y1 - 0.014, zb], 1, 0.009, 3));
+    b.add('back_drops', combine(drops), 'turquoise');
+  }
+
+  // Cap with an upright, slightly flaring brim, a red crown and a knob.
   if (p.cap) {
-    // Open band: the crown hides its inside.
-    const brim = lathe([[BAND_R + 0.006, BAND_Y1], [BAND_R + 0.006, BAND_Y1 + 0.035], [0.072, BAND_Y1 + 0.035]], 10);
-    brim.scale(1, 1, KZ);
-    b.add('cap_brim', brim, 'cloth', { shade: 1.1 });
-    const crown = lathe([[0.075, BAND_Y1], [0.074, BAND_Y1 + 0.04], [0.06, BAND_Y1 + 0.07], [0.03, BAND_Y1 + 0.088], [0, BAND_Y1 + 0.092]], 10);
-    crown.translate(0, -BAND_Y1, 0).scale(1, 1, KZ).translate(0, BAND_Y1, 0);
-    b.add('cap_crown', crown, 'cap');
-    b.add('cap_knot', bead(0.012, [0, BAND_Y1 + 0.1, 0], 5), 'coral');
+    const y = BAND_Y1 - 0.002;
+    b.add('cap_brim', around(lathe([[0.083, y], [0.095, y + 0.05], [0.083, y + 0.05]], 8)), 'cloth', { shade: 1.1 });
+    b.add('cap_crown', around(lathe([[0.084, y + 0.049], [0.055, y + 0.066], [0, y + 0.073]], 8)), 'cap');
+    b.add('cap_knob', beads([0, y + 0.092, 0], [0, y + 0.068, 0], 1, 0.011, 4), 'coral', { shade: 1.1 });
   }
 
   b.centerOnGround({ z: false });

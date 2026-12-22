@@ -207,8 +207,8 @@ const labels: Record<string, Localized> = {
     en: 'Thatch falls from the ridge almost to the ground, like an upturned boat. The door is at one end, in a mud wall sheltered by the roof.',
   },
   'ordos-headdress': {
-    zh: '额前是一道珠帘，两鬓的长串间缀着银花与小铃。转到背面，还能看见这顶鄂尔多斯盛装头饰的后帘。',
-    en: 'A curtain of beads hangs over the forehead. Silver flowers and bells run down each side. Turn this festive headdress around to see the panel at the back.',
+    zh: '一圈银箍压着珊瑚珠，额前的珠帘像鹰展开的翅膀，两鬓长串缀着银花和小铃。转到背面，珊瑚串成的后帘上窄下宽。',
+    en: 'Coral beads edge the silver band, and a beaded curtain spreads over the brow like a hawk’s wings. Silver flowers and bells hang at the sides. Turn it around to see the stepped coral panel.',
   },
   'xianrenzhu': {
     zh: '夏围桦皮，冬覆狍皮。迁走的时候，人们带走围子，把支撑屋顶的木杆留在原地。',

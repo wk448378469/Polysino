@@ -124,3 +124,19 @@ describe('Mongolian tea jug', () => {
     expect(floatingParts(make('milk-tea-pot', input), .0016)).toEqual([]);
   });
 });
+
+describe('Ordos headdress', () => {
+  it.each([{}, { backPanel: 'none' }, { backPanel: 'large', cap: true }, { stand: false }, { pendantLength: .3 }, { pendantLength: .5 }])('hangs every bead and plate from the band on %j', input => {
+    const g = make('ordos-headdress', { stand: false, ...input });
+    expect(floatingParts(g, .0025)).toEqual([]);
+  });
+
+  it('drapes the pendants from the temples and faces the coral rows outward', () => {
+    const g = make('ordos-headdress', { stand: false });
+    for (const side of ['l', 'r']) expect(touches(part(g, `pendant_${side}_corals`), part(g, 'headband_beads_lower')), side).toBe(true);
+    for (const name of ['back_corals_upper', 'back_corals_lower']) {
+      const n = part(g, name).geometry.getAttribute('normal');
+      for (let i = 0; i < n.count; i++) expect(n.getZ(i), name).toBeLessThan(0);
+    }
+  });
+});
