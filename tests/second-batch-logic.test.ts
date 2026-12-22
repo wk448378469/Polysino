@@ -152,3 +152,23 @@ describe('Ovoo', () => {
     expect(size.y / size.x).toBeLessThan(.4);
   });
 });
+
+describe('Tao plank boat', () => {
+  it.each([{}, { size: 'small' }, { painted: false }])('keeps fittings attached and thwarts inside the hull on %j', input => {
+    const g = make('tao-plank-boat', input);
+    expect(floatingParts(g, .004)).toEqual([]);
+    const seats = part(g, 'thwarts').geometry.getAttribute('position'), hulls = g.children.filter(m => /^hull_(white|red|black)$/.test(m.name));
+    for (const m of hulls) ((m as Mesh).material as MeshBasicMaterial).side = DoubleSide;
+    for (let i = 0; i < seats.count; i++) {
+      const p = new Vector3().fromBufferAttribute(seats, i), out = new Vector3(0, 0, Math.sign(p.z));
+      expect(new Raycaster(p, out).intersectObjects(hulls).length, `corner ${i}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('lifts both ends far above the middle of the gunwale', () => {
+    const rail = part(make('tao-plank-boat'), 'gunwales').geometry.getAttribute('position');
+    let end = 0, middle = Infinity;
+    for (let i = 0; i < rail.count; i++) { end = Math.max(end, rail.getY(i)); middle = Math.min(middle, rail.getY(i)); }
+    expect(end / middle).toBeGreaterThan(2.2);
+  });
+});

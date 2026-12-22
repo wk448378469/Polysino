@@ -7,13 +7,15 @@
 ## 看点与建模
 
 - 船身由弧形木板拼合，用木钉相接，不用铁钉。教育广播电台所举十人船用 27 块板、五六人船用 21 块板。该例的用板数不适用于所有船型。
-- 船头船尾同样高翘。参考照片里的船多以白色作底，配红、黑两色，舷边有连续的三角纹，两端各有一个同心圆纹。
+- 船舷在中段平直，到两端陡然收成高尖，船首尾几乎直立。照片里的船底和舱内涂红，船底红漆收在一条平直的线上，上面是白底；连续的菱形、三角纹沿着船舷走，再沿船首尾竖边垂下来，两端各有一个船眼纹。
+- 船按乘坐人数分级：三人船长约 3 米；十人大船长约 7 米，名称原意是「五对桨」。模型的大船、小船分别按这两级取值。
 - 据兰屿观光发展协会的调查，雕纹船会举行下水礼，未雕刻的白船不举行这种仪式。
 
 ## 模型取舍
 
 - 船首尾的圆纹参考照片与博物馆藏品说明，表现带放射状边缘的船眼纹。人形纹没有画。
-- 长宽和起翘曲线按照片估计，外壳没有按实际板数逐块拆分。桨的数量为示意。
+- 长度按上面的分级；船宽、船深和两端高度没有实测，按 `refs/02` 里站在船边的人估算。外壳没有按实际板数逐块拆分，纹带简化为一道齿纹。
+- 船首尾插黑羽毛的人形饰只在某些仪式时装上，模型没有做。
 
 ## 来源
 
@@ -22,6 +24,9 @@
 - [台东县兰屿观光发展协会 · 达悟（雅美）心护海](https://www.oca.gov.tw/filedownload?file=sustainable%2F202602021606110.pdf&filedisplay=45-%E8%87%BA%E6%9D%B1%E7%B8%A3%E8%98%AD%E5%B6%BC%E8%A7%80%E5%85%89%E7%99%BC%E5%B1%95%E5%8D%94%E6%9C%83-114%E6%88%90%E6%9E%9C%E5%A0%B1%E5%91%8A1207.pdf&flag=doc#page=67)，PDF 第 67 页，船身配色、雕纹和下水礼。
 - [国立台湾历史博物馆 · 达悟族拼板舟模型](https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2004.028.0799&a=132)，船首和船尾的船眼纹。
 - [国立教育广播电台 · 达悟拼板舟与飞鱼](https://channelplus.ner.gov.tw/episode/9e24c195-24c1-42d3-9a8b-b1c582c7b3d0)，不同船型的板数示例、三色与圆纹。
+
+- [维基百科 · 拼板舟](https://zh.wikipedia.org/zh-cn/%E6%8B%BC%E6%9D%BF%E8%88%9F)，各级船的长度、人数和桨数。
+- [Wikipedia · Tatala](https://en.wikipedia.org/wiki/Tatala)，缠绳的桨柱、船首尾的羽饰。它给出的大船长约 7.6 米，与上一条不同，模型取 7 米。
 
 ## 参考图片
 
@@ -35,4 +40,4 @@
 
 ## English summary
 
-A fishing boat of the Tao of Orchid Island, Taiwan. Curved planks are pegged together without iron nails, with the plank count varying by boat size. Carved boats are launched with a ceremony. The radiating circles represent the eyes of the boat. Hull lines are estimated and individual planks are not separated.
+A fishing boat of the Tao of Orchid Island, Taiwan. Curved planks are pegged together without iron nails, with the plank count varying by boat size. Carved boats are launched with a ceremony. The radiating circles represent the eyes of the boat. The large model follows the ten-person boat, about 7 m long with five pairs of oars, and the small one the three-person boat of about 3 m. Beam and height are estimated from photographs, and individual planks are not separated.

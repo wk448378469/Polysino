@@ -151,8 +151,8 @@ const labels: Record<string, Localized> = {
     en: 'The ends flare and the waist fits in one hand. Dancers grip it there as they turn the drum through each step.',
   },
   'tao-plank-boat': {
-    zh: '船头船尾一样高，木板之间用木钉相接。红、白、黑三色沿着船舷排开，三角纹一路连到两端。',
-    en: 'Both ends rise to the same height and wooden pegs join the planks. Red, white and black run along the hull in a chain of triangles.',
+    zh: '船舷平平地走到头，忽然高高翘起，船头船尾一样高。三角纹沿着船边连成一圈，两端各画着一只船眼。',
+    en: 'The gunwales run level, then sweep up to a tall bow and stern of equal height. Triangles chain along the edges, and an eye is painted at each end.',
   },
   'tajik-eagle-flute': {
     zh: '两支笛子长短相同，孔位也一样，传统上取自同一只鹰的双翅。数一数，管上只有三个音孔。',

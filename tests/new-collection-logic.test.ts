@@ -222,7 +222,7 @@ describe('visible surfaces and supports', () => {
   it.each(['large', 'small'])('rests the oars and projects the eyes on the %s hull', size => {
     const boat = make('tao-plank-boat', { size });
     const rail = part(boat, 'gunwales'), oars = part(boat, 'oars');
-    checkEachContact(oars, size === 'large' ? 6 : 2, rail);
+    checkEachContact(oars, size === 'large' ? 10 : 2, rail);
     const eye = part(boat, 'eye_ring_1').geometry.getAttribute('position');
     only(boat, /^hull_(white|red|black)$/);
     for (let i = 0; i < eye.count; i += 3) {
