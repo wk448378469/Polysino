@@ -742,3 +742,24 @@ describe('Naxi hand drum', () => {
     for (const n of ['drum', 'pellets']) expect(new Box3().setFromObject(part(g, n)).min.y, n).toBeCloseTo(0, 4);
   });
 });
+
+describe('Jingpo horn-bell oboe', () => {
+  it.each([{}, { bell: 'wood', holes: 'five' }, { rest: false, length: .45 }, { bell: 'wood', rest: false, length: .6 }])('joins reed, staple, pipe and bell on %j', input => {
+    const g = make('jingpo-horn-oboe', input);
+    for (const [a, z] of [['reed', 'staple'], ['staple', 'pipe'], ['pipe', input.bell === 'wood' ? 'bell_lining' : 'bell']]) expect(touches(part(g, a!), part(g, z!)), a).toBe(true);
+    if (input.rest !== false) expect(touches(part(g, 'rest'), part(g, 'pipe'))).toBe(true);
+    expect(floatingParts(g, .001)).toEqual([]);
+  });
+
+  it.each([['six', 6], ['five', 5]])('opens %s finger holes and the thumb hole into the bore', (holes, count) => {
+    const g = only(make('jingpo-horn-oboe', { holes }), 'pipe'), box = new Box3().setFromObject(part(g, 'pipe'));
+    // A ray through an open hole meets one wall of the pipe instead of two.
+    let runs = 0, was = false;
+    for (let i = 20; i < 580; i++) {
+      const lit = hits(g, [box.min.x + (box.max.x - box.min.x) * i / 600, 1, (box.min.z + box.max.z) / 2 + .0007], [0, -1, 0]).length === 2;
+      if (lit && !was) runs++;
+      was = lit;
+    }
+    expect(runs).toBe(count as number + 1);
+  });
+});

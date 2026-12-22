@@ -90,6 +90,10 @@ const labels: Record<string, Localized> = {
     zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
     en: 'The lugs and pot are one stone, with no joins to find. The wall is thinner at the lip and thicker below. Three hearth stones hold it.',
   },
+  'jingpo-horn-oboe': {
+    zh: '牛角喇叭口顺着角的弯势张开，套在木管尾端。正面六个音孔，背面还藏着一个；头上是麦秆做的扁哨。',
+    en: 'The ox-horn bell opens along the natural bend of the horn. Six finger holes run down the front, one more hides behind, and a flat straw reed sits at the top.',
+  },
   'naxi-hand-drum': {
     zh: '两张羊皮在鼓腰缝合，鼓面画着海螺，是男子用的鼓。转动手柄，皮条上的鼓坠会甩起来敲响两面。',
     en: 'Two sheepskins are sewn together round the waist. The conch marks a man’s drum. Twist the handle and the pellets swing on their thongs to strike both heads.',
@@ -716,6 +720,21 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '离开灶石，平平的锅底看得更清楚。两只锅耳和锅身本是一块石头。',
       en: 'Away from the hearth, the flat base is easier to see. Both lugs belong to the same block as the pot.',
     };
+  },
+  'jingpo-horn-oboe': p => {
+    if (p.bell === 'wood') return {
+      zh: '这只喇叭口是木头掏的，外面涂黑，口内留着木色，腰上凸起一道环。',
+      en: 'This bell is hollowed from wood, black outside and bare within, with a raised ring at its waist.',
+    };
+    if (p.holes === 'five') return {
+      zh: '管身正面开五个音孔，背面另有一孔。喇叭口用牛角做成。',
+      en: 'Five finger holes open along the front, with one more behind. The bell is ox horn.',
+    };
+    if (p.rest === false) return {
+      zh: '取下木托，洞巴平放着。牛角口比管身粗得多，另一头便低了下去。',
+      en: 'Without the rest, the pipe lies flat. The horn bell is much wider than the pipe, so the reed end dips.',
+    };
+    return undefined;
   },
   'naxi-hand-drum': p => {
     if (p.painting === 'flower') return {
