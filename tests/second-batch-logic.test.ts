@@ -377,3 +377,26 @@ describe('Manchu platform shoes', () => {
     expect(wide('flowerpot', 'left_ground_pad')).toBeLessThan(wide('flowerpot', 'left_upper_1') - .008);
   });
 });
+
+describe('Miao silver horns', () => {
+  it.each([{}, { crown: false }, { stand: false }, { crown: false, stand: false, fan: false }, { width: 40, height: 90 }, { width: 95, height: 40 }])('carries every silver piece on %j', input => {
+    expect(floatingParts(make('miao-silver-horns', input), .0016)).toEqual([]);
+  });
+
+  it('holds the horns above the flowers on their pins', () => {
+    const g = make('miao-silver-horns'), low = (n: string) => new Box3().setFromObject(part(g, n));
+    expect(low('horns').min.y - low('crown').max.y).toBeGreaterThan(.03);
+    expect(touches(part(g, 'horn_pins'), part(g, 'horns'))).toBe(true);
+    expect(touches(part(g, 'horn_pins'), part(g, 'crown_cloth'))).toBe(true);
+    expect(touches(part(g, 'fan_pin'), part(g, 'fan_plate'))).toBe(true);
+  });
+
+  it('keeps to the chosen size, and the fan inside the horns', () => {
+    for (const [width, height] of [[85, 80], [45, 45]] as const) {
+      const g = make('miao-silver-horns', { width, height }), horns = new Box3().setFromObject(part(g, 'horns')).getSize(new Vector3());
+      expect(Math.abs(horns.x - width / 100)).toBeLessThan(.03);
+      expect(Math.abs(horns.y - height / 100)).toBeLessThan(.03);
+      expect(new Box3().setFromObject(part(g, 'fan_blades')).max.x).toBeLessThan(width / 200 * .85);
+    }
+  });
+});

@@ -311,8 +311,8 @@ const labels: Record<string, Localized> = {
     en: 'Two rows of bamboo pipes sound on both the in-breath and the out-breath. At gatherings, musicians dance as they play instruments of many sizes.',
   },
   'miao-silver-horns': {
-    zh: '贵州西江一带的银匠把银片锤出一对高高的弯角。角尖插着白羽，随佩戴者的脚步轻轻晃动。',
-    en: 'Silversmiths around Xijiang hammer sheets of silver into two sweeping horns. White feathers at the tips tremble with each step.',
+    zh: '银片锤成一对高高的弯角，两条龙朝着正中的宝珠游去。角和银扇都用细针架在满是银花的帽子上，一走动就轻轻颤动。',
+    en: 'Two dragons swim down the hammered silver horns toward a pearl. Thin pins hold the horns and fan above a crown of silver flowers, so everything trembles with each step.',
   },
   'dong-pipa': {
     zh: '小小的木琴箱，连着细长无品的琴杆。大琵琶能为叙事长歌伴奏，小琵琶则常由唱歌的人自己弹。',
@@ -427,6 +427,17 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'miao-silver-horns': p => {
+    if (p.crown === false) return {
+      zh: '取下银帽，可以看到银角下沿的两根细针。平时它们就插在帽子上，把整副银角架起来。',
+      en: 'Without the crown, the two thin pins under the horns come into view. They slot into the silver cap and carry the whole piece.',
+    };
+    if (p.fan === false) return {
+      zh: '两角之间空着，更显得弯角又高又阔。角尖插着白鸡羽，随脚步轻轻摇曳。',
+      en: 'With nothing set between them, the horns look taller and wider still. White chicken feathers sway at the tips with every step.',
+    };
+    return undefined;
+  },
   'morin-khuur': p => {
     if (p.headStyle === 'abstract') return {
       zh: '几个平面就削出了弯颈、马脸和一对竖起的耳朵。两根马尾弦从系弦板出发，越过码子，绕到弦轴上。',

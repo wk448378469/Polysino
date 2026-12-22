@@ -46,6 +46,8 @@ describe('collection', () => {
     ['morin-khuur', { headStyle: 'abstract' }, '几个平面', 'few flat cuts'],
     ['morin-khuur', { soundboard: 'skin' }, '绷一张皮', 'skin stretched'],
     ['kyrgyz-felt-hat', { facing: 'white' }, '露着白毡', 'brim stays white'],
+    ['miao-silver-horns', { crown: false }, '两根细针', 'two thin pins'],
+    ['miao-silver-horns', { fan: false }, '两角之间空着', 'nothing set between'],
     ['tulga', { style: 'openwork' }, '叶形的孔', 'leaf-shaped openings'],
     ['tulga', { cauldron: false }, '锅取下来了', 'pot lifted off'],
     ['birch-bark-vessel', { form: 'bowl' }, '一整块桦皮', 'One sheet of bark'],
