@@ -303,3 +303,31 @@ describe('Mongolian hearth stand', () => {
     expect(hits(drum, [Math.sin(a), (box.min.y + box.max.y) / 2, Math.cos(a)], [-Math.sin(a), 0, -Math.cos(a)])).toHaveLength(0);
   });
 });
+
+describe('Mongolian horse-head fiddle', () => {
+  it.each([{}, { headStyle: 'abstract', soundboard: 'skin', bow: true }, { ornament: false, taper: .62, length: 1.25 }])('fits every part and string on %j', input => {
+    const g = make('morin-khuur', input);
+    expect(floatingParts(g, .0016)).toEqual([]);
+    for (const [string, peg] of [['string_thick', 'peg_l'], ['string_thin', 'peg_r']] as const) {
+      expect(touches(part(g, string + '_lower'), part(g, 'tailpiece'))).toBe(true);
+      expect(touches(part(g, string), part(g, 'bridge'))).toBe(true);
+      expect(touches(part(g, string), part(g, 'nut'))).toBe(true);
+      expect(touches(part(g, string + '_peg'), part(g, peg))).toBe(true);
+      expect(touches(part(g, string), part(g, 'fingerboard'))).toBe(false);
+    }
+  });
+
+  it('opens the sound holes of the wooden face into a hollow box', () => {
+    const depthAt = (soundboard: string) => hits(make('morin-khuur', { soundboard }), [.0677, .2215, 1], [0, 0, -1])[0]!.point.z;
+    expect(depthAt('wood')).toBeLessThan(-.03);
+    expect(depthAt('skin')).toBeGreaterThan(.04);
+  });
+
+  it('hangs the face in front of an arched neck', () => {
+    const g = only(make('morin-khuur'), 'horse_head');
+    // Level with the muzzle: face, open air, then the neck behind it.
+    const z = hits(g, [.0004, 1.02, 1], [0, 0, -1]).map(h => h.point.z);
+    expect(z).toHaveLength(4);
+    expect(z[1]! - z[2]!).toBeGreaterThan(.03);
+  });
+});

@@ -335,8 +335,8 @@ const labels: Record<string, Localized> = {
     en: 'Stone piers support a roofed walkway across the river. Travelers pause in its pavilions to rest or wait out the rain.',
   },
   'morin-khuur': {
-    zh: '两根弦从梯形琴箱一路伸向雕成马头的琴首。转过琴身，可以看清马鬃的轮廓和两侧的弦轴。',
-    en: 'Two strings lead from the trapezoidal soundbox to a carved horse’s head. A side view reveals the mane and the tuning pegs.',
+    zh: '马头弯着脖子，垂在琴杆顶上，颈后刻着一绺绺鬃毛。两只粗大的弦轴一左一右，各管一根马尾弦。',
+    en: 'The carved horse arches its neck and hangs its head above the strings, with a mane cut in locks behind. Each of the two stout pegs tunes one horsehair string.',
   },
   hulusi: {
     zh: '一只干葫芦，几根竹管。云南梁河的傣族、德昂族和阿昌族都吹奏这种乐器。正面有六个按音孔，第七个藏在背面。',
@@ -427,6 +427,17 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'morin-khuur': p => {
+    if (p.headStyle === 'abstract') return {
+      zh: '几个平面就削出了弯颈、马脸和一对竖起的耳朵。两根马尾弦从系弦板出发，越过码子，绕到弦轴上。',
+      en: 'A few flat cuts give the arched neck, the long face and the pricked ears. Two horsehair strings run from the tailpiece over the bridge to the pegs.',
+    };
+    if (p.soundboard === 'skin') return {
+      zh: '老式的琴在箱口绷一张皮，不开音孔。弯颈的马头下面，两只粗大的弦轴各管一根马尾弦。',
+      en: 'Older fiddles have a skin stretched over the box and no sound holes. Below the arched horse’s head, each stout peg tunes one horsehair string.',
+    };
+    return undefined;
+  },
   tulga: p => {
     if (p.style === 'openwork') return {
       zh: '筒身镂出一圈叶形的孔，火光从孔里透出来。腿顶向外卷，下面的火撑台接住落灰。',

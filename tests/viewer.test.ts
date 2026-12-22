@@ -43,6 +43,8 @@ describe('collection', () => {
     ['ovoo', { center: 'pole' }, '一根木杆', 'single pole'],
     ['ovoo', { tiers: 3 }, '一层层', 'tiers'],
     ['xianrenzhu', { cover: 'frame' }, '迁走', 'moved on'],
+    ['morin-khuur', { headStyle: 'abstract' }, '几个平面', 'few flat cuts'],
+    ['morin-khuur', { soundboard: 'skin' }, '绷一张皮', 'skin stretched'],
     ['tulga', { style: 'openwork' }, '叶形的孔', 'leaf-shaped openings'],
     ['tulga', { cauldron: false }, '锅取下来了', 'pot lifted off'],
     ['birch-bark-vessel', { form: 'bowl' }, '一整块桦皮', 'One sheet of bark'],

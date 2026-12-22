@@ -9,12 +9,14 @@ import type { Mesh, Vector3Tuple } from 'three';
 import {
   AssetBuilder,
   box,
+  combine,
   defineParams,
   extrudeFront,
   extrudeShape,
   extrudeSide,
   lathe,
   lerp,
+  loft,
   resolveParams,
   rod,
   shapeFrom,
@@ -26,7 +28,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'morin-khuur',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'instruments',
   ethnicGroups: ['mongol'],
   name: { zh: '马头琴', en: 'Morin khuur (horse-head fiddle)' },
@@ -36,7 +38,7 @@ export const meta: AssetMeta = {
     en: 'Two-string bowed instrument of the Mongols with a trapezoidal soundbox and a carved horse head.',
   },
   tags: ['instrument', 'bowed', 'string', 'horse', 'steppe', 'music', 'unesco-ich'],
-  dimensions: [0.27, 1.15, 0.13],
+  dimensions: [0.26, 1.15, 0.133],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -80,8 +82,8 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '马头样式', en: 'Horse head style' },
     describe: {
-      zh: '写实雕刻带耳、鬃和眼睛；简约几何只保留马头轮廓。',
-      en: 'Carved has ears, mane notch and eyes; abstract keeps only the head silhouette.',
+      zh: '写实雕刻带鬃毛、眼睛和鼻孔；简约几何只保留弯颈、马脸和双耳的轮廓。',
+      en: 'Carved has a mane, eyes and nostrils; abstract keeps only the arched neck, face and ears.',
     },
   },
   soundboard: {
@@ -185,16 +187,32 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   withBow: { zh: '带琴弓', en: 'With bow' },
 };
 
-/** Side profile of the head as (forward, up), base centered on the neck. */
-const HEAD_CARVED: readonly Point2[] = [
-  [-0.025, 0], [0.02, 0], [0.03, 0.04], [0.055, 0.06], [0.095, 0.064], [0.106, 0.075],
-  [0.1, 0.09], [0.06, 0.11], [0.036, 0.124], [0.031, 0.13], [0.03, 0.155], [0.016, 0.131],
-  [0, 0.126], [-0.024, 0.106], [-0.029, 0.082], [-0.036, 0.05], [-0.028, 0.02],
-];
-const HEAD_ABSTRACT: readonly Point2[] = [
-  [-0.025, 0], [0.02, 0], [0.04, 0.05], [0.1, 0.07], [0.096, 0.095], [0.035, 0.125],
-  [0.03, 0.15], [0.012, 0.128], [-0.03, 0.1], [-0.03, 0.02],
-];
+/** Centers of the arched neck, from the pegbox to the poll, as (forward, up, half width, half depth). */
+const NECK = [
+  [0.005, 0.935, 0.018, 0.021], [-0.008, 0.974, 0.0165, 0.022], [-0.018, 1.019, 0.0155, 0.022],
+  [-0.016, 1.062, 0.0145, 0.022], [0, 1.095, 0.013, 0.02], [0.016, 1.11, 0.011, 0.014],
+] as const;
+/** The face hangs from the poll: brow, cheek, nose, muzzle. */
+const FACE = [
+  [0.004, 1.112, 0.012, 0.013], [0.02, 1.096, 0.018, 0.0225], [0.036, 1.071, 0.0175, 0.022],
+  [0.052, 1.04, 0.0115, 0.0135], [0.062, 1.016, 0.0125, 0.0135], [0.067, 1.005, 0.009, 0.009],
+] as const;
+/** Center line of the right-hand sound hole as (outward, up, half width). */
+const F_HOLE = [
+  [0.001, 0.046, 0.0023], [-0.005, 0.054, 0.0034], [-0.0115, 0.049, 0.0039], [-0.0095, 0.034, 0.0042], [-0.002, 0, 0.0060],
+  [0.0045, -0.034, 0.0042], [0.0105, -0.05, 0.0039], [0.018, -0.053, 0.0034], [0.022, -0.044, 0.0023],
+] as const;
+
+/** Outline of a stroke of changing width along a center line. */
+function stroke(line: readonly (readonly [number, number, number])[]): Point2[] {
+  const edges = line.map(([x, y, w], i) => {
+    const a = line[Math.max(0, i - 1)]!, c = line[Math.min(line.length - 1, i + 1)]!;
+    const l = Math.hypot(c[0] - a[0], c[1] - a[1]);
+    const nx = (-(c[1] - a[1]) / l) * w, ny = ((c[0] - a[0]) / l) * w;
+    return [[x + nx, y + ny], [x - nx, y - ny]] as [Point2, Point2];
+  });
+  return [...edges.map(e => e[0]), ...edges.map(e => e[1]).reverse()];
+}
 
 const trapezoid = (bottom: number, top: number, h: number, inset = 0): Point2[] => [
   [-bottom / 2 + inset, inset],
@@ -215,129 +233,164 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
 
   // Everything is laid out for a 1.15 m instrument, then scaled as a whole.
   const footH = 0.03;
-  const boxH = 0.34;
+  const boxH = 0.33;
   const wBottom = 0.26;
   const wTop = wBottom * p.taper;
   const depth = 0.09;
   const boxTop = footH + boxH;
-  const front = depth / 2 - 0.002; // soundboard surface
+  const front = depth / 2; // soundboard surface
+  const faceT = 0.005;
   const neckZ = 0.005;
-  const neckTop = 0.9;
-  const pegTop = neckTop + 0.08;
+  const nutY = 0.8;
+  const slot = [0.818, 0.915] as const; // open front of the pegbox
+  const carved = p.headStyle === 'carved';
 
-  // End pin
   b.add('end_pin', lathe([[0, 0], [0.012, 0], [0.018, footH], [0, footH]], 6), 'wood', { shade: 0.8 });
 
-  // Soundbox: body shell + face
-  const body = extrudeFront(trapezoid(wBottom, wTop, boxH), depth - 0.008, { bevel: 0.006 });
-  body.translate(0, footH, -0.004);
-  b.add('soundbox', body, 'wood');
+  // Soundbox: four walls and a back, hollow behind the face.
+  const wall = 0.009;
+  const walls = extrudeShape(shapeFrom(trapezoid(wBottom, wTop, boxH), [trapezoid(wBottom, wTop, boxH, wall)]), depth - faceT);
+  walls.translate(0, footH, -faceT / 2);
+  const back = extrudeFront(trapezoid(wBottom, wTop, boxH, wall - 0.001), 0.005);
+  back.translate(0, footH, -depth / 2 + 0.004);
+  b.add('soundbox', combine([walls, back]), 'wood');
+  const lining = extrudeFront(trapezoid(wBottom, wTop, boxH, wall), 0.001);
+  lining.translate(0, footH, -depth / 2 + 0.007);
+  b.add('lining', lining, 'shadow');
 
-  const faceT = 0.006;
-  const face = extrudeFront(trapezoid(wBottom, wTop, boxH, 0.003), faceT);
+  const bridgeY = footH + boxH * 0.58;
+  const holes = p.soundboard === 'wood'
+    ? [-1, 1].map(side => {
+      const x = lerp(wBottom, wTop, 0.58) * 0.29;
+      return stroke(F_HOLE).map(([hx, hy]) => [side * (x + hx), bridgeY - footH + hy] as Point2);
+    })
+    : [];
+  const face = extrudeShape(shapeFrom(trapezoid(wBottom, wTop, boxH), holes), faceT);
   face.translate(0, footH, front - faceT / 2);
   b.add('soundboard', face, 'soundboard');
-
-  const bridgeY = footH + boxH * 0.42;
-  if (p.soundboard === 'wood') {
-    // Two slanted sound holes beside the bridge
-    for (const side of [-1, 1] as const) {
-      const x = side * lerp(wBottom, wTop, 0.55) * 0.3;
-      const hole = extrudeFront(
-        ([[-0.006, 0], [0.004, 0], [0.006, 0.09], [-0.004, 0.09]] as Point2[]).map(([hx, hy]) => [x + side * hx, hy] as Point2),
-        0.002,
-      );
-      hole.translate(0, bridgeY + 0.02, front + 0.0005);
-      b.add(side < 0 ? 'sound_hole_l' : 'sound_hole_r', hole, 'shadow');
-    }
-  } else {
-    // Skin face: a lacing rim around the edge
-    const rim = extrudeFront(trapezoid(wBottom + 0.004, wTop + 0.004, 0.012), 0.004);
-    rim.translate(0, footH + boxH - 0.012, front);
-    b.add('skin_rim', rim, 'wood', { shade: 0.85 });
+  if (p.soundboard === 'skin') {
+    // The skin is drawn over the edge and held on the sides by a narrow strip.
+    const strip = extrudeShape(shapeFrom(trapezoid(wBottom + 0.005, wTop + 0.005, boxH + 0.005), [trapezoid(wBottom + 0.005, wTop + 0.005, boxH + 0.005, 0.003)]), 0.009);
+    strip.translate(0, footH - 0.0025, front - 0.014);
+    b.add('skin_rim', strip, 'wood', { shade: 0.75 });
   }
 
   if (p.ornament) {
-    const shape = shapeFrom(trapezoid(wBottom, wTop, boxH, 0.006), [trapezoid(wBottom, wTop, boxH, 0.016)]);
-    const trim = extrudeShape(shape, 0.002);
-    trim.translate(0, footH, front + 0.001);
+    const trim = extrudeShape(shapeFrom(trapezoid(wBottom, wTop, boxH, 0.005), [trapezoid(wBottom, wTop, boxH, 0.013)]), 0.002);
+    trim.translate(0, footH, front + 0.0006);
     b.add('soundboard_trim', trim, 'accent');
   }
 
-  // Neck, slightly tapered, sunk into the soundbox
-  const neck = extrudeFront(trapezoid(0.036, 0.03, neckTop - boxTop + 0.02), 0.03);
-  neck.translate(0, boxTop - 0.02, neckZ);
-  b.add('neck', neck, 'wood');
+  // Neck with a heel that spreads on to the box, and a flat dark fingerboard without frets.
+  const bar = (list: readonly (readonly number[])[]) => loft(list.map(([y, z, rx, ry]) => ({ at: [0, y!, z!] as Vector3Tuple, rx: rx!, ry: ry! })), { rect: true });
+  b.add('neck', bar([
+    [boxTop - 0.004, neckZ - 0.004, 0.03, 0.026], [boxTop + 0.012, neckZ - 0.002, 0.022, 0.02], [boxTop + 0.045, neckZ, 0.0175, 0.016],
+    [nutY - 0.02, neckZ, 0.0145, 0.014], [slot[0], neckZ, 0.0185, 0.02],
+  ]), 'wood');
+  b.add('fingerboard', bar([[boxTop + 0.001, neckZ + 0.0185, 0.0165, 0.004], [nutY + 0.002, neckZ + 0.0165, 0.0135, 0.004]]), 'wood', { shade: 0.6 });
 
-  // Peg box and two side pegs
-  b.add('peg_box', box([0.042, pegTop - neckTop, 0.036], [0, (neckTop + pegTop) / 2, neckZ]), 'wood', {
-    shade: 0.9,
-  });
-  for (const [side, y] of [[-1, neckTop + 0.025], [1, neckTop + 0.056]] as const) {
-    const shaftEnd: Vector3Tuple = [side * 0.07, y, neckZ];
-    b.add(side < 0 ? 'peg_l' : 'peg_r', rod([side * 0.02, y, neckZ], shaftEnd, 0.006, 5, 0.008), 'wood', {
-      shade: 0.85,
-    });
-    b.add(side < 0 ? 'peg_grip_l' : 'peg_grip_r', box([0.022, 0.03, 0.01], [side * 0.08, y, neckZ]), 'wood', {
-      shade: 0.85,
-    });
+  // Pegbox: two cheeks and a back, open in front so the strings reach the pegs.
+  const [s0, s1] = slot;
+  const cheek = (side: number) => box([0.0085, s1 - s0 + 0.004, 0.04], [side * 0.0148, (s0 + s1) / 2, neckZ]);
+  b.add('peg_box', combine([
+    cheek(-1), cheek(1),
+    box([0.024, s1 - s0 + 0.004, 0.008], [0, (s0 + s1) / 2, neckZ - 0.0155]),
+    bar([[s1 - 0.001, neckZ, 0.019, 0.02], [s1 + 0.024, neckZ, 0.018, 0.021]]),
+  ]), 'wood', { shade: 0.9 });
+
+  // Pegs as thick as a thumb, tapering through both cheeks: the left one low, the right one high.
+  const pegY = { l: s0 + 0.03, r: s0 + 0.068 };
+  const pegZ = neckZ + 0.006;
+  for (const [name, side] of [['l', -1], ['r', 1]] as const) {
+    const peg = lathe([
+      [0, -0.022], [0.0045, -0.022], [0.0065, 0.036], [0.0115, 0.039], [0.0115, 0.046], [0.0085, 0.05],
+      [0.0155, 0.068], [0.0165, 0.09], [0.0115, 0.115], [0.0085, 0.121], [0, 0.124],
+    ], 8);
+    peg.rotateZ((-side * Math.PI) / 2).translate(0, pegY[name], pegZ);
+    b.add(`peg_${name}`, peg, 'wood', { shade: 0.8 });
   }
 
-  // Horse head
-  const head = extrudeSide(p.headStyle === 'carved' ? HEAD_CARVED : HEAD_ABSTRACT, 0.034, { bevel: 0.004 });
-  head.translate(0, pegTop, neckZ);
-  b.add('horse_head', head, 'head');
-  if (p.headStyle === 'carved') {
+  // Horse head: an arched neck, with the face hanging down in front of it.
+  const horse = (list: readonly (readonly [number, number, number, number])[]) =>
+    loft(list.map(([z, y, rx, ry]) => ({ at: [0, y, z] as Vector3Tuple, rx, ry })), carved ? { sides: 8 } : { rect: true });
+  const neck = carved ? NECK : NECK.filter((_, i) => i !== 1 && i !== 4);
+  const skull = carved ? FACE : FACE.filter((_, i) => i !== 2 && i !== 4);
+  const ears = [-1, 1].map(side => loft([
+    { at: [side * 0.008, 1.108, 0.006], rx: 0.0055, ry: 0.0065 },
+    { at: [side * 0.0115, 1.127, 0.002], rx: 0.0068, ry: 0.0055 },
+    { at: [side * 0.0115, 1.15, 0.005], rx: 0.0006, ry: 0.0006 },
+  ], { sides: carved ? 5 : 4 }));
+  b.add('horse_head', combine([horse(neck), horse(skull), ...ears]), 'head');
+  if (carved) {
+    // Mane: a crest of locks down the back of the neck.
+    const crest = NECK.map(([z, y, , ry], i) => {
+      const a = NECK[Math.max(0, i - 1)]!, c = NECK[Math.min(NECK.length - 1, i + 1)]!;
+      const l = Math.hypot(c[0] - a[0], c[1] - a[1]);
+      const n = [-(c[1] - a[1]) / l, (c[0] - a[0]) / l] as const;
+      return { z: z + n[0] * ry, y: y + n[1] * ry, n };
+    });
+    const outer: Point2[] = [];
+    crest.slice(0, -1).forEach((q, i) => {
+      const r = crest[i + 1]!;
+      for (const [t, h] of [[0.1, 0.0015], [0.3, 0.0115]] as const) outer.push([lerp(q.z, r.z, t) + q.n[0] * h, lerp(q.y, r.y, t) + q.n[1] * h]);
+    });
+    const inner = crest.map(q => [q.z - q.n[0] * 0.006, q.y - q.n[1] * 0.006] as Point2);
+    const mane = extrudeSide([...outer, ...inner.reverse()], 0.01);
+    b.add('mane', mane, 'head', { shade: 0.7 });
     for (const side of [-1, 1] as const) {
-      b.add(
-        side < 0 ? 'eye_l' : 'eye_r',
-        box([0.003, 0.008, 0.012], [side * 0.0175, pegTop + 0.1, neckZ + 0.05]),
-        'shadow',
-      );
+      const eye = lathe([[0, -0.002], [0.0042, 0], [0, 0.0022]], 6);
+      eye.rotateZ((-side * Math.PI) / 2).translate(side * 0.0168, 1.0875, 0.0285);
+      b.add(side < 0 ? 'eye_l' : 'eye_r', eye, 'shadow');
+      const nostril = lathe([[0, -0.002], [0.0024, 0], [0, 0.001]], 5);
+      nostril.rotateZ((-side * Math.PI) / 2).translate(side * 0.0117, 1.015, 0.066);
+      b.add(side < 0 ? 'nostril_l' : 'nostril_r', nostril, 'shadow');
     }
   }
-  if (p.ornament) {
-    b.add('head_collar', box([0.05, 0.012, 0.044], [0, pegTop, neckZ]), 'accent');
-  }
+  if (p.ornament) b.add('head_collar', bar([[s1 + 0.017, neckZ, 0.0205, 0.0235], [s1 + 0.027, neckZ, 0.0205, 0.0235]]), 'accent');
 
-  // Bridge (stands on the face, plane perpendicular to the strings)
-  const bridgeH = 0.035;
-  const bridge = extrudeFront([[-0.035, 0], [0.035, 0], [0.022, bridgeH], [-0.022, bridgeH]], 0.008);
+  // Bridge on two feet, standing square to the face in its upper half.
+  const bridgeH = 0.034;
+  const bridge = extrudeFront([[-0.037, 0], [-0.021, 0], [-0.014, 0.011], [0.014, 0.011], [0.021, 0], [0.037, 0], [0.025, bridgeH], [-0.025, bridgeH]], 0.007);
   bridge.rotateX(Math.PI / 2);
   bridge.translate(0, bridgeY, front);
   b.add('bridge', bridge, 'accent', { shade: 0.9 });
 
-  // Tailpiece at the bottom edge, nut at the top of the neck
-  b.add('tailpiece', box([0.05, 0.014, 0.01], [0, footH + 0.012, front + 0.004]), 'wood', { shade: 0.7 });
-  const nutY = neckTop - 0.005;
-  const nutZ = neckZ + 0.015 + 0.006;
-  b.add('nut', box([0.032, 0.008, 0.012], [0, nutY, nutZ]), 'wood', { shade: 0.7 });
+  // A long wedge of a tailpiece, tied over the lower edge to the end pin.
+  const tailTop = footH + 0.122;
+  b.add('tailpiece', bar([
+    [footH + 0.004, front + 0.004, 0.008, 0.003], [footH + 0.022, front + 0.005, 0.0095, 0.004], [footH + 0.045, front + 0.006, 0.0065, 0.004],
+    [tailTop - 0.012, front + 0.012, 0.0165, 0.004], [tailTop, front + 0.013, 0.014, 0.003],
+  ]), 'wood', { shade: 0.55 });
+  b.add('tail_loop', combine([-1, 1].flatMap(side => {
+    const path: Vector3Tuple[] = [[side * 0.005, footH + 0.006, front + 0.003], [side * 0.006, footH - 0.003, front + 0.003], [side * 0.01, footH - 0.006, 0.008]];
+    return [rod(path[0]!, path[1]!, 0.0018, 4), rod(path[1]!, path[2]!, 0.0018, 4)];
+  })), 'strings', { shade: 0.85 });
 
-  // Two horsehair strings: thick (outer, left) and thin (inner, right)
+  const nutZ = neckZ + 0.021;
+  b.add('nut', box([0.032, 0.008, 0.02], [0, nutY, nutZ]), 'accent', { shade: 0.9 });
+
+  // Two horsehair strings: thick on the left to the lower peg, thin on the right to the upper one.
   for (const [side, r] of [[-1, 0.0022], [1, 0.0016]] as const) {
-    const tail: Vector3Tuple = [side * 0.012, footH + 0.012, front + 0.01];
-    const top: Vector3Tuple = [side * 0.014, bridgeY, front + bridgeH];
-    const nut: Vector3Tuple = [side * 0.006, nutY, nutZ + 0.006];
-    const pegY = side < 0 ? neckTop + 0.025 : neckTop + 0.056;
-    const peg: Vector3Tuple = [side * 0.02, pegY, neckZ];
+    const tail: Vector3Tuple = [side * 0.009, tailTop - 0.006, front + 0.016];
+    const top: Vector3Tuple = [side * 0.013, bridgeY, front + bridgeH + r * 0.5];
+    const nut: Vector3Tuple = [side * 0.0075, nutY, nutZ + 0.01 + r * 0.5];
+    const peg: Vector3Tuple = [side * 0.005, side < 0 ? pegY.l : pegY.r, pegZ + 0.005];
     const name = side < 0 ? 'string_thick' : 'string_thin';
-    b.add(`${name}_lower`, rod(tail, top, r, 3), 'strings');
-    b.add(name, rod(top, nut, r, 3), 'strings');
-    b.add(`${name}_peg`, rod(nut, peg, r, 3), 'strings');
+    b.add(`${name}_lower`, rod(tail, top, r, 4), 'strings');
+    b.add(name, rod(top, nut, r, 4), 'strings');
+    b.add(`${name}_peg`, rod(nut, peg, r, 4), 'strings');
   }
 
   if (p.bow) {
-    // Bow lying on the ground in front: arched stick, straight hair, frog
-    const n = 5;
-    const half = 0.36;
-    const pts: Vector3Tuple[] = [];
-    for (let i = 0; i <= n; i++) {
-      const t = i / n;
-      pts.push([lerp(-half, half, t), 0.008, 0.24 + 0.06 * Math.sin(Math.PI * t)]);
-    }
-    pts.slice(0, -1).forEach((a, i) => b.add(`bow_stick_${i}`, rod(a, pts[i + 1]!, 0.006, 4), 'wood'));
-    b.add('bow_hair', box([2 * half, 0.003, 0.008], [0, 0.004, 0.236]), 'strings');
-    b.add('bow_frog', box([0.04, 0.018, 0.03], [-half + 0.04, 0.009, 0.25]), 'wood', { shade: 0.7 });
+    // Bow lying on the ground in front: the stick arches away from the slack hair and turns up at the tip.
+    const half = 0.37;
+    const stick = Array.from({ length: 9 }, (_, i) => {
+      const t = i / 8;
+      return { at: [lerp(-half, half, t), 0.0065, 0.238 + 0.05 * Math.sin(Math.PI * Math.min(1, t * 1.02)) ** 0.8] as Vector3Tuple, rx: lerp(0.0065, 0.0045, t), ry: lerp(0.0065, 0.0045, t) };
+    });
+    b.add('bow_stick', loft(stick, { sides: 5, side: [0, 1, 0] }), 'wood');
+    b.add('bow_hair', box([2 * half - 0.01, 0.007, 0.003], [0, 0.0055, 0.236]), 'strings');
+    b.add('bow_frog', box([0.045, 0.012, 0.022], [-half + 0.05, 0.006, 0.247]), 'wood', { shade: 0.7 });
   }
 
   // Bake the overall scale into geometry so the root stays at identity.
