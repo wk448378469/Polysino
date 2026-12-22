@@ -1,40 +1,48 @@
 /**
  * Roe-deer head hat (狍头皮帽) of the Oroqen: the whole skin of a roe deer’s
- * head, tanned and shaped into a cap, keeping the muzzle, ears and (for men)
- * the antlers, with a fur band that turns down over the ears in deep cold.
+ * head, tanned and stretched over the crown so that its face lies above the
+ * wearer’s own, with the ears and (for men) the antlers, on a hide band whose
+ * fur-lined flaps turn down over the ears in deep cold.
  * Worn for warmth and as hunting disguise. Cultural notes: ./culture.md
  *
  * Meters, Y up, origin at bottom-center, the face (and the muzzle) facing +Z.
  * Shown on a neutral display head (`stand`).
  */
-import { LatheGeometry, Vector2, type Vector3Tuple } from 'three';
+import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
   AssetBuilder,
   box,
+  combine,
   defineParams,
-  extrudeFront,
+  hash2,
   lathe,
+  lerp,
   loft,
+  quadMesh,
   resolveParams,
   rod,
+  surfaceFrame,
+  surfaceRibbon,
+  triMesh,
   type AssetMeta,
   type Localized,
   type ParamValues,
   type Point2,
+  type SurfacePoint,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
   id: 'roe-deer-hat',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'adornment',
   ethnicGroups: ['oroqen'],
   name: { zh: '狍头皮帽', en: 'Roe-deer head hat' },
   summary: {
-    zh: '鄂伦春族用整张狍子头皮做的帽子：保留口鼻、耳朵，男子的帽子还带着狍角，眼窝用黑白皮子补上，帽口一圈毛皮可以放下来护住耳朵和两腮。冬季御寒，打猎时还能伪装成狍子接近猎物。',
-    en: 'The Oroqen hat made from the whole skin of a roe deer’s head: it keeps the muzzle and ears, and on men’s hats the antlers; the eye holes are patched with black and white hide, and a fur band around the rim turns down over the ears and cheeks. It keeps out the winter cold and lets a hunter pass for a roe deer.',
+    zh: '鄂伦春族用整张狍子头皮做的帽子：保留口鼻、耳朵，男子的帽子还带着狍角，狍脸平贴在帽顶前面，眼窝用皮子补上，帽口一圈毛皮可以放下来护住耳朵和两腮。冬季御寒，打猎时还能伪装成狍子接近猎物。',
+    en: 'The Oroqen hat made from the whole skin of a roe deer’s head: its face lies flat over the front of the crown, with the ears and, on men’s hats, the antlers; the eye holes are patched with hide, and a fur band around the rim turns down over the ears and cheeks. It keeps out the winter cold and lets a hunter pass for a roe deer.',
   },
   tags: ['adornment', 'hat', 'roe-deer', 'fur', 'hunting', 'disguise', 'ich'],
-  dimensions: [0.26, 0.82, 0.3],
+  dimensions: [0.248, 0.818, 0.298],
   etiquette: {
     zh: '这是猎人的帽子和鄂伦春族服饰，不要做成怪物的头或滑稽道具。',
     en: 'A hunter’s hat and part of Oroqen dress: do not turn it into a monster’s head or a joke prop.',
@@ -73,10 +81,10 @@ export const params = defineParams({
     type: 'toggle',
     default: true,
     affects: 'geometry',
-    label: { zh: '额前饰块', en: 'Forehead patch' },
+    label: { zh: '额前云纹', en: 'Brow scroll' },
     describe: {
-      zh: '前额正中用黑皮补绣的饰块，边上缝红、绿等彩色布条。',
-      en: 'An appliqué patch of black hide on the forehead, edged with red and green strips.',
+      zh: '帽圈正中贴一块黑皮，绣云卷纹。帽耳翻起时被毛皮遮住，放下才看得见。',
+      en: 'A black hide patch with a cloud scroll on the middle of the band. The fur hides it while the flaps are turned up.',
     },
   },
   stand: {
@@ -88,7 +96,7 @@ export const params = defineParams({
   },
   furColor: {
     type: 'color',
-    default: '#8b7660',
+    default: '#a87d50',
     label: { zh: '狍毛', en: 'Fur' },
     describe: {
       zh: '冬毛灰褐、黄褐；夏毛棕红（鄂伦春人叫「红杠子」）。',
@@ -103,19 +111,19 @@ export const params = defineParams({
   },
   brimColor: {
     type: 'color',
-    default: '#6e5a46',
+    default: '#6f675c',
     label: { zh: '帽耳毛皮', en: 'Fur band' },
     describe: { zh: '帽口那圈毛皮（狍皮或猞猁皮）的颜色。', en: 'Color of the fur band at the rim (roe deer or lynx).' },
   },
   accentColor: {
     type: 'color',
-    default: '#a8342c',
-    label: { zh: '彩色边饰', en: 'Accent' },
-    describe: { zh: '饰块边上彩色布条的颜色。', en: 'Color of the strips edging the patch.' },
+    default: '#9b8b72',
+    label: { zh: '云纹线', en: 'Scroll' },
+    describe: { zh: '额前云卷纹绣线的颜色。', en: 'Color of the embroidered cloud scroll.' },
   },
   antlerColor: {
     type: 'color',
-    default: '#cbb894',
+    default: '#8a6f55',
     label: { zh: '角', en: 'Antlers' },
     describe: { zh: '狍角的颜色。', en: 'Color of the antlers.' },
   },
@@ -131,12 +139,14 @@ export type RoeDeerHatParams = ParamValues<typeof params>;
 
 export const presets = {
   winter: {},
-  summer: { furColor: '#9c5c36', brimColor: '#7a4a2c' },
+  deepCold: { antlers: false, flaps: 'down', furColor: '#8b7660', brimColor: '#5c5146' },
+  summer: { furColor: '#9c5c36', brimColor: '#d9d2c4' },
   child: { antlers: false, furColor: '#a06a42' },
 } satisfies Record<string, Partial<RoeDeerHatParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   winter: { zh: '冬毛', en: 'Winter coat' },
+  deepCold: { zh: '严寒护耳', en: 'Flaps down' },
   summer: { zh: '夏毛', en: 'Summer coat' },
   child: { zh: '儿童款', en: 'Child’s' },
 };
@@ -147,8 +157,33 @@ const HY = 0.11;
 const RX = 0.078;
 const RZ = 0.095;
 const KZ = RZ / RX;
+/** The hat rides a little above the middle of the head. */
+const HB = HC + 0.02;
 
-const EAR: Point2[] = [[-0.014, 0], [0.014, 0], [0.026, 0.05], [0.018, 0.1], [0, 0.125], [-0.018, 0.1], [-0.026, 0.05]];
+type Ring = (angle: number) => Vector3Tuple[];
+const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+/** Angle from the front (+Z), folded so that left and right match. */
+const side = (a: number) => Math.abs(Math.atan2(Math.sin(a), Math.cos(a)));
+/** A point around the head: angle from the front, radius on the x axis, height. */
+const around = (a: number, r: number, y: number): Vector3Tuple => [Math.sin(a) * r, HB + y, Math.cos(a) * r * KZ];
+/** Sweep a closed cross-section (listed outward side first, bottom to top) around the head. */
+const ringOf = (section: Ring, n: number) => quadMesh(Array.from({ length: n }, (_, i) => {
+  const [p, q] = [section((i / n) * Math.PI * 2), section((((i + 1) % n) / n) * Math.PI * 2)];
+  return p.map((c, k) => { const m = (k + 1) % p.length; return [c, q[k]!, q[m]!, p[m]!]; });
+}).flat());
+
+/**
+ * The deer's face lies on the front of the crown: brow between the antlers,
+ * cheeks at the sides, and a blunt muzzle that only just clears the wearer's
+ * forehead. (u: angle from the front, v: 0 at the edge of the skin, 1 on top.)
+ */
+const skinAt = (u: number, v: number): Vector3Tuple => {
+  const t = (v * Math.PI) / 2, a = side(u);
+  const [x, y, z] = around(u, (RX + 0.019) * Math.max(0, Math.cos(t)) ** 0.8, 0.022 + 0.108 * Math.sin(t));
+  const snout = (1 - smooth(0.2, 0.75, a)) * (v < 0.22 ? 0.8 + 0.2 * (v / 0.22) : (1 - (v - 0.22) / 0.78) ** 1.4);
+  const socket = Math.exp(-(((a - 0.62) / 0.16) ** 2) - ((v - 0.37) / 0.13) ** 2);
+  return [x * (1 - 0.05 * socket), y, z + 0.034 * snout - 0.006 * socket];
+};
 
 export function createAsset(input: Partial<RoeDeerHatParams> = {}) {
   const p = resolveParams(params, input);
@@ -160,6 +195,16 @@ export function createAsset(input: Partial<RoeDeerHatParams> = {}) {
     .zone('antler', p.antlerColor)
     .zone('white', '#e9e3d6')
     .zone('stand', p.standColor);
+
+  const lifted = (u: number, v: number, lift: number): Vector3Tuple => {
+    const { p: q, normal } = surfaceFrame(skinAt, u, v);
+    return [q.x + normal.x * lift, q.y + normal.y * lift, q.z + normal.z * lift];
+  };
+  /** A patch down the middle of the face; each row gives v and its half width in radians. */
+  const surfaceStrip = (rows: [number, number][], lift: number) => quadMesh(rows.slice(1).flatMap(([v1, w1], i) => {
+    const [v0, w0] = rows[i]!;
+    return [-1, 0].map((k) => [lifted(k * w1, v1, lift), lifted((k + 1) * w1, v1, lift), lifted((k + 1) * w0, v0, lift), lifted(k * w0, v0, lift)]);
+  }));
 
   if (p.stand) {
     const prof: Point2[] = [0, 1, 2, 3, 4, 5, 6].map((i) => {
@@ -174,90 +219,129 @@ export function createAsset(input: Partial<RoeDeerHatParams> = {}) {
     b.add('display_base', lathe([[0.075, 0], [0.075, 0.012], [0.05, 0.02], [0, 0.021]], 10), 'stand', { shade: 0.85 });
   }
 
-  // Cap: the head skin over the crown, a little larger than the head.
-  const rimY = HC - 0.005;
-  const capProf: Point2[] = [[RX + 0.012, rimY], [RX + 0.01, HC + 0.05], [RX - 0.01, HC + 0.09], [0.045, HC + 0.118], [0, HC + 0.126]];
-  const cap = lathe(capProf, 10);
-  cap.translate(0, -HC, 0).scale(1, 1, KZ).translate(0, HC, 0);
-  b.add('cap', cap, 'fur');
+  // The head skin: an outer face, a lining a little inside it, and the turned edge between them.
+  const N = 24, V = [0, 0.1, 0.22, 0.36, 0.5, 0.66, 0.82, 1];
+  const ang = (i: number) => ((i % N) / N) * Math.PI * 2;
+  const lining = (u: number, v: number): Vector3Tuple => { const t = (v * Math.PI) / 2; return around(u, (RX + 0.009) * Math.max(0, Math.cos(t)) ** 0.8, 0.022 + 0.1 * Math.sin(t)); };
+  const shell: Vector3Tuple[][] = [];
+  for (let i = 0; i < N; i++) {
+    const [a, c] = [ang(i), ang(i + 1)];
+    for (let k = 1; k < V.length; k++) shell.push([skinAt(a, V[k - 1]!), skinAt(c, V[k - 1]!), skinAt(c, V[k]!), skinAt(a, V[k]!)]);
+    shell.push([lining(a, 0), lining(c, 0), skinAt(c, 0), skinAt(a, 0)]);
+  }
+  for (let i = 0; i < N; i += 2) {
+    const [a, m, c] = [ang(i), ang(i + 1), ang(i + 2)];
+    shell.push([lining(a, 0), lining(a, 0.5), lining(m, 0.5), lining(m, 0)], [lining(m, 0), lining(m, 0.5), lining(c, 0.5), lining(c, 0)]);
+    shell.push([lining(a, 0.5), lining(a, 1), lining(m, 1), lining(m, 0.5)], [lining(m, 0.5), lining(m, 1), lining(c, 1), lining(c, 0.5)]);
+  }
+  b.add('head_skin', quadMesh(shell), 'fur');
+  b.add('face_blaze', surfaceStrip([[0.93, 0.2], [0.72, 0.26], [0.5, 0.21], [0.34, 0.15], [0.24, 0.12]], 0.0012), 'fur', { shade: 0.8 });
+  b.add('nose', surfaceStrip([[0.235, 0.12], [0.16, 0.15], [0.07, 0.1], [0.015, 0.05]], 0.0012), 'dark');
 
-  // Muzzle reaching forward from the brow, ending in the dark nose.
-  const front = (RX + 0.006) * KZ;
-  const muzzle = loft([
-    { at: [0, HC + 0.085, front - 0.03], rx: 0.042, ry: 0.036 },
-    { at: [0, HC + 0.082, front + 0.03], rx: 0.036, ry: 0.032 },
-    { at: [0, HC + 0.07, front + 0.09], rx: 0.026, ry: 0.024 },
-    { at: [0, HC + 0.058, front + 0.125], rx: 0.019, ry: 0.018 },
-  ], { sides: 7 });
-  b.add('muzzle', muzzle, 'fur', { shade: 1.06 });
-  b.add('nose', loft([
-    { at: [0, HC + 0.058, front + 0.122], rx: 0.0195, ry: 0.0185 },
-    { at: [0, HC + 0.054, front + 0.142], rx: 0.013, ry: 0.012 },
-  ], { sides: 7 }), 'dark');
-  b.add('chin', box([0.03, 0.008, 0.04], [0, HC + 0.04, front + 0.105]), 'white', { shade: 0.9 });
-
-  // Eyes patched with white hide under a round black pupil.
+  // The eye holes are filled from behind: a pale rim around a dark slanting slot.
   for (const s of [-1, 1] as const) {
-    const side = s < 0 ? 'l' : 'r';
-    const at: Vector3Tuple = [s * 0.04, HC + 0.095, front + 0.005];
-    const out: Vector3Tuple = [at[0] + s * 0.006, at[1], at[2] + 0.004];
-    b.add(`eye_patch_${side}`, rod(at, out, 0.016, 6), 'white');
-    b.add(`eye_${side}`, rod(out, [out[0] + s * 0.003, out[1], out[2] + 0.002], 0.01, 6), 'dark');
+    const name = s < 0 ? 'l' : 'r';
+    const oval = (k: number, lift: number) => {
+      const at = (i: number): Vector3Tuple => {
+        const q = (i / 10) * Math.PI * 2, [x, y] = [Math.cos(q) * 0.18 * k, Math.sin(q) * 0.095 * k];
+        return lifted(s * (0.6 + x * 0.8 + y * 0.5), 0.37 + y - x * 0.22, lift);
+      };
+      const mid = lifted(s * 0.6, 0.37, lift + 0.001);
+      return triMesh(Array.from({ length: 10 }, (_, i) => (s > 0 ? [mid, at(i), at((i + 1) % 10)] : [mid, at((i + 1) % 10), at(i)])));
+    };
+    b.add(`eye_patch_${name}`, oval(1, 0.0016), 'white');
+    b.add(`eye_${name}`, oval(0.72, 0.003), 'dark');
   }
 
-  // Ears: sewn upright, leaning out.
+  // Ears: a narrow root, a cupped leaf leaning out, a pale inside and a dark tip.
   for (const s of [-1, 1] as const) {
-    const ear = extrudeFront(EAR, 0.012, { bevel: 0.003 });
-    ear.rotateZ(-s * 0.55);
-    ear.rotateY(s * 0.35);
-    ear.translate(s * 0.06, HC + 0.1, 0.01);
-    b.add(`ear_${s < 0 ? 'l' : 'r'}`, ear, 'fur', { shade: 0.95 });
+    const name = s < 0 ? 'l' : 'r';
+    const rows: [number, number, number][] = [[-0.012, 0.012, 0.004], [0.022, 0.019, 0.011], [0.06, 0.026, 0.012], [0.095, 0.02, 0.008], [0.118, 0.01, 0.003], [0.13, 0.002, 0]];
+    const place = (g: BufferGeometry) => g.rotateX(-0.12).rotateY(s * 0.3).rotateZ(-s * 0.5).translate(s * 0.063, HB + 0.092, -0.012);
+    const leaf = (k: number, z: number, from: number, to: number, back: boolean) => quadMesh(rows.slice(from, to).flatMap(([y0, w0, c0], i) => {
+      const [y1, w1, c1] = rows[from + i + 1]!;
+      const p = (x: number, y: number, c: number): Vector3Tuple => [x * k, y, z + (x === 0 ? -c : 0)];
+      const quads = [[p(-w0, y0, c0), p(0, y0, c0), p(0, y1, c1), p(-w1, y1, c1)], [p(0, y0, c0), p(w0, y0, c0), p(w1, y1, c1), p(0, y1, c1)]];
+      return back ? quads.map((q) => q.reverse()) : quads;
+    }));
+    const edge = (from: number, to: number) => quadMesh(rows.slice(from, to).flatMap(([y0, w0], i) => {
+      const [y1, w1] = rows[from + i + 1]!;
+      return [1, -1].map((e) => { const q: Vector3Tuple[] = [[e * w0, y0, 0], [e * w0, y0, -0.004], [e * w1, y1, -0.004], [e * w1, y1, 0]]; return e > 0 ? q : q.reverse(); });
+    }));
+    b.add(`ear_${name}`, place(combine([leaf(1, 0, 0, 3, false), leaf(1, -0.004, 0, 3, true), edge(0, 3)])), 'fur', { shade: 0.95 });
+    b.add(`ear_tip_${name}`, place(combine([leaf(1, 0, 3, 5, false), leaf(1, -0.004, 3, 5, true), edge(3, 5)])), 'fur', { shade: 0.45 });
+    b.add(`ear_inside_${name}`, place(leaf(0.62, 0.0006, 1, 3, false)), 'white', { shade: 0.85 });
   }
 
-  // Antlers: short, three points, no brow tine, a rough burr at the base.
+  // Antlers: three points and no brow tine. They stand on the brow in front of the ears and spread like a lyre.
   if (p.antlers) {
     for (const s of [-1, 1] as const) {
-      const side = s < 0 ? 'l' : 'r';
-      const base: Vector3Tuple = [s * 0.028, HC + 0.118, 0.05];
-      const mid: Vector3Tuple = [s * 0.04, HC + 0.24, 0.045];
-      const top: Vector3Tuple = [s * 0.046, HC + 0.33, 0.025];
-      b.add(`antler_burr_${side}`, rod([base[0], base[1] - 0.004, base[2]], [base[0], base[1] + 0.012, base[2]], 0.016, 6), 'antler', { shade: 0.85 });
-      b.add(`antler_beam_${side}`, rod(base, mid, 0.011, 5, 0.009), 'antler');
-      b.add(`antler_beam_upper_${side}`, rod(mid, top, 0.009, 5, 0.004), 'antler');
-      b.add(`antler_front_tine_${side}`, rod(mid, [mid[0] + s * 0.006, mid[1] + 0.05, mid[2] + 0.06], 0.007, 4, 0.003), 'antler');
-      b.add(`antler_back_tine_${side}`, rod([top[0], top[1] - 0.045, top[2]], [top[0] + s * 0.004, top[1] - 0.005, top[2] - 0.05], 0.006, 4, 0.0025), 'antler');
+      const name = s < 0 ? 'l' : 'r';
+      const at = (x: number, y: number, z: number): Vector3Tuple => [s * x, HB + y, z];
+      b.add(`antler_burr_${name}`, rod(at(0.028, 0.108, 0.042), at(0.03, 0.128, 0.04), 0.017, 7, 0.0145), 'antler', { shade: 0.8 });
+      const beam = loft([
+        { at: at(0.029, 0.118, 0.041), rx: 0.012, ry: 0.012 }, { at: at(0.036, 0.165, 0.034), rx: 0.0105, ry: 0.0105 },
+        { at: at(0.05, 0.225, 0.02), rx: 0.0092, ry: 0.0092 }, { at: at(0.066, 0.27, 0.008), rx: 0.0082, ry: 0.0082 },
+        { at: at(0.07, 0.305, 0.004), rx: 0.006, ry: 0.006 }, { at: at(0.064, 0.338, 0.006), rx: 0.002, ry: 0.002 },
+      ], { sides: 6 });
+      b.add(`antler_beam_${name}`, beam, 'antler');
+      const tine = (pts: Vector3Tuple[], r0: number) => loft(pts.map((q, i) => ({ at: q, rx: lerp(r0, 0.0018, i / (pts.length - 1)), ry: lerp(r0, 0.0018, i / (pts.length - 1)) })), { sides: 5 });
+      b.add(`antler_front_tine_${name}`, tine([at(0.049, 0.222, 0.021), at(0.056, 0.248, 0.045), at(0.06, 0.285, 0.06)], 0.0078), 'antler');
+      b.add(`antler_back_tine_${name}`, tine([at(0.066, 0.268, 0.009), at(0.058, 0.28, -0.014), at(0.046, 0.292, -0.03)], 0.0068), 'antler');
+      // Rough beads around the lower beam.
+      b.add(`antler_beads_${name}`, combine(Array.from({ length: 5 }, (_, i) => {
+        const k = i / 4, q = i * 2.4, r = 0.0105 - 0.001 * k;
+        const c = at(lerp(0.031, 0.044, k) + Math.cos(q) * r, lerp(0.135, 0.2, k), lerp(0.039, 0.026, k) + Math.sin(q) * r);
+        return box([0.005, 0.008, 0.005], c);
+      })), 'antler', { shade: 0.85 });
     }
   }
 
-  // Fur band at the rim: a thick roll when turned up, a skirt over ears and neck when down.
-  if (p.flaps === 'up') {
-    const roll = new LatheGeometry([
-      new Vector2(RX + 0.012, rimY - 0.02), new Vector2(RX + 0.03, rimY - 0.012), new Vector2(RX + 0.03, rimY + 0.025), new Vector2(RX + 0.012, rimY + 0.032),
-    ], 12);
-    roll.translate(0, -HC, 0).scale(1, 1, KZ).translate(0, HC, 0);
-    b.add('fur_band', roll, 'brim');
-  } else {
-    const gap = 0.9; // leave the face open
-    const skirt = new LatheGeometry([
-      new Vector2(RX + 0.02, rimY - 0.12), new Vector2(RX + 0.03, rimY - 0.06), new Vector2(RX + 0.016, rimY + 0.01),
-    ], 10, gap, Math.PI * 2 - 2 * gap);
-    skirt.translate(0, -HC, 0).scale(1, 1, KZ).translate(0, HC, 0);
-    b.add('fur_band', skirt, 'brim');
-  }
+  // The hide band that carries the skin. Let down, it arches over the face and hangs past the ears and nape.
+  const down = p.flaps === 'down';
+  const hem = (u: number) => {
+    const a = side(u);
+    if (!down) return -0.012 - 0.022 * smooth(0.5, 1.3, a);
+    return -0.028 - 0.122 * smooth(0.72, 1.15, a) + 0.05 * smooth(1.75, 2.5, a);
+  };
+  const flare = (u: number, y: number) => RX + 0.013 + (down ? 0.012 * smooth(0, 0.14, -y) : 0);
+  const bandAt = (u: number, y: number) => around(u, flare(u, y), y);
+  const M = 28;
+  b.add('hide_band', ringOf((a) => {
+    const y = hem(a), mid = (y + 0.03) / 2;
+    const inner = (h: number) => around(a, flare(a, h) - 0.006, h);
+    return [bandAt(a, y), bandAt(a, mid), bandAt(a, 0.03), inner(0.03), inner(mid), inner(y)];
+  }, M), 'brim', { shade: 1.12 });
 
-  if (p.embroidery) {
-    const y = HC + 0.1;
-    const z = front - 0.012;
-    const patch = box([0.05, 0.03, 0.006], [0, 0, 0]);
-    patch.rotateX(-0.5);
-    patch.translate(0, y + 0.012, z - 0.01);
-    b.add('forehead_patch', patch, 'dark');
-    for (const [k, dy] of [['top', 0.018], ['bottom', -0.016]] as const) {
-      const strip = box([0.056, 0.006, 0.006], [0, 0, 0]);
-      strip.rotateX(-0.5);
-      strip.translate(0, y + 0.012 + dy, z - 0.01 - dy * 0.55 + 0.002);
-      b.add(`forehead_strip_${k}`, strip, 'accent');
-    }
+  // Fur: a deep ruff wrapped around the face when turned up, a narrow edging when let down.
+  const tuft = (a: number, k: number) => (hash2(Math.round((a / (Math.PI * 2)) * M) % M, k, 17) - 0.5);
+  b.add('fur_band', ringOf((a) => {
+    const w = side(a);
+    const [y, r, h] = down ? [hem(a) - 0.002, 0.009, 0.011] : [0.012 + 0.022 * smooth(0.45, 1.2, w), 0.017 + 0.007 * smooth(0.3, 1, w), 0.021 + 0.012 * smooth(0.45, 1.2, w)];
+    const base = flare(a, y) + (down ? -0.003 : 0.006);
+    return Array.from({ length: 6 }, (_, k) => {
+      const q = -Math.PI / 2 + (k / 6) * Math.PI * 2, rough = k > 0 && k < 5 ? 1 + tuft(a, k) * 0.6 : 1;
+      return around(a, base + Math.cos(q) * r * rough, y + Math.sin(q) * h * rough);
+    });
+  }, M), 'brim');
+
+  // Black hide cut into a cloud scroll, sewn to the middle of the band above the wearer's brow.
+  if (p.embroidery && down) {
+    const band: SurfacePoint = (a, y) => bandAt(a, y);
+    const U = [-0.56, -0.42, -0.28, -0.14, 0, 0.14, 0.28, 0.42];
+    const low = (a: number) => -0.02 + 0.014 * (Math.abs(a) / 0.56) ** 2;
+    const on = (a: number, y: number) => around(a, flare(a, y) + 0.0014, y);
+    const patch = U.map((a): Vector3Tuple[] => [on(a, low(a)), on(a + 0.14, low(a + 0.14)), on(a + 0.14, 0.02), on(a, 0.02)]);
+    const scroll = [-1, 1].flatMap((s) => [
+      surfaceRibbon(band, Array.from({ length: 10 }, (_, i) => {
+        const q = Math.PI * (1.5 - i * 0.22), k = 1 - i * 0.07;
+        return [s * (0.2 + Math.cos(q) * 0.125 * k), 0.003 + Math.sin(q) * 0.0125 * k] as [number, number];
+      }), 0.0028, 0.0026),
+      surfaceRibbon(band, [[s * 0.2, -0.0095], [s * 0.1, -0.012], [0, -0.0155]], 0.0028, 0.0026),
+      surfaceRibbon(band, [[s * 0.34, 0.013], [s * 0.42, 0.005], [s * 0.49, 0.009]], 0.0028, 0.0026),
+    ]);
+    b.add('brow_scroll', combine(scroll), 'accent');
+    b.add('brow_patch', quadMesh(patch), 'dark');
   }
 
   b.centerOnGround({ z: false });

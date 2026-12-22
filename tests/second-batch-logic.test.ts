@@ -219,3 +219,25 @@ describe('Tibetan six-string lute', () => {
     expect(dragon.min.z).toBeGreaterThan(pegs.max.z);
   });
 });
+
+describe('roe-deer head hat', () => {
+  it.each([{}, { flaps: 'down' }, { antlers: false, stand: false }])('sews every piece to the hat on %j', input => {
+    expect(floatingParts(make('roe-deer-hat', { stand: false, ...input }), .0016)).toEqual([]);
+  });
+
+  it('lays a blunt deer face on the crown instead of a long snout', () => {
+    const g = make('roe-deer-hat', { stand: false });
+    const skin = new Box3().setFromObject(part(g, 'head_skin')), nose = new Box3().setFromObject(part(g, 'nose'));
+    const depth = skin.max.z - skin.min.z, width = skin.max.x - skin.min.x;
+    expect(depth / width).toBeLessThan(1.5);
+    expect(nose.max.z - skin.max.z).toBeLessThan(.004);
+  });
+
+  it('stays open underneath and clears the wearer face when the flaps are down', () => {
+    const g = only(make('roe-deer-hat', { flaps: 'down', stand: false }), 'head_skin', 'hide_band', 'fur_band');
+    const box = new Box3().setFromObject(g), y = box.min.y + .06;
+    expect(hits(g, [.004, box.min.y - .1, .007], [0, 1, 0])[0]!.point.y).toBeGreaterThan(box.max.y - .05);
+    expect(hits(g, [0, y, 1], [0, 0, -1]).filter(h => h.point.z > 0)).toHaveLength(0);
+    expect(hits(g, [1, y, 0], [-1, 0, 0]).filter(h => h.point.x > 0).length).toBeGreaterThan(0);
+  });
+});

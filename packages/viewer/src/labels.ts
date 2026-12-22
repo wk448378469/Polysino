@@ -231,8 +231,8 @@ const labels: Record<string, Localized> = {
     en: 'The ladder normally lies on the ground. A hunter who runs short of food may borrow supplies from the raised store and replace them later.',
   },
   'roe-deer-hat': {
-    zh: '耳朵和口鼻保留着原来的轮廓，黑白皮片补出眼睛。帽沿的毛皮放下来，刚好护住耳朵和脸颊。',
-    en: 'The ears and muzzle keep their shape, and contrasting scraps of hide form the eyes. The fur brim folds down over the wearer’s ears and cheeks.',
+    zh: '狍子的脸贴在帽顶，正好在猎人的额头上方。黑白皮片补出眼睛，一圈厚毛围在四周。',
+    en: 'The deer’s face lies over the crown, just above the hunter’s own. Scraps of black and white hide fill the eyes, and thick fur wraps the edge.',
   },
   'daur-house': {
     zh: '从屋前转到山墙一侧，还能看见窗户。沿墙向上找，烟囱独自立在屋外。',
@@ -419,6 +419,10 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'roe-deer-hat': p => p.flaps === 'down' ? {
+    zh: '帽耳放下来，护住耳朵、两腮和后颈，只露出脸。' + (p.embroidery ? '额前那块黑皮上绣着一对云卷。' : ''),
+    en: 'With the flaps down, only the face is left open to the cold.' + (p.embroidery ? ' A pair of cloud scrolls is stitched to the black hide above the brow.' : ''),
+  } : undefined,
   xianrenzhu: p => {
     if (p.cover === 'frame') return {
       zh: '人已经迁走，围子也驮在马背上带走了。木杆留在原地，等下次回来，或者留给别的猎人。',
