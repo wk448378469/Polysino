@@ -1,38 +1,41 @@
 /**
- * Birch-bark vessels (桦皮器) of the Oroqen: buckets, lidded boxes, folded
- * square bowls and baskets of steamed birch bark, sewn with horsehair or
- * sinew and decorated with pressed (bone-punched) and cut-out patterns.
+ * Birch-bark vessels (桦皮器) of the Oroqen: lidded buckets, boxes and deep
+ * baskets, and bowls folded from one sheet, sewn with horsehair or sinew and
+ * decorated with key frets and cloud scrolls punched in with bone tools.
  * Cultural notes and sources: ./culture.md
  *
  * Meters, Y up, origin at bottom-center.
  */
-import { BufferAttribute, BufferGeometry, type Vector3Tuple } from 'three';
+import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
   AssetBuilder,
-  box,
+  combine,
   defineParams,
-  lathe,
+  lerp,
+  loft,
+  quadMesh,
   resolveParams,
-  ring,
-  rod,
+  spiral,
+  surfaceRibbon,
+  triMesh,
   type AssetMeta,
   type Localized,
   type ParamValues,
-  type Point2,
+  type SurfacePoint,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
   id: 'birch-bark-vessel',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'household',
   ethnicGroups: ['oroqen'],
   name: { zh: '桦皮器', en: 'Birch-bark vessel' },
   summary: {
-    zh: '鄂伦春族用桦树皮做的桶、盒、碗、篓：桦皮蒸软后卷合或折角成型，用马尾、兽筋线缝合，口沿夹木圈加固，表面用骨锥压出云卷纹、回纹等花纹。鄂伦春人不做陶器，桦皮器就是日常的盛器。',
-    en: 'Oroqen buckets, boxes, bowls and baskets of birch bark: steamed bark rolled or folded into shape, sewn with horsehair or sinew, rims stiffened with a thin wooden hoop, and decorated with cloud scrolls and key patterns punched in with a bone tool. The Oroqen made no pottery; birch bark was their everyday ware.',
+    zh: '鄂伦春族用桦树皮做的桶、盒、碗、篓：桦皮蒸软后卷合或折角成型，用马尾、兽筋线缝合，口沿加衬加固，盖子用皮条系住，表面用骨锥压出云卷纹、回纹等花纹。鄂伦春人不做陶器，桦皮器就是日常的盛器。',
+    en: 'Oroqen buckets, boxes, bowls and baskets of birch bark: steamed bark rolled or folded into shape, sewn with horsehair or sinew, rims stiffened with a second layer or a wooden hoop, lids tied on with thongs, and decorated with cloud scrolls and key patterns punched in with a bone tool. The Oroqen made no pottery; birch bark was their everyday ware.',
   },
   tags: ['household', 'vessel', 'container', 'birch-bark', 'pattern', 'ich'],
-  dimensions: [0.2, 0.36, 0.2],
+  dimensions: [0.186, 0.352, 0.186],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -45,14 +48,14 @@ export const params = defineParams({
     optionLabels: {
       bucket: { zh: '桦皮桶', en: 'Bucket' },
       box: { zh: '桦皮盒', en: 'Lidded box' },
-      bowl: { zh: '桦皮碗', en: 'Square bowl' },
+      bowl: { zh: '桦皮碗', en: 'Folded bowl' },
       basket: { zh: '桦皮篓', en: 'Basket' },
     },
     affects: 'geometry',
     label: { zh: '器型', en: 'Form' },
     describe: {
-      zh: '桶：卷成圆筒，打水、采果，带木提梁。盒：椭圆形带套盖，盛针线、首饰。碗：一整块桦皮折起四角，方口。篓：方底圆口的深腹篓，采集背负用。',
-      en: 'Bucket: rolled into a cylinder, for water or berries, with a wooden bail. Box: oval, with a fitted lid, for sewing kit or jewelry. Bowl: one sheet of bark with the corners folded up, square at the mouth. Basket: deep, with a square base and round mouth, for gathering and carrying.',
+      zh: '桶：卷成下大上小的高筒，接缝剪成锯齿互相咬住。盒：扁长带平盖，盛针线、首饰。碗：一整块桦皮折起四角，方底，木圈把口绷圆。篓：方底圆口，前面穿一根提绳。',
+      en: 'Bucket: a tall tube, wider at the foot, its seam cut into saw teeth that lock together. Box: long and low with a flat lid, for sewing kit or jewelry. Bowl: one sheet with the corners folded in, square below and drawn round by a wooden hoop. Basket: square at the foot and round at the mouth, with a carrying cord.',
     },
   },
   size: {
@@ -64,8 +67,8 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '大小', en: 'Size' },
     describe: {
-      zh: '整体缩放。默认尺寸：桶高约 35 厘米，盒长约 20 厘米，碗长约 12 厘米，篓高约 40 厘米。',
-      en: 'Overall scale. Defaults: bucket about 35 cm high, box about 20 cm long, bowl about 12 cm, basket about 40 cm high.',
+      zh: '整体缩放。默认尺寸：桶连提手高约 35 厘米，盒长约 26 厘米，碗口径约 16 厘米，篓高约 25 厘米。',
+      en: 'Overall scale. Defaults: bucket about 35 cm high with its handle, box about 26 cm long, bowl about 16 cm across, basket about 25 cm high.',
     },
   },
   pattern: {
@@ -74,25 +77,32 @@ export const params = defineParams({
     options: ['none', 'bands', 'rich'],
     optionLabels: {
       none: { zh: '素面', en: 'Plain' },
-      bands: { zh: '口沿底边饰带', en: 'Border bands' },
-      rich: { zh: '饰带加主纹', en: 'Bands and main frieze' },
+      bands: { zh: '只有边饰', en: 'Borders only' },
+      rich: { zh: '满饰', en: 'Full pattern' },
     },
     affects: 'geometry',
     label: { zh: '纹样', en: 'Pattern' },
     describe: {
-      zh: '口沿、底边常压一圈连续的几何饰带（回纹、水波纹、点刺纹），器身中部是主纹饰带，盒盖中央是团花。模型用凸起的饰带和纹样块简化表现。',
-      en: 'Rims and bases usually carry a continuous geometric border (key, wave or dotted patterns); the body carries a main frieze and box lids a central rosette. The model suggests them with raised bands and motif blocks.',
+      zh: '口沿下压一圈回纹，底边是一排云卷纹，盖面也压花。盒身压水波纹。碗通常不压花，这一项对碗不起作用。',
+      en: 'A key fret runs under the mouth, cloud scrolls rise from the foot and the lid is patterned too; boxes carry wave lines. Bowls are left plain, so this has no effect on them.',
     },
+  },
+  lid: {
+    type: 'toggle',
+    default: true,
+    affects: 'geometry',
+    label: { zh: '盖子', en: 'Lid' },
+    describe: { zh: '平盖比口沿略宽，用皮条系住。取下盖子可以看见内衬和里面。碗没有盖。', en: 'A flat lid a little wider than the mouth, tied on with thongs. Take it off to see the lining and the inside. Bowls have none.' },
   },
   barkColor: {
     type: 'color',
-    default: '#c38f57',
+    default: '#bd8449',
     label: { zh: '桦皮', en: 'Birch bark' },
     describe: { zh: '刮去白皮后的桦树皮颜色（浅黄到橙褐，用久了变深褐）。', en: 'Scraped birch bark: light yellow to orange-brown, darkening with use.' },
   },
   patternColor: {
     type: 'color',
-    default: '#5b3620',
+    default: '#33231b',
     label: { zh: '纹样', en: 'Pattern' },
     describe: {
       zh: '压花凹槽和饰带的颜色。传统多填红、黄、黑三色；红为姑娘之喜，黄为男子之喜，蓝、白与丧事有关，喜庆器物不用。',
@@ -101,9 +111,9 @@ export const params = defineParams({
   },
   rimColor: {
     type: 'color',
-    default: '#8a6a44',
-    label: { zh: '口圈、提梁', en: 'Rim and bail' },
-    describe: { zh: '口沿木圈、提梁和皮襻的颜色。', en: 'Color of the wooden rim hoop, bail and leather tab.' },
+    default: '#7a5a3a',
+    label: { zh: '皮条、木圈', en: 'Thongs and hoop' },
+    describe: { zh: '皮条、提绳、盖上提手和碗口木圈的颜色。', en: 'Color of the thongs, cords, lid handle and the hoop of the bowl.' },
   },
 });
 
@@ -111,43 +121,59 @@ export type BirchBarkVesselParams = ParamValues<typeof params>;
 
 export const presets = {
   natural: {},
+  basket: { form: 'basket', barkColor: '#c9924f' },
+  box: { form: 'box', barkColor: '#a9763f' },
+  bowl: { form: 'bowl', barkColor: '#b9834f', rimColor: '#c99a58' },
   redDyed: { patternColor: '#a2382a' },
   aged: { barkColor: '#8e5d36', patternColor: '#2f1d12', rimColor: '#5e452c' },
 } satisfies Record<string, Partial<BirchBarkVesselParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  natural: { zh: '本色', en: 'Natural' },
+  natural: { zh: '刺花桶', en: 'Patterned bucket' },
+  basket: { zh: '方底篓', en: 'Square-footed basket' },
+  box: { zh: '长盒', en: 'Long box' },
+  bowl: { zh: '折角碗', en: 'Folded bowl' },
   redDyed: { zh: '红色纹样', en: 'Red pattern' },
   aged: { zh: '旧器', en: 'Aged' },
 };
 
-/** Band joining a lower and an upper ring of equal point counts (outward-facing). */
-function band(lower: Vector3Tuple[], upper: Vector3Tuple[], close = true): BufferGeometry {
-  const n = lower.length;
-  const pos = [...lower, ...upper].flat();
-  const idx: number[] = [];
-  const m = close ? n : n - 1;
-  for (let i = 0; i < m; i++) {
-    const j = (i + 1) % n;
-    idx.push(i, j, n + j, i, n + j, n + i);
-  }
-  const g = new BufferGeometry();
-  g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
-  g.setIndex(idx);
-  return g;
-}
+type Outline = (u: number) => [number, number];
+const TAU = Math.PI * 2;
 
-/** Points around a superellipse-ish outline: k = 0 circle, k = 1 square. */
-function outline(n: number, rx: number, rz: number, y: number, k: number): Vector3Tuple[] {
-  return Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * Math.PI * 2 + Math.PI / 4;
-    const c = Math.sin(a);
-    const s = Math.cos(a);
-    const sq = 1 / Math.max(Math.abs(c), Math.abs(s)); // stretch a circle to a square
-    const f = 1 + (sq - 1) * k;
-    return [rx * c * f, y, rz * s * f] as Vector3Tuple;
-  });
-}
+/** Plan of a vessel (u runs once around from the front): a circle (k = 0) drawn out toward a square (k = 1). */
+const rounded = (rx: number, rz: number, k = 0): Outline => (u) => {
+  const [x, z] = [Math.sin(u), Math.cos(u)];
+  const [ax, az] = [Math.abs(x), Math.abs(z)], e = 2 / (1 - 0.8 * k);
+  const f = k === 1 ? 1 / Math.max(ax, az) : (ax ** e + az ** e) ** (-1 / e);
+  return [x * rx * f, z * rz * f];
+};
+/** Two straight sides joined by half circles, measured evenly along the edge. */
+const oblong = (half: number, r: number): Outline => (u) => {
+  const total = 4 * half + TAU * r;
+  let d = ((((u / TAU) % 1) + 1) % 1) * total;
+  if (d < half) return [d, r];
+  d -= half;
+  if (d < Math.PI * r) return [half + Math.sin(d / r) * r, Math.cos(d / r) * r];
+  d -= Math.PI * r;
+  if (d < 2 * half) return [half - d, -r];
+  d -= 2 * half;
+  if (d < Math.PI * r) return [-half - Math.sin(d / r) * r, -Math.cos(d / r) * r];
+  return [-half + d - Math.PI * r, r];
+};
+/** Move an outline outward (or inward) by about `d`. */
+const grow = (o: Outline, d: number): Outline => (u) => { const [x, z] = o(u); const l = Math.hypot(x, z) || 1; return [x + (x / l) * d, z + (z / l) * d]; };
+
+const STEPS = 24;
+const loop = (o: Outline, y: number, n = STEPS): Vector3Tuple[] => Array.from({ length: n }, (_, i) => { const [x, z] = o((i / n) * TAU); return [x, y, z]; });
+/** Join closed loops in order; faces look outward when the loops climb. */
+const wall = (...loops: Vector3Tuple[][]) => quadMesh(loops.slice(1).flatMap((b, k) => {
+  const a = loops[k]!;
+  return a.map((_, i) => { const j = (i + 1) % a.length; return [a[i]!, a[j]!, b[j]!, b[i]!]; });
+}));
+const cap = (ringPts: Vector3Tuple[], up: boolean) => {
+  const y = ringPts[0]![1];
+  return triMesh(ringPts.map((q, i) => { const w = ringPts[(i + 1) % ringPts.length]!; return up ? [[0, y, 0], q, w] : [[0, y, 0], w, q]; }));
+};
 
 export function createAsset(input: Partial<BirchBarkVesselParams> = {}) {
   const p = resolveParams(params, input);
@@ -155,141 +181,131 @@ export function createAsset(input: Partial<BirchBarkVesselParams> = {}) {
     .zone('bark', p.barkColor)
     .zone('pattern', p.patternColor)
     .zone('rim', p.rimColor)
-    .zone('inside', '#4a3020');
+    .zone('inside', '#a97a49');
+  const bowl = p.form === 'bowl', box_ = p.form === 'box', bucket = p.form === 'bucket';
 
-  const segs = 14;
-  const motifs = (n: number, at: (i: number) => [Vector3Tuple, number], sz: number) => {
-    for (let i = 0; i < n; i++) {
-      const [pos, ang] = at(i);
-      const g = box([sz, sz, 0.004], [0, 0, 0]);
-      g.rotateZ(Math.PI / 4); // diamond
-      g.rotateY(ang);
-      g.translate(...pos);
-      b.add(`motif_${i + 1}`, g, 'pattern', { shade: i % 2 ? 0.85 : 1 });
-    }
+  // Height of the bark wall, and the plan at the foot and at the mouth.
+  const [H, foot, mouth]: [number, Outline, Outline] = bowl ? [0.052, rounded(0.036, 0.036, 1), rounded(0.077, 0.077)]
+    : box_ ? [0.052, oblong(0.075, 0.05), oblong(0.075, 0.049)]
+      : bucket ? [0.285, rounded(0.09, 0.09), rounded(0.076, 0.076)]
+        : [0.215, rounded(0.098, 0.088, 0.62), rounded(0.108, 0.094, 0.08)];
+  const T = 0.003;
+  const plan = (t: number, d = 0): Outline => (u) => {
+    const [a, c] = [foot(u), mouth(u)];
+    return grow((() => [lerp(a[0], c[0], t), lerp(a[1], c[1], t)]) as Outline, d)(u);
   };
+  const side: SurfacePoint = (u, y) => { const [x, z] = plan(y / H)(u); return [x, y, z]; };
 
-  if (p.form === 'bucket' || p.form === 'box') {
-    const box_ = p.form === 'box';
-    const H = box_ ? 0.1 : 0.34;
-    const rB = box_ ? 0.1 : 0.095; // wider at the bottom, so berries do not spill
-    const rT = box_ ? 0.1 : 0.085;
-    const kz = box_ ? 0.68 : 1;
-    const body = lathe([[0, 0], [rB, 0], [rT, H], [rT - 0.004, H]], segs);
-    body.scale(1, 1, kz);
-    b.add('body', body, 'bark');
-    const inside = lathe([[rT - 0.004, H], [rB - 0.006, 0.006], [0, 0.006]], segs);
-    inside.scale(1, 1, kz);
-    b.add('inside', inside, 'inside');
-    const hoop = ring(rT - 0.006, rT + 0.006, H - 0.022, H, segs);
-    hoop.scale(1, 1, kz);
-    b.add('rim_hoop', hoop, 'rim');
+  const levels = bowl || box_ ? [0, 1] : [0, 0.5, 1];
+  b.add('body', combine([wall(...levels.map((t) => loop(plan(t), H * t)), loop(plan(1, -T), H)), cap(loop(plan(0), 0), false)]), 'bark');
+  const inner = levels.slice().reverse().map((t) => loop(plan(t, -T), Math.max(0.0035, H * t)));
+  const top = H + (bowl ? 0 : box_ ? 0.012 : 0.026);
+  b.add('inside', combine([wall(...(bowl ? inner : [loop(plan(1, -2 * T), top), loop(plan(1, -2 * T), H - 0.02), ...inner.slice(1)])), cap(inner.at(-1)!, true)]), 'inside');
 
-    if (p.pattern !== 'none') {
-      const r0 = ring(rB, rB + 0.004, 0.008, 0.024, segs);
-      r0.scale(1, 1, kz);
-      b.add('border_bottom', r0, 'pattern');
-      const yb = H - 0.04;
-      const rr = rB + (rT - rB) * (yb / H);
-      const r1 = ring(rr, rr + 0.004, yb - 0.014, yb, segs);
-      r1.scale(1, 1, kz);
-      b.add('border_top', r1, 'pattern');
-    }
-    if (p.pattern === 'rich') {
-      // A frieze of two staggered rows (one row on the low box).
-      const n = box_ ? 12 : 14;
-      const rows = box_ ? [0.45] : [0.44, 0.54];
-      motifs(n * rows.length, (i) => {
-        const row = Math.floor(i / n);
-        const y = H * rows[row]!;
-        const rr = rB + (rT - rB) * (y / H) + 0.003;
-        const a = ((i % n) + row * 0.5) / n * Math.PI * 2;
-        return [[Math.sin(a) * rr, y, Math.cos(a) * rr * kz], a];
-      }, box_ ? 0.018 : 0.022);
-    }
+  // Long running stitches: short dashes pushed through the bark.
+  const stitches = (surface: SurfacePoint, y: number, n: number, slant: number) => combine(Array.from({ length: n }, (_, i) => {
+    const u = ((i + 0.5) / n) * TAU, w = 0.045;
+    return surfaceRibbon(surface, [[u - w, y - slant], [u + w, y + slant]], 0.0014, 0.0006);
+  }));
 
-    if (box_) {
-      // Fitted lid: a hoop wall with a decorated top and a leather tab.
-      const lidR = rT + 0.008;
-      const lid = lathe([[lidR, H - 0.03], [lidR, H + 0.012], [lidR - 0.004, H + 0.014], [0, H + 0.014]], segs);
-      lid.scale(1, 1, kz);
-      b.add('lid', lid, 'bark', { shade: 1.05 });
-      if (p.pattern !== 'none') {
-        const rosette = lathe([[0.05, H + 0.0152], [0, H + 0.019]], 8);
-        rosette.scale(1, 1, kz);
-        b.add('lid_rosette', rosette, 'pattern');
-        const edge = ring(lidR - 0.02, lidR - 0.012, H + 0.014, H + 0.016, segs);
-        edge.scale(1, 1, kz);
-        b.add('lid_border', edge, 'pattern');
-      }
-      b.add('lid_tab', rod([-0.03, H + 0.016, 0], [0.03, H + 0.016, 0], 0.006, 4), 'rim');
-    } else {
-      // Arched wooden bail tied to two bark ears.
-      const pts: Vector3Tuple[] = [0, 1, 2, 3, 4, 5, 6].map((i) => {
-        const a = Math.PI * (i / 6);
-        return [-Math.cos(a) * (rT + 0.01), H + Math.sin(a) * 0.09, 0];
-      });
-      pts.slice(0, -1).forEach((a, i) => b.add(`bail_${i + 1}`, rod(a, pts[i + 1]!, 0.006, 4), 'rim'));
-      for (const s of [-1, 1] as const) {
-        b.add(`ear_${s < 0 ? 'l' : 'r'}`, box([0.012, 0.04, 0.03], [s * (rT + 0.006), H - 0.015, 0]), 'bark', { shade: 0.85 });
-      }
-    }
-  } else if (p.form === 'bowl') {
-    // One sheet folded up at the corners: a square tray, flaring out.
-    const H = 0.06;
-    const bottom = outline(4, 0.07, 0.07, 0, 0);
-    const top = outline(4, 0.092, 0.092, H, 0);
-    b.add('body', band(bottom, top), 'bark');
-    const inside = band(outline(4, 0.088, 0.088, H, 0), outline(4, 0.066, 0.066, 0.004, 0));
-    b.add('inside', inside, 'inside');
-    b.add('floor', lathe([[0.066, 0.004], [0, 0.0041]], 4, Math.PI / 4), 'inside', { shade: 1.2 });
-    b.add('base', lathe([[0, 0], [0.07, 0.0001]], 4, Math.PI / 4), 'bark', { shade: 0.8 });
-    // The folded corners are sewn down along each edge.
-    for (let i = 0; i < 4; i++) {
-      const a = Math.PI / 4 + (i * Math.PI) / 2;
-      const lo: Vector3Tuple = [Math.sin(a) * 0.071, 0.004, Math.cos(a) * 0.071];
-      const hi: Vector3Tuple = [Math.sin(a) * 0.093, H - 0.004, Math.cos(a) * 0.093];
-      b.add(`corner_seam_${i + 1}`, rod(lo, hi, 0.003, 4), 'rim');
-    }
-    const rimTop = band(outline(4, 0.095, 0.095, H + 0.004, 0), outline(4, 0.095, 0.095, H - 0.008, 0));
-    b.add('rim_hoop', rimTop, 'rim');
-    if (p.pattern !== 'none') {
-      const g = band(outline(4, 0.078, 0.078, 0.012, 0), outline(4, 0.084, 0.084, 0.022, 0));
-      b.add('border_bottom', g, 'pattern');
-    }
-    if (p.pattern === 'rich') {
-      motifs(4, (i) => {
-        const a = (i * Math.PI) / 2;
-        const r = 0.081 * Math.SQRT1_2 + 0.003; // middle of a side face at mid height
-        return [[Math.sin(a) * r, H * 0.5, Math.cos(a) * r], a];
-      }, 0.026);
-    }
+  if (bowl) {
+    // One square sheet: the base stays square, the corners fold in, and a wooden hoop draws the mouth round.
+    b.add('rim_hoop', wall(loop(plan(0.82, 0.0002), H - 0.012), loop(plan(1, 0.003), H - 0.012), loop(plan(1, 0.003), H + 0.0015), loop(plan(1, -T - 0.0015), H + 0.0015), loop(plan(1, -T - 0.0015), H - 0.008), loop(plan(0.86, -T + 0.0004), H - 0.008)), 'rim');
+    const hoop: SurfacePoint = (u, y) => { const [x, z] = plan(1, 0.003)(u); return [x, y, z]; };
+    b.add('stitches', stitches(hoop, H - 0.005, 14, 0.0008), 'pattern');
+    b.add('corner_folds', combine([0, 1, 2, 3].flatMap((i) => [-1, 1].map((s) => {
+      const u = Math.PI / 4 + (i * Math.PI) / 2;
+      return surfaceRibbon(side, [[u, 0.001], [u + s * 0.17, H * 0.42], [u + s * 0.3, H - 0.012]], 0.0014, 0.0005);
+    }))), 'pattern');
   } else {
-    // Basket: square base rising to a round mouth.
-    const H = 0.4;
-    const n = 16;
-    // Section at height fraction t: square at the base, round at the mouth.
-    const at = (t: number, pad = 0, m = n) => outline(m, 0.1 + 0.03 * t + pad, 0.075 + 0.055 * t + pad, H * t, 1 - t);
-    const rings: Vector3Tuple[][] = [0, 0.33, 0.66, 1].map((t) => at(t));
-    rings.slice(0, -1).forEach((r, i) => b.add(`body_${i + 1}`, band(r, rings[i + 1]!), 'bark', { shade: 1 - 0.03 * i }));
-    b.add('base', lathe([[0, 0], [0.1 * Math.SQRT2, 0.0001]], 4, Math.PI / 4).scale(1, 1, 0.75), 'bark', { shade: 0.8 });
-    const mouth = outline(n, 0.126, 0.126, H, 0);
-    b.add('inside', band(mouth, outline(n, 0.095, 0.07, 0.01, 0.9)), 'inside');
-    const hoop = ring(0.124, 0.136, H - 0.02, H + 0.004, n);
-    b.add('rim_hoop', hoop, 'rim');
-    if (p.pattern !== 'none') {
-      b.add('border_top', band(at(0.84, 0.004), at(0.89, 0.004)), 'pattern');
-      b.add('border_bottom', band(at(0.05, 0.004), at(0.1, 0.004)), 'pattern');
+    // A second layer lines the mouth and stands above it, so that the lid has something to close over.
+    b.add('collar', wall(loop(plan(1, -T), H - 0.001), loop(plan(1, -T), top), loop(plan(1, -2 * T), top)), 'bark', { shade: 1.2 });
+    const lining: SurfacePoint = (u, y) => { const [x, z] = plan(1, -T)(u); return [x, y, z]; };
+    b.add('stitches', stitches(lining, box_ ? H + 0.004 : H + 0.013, 16, box_ ? 0.0012 : 0.003), 'pattern');
+    b.add('foot_strip', wall(loop(plan(0, 0.0002), 0.0002), loop(plan(0, 0.0028), 0.0004), loop(plan(0, 0.0024), box_ ? 0.007 : 0.011), loop(plan(0, -0.0012), box_ ? 0.008 : 0.012)), 'bark', { shade: 0.82 });
+
+    // Where the sheet closes: saw teeth locked into each other on the bucket, a plain lap on the rest.
+    const seam = bucket ? -0.8 : -0.95;
+    const teeth = bucket ? 13 : 2;
+    b.add('seam', surfaceRibbon(side, Array.from({ length: teeth }, (_, i) => [seam + (bucket ? (i % 2 ? 0.14 : -0.14) : 0), lerp(0.013, H - 0.001, i / (teeth - 1))] as [number, number]), 0.0018, 0.0008), 'pattern', { shade: 0.8 });
+
+    if (p.pattern !== 'none' && !box_) {
+      // Key fret under the mouth: pale raised lines on a darkened band.
+      const [y0, y1] = [H - 0.045, H - 0.014], n = 9;
+      b.add('fret_band', wall(loop(plan(y0 / H, 0.0002), y0), loop(plan(y0 / H, 0.0009), y0 + 0.0003), loop(plan(y1 / H, 0.0009), y1 - 0.0003), loop(plan(y1 / H, 0.0002), y1)), 'pattern');
+      const face: SurfacePoint = (u, y) => { const [x, z] = plan(y / H, 0.0009)(u); return [x, y, z]; };
+      const [lo, hi, w] = [y0 + 0.007, y1 - 0.007, TAU / n];
+      b.add('fret_lines', combine([
+        ...Array.from({ length: n }, (_, i) => {
+          const u = seam + i * w;
+          return surfaceRibbon(face, [[u + w * 0.06, lo], [u + w * 0.42, lo], [u + w * 0.62, hi], [u + w * 0.98, hi]], 0.0034, 0.0006);
+        }),
+        ...[y0 + 0.0018, y1 - 0.0018].map((y) => wall(loop(plan(y / H, 0.0014), y - 0.0011), loop(plan(y / H, 0.0014), y + 0.0011))),
+      ]), 'bark', { shade: 1.3 });
     }
-    if (p.pattern === 'rich') {
-      const spots = at(0.5, 0.006, 8);
-      motifs(8, (i) => [spots[i]!, (i / 8) * Math.PI * 2 + Math.PI / 4], 0.036);
+    if (p.pattern === 'rich' && !box_) {
+      // Cloud heads rising from a dark ground along the foot, one to each fifth of the wall.
+      const n = 5, w = TAU / n, base = 0.014, m = 40;
+      const crest = (u: number) => base + 0.014 + 0.007 * Math.cos((u - seam) * n);
+      const g = Array.from({ length: m }, (_, i): Vector3Tuple[] => {
+        const at = (k: number, y: (u: number) => number): Vector3Tuple => { const u = (k / m) * TAU, h = y(u), [x, z] = plan(h / H, 0.0011)(u); return [x, h, z]; };
+        return [at(i, () => base), at(i + 1, () => base), at(i + 1, crest), at(i, crest)];
+      });
+      b.add('cloud_ground', quadMesh(g), 'pattern');
+      const k = H * (bucket ? 0.2 : 0.23);
+      const clouds = Array.from({ length: n }, (_, i) => seam + (i + 0.5) * w).flatMap((u) => [-1, 1].map((s) => surfaceRibbon(side, ([
+        [0.02, 0.0], [0.2, 0.06], [0.36, 0.24], [0.4, 0.5], [0.3, 0.72], [0.17, 0.66], [0.16, 0.48], [0.26, 0.42],
+      ] as const).map(([du, dy]) => [u + s * du * w, base + 0.012 + dy * k] as [number, number]), 0.0052, 0.0015)));
+      const crowns = Array.from({ length: n }, (_, i) => seam + (i + 0.5) * w).map((u) => surfaceRibbon(side, ([
+        [-0.27, 0.76], [-0.16, 0.98], [-0.05, 0.86], [0, 1.02], [0.05, 0.86], [0.16, 0.98], [0.27, 0.76],
+      ] as const).map(([du, dy]) => [u + du * w, base + 0.012 + dy * k] as [number, number]), 0.0046, 0.0015));
+      b.add('clouds', combine([...clouds, ...crowns]), 'pattern');
     }
-    // Carrying strap tied to the rim on two sides.
-    for (const s of [-1, 1] as const) {
-      b.add(`strap_${s < 0 ? 'l' : 'r'}`, rod([s * 0.13, H - 0.01, 0], [s * 0.1, H + 0.12, -0.04], 0.006, 4), 'rim');
+    if (p.pattern !== 'none' && box_) {
+      const wave = (y: number, amp: number, n: number) => surfaceRibbon(side, Array.from({ length: n * 4 + 1 }, (_, i) => [seam + (i / (n * 4)) * TAU, y + Math.sin((i * Math.PI) / 2) * amp] as [number, number]), 0.0022, 0.0009);
+      b.add('wave_lines', combine([wave(0.021, 0.0036, 13), ...(p.pattern === 'rich' ? [wave(0.034, 0.0036, 13)] : [])]), 'pattern');
     }
-    b.add('strap_top', rod([-0.1, H + 0.12, -0.04], [0.1, H + 0.12, -0.04], 0.006, 4), 'rim');
+
+    // Flat lid, wider than the mouth, tied on with thongs.
+    const edge = plan(1, box_ ? 0.004 : 0.007);
+    const lidTop = top + 0.0055;
+    if (p.lid) {
+      b.add('lid', combine([cap(loop(edge, top - 0.0002), false), wall(loop(edge, top - 0.0002), loop(edge, lidTop - 0.001), loop(grow(edge, -0.002), lidTop)), cap(loop(grow(edge, -0.002), lidTop), true)]), 'bark', { shade: 0.94 });
+      const lidAt: SurfacePoint = (x, z) => [x, lidTop, -z];
+      if (p.pattern !== 'none') b.add('lid_border', wall(loop(grow(edge, -0.0075), lidTop + 0.0006), loop(grow(edge, -0.0105), lidTop + 0.0006)), 'pattern');
+      if (p.pattern === 'rich') {
+        const lines: BufferGeometry[] = [];
+        if (box_) {
+          // Two strands crossing along the length make a chain of linked loops.
+          for (const s of [-1, 1]) lines.push(surfaceRibbon(lidAt, Array.from({ length: 25 }, (_, i) => [lerp(-0.096, 0.096, i / 24), s * 0.021 * Math.sin((i / 24) * Math.PI * 5)] as [number, number]), 0.0032, 0.0007 + s * 0.0001));
+        } else {
+          const R = bucket ? 0.026 : 0.034;
+          for (const sx of [-1, 1]) for (const sz of [-1, 1]) lines.push(surfaceRibbon(lidAt, spiral(0, 0, R * 0.92, R * 0.18, Math.PI * 1.25, 1.75, 14).map(([x, z]) => [sx * (x + R * 1.02), sz * (z + R * 0.98)] as [number, number]), 0.0034, 0.0007));
+        }
+        b.add('lid_pattern', combine(lines), 'pattern');
+      }
+      if (bucket) {
+        // An arched strap of bark to lift the lid by.
+        const strap = loft(([[-0.02, -0.003], [-0.019, 0.02], [-0.011, 0.034], [0.011, 0.034], [0.019, 0.02], [0.02, -0.003]] as const).map(([x, y]) => ({ at: [x, lidTop + y, 0] as Vector3Tuple, rx: 0.008, ry: 0.0014 })), { side: [0, 0, 1], rect: true });
+        b.add('lid_handle', strap, 'rim');
+      }
+    }
+    // Thongs through the mouth at both ends; one end is left hanging.
+    const thong = (pts: Vector3Tuple[], r0 = 0.0021) => loft(pts.map((at) => ({ at, rx: r0, ry: r0 })), { sides: 4, side: [0, 0, 1] });
+    const x0 = plan(1)(Math.PI / 2)[0], lift = p.lid ? lidTop + 0.004 : top + 0.004;
+    const hole = H - (box_ ? 0.006 : 0.008);
+    b.add('ties', combine([-1, 1].map((s) => thong([
+      [s * (x0 - 0.004), hole, 0], [s * (x0 + 0.01), hole + 0.004, 0], [s * (x0 + 0.0125), (hole + lift) / 2, 0], [s * (x0 + 0.004), lift, 0], [s * (x0 - 0.006), lift - 0.0075, 0],
+    ]))), 'rim');
+    b.add('tie_ends', combine([0, 1].map((i) => thong([
+      [x0 + 0.0105, hole + 0.005, 0], [x0 + 0.014, hole - 0.012, 0.004 + i * 0.006], [x0 + 0.0125 + i * 0.003, hole - (box_ ? 0.036 : 0.07) - i * 0.006, 0.006 + i * 0.009],
+    ], 0.0018))), 'rim', { shade: 0.85 });
+    if (p.form === 'basket') {
+      // Carrying cord: a long loop knotted through two holes in the front.
+      const cord = [[-0.3, H - 0.004], [-0.31, H - 0.03], [-0.27, H - 0.09], [-0.12, H - 0.122], [0.12, H - 0.122], [0.27, H - 0.09], [0.31, H - 0.03], [0.3, H - 0.004]].map(([u, y]) => { const [x, z] = plan(y! / H, 0.0034)(u!); return [x, y!, z] as Vector3Tuple; });
+      const inn = (u: number): Vector3Tuple => { const [x, z] = plan(1, -0.004)(u); return [x, H - 0.003, z]; };
+      b.add('carrying_cord', thong([inn(-0.3), ...cord, inn(0.3)], 0.0026), 'rim', { shade: 0.9 });
+    }
   }
 
   if (p.size !== 1) b.scale(p.size);

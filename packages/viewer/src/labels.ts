@@ -227,8 +227,8 @@ const labels: Record<string, Localized> = {
     en: 'Birch bark wraps a pine frame. Resin seals the seams. The canoe has matching pointed ends and is light enough for one person to carry.',
   },
   'birch-bark-vessel': {
-    zh: '一片桦皮蒸软后，可以卷成桶，也可以折成盒。口沿夹进木圈，既能定形，也方便提拿。',
-    en: 'Steam softens the bark so it can be rolled into a pail or folded into a box. A wooden hoop holds the rim in shape.',
+    zh: '桦皮卷成高筒，接缝剪成锯齿，一左一右咬在一起。口沿下压一圈回纹，底边长出一排云卷。',
+    en: 'The bark is rolled into a tall tube, its edges cut into teeth that lock together. A key fret circles the mouth, and clouds rise from the foot.',
   },
   oren: {
     zh: '仓房架在高处，独木梯平日放倒。猎人途中若断了粮，可以取用仓里的食物，日后再归还。',
@@ -423,9 +423,35 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'birch-bark-vessel': p => {
+    if (p.form === 'bowl') return {
+      zh: '一整块桦皮折起四角，不用拼底，盛汤也不漏。碗底还是方的，一圈薄木条把碗口绷成了圆形。',
+      en: 'One sheet of bark is folded up at the corners, so there is no bottom seam to leak. The base stays square while a wooden hoop pulls the rim round.',
+    };
+    if (p.form === 'box') return {
+      zh: '扁长的盒子，适合放针线和首饰。' + (p.lid === false ? '口里衬着一圈浅色桦皮，盖子就扣在它上面。' : '盖子比盒身宽出一点，两头用皮条系住。'),
+      en: 'A long, low box for needles, thread and jewelry. ' + (p.lid === false ? 'The lid closes over a pale collar of bark inside the rim.' : 'Thongs at both ends hold down its slightly wider lid.'),
+    };
+    if (p.form === 'basket') return {
+      zh: '篓底是方的，往上慢慢变圆。前面穿着一根长绳，采野果时提着走。',
+      en: 'The basket starts square at the foot and grows round toward the mouth. A long cord in front serves to carry it home full of berries.',
+    };
+    if (p.pattern === 'none') return {
+      zh: '桦皮卷成高筒，接缝剪成锯齿，一左一右咬在一起。器身不压花，树皮的颜色就是装饰。',
+      en: 'The bark is rolled into a tall tube, its edges cut into teeth that lock together. Left plain, it shows only the color of the bark.',
+    };
+    if (p.pattern === 'bands') return {
+      zh: '桦皮卷成高筒，接缝剪成锯齿，一左一右咬在一起。口沿下压着一圈回纹。',
+      en: 'The bark is rolled into a tall tube, its edges cut into teeth that lock together. A key fret circles it just below the mouth.',
+    };
+    return undefined;
+  },
   'mongolian-knife': p => p.hanging === 'cord' ? {
     zh: '丝绳穿过挂牌，' + (p.flintSteel === false ? '垂下刀鞘。' : '分别垂下刀鞘和火镰。') + '绳上打了结，穿着绿珠，一对长流苏落在鞘边。',
     en: 'Silk cord runs from the silver ' + (p.flintSteel === false ? 'mount to the sheath.' : 'mounts to the sheath and the fire steel.') + ' Below a knot and green beads, two long tassels fall beside the knife.',
+  } : p.chopsticks === false && p.flintSteel !== false ? {
+    zh: '细长的鞘里插着一把刀。旁边的皮夹装火石和火绒，底边那条弧形钢用来打火。',
+    en: 'A slim sheath holds the knife. The pouch beside it carries flint and tinder; its bowed steel edge strikes the spark.',
   } : p.flintSteel === false ? {
     zh: '出门在外，刀总挂在腰间。吃肉时抽出来割，用完再插回鞘里。',
     en: 'On the road, the knife and its sheath travel at the waist. The blade comes out to carve meat, then slides back into place.',

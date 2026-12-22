@@ -45,7 +45,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [斜仁柱（撮罗子，鄂温克族也用）](packages/assets/dwellings/xianrenzhu/culture.md) | 居所 | 底径、木杆数、围子（桦皮/狍皮/只留骨架）、门帘 |
 | [桦皮船（鄂温克族也用）](packages/assets/vehicles/birch-bark-canoe/culture.md) | 交通 | 船长、船宽、两头翘起、松脂接缝、双叶桨与撑杆 |
 | [奥伦](packages/assets/architecture/oren/culture.md) | 建筑 | 离地高度、仓体（小木仓/桦皮拱棚）、立柱（截断的活树/木柱）、独木梯（放倒/靠门） |
-| [桦皮器](packages/assets/household/birch-bark-vessel/culture.md) | 生活器具 | 器型（桶/盒/碗/篓）、大小、纹样 |
+| [桦皮器](packages/assets/household/birch-bark-vessel/culture.md) | 生活器具 | 器型（桶/盒/碗/篓）、大小、纹样、盖子 |
 | [狍头皮帽](packages/assets/adornment/roe-deer-hat/culture.md) | 饰品 | 狍角、帽耳（翻起/放下）、额前饰块、展示头模 |
 
 ### 达斡尔族

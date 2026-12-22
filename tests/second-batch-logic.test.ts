@@ -261,3 +261,22 @@ describe('Mongolian knife set', () => {
     expect(hits(g, [.0004, 1, .0003], [0, -1, 0])[0]!.point.y).toBeLessThan(.02);
   });
 });
+
+describe('birch-bark vessels', () => {
+  const forms = ['bucket', 'box', 'bowl', 'basket'];
+  it.each(forms.flatMap(form => [{ form }, { form, lid: false }]))('sews every strip and thong to the bark on %j', input => {
+    expect(floatingParts(make('birch-bark-vessel', input), .0016)).toEqual([]);
+  });
+
+  it.each(forms)('opens down to the floor when the %s has no lid', form => {
+    const g = make('birch-bark-vessel', { form, lid: false }), top = new Box3().setFromObject(g).max.y;
+    expect(hits(g, [.003, top + .1, .002], [0, -1, 0])[0]!.point.y).toBeLessThan(.006);
+  });
+
+  it('folds the bowl from a square base to a round mouth', () => {
+    const g = only(make('birch-bark-vessel', { form: 'bowl' }), 'body');
+    const reach = (y: number, a: number) => { const h = hits(g, [Math.sin(a), y, Math.cos(a)], [-Math.sin(a), 0, -Math.cos(a)])[0]!.point; return Math.hypot(h.x, h.z); };
+    expect(reach(.002, Math.PI / 4 + .001) / reach(.002, .001)).toBeGreaterThan(1.3);
+    expect(reach(.05, Math.PI / 4 + .001) / reach(.05, .001)).toBeLessThan(1.05);
+  });
+});

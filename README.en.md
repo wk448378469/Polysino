@@ -45,7 +45,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Conical pole lodge (also Evenki)](packages/assets/dwellings/xianrenzhu/culture.md) | Dwellings | diameter, poles, cover (birch bark / roe-deer hide / bare frame), door curtain |
 | [Birch-bark canoe (also Evenki)](packages/assets/vehicles/birch-bark-canoe/culture.md) | Vehicles | length, beam, end rise, resin seams, double paddle and pole |
 | [Raised storehouse](packages/assets/architecture/oren/culture.md) | Architecture | height, store (log store / bark arch), posts (cut trees / set posts), ladder (laid down / at the door) |
-| [Birch-bark vessel](packages/assets/household/birch-bark-vessel/culture.md) | Household | form (bucket/box/bowl/basket), size, pattern |
+| [Birch-bark vessel](packages/assets/household/birch-bark-vessel/culture.md) | Household | form (bucket/box/bowl/basket), size, pattern, lid |
 | [Roe-deer head hat](packages/assets/adornment/roe-deer-hat/culture.md) | Adornment | antlers, ear flaps (up/down), forehead patch, display head |
 
 ### Daur
