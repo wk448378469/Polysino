@@ -230,7 +230,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [柯尔克孜族白毡帽](packages/assets/clothing/kyrgyz-felt-hat/culture.md) | 服饰 | 帽檐翻放、帽高、绣纹、帽穗 |
+| [柯尔克孜族白毡帽](packages/assets/clothing/kyrgyz-felt-hat/culture.md) | 服饰 | 帽檐翻放、檐里（黑布/白毡黑边）、帽高、绣纹、帽穗 |
 
 ### 景颇族
 

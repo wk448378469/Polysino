@@ -331,3 +331,27 @@ describe('Mongolian horse-head fiddle', () => {
     expect(z[1]! - z[2]!).toBeGreaterThan(.03);
   });
 });
+
+describe('Kyrgyz felt hat', () => {
+  it.each([.2, .26, .32].flatMap(height => ['up', 'down'].map(brim => ({ height, brim, tassel: true }))))('hangs the tassel outside the felt on %j', input => {
+    const g = make('kyrgyz-felt-hat', input), tassel = new Box3().setFromObject(part(g, 'tassel'));
+    // Looking in along the cord, the tassel is met before the felt all the way down.
+    for (const t of [.15, .4, .65]) {
+      const y = tassel.min.y + (tassel.max.y - tassel.min.y) * t, a = Math.atan2(Math.sin(.62), Math.cos(.62) * 1.09);
+      expect(hits(g, [Math.sin(a), y, Math.cos(a)], [-Math.sin(a), 0, -Math.cos(a)])[0]!.object.name).toBe('tassel');
+    }
+    expect(floatingParts(g, .0016)).toEqual([]);
+  });
+
+  it('slits only the black-faced brim, at the sides', () => {
+    const edge = (facing: string, x: number, z: number) => {
+      const g = make('kyrgyz-felt-hat', { facing });
+      for (const c of [...g.children]) if (!/^brim_/.test(c.name)) g.remove(c);
+      let top = 0;
+      for (let y = .005; y < .08; y += .001) if (hits(g, [x, y, z], [-x, 0, -z]).length) top = y;
+      return top;
+    };
+    expect(edge('black', .0003, 1) - edge('black', 1, .0003)).toBeGreaterThan(.015);
+    expect(edge('white', .0003, 1) - edge('white', 1, .0003)).toBeLessThan(.003);
+  });
+});

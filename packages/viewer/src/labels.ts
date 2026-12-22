@@ -163,8 +163,8 @@ const labels: Record<string, Localized> = {
     en: 'These two flutes match in length and hole position. By tradition they come from the wings of one eagle. Each has just three finger holes.',
   },
   'kyrgyz-felt-hat': {
-    zh: '四片白毡在帽顶会合，黑边沿着接缝落下。帽檐翻起来，露出整圈黑色的里子。',
-    en: 'Four white panels meet at the peak, with black trim along each seam. Turn up the brim and its dark facing shows.',
+    zh: '四片白毡在帽顶会合，每片正中绣一朵卷草团花。帽檐向外翻起，露出整圈黑色的里子，两侧各开一个小口。',
+    en: 'Four white panels meet at the peak, each with a scrolling medallion. The brim rolls up to show its black facing, with a small slit at either side.',
   },
   'jingpo-festival-pillars': {
     zh: '高牌上有太阳，矮牌上有月亮。沿着回旋的蕨叶纹往上看，那是祖先走过的路，也是舞队的路线。',
@@ -757,9 +757,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'kyrgyz-felt-hat': p => {
+    if (p.facing === 'white' && p.brim !== 'down') return {
+      zh: '这顶的帽檐露着白毡，只在边上包一道黑条。四道接缝的压条从帽顶一直连到檐口。',
+      en: 'Here the turned-up brim stays white, with only a black binding along its edge. The four seam strips run from the peak to the hem.',
+    };
     if (p.brim === 'down') return {
-      zh: '帽檐放平，在脸上投下一圈阴影。黑边从檐口一直连到帽顶的四道接缝。',
-      en: 'Lowered, the brim shades the face all round. Black trim runs from its edge to the four seams of the crown.',
+      zh: '帽檐放下来像一口钟，在脸上投下一圈阴影。黑边从檐口一直连到帽顶的四道接缝。',
+      en: 'Let down, the brim flares like a bell and shades the face all round. Black trim runs from its edge to the four seams of the crown.',
     };
   },
   'maonan-flower-hat': p => {

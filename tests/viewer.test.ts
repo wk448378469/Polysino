@@ -45,6 +45,7 @@ describe('collection', () => {
     ['xianrenzhu', { cover: 'frame' }, '迁走', 'moved on'],
     ['morin-khuur', { headStyle: 'abstract' }, '几个平面', 'few flat cuts'],
     ['morin-khuur', { soundboard: 'skin' }, '绷一张皮', 'skin stretched'],
+    ['kyrgyz-felt-hat', { facing: 'white' }, '露着白毡', 'brim stays white'],
     ['tulga', { style: 'openwork' }, '叶形的孔', 'leaf-shaped openings'],
     ['tulga', { cauldron: false }, '锅取下来了', 'pot lifted off'],
     ['birch-bark-vessel', { form: 'bowl' }, '一整块桦皮', 'One sheet of bark'],

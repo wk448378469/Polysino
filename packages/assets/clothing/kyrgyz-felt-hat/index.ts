@@ -1,18 +1,18 @@
 import type { Vector3Tuple } from 'three';
 import {
-  AssetBuilder, combine, defineParams, loft, quadMesh, resolveParams, spiral, surfaceRibbon,
-  type AssetMeta, type Localized, type ParamValues, type SurfacePoint,
+  AssetBuilder, combine, defineParams, loft, quadMesh, resolveParams, surfaceRibbon,
+  type AssetMeta, type Localized, type ParamValues, type Point2, type SurfacePoint,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'kyrgyz-felt-hat', version: '0.1.0', category: 'clothing', ethnicGroups: ['kyrgyz'],
+  id: 'kyrgyz-felt-hat', version: '0.2.0', category: 'clothing', ethnicGroups: ['kyrgyz'],
   name: { zh: '柯尔克孜族白毡帽', en: 'Kyrgyz white felt hat' },
   summary: {
-    zh: '帕米尔和天山之间的柯尔克孜族男子常戴这种高顶白毡帽，史诗《玛纳斯》里也有它的身影。四片羊毛毡缝成方圆相间的帽顶，像一座积雪的山峰。帽檐翻起时露出黑边，日晒时也可以放下来遮阳。',
-    en: 'Kyrgyz men between the Pamirs and the Tianshan wear this tall white hat, known from the epic of Manas. Four panels of wool felt meet in a crown that is part square, part round, like a snowy peak. The turned-up brim shows its black edge and can be lowered against the sun.',
+    zh: '帕米尔和天山之间的柯尔克孜族男子常戴这种高顶白毡帽，史诗《玛纳斯》里也有它的身影。四片羊毛毡缝成方圆相间的帽顶，像一座积雪的山峰。帽檐里子镶黑布，翻起来是一圈黑边，日晒时也可以放下来遮阳。',
+    en: 'Kyrgyz men between the Pamirs and the Tianshan wear this tall white hat, known from the epic of Manas. Four panels of wool felt meet in a crown that is part square, part round, like a snowy peak. The brim is faced with black cloth that shows when it is turned up, and it can be lowered against the sun.',
   },
   tags: ['新疆', '克孜勒苏', '阿图什', '玛纳斯', '羊毛毡', '毡帽', 'Xinjiang', 'Kizilsu', 'felt', 'headwear'],
-  dimensions: [0.217, 0.269, 0.256], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.23, 0.26, 0.274], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -22,6 +22,12 @@ export const params = defineParams({
     optionLabels: { up: { zh: '翻起', en: 'Turned up' }, down: { zh: '放下', en: 'Lowered' } },
     describe: { zh: '帽檐翻起或放下遮阳。', en: 'Wear the brim turned up, or lowered for shade.' },
   },
+  facing: {
+    type: 'choice', options: ['black', 'white'], default: 'black', affects: 'geometry',
+    label: { zh: '檐里', en: 'Brim facing' },
+    optionLabels: { black: { zh: '镶黑布', en: 'Black cloth' }, white: { zh: '白毡黑边', en: 'White, black edge' } },
+    describe: { zh: '帽檐翻起后朝外的一面：整圈镶黑布，或者露着白毡，只包一道黑边。', en: 'The side that shows when the brim is up: faced with black cloth, or bare white felt with a black binding.' },
+  },
   height: {
     type: 'range', default: .26, min: .2, max: .32, step: .01, unit: 'm', affects: 'geometry',
     label: { zh: '帽高', en: 'Height' },
@@ -30,28 +36,28 @@ export const params = defineParams({
   embroidery: {
     type: 'toggle', default: true, affects: 'geometry',
     label: { zh: '绣纹', en: 'Embroidery' },
-    describe: { zh: '四片帽面上的羊角纹。', en: 'Ram-horn scrolls on the four panels.' },
+    describe: { zh: '四片帽面正中的卷草团花。', en: 'A scrolling medallion in the middle of each panel.' },
   },
   tassel: {
-    type: 'toggle', default: true, affects: 'geometry',
+    type: 'toggle', default: false, affects: 'geometry',
     label: { zh: '帽穗', en: 'Tassel' },
-    describe: { zh: '从帽顶垂到一侧的丝穗。', en: 'A silk tassel that falls from the peak.' },
+    describe: { zh: '从帽顶垂到一侧的丝穗，有的帽子有，有的没有。', en: 'A silk tassel that falls from the peak; some hats have one, some do not.' },
   },
   feltColor: { type: 'color', default: '#f0ebdf', label: { zh: '毡面', en: 'Felt' }, describe: { zh: '羊毛毡的颜色。', en: 'Colour of the wool felt.' } },
   trimColor: { type: 'color', default: '#211e22', label: { zh: '黑边', en: 'Trim' }, describe: { zh: '帽檐、接缝和帽穗。', en: 'Brim facing, seams and tassel.' } },
-  threadColor: { type: 'color', default: '#3c4c73', label: { zh: '绣线', en: 'Thread' }, describe: { zh: '羊角纹的线色。', en: 'Thread of the horn scrolls.' } },
+  threadColor: { type: 'color', default: '#26282f', label: { zh: '绣线', en: 'Thread' }, describe: { zh: '团花的线色。', en: 'Thread of the medallions.' } },
 });
 
 export type FeltHatParams = ParamValues<typeof params>;
 export const presets = {
-  black: {}, red: { threadColor: '#a92d35' }, plain: { embroidery: false, tassel: false }, sun: { brim: 'down' },
+  black: {}, red: { threadColor: '#a92d35' }, plain: { embroidery: false }, edged: { facing: 'white', tassel: true, threadColor: '#4a5a86' }, sun: { brim: 'down' },
 } satisfies Record<string, Partial<FeltHatParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  black: { zh: '翻檐黑边', en: 'Black-faced brim' }, red: { zh: '红线绣纹', en: 'Red thread' }, plain: { zh: '素面', en: 'Plain' }, sun: { zh: '放檐遮阳', en: 'Brim lowered' },
+  black: { zh: '翻檐黑边', en: 'Black-faced brim' }, red: { zh: '红线绣纹', en: 'Red thread' }, plain: { zh: '素面', en: 'Plain' }, edged: { zh: '白檐带穗', en: 'White brim, tassel' }, sun: { zh: '放檐遮阳', en: 'Brim lowered' },
 };
 
 // Four gores of five facets. The first and last columns flank a narrow seam.
-const STEPS = [6, 24, 45, 66, 84];
+const STEPS = [3, 24, 45, 66, 87];
 const ANGLES = [0, 1, 2, 3].flatMap((q) => STEPS.map((d) => (q * 90 + d) * Math.PI / 180));
 const N = ANGLES.length;
 const angle = (i: number) => ANGLES[((i % N) + N) % N]! + Math.PI * 2 * Math.floor(i / N);
@@ -77,27 +83,33 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
     if (dark.length) b.add(name + '_seams', quadMesh(dark), seam);
     last = next;
   };
-  strip('lining_peak', row(48, 20 + 176 * tall, .03), 'felt', .6);
+  strip('lining_peak', row(60, 20 + 182 * tall, .06), 'felt', .6);
   strip('lining_wall', row(85, 20 + 78 * tall, .02), 'felt', .66);
   strip('lining_base', row(86, 20), 'felt', .72);
   if (p.brim === 'up') {
-    // The brim is slit at the two side seams, so the edge dips there.
+    // The brim rolls outward as it rises. A black facing is slit at the two side seams, so the edge dips there.
+    const black = p.facing === 'black';
     const lip = (r: number, y: number): Row => (i) => {
-      const side = Math.floor((((i % N) + N) % N + 1) / 5) % 2 === 1 && (i % 5 === 4 || i % 5 === 0);
-      return point(side ? r - 9 : r, side ? 20 + (y - 20) * .42 : y, 0, angle(i));
+      const side = black && Math.floor((((i % N) + N) % N + 1) / 5) % 2 === 1 && (i % 5 === 4 || i % 5 === 0);
+      return point(side ? r - 12 : r, side ? 20 + (y - 20) * .42 : y, 0, angle(i));
     };
+    const cloth = black ? 'trim' : 'felt';
     strip('opening', row(90, 1), 'felt', .85);
-    strip('brim_fold', row(99, 3), 'trim');
-    strip('brim_facing', lip(118, 74), 'trim');
-    strip('brim_edge', lip(114, 77), 'felt');
-    strip('brim_back', row(94, 22), 'felt', .8);
+    strip('brim_fold', row(99, 3), cloth, 1, 'trim');
+    strip('brim_roll', row(109, 22), cloth, 1, 'trim');
+    strip('brim_facing', lip(119, 49), cloth, 1, 'trim');
+    strip('brim_binding', lip(126, 60), 'trim');
+    strip('brim_edge', lip(123, 63), black ? 'felt' : 'trim');
+    strip('brim_back', row(104, 26), 'felt', .86);
+    strip('brim_root', row(94, 22), 'felt', .8);
   } else {
-    strip('brim_underside', row(150, 0), 'trim');
-    strip('brim_edge', row(152, 4), 'trim', 1.2);
-    strip('brim_binding', row(144, 8), 'trim');
-    strip('brim_top', row(94, 27), 'felt', .95);
+    // Let down, the brim carries on the slope of the crown like a bell, with the seams running to the hem.
+    strip('brim_underside', row(119, 0), p.facing === 'black' ? 'trim' : 'felt', .9);
+    strip('brim_edge', row(123, 3), 'trim', 1.2);
+    strip('brim_binding', row(118, 13), 'trim');
+    strip('brim_top', row(104, 42, .01), 'felt', 1, 'trim');
   }
-  const crown: [number, number, number][] = [[94, 27, 0], [97, 70, .015], [94, 120, .03], [83, 172, .04], [64, 209, .05], [32, 232, .05], [0, 239, 0]];
+  const crown: [number, number, number][] = [[94, 27, 0], [96, 70, .02], [94, 125, .05], [86, 182, .08], [70, 216, .09], [38, 234, .08], [0, 239, 0]];
   crown.slice(p.brim === 'up' ? 0 : 1).forEach(([r, y, sq], i) => strip('crown_' + (i + 1), row(r, 20 + (y - 20) * tall, sq), 'felt', 1, 'trim'));
 
   if (p.embroidery) {
@@ -113,14 +125,31 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
     };
     for (let q = 0; q < 4; q++) {
       const s = panel(q);
-      const horn = (m: number) => surfaceRibbon(s, spiral(0, 0, 1, .25, -Math.PI / 2, m * 1.15, 12).map(([x, y]) => [45 + m * 11 + x * 10.5, 118 + y * 17] as const), 4, 1.3);
-      b.add('embroidery_' + (q + 1), combine([horn(1), horn(-1),
-        surfaceRibbon(s, [[45, 84], [45, 101], [45, 135], [45, 158], [45, 176]], 3.4, 1.4),
-        surfaceRibbon(s, [[36, 150], [45, 162], [54, 150]], 3.4, 1.5)]), 'thread');
+      const stitch = (path: readonly Point2[], width: number, lift: number) => [1, -1].flatMap(m => [1, -1].map(n => {
+        const line = path.map(([x, y]) => [45 + m * x / 1.62, 122 + n * y] as const);
+        return surfaceRibbon(s, line, width, lift);
+      }));
+      b.add('embroidery_' + (q + 1), combine([
+        ...stitch([[1, 11], [3, 21], [9, 28], [16, 26], [18, 19], [13, 15], [9, 19]], 3.2, 1.2),
+        ...stitch([[8, 1], [13, 7], [21, 10], [27, 6], [25, 1.5], [21, 3]], 3.2, 1.35),
+        ...stitch([[.8, 27], [2, 36], [7, 41], [11, 37], [8, 33]], 3, 1.5),
+        ...stitch([[0, 8.5], [7, 0]], 2.4, 1.65),
+      ]), 'thread');
     }
   }
-  if (p.tassel) b.add('tassel', loft(([[0, top - 3, 0, 4], [3, top + 5, 6, 4], [14, top - 4, 24, 3.4], [30, top - 26, 49, 3.6], [42, top - 52, 68, 4.4], [45, top - 58, 73, 7], [52, top - 100, 84, 9.5]] as const)
-    .map(([x, y, z, r]) => ({ at: [x, y, z] as Vector3Tuple, rx: r, ry: r })), { sides: 6 }), 'trim');
+  if (p.tassel) {
+    // The cord follows the felt down the middle of one panel.
+    const over = (y: number, lift: number): Vector3Tuple => {
+      const k = Math.max(1, crown.findIndex(([, h]) => h >= y));
+      const [r0, y0, s0] = crown[k - 1]!, [r1, y1, s1] = crown[k]!, w = (y - y0) / (y1 - y0);
+      return point(r0 + (r1 - r0) * w + lift, 20 + (y - 20) * tall + lift * .5, s0 + (s1 - s0) * w, .62);
+    };
+    const path: [Vector3Tuple, number][] = [
+      [[0, top - 2, 0], 3], [[2, top + 5, 3], 3], [over(234, 4), 2.2], [over(216, 4), 2.2], [over(182, 3.5), 2.2],
+      [over(166, 5), 4.5], [over(158, 6), 6], [over(150, 6), 5], [over(112, 9), 9],
+    ];
+    b.add('tassel', loft(path.map(([at, r]) => ({ at, rx: r, ry: r })), { sides: 6 }), 'trim');
+  }
   b.scale(.001);
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
