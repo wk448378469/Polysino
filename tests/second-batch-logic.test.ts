@@ -108,3 +108,19 @@ describe('records and routes', () => {
     expect(hits(only(g, 'gallery_floor'), [mid.x, mid.y, mid.z], [0, 1, 0])).toEqual([]);
   });
 });
+
+describe('Mongolian tea jug', () => {
+  it('opens the raised collar into the body, lowest over the handle', () => {
+    const g = make('milk-tea-pot');
+    expect(hits(g, [0, 1, 0], [0, -1, 0])[0]!.object.name).toBe('inside');
+    const edge = part(g, 'collar_edge').geometry.getAttribute('position');
+    let front = 0, back = 1;
+    for (let i = 0; i < edge.count; i++) edge.getZ(i) > .05 ? front = Math.max(front, edge.getY(i)) : edge.getZ(i) < -.05 && (back = Math.min(back, edge.getY(i)));
+    expect(front - back).toBeGreaterThan(.09);
+    for (const name of ['spout', 'handle_lugs', 'rim_band']) expect(touches(part(g, name), part(g, 'body')), name).toBe(true);
+  });
+
+  it.each([{ mouth: 'crest' }, { mouth: 'lid', spout: 'none' }, { shape: 'kettle' }])('holds every fitting on %j', input => {
+    expect(floatingParts(make('milk-tea-pot', input), .0016)).toEqual([]);
+  });
+});

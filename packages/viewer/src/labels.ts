@@ -42,6 +42,10 @@ export const UI: Record<string, Localized> = {
 // Brief exhibition labels, drawn from each object's culture notes. The complete
 // descriptions, native scripts and etiquette stay together in the reading view.
 const labels: Record<string, Localized> = {
+  'milk-tea-pot': {
+    zh: '壶口朝前高高翘起，像一顶僧帽。一道道铜箍勒住细长的壶身，弯嘴从半腰伸出，倒的是热奶茶。',
+    en: 'The collar sweeps up at the front like a monk’s cap. Copper hoops grip the slender body, and a curved spout rises from halfway up to pour hot milk tea.',
+  },
   'blang-ding': {
     zh: '四根弦从琴尾越过琴马，一直绕到方琴头两侧的轴上。看面板中央那几个小孔，声音从空心琴箱里出来。',
     en: 'Four strings run from the tail, over the bridge and up to pegs in a square head. The small holes in the board open into a hollow body.',
@@ -411,6 +415,20 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'milk-tea-pot': p => {
+    if (p.shape === 'kettle') return {
+      zh: '矮矮的圆壶身，顶上弯着一道提梁，拎起来就能倒茶。它和高身的东布壶不是同一种器物。',
+      en: 'A handle arches over this low, round kettle. It is a different vessel from the tall banded jug.',
+    };
+    if (p.mouth === 'lid') return {
+      zh: '壶身上细下粗，像一截圆锥，口上压着扁圆的盖子。许多这样的壶没有嘴，揭开盖直接倒。',
+      en: 'The body narrows upward beneath a flat round lid. Many jugs like this have no spout and pour straight from the mouth.',
+    };
+    if (p.spout === 'none') return {
+      zh: '这把壶没有嘴，奶茶就从高高翘起的壶口倒出来。把手在另一侧，正对着壶口的低处。',
+      en: 'With no spout, the tea pours over the high side of the collar. The handle sits behind, where the rim is lowest.',
+    };
+  },
   'blang-ding': p => {
     if (p.body === 'peach') return {
       zh: '桃形琴箱上端收窄，下端圆阔，像一颗倒挂的果子。四根弦仍从琴尾直通方琴头。',
