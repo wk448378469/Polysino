@@ -400,3 +400,32 @@ describe('Miao silver horns', () => {
     }
   });
 });
+
+describe('Tovshuur', () => {
+  it.each([{}, { soundboard: 'skin', body: 'oval', head: 'swan' }, { body: 'pear', head: 'horse', length: 1.15 }, { body: 'trapezoid', head: 'scroll', length: .78 }])('joins every part on %j', input => {
+    expect(floatingParts(make('tovshuur', input), .0012)).toEqual([]);
+  });
+
+  it('is as long as asked, with four ninths of it in the body', () => {
+    for (const head of ['flared', 'swan', 'scroll', 'horse']) for (const length of [.78, .9, 1.15]) {
+      const g = make('tovshuur', { head, length }), size = (o: Parameters<Box3['setFromObject']>[0]) => new Box3().setFromObject(o).getSize(new Vector3());
+      expect(Math.abs(size(g).y - length)).toBeLessThan(.004);
+      expect(size(part(g, 'body')).y / length).toBeCloseTo(.4 / .9, 2);
+    }
+  });
+
+  it('opens the wooden face in front and the goatskin body behind', () => {
+    const first = (g: ReturnType<typeof make>, x: number, y: number, dir: number) => hits(g, [x, y, dir], [0, 0, -dir])[0]!.point.z;
+    // A ray through each hole lands on the far inner wall, not on the near one.
+    expect(first(only(make('tovshuur'), 'soundboard', 'body'), .003, .281, 1)).toBeLessThan(-.03);
+    const skin = only(make('tovshuur', { soundboard: 'skin' }), 'soundboard', 'body');
+    expect(first(skin, .003, .281, 1)).toBeGreaterThan(.03);
+    for (const x of [-.034, .034]) for (const y of [.146, .214]) expect(first(skin, x, y, -1)).toBeGreaterThan(.03);
+  });
+
+  it('winds each string on its own peg', () => {
+    const g = make('tovshuur');
+    expect(touches(part(g, 'string_low_peg'), part(g, 'peg_l'))).toBe(true);
+    expect(touches(part(g, 'string_high_peg'), part(g, 'peg_r'))).toBe(true);
+  });
+});

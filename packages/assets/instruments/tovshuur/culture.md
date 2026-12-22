@@ -4,19 +4,24 @@
 - 民族：蒙古族，主要流传在卫拉特蒙古（西部蒙古）各部（土尔扈特、和硕特、杜尔伯特、阿尔泰乌梁海等）中：中国新疆（巴音郭楞、博尔塔拉、伊犁、塔城地区和布克赛尔等）、内蒙古阿拉善，以及蒙古国西部（科布多、乌布苏、巴彦乌列盖等省）
 - 类别：乐器 · 弹拨乐器
 
-> 状态：v0.2，已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
+> 状态：模型 v0.2，2026-12-23 按新疆博尔塔拉匠人的琴和凤凰城乐器博物馆的一件重做；文字已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
 
 ## 形制要点（建模依据）
 
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
-| 琴箱 | 小琴箱，形状不一（椭圆、梨形、梯形等），多用胡杨木、樟木等整木挖成；蒙山羊皮，面板中部常开圆形或「品」字形共鸣孔 | `body` |
-| 面板 | 传统蒙羊皮等兽皮；也有木面板、开音孔的 | `soundboard` |
-| 琴杆 | 细长，无品 | `neck` |
-| 琴头 | 卫拉特传统最有代表性的是天鹅头，也有北山羊头、马头和简单卷头 | `head`：`swan`（默认）/ `scroll` / `horse` |
+| 琴箱 | 形状不一。新疆博尔塔拉的琴肩窄底宽，当地报道形容为「酸奶壶」；也有椭圆、梨形、梯形等。传统用胡杨木、樟木、榆木等整木挖成，今天也有用侧板、面板和背板拼合的 | `body`：`jar`（默认）/ `oval` / `pear` / `trapezoid`，箱体中空 |
+| 面板 | 两种做法：木面板，中部开一个圆形或三个「品」字形音孔；或蒙山羊皮，底面开四个圆形音孔 | `soundboard`：`wood`（默认）正面一孔，`skin` 背板四孔；「品」字形三孔没有做 |
+| 花纹 | 博尔塔拉的琴在音孔外画轮形和回纹圈，下面两角画卷草 | `sound_hole_wheel`、`trim`；回纹简化为两道圆圈 |
+| 琴杆 | 上细下粗，无品，正面有深色指板 | `neck`、`fingerboard` |
+| 琴头 | 样式很多：博尔塔拉的琴多为简单外展的琴头；另有天鹅头、马头、卷头，额济纳的资料还列出羊头、骆驼头、狼头 | `head`：`flared`（默认）/ `swan` / `scroll` / `horse` |
 | 弦 | 两根，传统用秋季山羊的细肠风干制成，也有马尾、丝线或钢丝的；常见四度或五度定弦 | `string_low` / `string_high` |
-| 弦轴 | 常见弦轴箱两侧各一个（百度百科说有两个或三个，分置两侧）；部分地区也有从琴头正面或背面插轴的 | `peg_*` |
-| 长度 | 约 0.8–1.15 米（百度百科：80–115 厘米） | `length` 0.78–1.15 m |
+| 弦轴 | 常见弦轴箱两侧各一个（百度百科说有两个或三个，分置两侧）；部分地区也有从琴头正面或背面插轴的 | `peg_l`、`peg_r` 横穿开槽的弦轴箱，弦绕在槽内的轴上 |
+| 长度 | 约 0.8–1.15 米。博尔塔拉的琴全长约 90 厘米，琴头约 10 厘米，琴箱长约 40 厘米、厚约 7–8 厘米 | `length` 0.78–1.15 m，默认 0.90；琴箱随全长等比缩放 |
+
+琴箱宽度（默认 24.8 厘米）、琴杆粗细、音孔和琴马的大小没有查到实测数，按照片比例估计。
+
+鄂尔多斯市博物院那件有品、四根弦，是现代改良琴，这里只参考它的梨形琴箱，不照搬品和弦数。
 
 ## 音乐与表演
 
@@ -71,4 +76,4 @@
 
 ## English summary
 
-The tovshuur is the two-string plucked lute of the Oirat (Western Mongols) in Xinjiang, Alxa in Inner Mongolia, and western Mongolia. It has a small body of varying shape covered with hide (some have a wooden face), a long fretless neck, usually side pegs, and a carved head, most characteristically a swan, also an ibex, a horse or a plain scroll. Played with a rhythmic strum, it accompanies Oirat songs, the shoulder-and-arm dance known in China as savardan, and the epic Jangar.
+The tovshuur is the two-string plucked lute of the Oirat (Western Mongols) in Xinjiang, Alxa in Inner Mongolia, and western Mongolia. It has a small body of varying shape covered with hide (some have a wooden face), a long fretless neck, usually side pegs, and a carved head, among them a plain flared shape, a swan, a horse and a scroll. In Bortala, Xinjiang, the body narrows at the shoulder and spreads at the base like a yogurt jar, with a wheel drawn around the sound hole. Played with a rhythmic strum, it accompanies Oirat songs, the shoulder-and-arm dance known in China as savardan, and the epic Jangar.

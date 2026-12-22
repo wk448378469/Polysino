@@ -48,6 +48,8 @@ describe('collection', () => {
     ['kyrgyz-felt-hat', { facing: 'white' }, '露着白毡', 'brim stays white'],
     ['miao-silver-horns', { crown: false }, '两根细针', 'two thin pins'],
     ['miao-silver-horns', { fan: false }, '两角之间空着', 'nothing set between'],
+    ['tovshuur', { soundboard: 'skin' }, '四个圆音孔', 'four round sound holes'],
+    ['tovshuur', { body: 'pear' }, '没有定式', 'No two makers'],
     ['tulga', { style: 'openwork' }, '叶形的孔', 'leaf-shaped openings'],
     ['tulga', { cauldron: false }, '锅取下来了', 'pot lifted off'],
     ['birch-bark-vessel', { form: 'bowl' }, '一整块桦皮', 'One sheet of bark'],

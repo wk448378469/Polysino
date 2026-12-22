@@ -334,6 +334,10 @@ const labels: Record<string, Localized> = {
     zh: '青石桥墩托起一条长廊，亭子沿河面一字排开。过河的人可以在檐下避雨，也可以坐一会儿再赶路。',
     en: 'Stone piers support a roofed walkway across the river. Travelers pause in its pavilions to rest or wait out the rain.',
   },
+  tovshuur: {
+    zh: '琴箱肩窄底宽，像一只酸奶壶，音孔外画着一个轮子。两根弦，没有品，一弹起来，人们就跳起萨吾尔登。',
+    en: 'The body narrows at the shoulder like a yogurt jar, with a wheel drawn around its sound hole. Two strings and no frets are enough to set people dancing.',
+  },
   'morin-khuur': {
     zh: '马头弯着脖子，垂在琴杆顶上，颈后刻着一绺绺鬃毛。两只粗大的弦轴一左一右，各管一根马尾弦。',
     en: 'The carved horse arches its neck and hangs its head above the strings, with a mane cut in locks behind. Each of the two stout pegs tunes one horsehair string.',
@@ -446,6 +450,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.soundboard === 'skin') return {
       zh: '老式的琴在箱口绷一张皮，不开音孔。弯颈的马头下面，两只粗大的弦轴各管一根马尾弦。',
       en: 'Older fiddles have a skin stretched over the box and no sound holes. Below the arched horse’s head, each stout peg tunes one horsehair string.',
+    };
+    return undefined;
+  },
+  tovshuur: p => {
+    if (p.soundboard === 'skin') return {
+      zh: '琴箱口绷着一张山羊皮，正面不开孔。转到背后，可以看到底板上的四个圆音孔。',
+      en: 'Goatskin is stretched over the front, with no opening in it. Turn the lute around to find four round sound holes in the back.',
+    };
+    if (p.body !== undefined && p.body !== 'jar') return {
+      zh: '托布秀尔的琴箱没有定式，各地各家做法不同。相同的是两根弦和一根没有品的细长琴杆。',
+      en: 'No two makers shape the body quite alike. What they share is a pair of strings and a slender neck without frets.',
     };
     return undefined;
   },
