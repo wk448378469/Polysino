@@ -23,6 +23,14 @@
 - [云南民族博物馆 · 独龙族纺织](https://ynnmuseum.com/detail/4183.html)，只读到搜索摘录，织具。
 - [中国科普博览 · 独龙族](http://www.kepu.net.cn/civilization/nation/feeling/fee1002.html)，只读到搜索摘录，披挂方式。
 
+## 参考图片
+
+图片来自 Wikimedia Commons，保留各自的许可证，不适用本项目的 CC BY 4.0。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-worn-at-dance.jpg` | 独龙族传统舞蹈中披着彩条毯的老人 | Claire liy | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:H.the_Mangluo_dance.jpg) |
+
 ## English summary
 
 A striped blanket woven on a backstrap loom by Derung women in Gongshan, Yunnan. It serves as a cloak by day and bedding by night. Common pieces are about 1 m wide and over 2 m long. Stripe widths and two joined strips are illustrative. The tools shown are only part of a full weaving set.

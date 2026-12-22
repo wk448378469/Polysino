@@ -87,8 +87,8 @@ const labels: Record<string, Localized> = {
     en: 'Gold scrolls curl out from each flower, six times round the cap. An eight-pointed bloom decorates the flat crown.',
   },
   'naxi-star-cape': {
-    zh: '七只小圆盘排成一行，每只垂着两根皮条。肩头那对大圆盘是日和月，下面才是整张光面羊皮。',
-    en: 'Seven small discs line up, each with two leather thongs. The large pair above stands for the sun and moon. Smooth sheepskin falls below.',
+    zh: '七只小圆盘排成一行，丝线一圈圈盘出花来，中心垂下两根皮条。肩头那对大的是日和月。',
+    en: 'Seven discs line up, ringed with silk thread, and two leather thongs hang from the middle of each. The large pair above stands for the sun and moon.',
   },
   'shui-baby-carrier': {
     zh: '白色的轮廓微微凸起，那是缠了丝线的马尾。大蝴蝶在中间，上头两角各有一颗石榴。',

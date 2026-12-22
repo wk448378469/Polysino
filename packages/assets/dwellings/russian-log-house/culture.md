@@ -24,6 +24,14 @@
 - [腾讯新闻 · 木刻楞](https://news.qq.com/rain/a/20230417A07J1A00)，只读到搜索摘录，原木直径与层数。
 - [内蒙古非物质文化遗产网 · 木刻楞](https://web.ichnmg.cn/project/detail.shtml?ichId=1140)，只读到搜索摘录，营造工序。
 
+## 参考图片
+
+图片来自 Wikimedia Commons，保留各自的许可证，不适用本项目的 CC BY 4.0。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-enhe-log-house.jpg` | 额尔古纳恩和乡的彩绘木屋，裁去左侧人物 | Liuxingy | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E9%A2%9D%E5%B0%94%E5%8F%A4%E7%BA%B3_%E6%81%A9%E5%92%8C%E4%B9%A1%E6%99%AF%E8%A7%82_01.jpg) |
+
 ## English summary
 
 A log house of the Russian ethnic group in China, modelled on homes in Ergun, Inner Mongolia. Larch logs interlock at the corners with moss in the seams. Reports give logs about 20 cm thick and 15 to 18 courses. Carved, painted surrounds frame the windows. Plan size, porch and chimney position are estimates.

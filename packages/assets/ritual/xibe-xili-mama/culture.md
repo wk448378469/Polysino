@@ -24,6 +24,14 @@
 - [中国新闻网 · 喜利妈妈](https://www.chinanews.com.cn/cul/2012/11-27/4360291.shtml)，索绳用法和家谱作用。
 - [大众网 · 锡伯族信仰](https://www.dzwww.com/2011/dqmjzgh/cfzz/xibozu/xy/201112/t20111221_6830634.htm)，收存与祭祀日期。
 
+## 参考图片
+
+图片来自 Wikimedia Commons，保留各自的许可证，不适用本项目的 CC BY 4.0。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-cord-in-ancestral-temple.jpg` | 沈阳锡伯家庙展出的喜利妈妈 | 三猎 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E9%94%A1%E4%BC%AF%E5%AE%B6%E5%BA%99%E5%86%85%E5%B1%95%E7%A4%BA%E7%9A%84%E5%96%9C%E5%88%A9%E5%A6%88%E5%A6%88.jpg) |
+
 ## English summary
 
 This cord is both a protective ancestor of Xibe families and a family record. Knucklebones divide generations. Bows mark boys, cloth marks girls and cradles mark brides. Real cords run several metres across a room. This one is shortened and records an invented family. It is sacred and should not be used as a casual prop.
