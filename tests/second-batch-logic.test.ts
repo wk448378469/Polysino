@@ -670,3 +670,36 @@ describe('Nu bamboo cup', () => {
     expect(hits(g, [.01, .3, .012], [0, -1, 0])[0]!.object.name).toBe('inside');
   });
 });
+
+describe('Bai coin drum', () => {
+  it.each([{}, { shape: 'octagon' }, { shape: 'octagon', diameter: .17 }, { diameter: .22, stand: false }])('hangs every coin on its nail on %j', input => {
+    const g = make('bai-coin-drum', input);
+    expect(touches(part(g, 'coins'), part(g, 'coin_nails'))).toBe(true);
+    expect(touches(part(g, 'coin_nails'), part(g, 'frame'))).toBe(true);
+    if (!('stand' in input)) expect(touches(part(g, 'coins'), part(g, 'frame'))).toBe(false);
+    expect(floatingParts(g, .001)).toEqual([]);
+  });
+
+  it('lies on its open back without the stand', () => {
+    const g = make('bai-coin-drum', { stand: false });
+    const y = (n: string) => new Box3().setFromObject(part(g, n));
+    expect(y('frame').min.y).toBeCloseTo(0, 5);
+    expect(y('coins').min.y).toBeGreaterThan(.01);
+    expect(y('skin').min.y).toBeGreaterThan(.04);
+  });
+
+  it.each(['hexagon', 'octagon'])('rests the %s on its stand clear of the coins and the skin', shape => {
+    const g = make('bai-coin-drum', { shape, diameter: .17 });
+    expect(touches(part(g, 'stand'), part(g, 'frame'))).toBe(true);
+    for (const n of ['coins', 'skin', 'skin_edge', 'studs']) expect(touches(part(g, 'stand'), part(g, n))).toBe(false);
+  });
+
+  it('covers one face only', () => {
+    const g = make('bai-coin-drum');
+    const y = new Box3().setFromObject(part(g, 'skin')).getCenter(new Vector3()).y;
+    expect(hits(g, [.02, y, 1], [0, 0, -1])[0]!.object.name).toBe('skin');
+    const back = hits(g, [.02, y, -1], [0, 0, 1])[0]!;
+    expect(back.object.name).toBe('skin');
+    expect(back.point.z).toBeGreaterThan(.01);
+  });
+});

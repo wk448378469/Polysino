@@ -55,6 +55,8 @@ describe('collection', () => {
     ['ger', { felt: 'rolledUp' }, '夏天', 'summer'],
     ['ger', { flap: 'closed' }, '盖毡', 'felt is drawn'],
     ['daur-house', { bays: 'two' }, '七扇窗', 'seven windows'],
+    ['bai-coin-drum', { shape: 'octagon' }, '一共十六枚', 'sixteen in all'],
+    ['bai-coin-drum', { stand: false }, '鼓平放着', 'The drum lies flat'],
     ['nu-bamboo-cup', { liquor: true }, '同心酒', 'one-heart wine'],
     ['rawap', { pegbox: 'straight' }, '平直伸出', 'runs straight on'],
     ['sihu', { size: 'bass' }, '说书艺人', 'storyteller'],

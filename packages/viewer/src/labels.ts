@@ -90,6 +90,10 @@ const labels: Record<string, Localized> = {
     zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
     en: 'The lugs and pot are one stone, with no joins to find. The wall is thinner at the lip and thicker below. Three hearth stones hold it.',
   },
+  'bai-coin-drum': {
+    zh: '每条边的长孔里，铁钉穿着两枚铜钱。羊皮只绷一面，翻过鼓边，用一排小钉钉牢。',
+    en: 'An iron nail threads two coins in the slot on every side. The goatskin covers one face only and folds over the edge, held by a row of tacks.',
+  },
   'nu-bamboo-cup': {
     zh: '口沿下的藤辫箍住竹筒，两只耳上端密密缠紧，下端插进杯壁。两边都有耳，正好两个人一起端。',
     en: 'A rattan braid grips the bamboo below the rim. Each handle is tightly lashed above and let into the wall below. With one on either side, two people can lift it together.',
@@ -704,6 +708,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '离开灶石，平平的锅底看得更清楚。两只锅耳和锅身本是一块石头。',
       en: 'Away from the hearth, the flat base is easier to see. Both lugs belong to the same block as the pot.',
     };
+  },
+  'bai-coin-drum': p => {
+    if (p.shape === 'octagon') return {
+      zh: '八条边围成的鼓，每边都装着两枚铜钱，一共十六枚。跳舞的人捏住一角，边舞边击。',
+      en: 'Eight sides carry two coins each, sixteen in all. The dancer grips one corner and strikes the drum on the move.',
+    };
+    if (p.stand === false) return {
+      zh: '鼓平放着，羊皮朝上，六条边都露出来。铜钱伸到鼓框外面，拿起来一晃就响。',
+      en: 'The drum lies flat, skin up, with all six sides in view. The coins reach past the frame and ring when it is shaken.',
+    };
+    return undefined;
   },
   'nu-bamboo-cup': p => {
     if (p.liquor === true) return {
