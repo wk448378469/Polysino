@@ -42,6 +42,8 @@ describe('collection', () => {
     ['milk-tea-pot', { spout: 'none' }, '没有嘴', 'no spout'],
     ['ovoo', { center: 'pole' }, '一根木杆', 'single pole'],
     ['ovoo', { tiers: 3 }, '一层层', 'tiers'],
+    ['xianrenzhu', { cover: 'frame' }, '迁走', 'moved on'],
+    ['xianrenzhu', { cover: 'roeHide' }, '狍皮', 'roe-deer hides'],
     ['blang-ding', { body: 'peach' }, '桃形琴箱上端收窄', 'The peach-shaped body narrows toward the neck and swells below'],
     ['blang-ding', { body: 'melon' }, '冬瓜形琴箱又长又圆', 'The long'],
     ['pumi-goat-lute', { head: 'flat' }, '旧式琴头是平的', 'The older head is flat and uncarved'],

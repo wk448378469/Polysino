@@ -215,8 +215,8 @@ const labels: Record<string, Localized> = {
     en: 'Coral beads edge the silver band, and a beaded curtain spreads over the brow like a hawk’s wings. Silver flowers and bells hang at the sides. Turn it around to see the stepped coral panel.',
   },
   'xianrenzhu': {
-    zh: '夏围桦皮，冬覆狍皮。迁走的时候，人们带走围子，把支撑屋顶的木杆留在原地。',
-    en: 'Birch bark wraps the lodge in summer, deer hides in winter. When the household moves, the coverings travel with them and the poles stay behind.',
+    zh: '桦树皮一片压着一片，雨水顺着往下淌。从门洞望进去，正中是火塘，对面是最尊贵的座位。',
+    en: 'Sheets of birch bark overlap to shed the rain. Through the doorway you can see the hearth and, beyond it, the seat of honor.',
   },
   'birch-bark-canoe': {
     zh: '桦皮裹住松木骨架，接缝抹上松脂。船头船尾一样尖，轻得一个人就能扛着走。',
@@ -419,6 +419,16 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  xianrenzhu: p => {
+    if (p.cover === 'frame') return {
+      zh: '人已经迁走，围子也驮在马背上带走了。木杆留在原地，等下次回来，或者留给别的猎人。',
+      en: 'The household has moved on with its coverings. The poles stay for its return, or for the next hunter who passes.',
+    };
+    if (p.cover === 'roeHide') return {
+      zh: '几十张狍皮缝成厚实的围子，从头到脚裹住木杆。入冬以后，烟从顶上的口子冒出去。',
+      en: 'Dozens of roe-deer hides are sewn into a thick winter cover. Smoke from the hearth leaves through the opening at the top.',
+    };
+  },
   ovoo: p => {
     if (p.center === 'pole') return {
       zh: '石堆顶上只立一根木杆，哈达一条条缠上去，几乎看不见木头。请顺时针绕行，不要取走石头。',

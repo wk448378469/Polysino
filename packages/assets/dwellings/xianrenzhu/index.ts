@@ -9,9 +9,15 @@
 import { LatheGeometry, Vector2, type BufferGeometry, type Vector3Tuple } from 'three';
 import {
   AssetBuilder,
+  combine,
   createRandom,
   defineParams,
+  hash2,
+  lathe,
+  lerp,
+  quadMesh,
   resolveParams,
+  rock,
   rod,
   type AssetMeta,
   type Localized,
@@ -20,7 +26,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'xianrenzhu',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'dwellings',
   ethnicGroups: ['oroqen', 'evenki'],
   name: { zh: '斜仁柱', en: 'Conical pole lodge' },
@@ -29,7 +35,7 @@ export const meta: AssetMeta = {
     en: 'The conical pole lodge of the Oroqen: twenty to thirty poles leaning on forked main poles, covered with sewn birch bark in summer and roe-deer hides in winter, with a smoke hole at the top. When the camp moves only the covers go; the poles stay. The Evenki live in the same kind of lodge.',
   },
   tags: ['dwelling', 'conical', 'birch-bark', 'hunting', 'forest', 'greater-khingan'],
-  dimensions: [4.5, 4.3, 4.5],
+  dimensions: [4.681, 4.231, 4.616],
   etiquette: {
     zh: '营地里的几座斜仁柱横排成一列，不前后排列（后方树上挂着神盒）；正对门的「玛路」是尊位，不要当作普通角落。',
     en: 'Lodges in a camp stand side by side in one row, never one behind another (spirit boxes hang in the trees behind them). The seat opposite the door is the place of honor, not an ordinary corner.',
@@ -107,7 +113,7 @@ export const params = defineParams({
     type: 'color',
     default: '#cdb78c',
     label: { zh: '桦皮', en: 'Birch bark' },
-    describe: { zh: '揭去白色外皮、蒸软后的桦树皮颜色（浅黄褐）。', en: 'Birch bark with the white outer layer peeled and steamed: a light buff color.' },
+    describe: { zh: '揭去白色外皮、蒸软后的桦树皮颜色（浅黄褐）。现代展示用的房子也常把白色一面朝外。', en: 'Birch bark with the white outer layer peeled and steamed: a light buff color. Lodges built for display today often show the white side.' },
   },
   hideColor: {
     type: 'color',
@@ -127,20 +133,36 @@ export type XianrenzhuParams = ParamValues<typeof params>;
 
 export const presets = {
   summer: {},
+  whiteBark: { barkColor: '#dcd8cc' },
   winter: { cover: 'roeHide', door: 'closed', curtainColor: '#7a5c40' },
   leftBehind: { cover: 'frame' },
 } satisfies Record<string, Partial<XianrenzhuParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   summer: { zh: '夏季', en: 'Summer' },
+  whiteBark: { zh: '白桦皮', en: 'White bark' },
   winter: { zh: '冬季', en: 'Winter' },
   leftBehind: { zh: '迁走后留下的骨架', en: 'Frame left behind' },
 };
 
-/** A band of a cone around Y between y0 and y1, optionally leaving a sector open around +Z. */
-function coneBand(r0: number, r1: number, y0: number, y1: number, segments: number, gap = 0): BufferGeometry {
-  const pts = [new Vector2(r0, y0), new Vector2(r1, y1)];
-  return new LatheGeometry(pts, segments, gap, Math.PI * 2 - 2 * gap);
+/** A thin sheet lying on the cone between two angles: outside, inside and all four edges. */
+function sheet(rAt: (y: number) => number, a0: number, a1: number, y0: number, y1: number, segs: number, off0: number, off1: number, sag: number): BufferGeometry {
+  // The chords of the sheet must clear the round frame beneath them.
+  const chord = 1 / Math.cos((a1 - a0) / segs / 2);
+  const at = (i: number, up: boolean, out: number): Vector3Tuple => {
+    const a = lerp(a0, a1, i / segs), y = up ? y1 : Math.max(0.01, y0 + (i % 2 ? -sag : sag));
+    const r = (rAt(y) + (up ? off1 : off0)) * chord + out;
+    return [Math.sin(a) * r, y, Math.cos(a) * r];
+  };
+  const t = 0.018, quads: Vector3Tuple[][] = [];
+  for (let i = 0; i < segs; i++) {
+    const [a, b, c, d] = [at(i, false, t), at(i + 1, false, t), at(i + 1, true, t), at(i, true, t)];
+    const [e, f, g, h] = [at(i, false, 0), at(i + 1, false, 0), at(i + 1, true, 0), at(i, true, 0)];
+    quads.push([a, b, c, d], [f, e, h, g], [e, f, b, a], [d, c, g, h]);
+    if (i === 0) quads.push([e, a, d, h]);
+    if (i === segs - 1) quads.push([b, f, g, c]);
+  }
+  return quadMesh(quads);
 }
 
 export function createAsset(input: Partial<XianrenzhuParams> = {}) {
@@ -150,15 +172,14 @@ export function createAsset(input: Partial<XianrenzhuParams> = {}) {
     .zone('bark', p.barkColor)
     .zone('hide', p.hideColor)
     .zone('curtain', p.curtainColor)
-    .zone('shadow', '#2a2018');
+    .zone('hearth', '#77716a');
 
   const rng = createRandom(7);
   const R = p.diameter / 2;
   const apexY = p.diameter * 0.76; // where the poles cross
   const rAt = (y: number) => R * (1 - y / apexY); // cone radius of the pole surface
-  const doorW = 1.2;
+  const doorW = 1.3;
   const doorH = 1.5;
-  const gapAt = (y: number) => Math.asin(Math.min(0.95, doorW / 2 / Math.max(0.3, rAt(y)))) * (1 - (0.4 * y) / doorH);
   const gap0 = Math.asin(doorW / 2 / R);
 
   // Poles: door posts either side of the door, the forked main poles, then the rest evenly around.
@@ -190,39 +211,53 @@ export function createAsset(input: Partial<XianrenzhuParams> = {}) {
   b.add('willow_hoop', hoop, 'poles', { shade: 0.7 });
 
   if (p.cover !== 'frame') {
-    const zone = p.cover === 'birchBark' ? 'bark' : 'hide';
+    const bark = p.cover === 'birchBark';
     const coverTop = apexY * 0.82; // leave a smoke hole below the crossing
-    const off = 0.05; // cover sits outside the poles
-    if (p.cover === 'birchBark') {
-      // Rows of bark, each lapping over the one below.
-      const rows = 5;
-      for (let k = 0; k < rows; k++) {
-        const y0 = (coverTop * k) / rows - (k ? 0.12 : 0);
-        const y1 = (coverTop * (k + 1)) / rows;
-        const gap = y1 <= doorH + 0.01 ? gapAt(y0) : y0 < doorH ? gapAt(y0) : 0;
-        const band = coneBand(rAt(Math.max(0, y0)) + off + 0.02, rAt(y1) + off, Math.max(0, y0), y1, 16, gap);
-        b.add(`bark_row_${k + 1}`, band, zone, { shade: 0.9 + 0.12 * ((k * 7) % 3) / 2 });
+    const clear = (y: number) => 0.045 + 0.1 * (y / apexY); // outside the poles, which scatter toward the top
+    const lots: BufferGeometry[][] = [[], [], []];
+    // Three rows stand beside the door and the rest close over it. Each row laps over the one below.
+    const above = Math.max(2, Math.round((coverTop - doorH) / 0.45));
+    const levels = [0, 0.5, 1, ...Array.from({ length: above + 1 }, (_, i) => lerp(doorH, coverTop, i / above))];
+    const jamb = gap0 - 0.006;
+    for (let k = 0; k + 1 < levels.length; k++) {
+      const [y0, y1] = [levels[k]!, levels[k + 1]!];
+      const open = y0 < doorH - 0.01;
+      const start = open ? jamb : (k % 2) * 0.35, sweep = Math.PI * 2 - (open ? 2 * jamb : 0);
+      const n = Math.max(5, Math.round((sweep * rAt(y0)) / (bark ? 1.05 : 0.85)));
+      const cut = (j: number) => start + (sweep * (j + (open && (j === 0 || j === n) ? 0 : 0.28 * (hash2(j % n, k, 3) - 0.5)))) / n;
+      for (let j = 0; j < n; j++) {
+        // Neighbouring sheets lie at two heights, so their ends overlap instead of meeting in a gap.
+        const layer = (j % 2) * 0.034, tuck = 0.05 / rAt(y0);
+        const lap = k ? (bark ? 0.13 : 0.06) : 0;
+        const a0 = cut(j) - (open && j === 0 ? 0 : tuck), a1 = cut(j + 1) + (open && j === n - 1 ? 0 : tuck);
+        const lift = bark ? 0.05 + 0.05 * hash2(j, k, 5) : 0.03;
+        lots[Math.floor(hash2(j, k, 9) * 2.999)]!.push(sheet(rAt, a0, a1, y0 - lap, y1, 2, clear(y0) + layer + (k ? lift : 0), clear(y1) + layer, k && bark ? 0.03 : 0));
       }
-    } else {
-      // Two large hide covers wrapping from the sides, seam at the back.
-      const lower = coneBand(rAt(0) + off, rAt(doorH) + off, 0, doorH, 14, gapAt(0));
-      b.add('hide_cover_lower', lower, zone);
-      const upper = coneBand(rAt(doorH) + off + 0.01, rAt(coverTop) + off, doorH - 0.05, coverTop, 14);
-      b.add('hide_cover_upper', upper, zone, { shade: 0.92 });
     }
+    lots.forEach((g, i) => b.add(`${bark ? 'bark_sheets' : 'hide_patches'}_${i + 1}`, combine(g), bark ? 'bark' : 'hide', { shade: [0.88, 0.98, 1.07][i]! }));
 
-    // Door: a dark opening, with the curtain rolled up over it or let down.
-    const ga = gapAt(0);
+    // Inside: a hearth in the middle, the seat of honor opposite the door and a bed along each side.
+    const bed = (w: number, d: number, turn: number, out: number) => {
+      const logs = [0, 1, 2, 3].map((i) => rod([-w / 2, 0.07, -d / 2 + (d * (i + 0.5)) / 4], [w / 2, 0.07, -d / 2 + (d * (i + 0.5)) / 4], d / 7.6, 6));
+      return combine(logs).translate(0, 0, -out).rotateY(turn);
+    };
+    b.add('seat_of_honor', bed(R * 0.84, 0.6, 0, R * 0.62), 'poles', { shade: 1.12 });
+    for (const s of [-1, 1] as const) b.add(s < 0 ? 'bed_l' : 'bed_r', bed(R * 0.84, 0.6, (-s * Math.PI) / 2, R * 0.6), 'poles', { shade: 1.05 });
+    const stones = Array.from({ length: 7 }, (_, i) => {
+      const g = rock(0.1, 40 + i);
+      g.computeBoundingBox();
+      return g.translate(Math.sin((i / 7) * Math.PI * 2) * 0.3, -g.boundingBox!.min.y, Math.cos((i / 7) * Math.PI * 2) * 0.3);
+    });
+    b.add('hearth_stones', combine(stones), 'hearth');
+    b.add('hearth_ash', lathe([[0, 0], [0.27, 0], [0.24, 0.025], [0, 0.04]], 8), 'hearth', { shade: 0.45 });
+
+    // The doorway stays open between its two posts, with the curtain rolled above it or let down.
     if (p.door === 'closed') {
-      const curtain = new LatheGeometry([new Vector2(rAt(0) + off - 0.02, 0.02), new Vector2(rAt(doorH) + off - 0.02, doorH + 0.05)], 4, -ga - 0.03, 2 * ga + 0.06);
-      b.add('door_curtain', curtain, 'curtain');
+      b.add('door_curtain', sheet(rAt, -gap0 - 0.05, gap0 + 0.05, 0.02, doorH + 0.02, 4, 0.1, 0.12, 0), 'curtain');
     } else {
-      const ry = doorH + 0.02;
-      const r = rAt(ry) + off + 0.06;
-      const g = gapAt(ry) + 0.05;
-      b.add('door_curtain_rolled', rod([Math.sin(-g) * r, ry, Math.cos(-g) * r], [Math.sin(g) * r, ry, Math.cos(g) * r], 0.07, 6), 'curtain');
-      const dark = new LatheGeometry([new Vector2(rAt(0) - 0.15, 0), new Vector2(rAt(doorH) - 0.15, doorH)], 4, -ga, 2 * ga);
-      b.add('door_shadow', dark, 'shadow');
+      // Tied across the front of both posts, just under the lip of the row above.
+      const y = doorH - 0.23, half = Math.sin(gap0) * rAt(y) + 0.09, z = Math.cos(gap0) * rAt(y) + 0.09;
+      b.add('door_curtain_rolled', rod([-half, y, z], [half, y, z], 0.075, 7), 'curtain');
     }
   }
 

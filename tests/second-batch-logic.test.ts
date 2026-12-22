@@ -172,3 +172,35 @@ describe('Tao plank boat', () => {
     expect(end / middle).toBeGreaterThan(2.2);
   });
 });
+
+describe('Conical pole lodge', () => {
+  it.each(['birchBark', 'roeHide'])('keeps the frame behind the %s cover', cover => {
+    for (const diameter of [3.5, 4.5, 5.5]) for (const poles of [20, 32]) {
+      const g = make('xianrenzhu', { cover, diameter, poles });
+      const covers = g.children.filter(m => /^(bark_sheets|hide_patches)/.test(m.name));
+      for (const m of covers) ((m as Mesh).material as MeshBasicMaterial).side = DoubleSide;
+      // Look inward at each pole from outside: the cover must come first, except in the doorway.
+      for (const pole of g.children.filter(m => /^pole_\d+$/.test(m.name))) {
+        const pos = (pole as Mesh).geometry.getAttribute('position');
+        const foot = new Vector3(), tip = new Vector3();
+        let nf = 0, nt = 0;
+        for (let i = 0; i < pos.count; i++) {
+          const p = new Vector3().fromBufferAttribute(pos, i);
+          if (p.y < .2) { foot.add(p); nf++; } else { tip.add(p); nt++; }
+        }
+        foot.divideScalar(nf); tip.divideScalar(nt);
+        for (const y of [.7, 1.2, 1.9]) {
+          const q = foot.clone().lerp(tip, (y - foot.y) / (tip.y - foot.y));
+          const out = new Vector3(q.x, 0, q.z).normalize();
+          if (out.z > .8 && y < 1.6) continue;
+          expect(new Raycaster(q.addScaledVector(out, .03), out).intersectObjects(covers).length, `${pole.name} at ${y}, ${diameter} m`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('opens the doorway into the room', () => {
+    const g = make('xianrenzhu');
+    expect(hits(g, [0, .5, 5], [0, 0, -1])[0]!.point.z).toBeLessThan(0);
+  });
+});
