@@ -763,3 +763,28 @@ describe('Jingpo horn-bell oboe', () => {
     expect(runs).toBe(count as number + 1);
   });
 });
+
+describe('Achang Husa knife', () => {
+  const bounds = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
+  it.each(['silver', 'wooden'])('keeps the %s blade inside its sheath and ties the cords on', style => {
+    const g = make('achang-husa-knife', { style }), blade = bounds(g, 'blade'), sheath = bounds(g, 'sheath');
+    expect(blade.min.x).toBeGreaterThan(sheath.min.x);
+    expect(blade.max.x).toBeLessThan(sheath.max.x);
+    expect(blade.min.y).toBeGreaterThan(sheath.min.y);
+    if (style === 'silver') expect(touches(part(g, 'blade'), part(g, 'sheath'))).toBe(false);
+    expect(touches(part(g, 'cord_binding'), part(g, style === 'silver' ? 'cord_loop' : 'sling'))).toBe(true);
+    expect(floatingParts(g, .001)).toEqual([]);
+  });
+
+  it.each(['silver', 'wooden'])('stands the drawn %s knife clear of its sheath', style => {
+    const g = make('achang-husa-knife', { style, display: 'beside' });
+    expect(bounds(g, 'blade').max.x).toBeLessThan(bounds(g, 'sheath').min.x);
+    for (const n of ['blade', 'sheath']) expect(bounds(g, n).min.y, n).toBeCloseTo(0, 3);
+  });
+
+  it('leaves the wooden sheath open in front', () => {
+    const g = make('achang-husa-knife', { style: 'wooden' }), c = bounds(g, 'blade').getCenter(new Vector3());
+    expect(hits(g, [c.x, .2, 1], [0, 0, -1])[0]!.object.name).toBe('blade');
+    expect(hits(g, [c.x, .2, -1], [0, 0, 1])[0]!.object.name).toBe('sheath');
+  });
+});

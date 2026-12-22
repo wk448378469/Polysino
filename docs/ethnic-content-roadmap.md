@@ -17,7 +17,7 @@
 - [x] 壮族 · `zhuang-bronze-drum`、`jingxi-ball`
 - [x] 傣族 · `hulusi`、`dai-elephant-drum`、`dai-bamboo-house`
 - [x] 德昂族 · `hulusi`（跨民族使用，文化说明需继续细分）
-- [x] 阿昌族 · `hulusi`（跨民族使用，文化说明需继续细分）
+- [x] 阿昌族 · `achang-husa-knife`、`hulusi`（跨民族使用，文化说明需继续细分）
 - [x] 哈尼族 · `hani-mushroom-house`
 - [x] 白族 · `bai-tie-dye-cloth`、`bai-coin-drum`
 - [x] 彝族 · `yi-four-string`、`yi-lacquer-dish`

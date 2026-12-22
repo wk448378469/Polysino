@@ -90,6 +90,10 @@ const labels: Record<string, Localized> = {
     zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
     en: 'The lugs and pot are one stone, with no joins to find. The wall is thinner at the lip and thicker below. Three hearth stones hold it.',
   },
+  'achang-husa-knife': {
+    zh: '柄头像一只起棱的蒜头，顶上收成尖。红绳密密缠住银鞘，一侧垂下长穗。',
+    en: 'The ribbed pommel is shaped like a head of garlic and rises to a point. Red cord is wound tightly round the silver sheath, with a long tassel at one side.',
+  },
   'jingpo-horn-oboe': {
     zh: '牛角喇叭口顺着角的弯势张开，套在木管尾端。正面六个音孔，背面还藏着一个；头上是麦秆做的扁哨。',
     en: 'The ox-horn bell opens along the natural bend of the horn. Six finger holes run down the front, one more hides behind, and a flat straw reed sits at the top.',
@@ -720,6 +724,20 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '离开灶石，平平的锅底看得更清楚。两只锅耳和锅身本是一块石头。',
       en: 'Away from the hearth, the flat base is easier to see. Both lugs belong to the same block as the pot.',
     };
+  },
+  'achang-husa-knife': p => {
+    if (p.style === 'wooden') return p.display === 'beside' ? {
+      zh: '宽刀叶到头是齐的，中间凹进去像燕尾。旁边的木鞘只有一面，靠藤箍兜住刀。',
+      en: 'The broad blade ends square, notched like a swallow’s tail. The sheath beside it covers one side only, and rattan bands hold the blade in.',
+    } : {
+      zh: '木鞘只护住刀的一面，正面露着刀叶，用一道道藤箍兜住。红色背带挎在肩上。',
+      en: 'The wooden sheath covers one side only. The blade shows in front, held by bands of rattan, and a red sling goes over the shoulder.',
+    };
+    if (p.display === 'beside') return {
+      zh: '刀已出鞘，刀叶窄长，尖头朝下。蒜头形的柄头起着一圈棱。',
+      en: 'Drawn from the sheath, the blade is long and narrow, point down. Ribs run round the garlic-shaped pommel.',
+    };
+    return undefined;
   },
   'jingpo-horn-oboe': p => {
     if (p.bell === 'wood') return {
