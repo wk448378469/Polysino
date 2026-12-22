@@ -315,7 +315,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [仫佬族煤砂罐](packages/assets/vessels/mulao-coal-pot/culture.md) | 饮食器具 | 高罐或横柄扁罐、盖子、刻花 |
+| [仫佬族煤砂罐](packages/assets/vessels/mulao-coal-pot/culture.md) | 饮食器具 | 敞口罐或横柄扁罐、盖子、刻纹 |
 
 ### 纳西族
 
@@ -351,7 +351,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [东乡族擀毡弹弓与竹帘](packages/assets/tools/dongxiang-felt-bow/culture.md) | 工具 | 弹毛或卷帘、弓长、沙柳条 |
+| [东乡族擀毡弹弓与竹帘](packages/assets/tools/dongxiang-felt-bow/culture.md) | 工具 | 弹毛或卷帘、弓长、手工具 |
 
 ### 撒拉族
 

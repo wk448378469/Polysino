@@ -61,7 +61,7 @@ describe('strings and sound chambers', () => {
 });
 
 describe('hollow vessels and shells', () => {
-  it.each([['tall'], ['pan']])('closes the %s pot wall around a real cavity', form => {
+  it.each([['jar'], ['pan']])('closes the %s pot wall around a real cavity', form => {
     const g = only(make('mulao-coal-pot', { form, lid: false }), 'body', 'inside', 'base');
     checkShell(g);
     expect(hits(g, [0, 1, 0], [0, -1, 0])[0]!.object.name).toBe('inside');

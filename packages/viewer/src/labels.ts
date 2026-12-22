@@ -71,8 +71,8 @@ const labels: Record<string, Localized> = {
     en: 'Bamboo bands pass over and under one another to make an open ball. Look through the gaps for the pebbles and coins inside.',
   },
   'mulao-coal-pot': {
-    zh: '黑亮的表面是松烟熏出来的，刻痕里还露着陶土本色。两只罐耳立在肩上，方便提起。',
-    en: 'Pine smoke gave the pot its dark shine. Bare clay shows in the engraved plants. Two ears on the shoulder make it easy to lift.',
+    zh: '黑亮的表面是松烟熏出来的。颈下两道弦纹夹着一圈水波，是罐坯还软的时候随手划上去的。',
+    en: 'Pine smoke gave the pot its dark shine. Below the neck a wave runs between two lines, scratched while the clay was still soft.',
   },
   'medog-stone-pot': {
     zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
@@ -99,8 +99,8 @@ const labels: Record<string, Localized> = {
     en: 'Stripes follow the warp from end to end. Two narrow lengths make one wide blanket. The basket and wooden beater are part of the weaver’s kit.',
   },
   'dongxiang-felt-bow': {
-    zh: '弓弦悬在羊毛上方，一拉一放，就把结块的毛震松。底下的竹帘待会儿要连毛一起卷起来。',
-    en: 'The string hangs over the fleece. Each twang shakes the clumps apart. The bamboo mat beneath will soon be rolled up with the wool inside.',
+    zh: '两米多长的大弓吊在羊毛上方，拨子一勾一放，弓弦就把结块的毛震松。竹帘待会儿要连毛一起卷起来。',
+    en: 'A bow over 2 m long hangs above the fleece. Each pluck of the string shakes the clumps apart. The bamboo mat beneath will soon be rolled up with the wool inside.',
   },
   'xibe-xili-mama': {
     zh: '顺着绳子慢慢看：小弓是男孩，布条是女孩，摇篮是娶进门的媳妇。每遇到一块羊拐骨，就换了一辈人。',
@@ -483,7 +483,7 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'Lift off the lid and the dark interior is visible to the base. The rim is only a thin edge.',
     };
     if (p.engraving === false) return {
-      zh: '没有刻花，整只罐子乌黑光亮。釉色来自松枝的浓烟，不靠上彩。',
+      zh: '没有刻纹，整只罐子乌黑光亮。釉色来自松枝的浓烟，不靠上彩。',
       en: 'Without engraving, the pot is one glossy black form. The colour comes from pine smoke, not paint.',
     };
   },
@@ -553,8 +553,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   },
   'dongxiang-felt-bow': p => {
     if (p.stage === 'rolling') return {
-      zh: '羊毛已经卷进竹帘，三道绳子把它扎紧。接下来要用脚踩着来回滚，毛才会结成毡。',
-      en: 'The wool is rolled inside the mat and tied with three ropes. Working it back and forth underfoot turns the fibres into felt.',
+      zh: '羊毛已经卷进竹帘，六道绳子把它扎紧。接下来要用脚踩着来回滚，毛才会结成毡。',
+      en: 'The wool is rolled inside the mat and tied with six ropes. Working it back and forth underfoot turns the fibres into felt.',
     };
     if (p.rods === false) return {
       zh: '羊毛已经抽打过，松松地铺在竹帘上。弓弦从上方把剩下的毛团震开。',

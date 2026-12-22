@@ -315,7 +315,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Mulao coal-grit pot](packages/assets/vessels/mulao-coal-pot/culture.md) | Vessels | tall pot or pan, lid, engraving |
+| [Mulao coal-grit pot](packages/assets/vessels/mulao-coal-pot/culture.md) | Vessels | wide-mouthed pot or pan, lid, engraving |
 
 ### Naxi
 
@@ -351,7 +351,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Dongxiang felting bow and mat](packages/assets/tools/dongxiang-felt-bow/culture.md) | Tools | bowing or rolling, bow length, willow rods |
+| [Dongxiang felting bow and mat](packages/assets/tools/dongxiang-felt-bow/culture.md) | Tools | bowing or rolling, bow length, hand tools |
 
 ### Salar
 
