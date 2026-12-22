@@ -31,15 +31,15 @@ import {
 
 export const meta: AssetMeta = {
   id: 'dong-drum-tower',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'architecture',
   ethnicGroups: ['dong'],
   name: { zh: '侗族鼓楼', en: 'Dong drum tower' },
   summary: {
-    zh: '侗寨中心的杉木高楼，重檐层层叠起，形如杉树。全用榫卯，不用一钉一铆。底层敞开，中央是终年不熄的火塘，四周设长凳，是寨里议事、歇息、唱歌的地方；楼顶悬鼓，有事击鼓聚众。檐层取单数，平面取偶数角。',
-    en: 'The tall fir-wood tower at the heart of a Dong village, its eaves stacked tier on tier like the branches of a fir. It is joined entirely with mortise and tenon, without a single nail. The open hall at its foot has a hearth that is kept burning and benches all round: villagers meet, rest and sing there. A drum hangs in the crown and is beaten to call everyone together. The tiers of eaves are always odd in number, and the plan has an even number of corners.',
+    zh: '黔东南的侗寨里，密檐鼓楼一层层向上收拢。贵州黎平肇兴有五座鼓楼，楼下的长凳围着火塘，村民在这里议事、对歌。抬头看宝顶下的小阁，细腰长鼓悬在横梁下，过去击鼓可以召集寨民。各地鼓楼的檐层、平面和安鼓方式各有变化。',
+    en: 'In southeastern Guizhou, the eaves of a Dong drum tower draw closer together as they rise. Zhaoxing village in Liping has five drum towers. Villagers meet and sing around the hearth. In this model, a long waisted drum hangs from a beam in the upper loft. Its sound once called people together. Plans, tiers and drum fittings vary by locality.',
   },
-  tags: ['architecture', 'tower', 'wood', 'village', 'guizhou', 'guangxi', 'ich'],
+  tags: ['贵州', '肇兴', '密檐', '牛皮鼓', '木构', 'architecture', 'tower', 'wood', 'village', 'guizhou', 'guangxi', 'ich'],
   dimensions: [11, 20, 11],
   triangleBudget: 5000,
   license: 'CC-BY-4.0',
@@ -141,7 +141,9 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
     .zone('stone', p.stoneColor)
     .zone('paint_red', '#a5352b')
     .zone('paint_blue', '#2f6a86')
-    .zone('drum', '#b48a5c')
+    .zone('drum', '#ac492a')
+    .zone('drum_hide', '#e3bb7d')
+    .zone('sling', '#c48a42')
     .zone('shadow', '#1c1511');
 
   const eaves = Math.max(5, 2 * Math.round((p.eaves - 1) / 2) + 1);
@@ -170,7 +172,7 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
 
   // Open hall: four main pillars inside, a ring of eave posts outside
   const postA = 4.0 * k0;
-  const ceiling = yFirst + 0.35;
+  const ceiling = yFirst + 0.11;
   const posts: BufferGeometry[] = [];
   const corners = Array.from({ length: n0 }, (_, i) => polygonCorner(n0, i, postA, 0));
   const outerPosts = n0 === 4 ? corners.flatMap((_, i) => [0, 1 / 3, 2 / 3].map((t) => polygonSide(4, i, t, postA, 0))) : corners;
@@ -188,21 +190,34 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
   ]), 'wood', { shade: 1.1 });
   // Frieze under the first eave, ceiling over the hall
   const friezeA = postA + 0.08;
-  b.add('frieze', polygonWall(n0, friezeA, friezeA, yFirst - 0.85, yFirst - 0.05), 'trim', { shade: 0.95 });
   b.add('hall_ceiling', polygonCap(n0, postA + 0.1, ceiling, true), 'shadow', { shade: 1.6 });
+  const base = yFirst - .85;
   if (p.painted) {
+    // Partition the frieze itself, keeping the paint on the board.
+    const trim: BufferGeometry[] = [
+      polygonWall(n0, friezeA, friezeA, base, base + .13),
+      polygonWall(n0, friezeA, friezeA, base + .65, ceiling),
+    ];
     const panels: BufferGeometry[][] = [[], []];
     for (let i = 0; i < n0; i++) {
       const parts = n0 === 4 ? 4 : 2;
+      const panel = (from: number, to: number) => quadMesh([[
+        polygonSide(n0, i, from, friezeA, base + .13), polygonSide(n0, i, to, friezeA, base + .13),
+        polygonSide(n0, i, to, friezeA, base + .65), polygonSide(n0, i, from, friezeA, base + .65),
+      ]]);
+      let start = 0;
       for (let k = 0; k < parts; k++) {
-        const [t0, t1] = [(k + 0.12) / parts, (k + 0.88) / parts];
-        const q = [polygonSide(n0, i, t0, friezeA + 0.02, yFirst - 0.72), polygonSide(n0, i, t1, friezeA + 0.02, yFirst - 0.72), polygonSide(n0, i, t1, friezeA + 0.02, yFirst - 0.2), polygonSide(n0, i, t0, friezeA + 0.02, yFirst - 0.2)];
-        panels[(i + k) % 2]!.push(quadMesh([q]));
+        const edge = (k + .12) / parts;
+        trim.push(panel(start, edge));
+        start = (k + .88) / parts;
+        panels[(i + k) % 2]!.push(panel(edge, start));
       }
+      trim.push(panel(start, 1));
     }
+    b.add('frieze', combine(trim), 'trim', { shade: .95 });
     b.add('frieze_paint_red', combine(panels[0]!), 'paint_red');
     b.add('frieze_paint_blue', combine(panels[1]!), 'paint_blue');
-  }
+  } else b.add('frieze', polygonWall(n0, friezeA, friezeA, base, ceiling), 'trim', { shade: .95 });
   if (p.hearth) {
     b.add('hearth', ring(0.55, 0.8, floor, floor + 0.16, 8), 'stone', { shade: 0.75 });
     b.add('hearth_ash', polygonCap(8, 0.56, floor + 0.06), 'shadow');
@@ -225,7 +240,7 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
     ridges.push(...e.ridges);
     const nNext = i + 1 < body ? sidesOf(i + 1) : 8;
     if (nNext !== n) walls.push(polygonCap(n, wallA(i) + 0.02, y1 - 0.01)); // ledge where four corners turn to eight
-    walls.push(polygonWall(nNext, wallA(i), wallA(i), y1 - 0.02, ys[i + 1]! - (i + 1 < body ? 0.1 : 0)));
+    walls.push(polygonWall(nNext, wallA(i), wallA(i), y1 - 0.02, ys[i + 1]! + (i + 1 < body ? .15 : 0)));
   }
   b.add('eave_tiles', combine(tiles), 'roof');
   b.add('eave_boards', combine(boards), 'trim');
@@ -235,21 +250,48 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
 
   // Crown: an open drum loft, the honeycomb brackets and a pointed roof
   const yc = ys[body]!;
-  const loftTop = yc + 1.0;
-  const crown: BufferGeometry[] = [polygonWall(8, crownA, crownA, yc, yc + 0.35), polygonWall(8, crownA, crownA, loftTop - 0.18, loftTop)];
+  const loftTop = yc + 1.44;
+  const crown: BufferGeometry[] = [
+    polygonWall(8, crownA, crownA, yc, yc + .35),
+    polygonWall(8, crownA, crownA, loftTop - .18, loftTop),
+  ];
+  const inner = crownA - .1;
+  b.add('loft_parapet', combine([
+    polygonWall(8, inner, inner, yc, yc + .35, { inward: true }),
+    polygonWall(8, crownA, inner, yc + .35, yc + .35),
+    polygonWall(8, inner, inner, loftTop - .18, loftTop, { inward: true }),
+    polygonWall(8, inner, crownA, loftTop - .18, loftTop - .18),
+  ]), 'wood', { shade: .85 });
   for (let i = 0; i < 8; i++) {
     const [x, , z] = polygonCorner(8, i, crownA - 0.04, 0);
-    crown.push(rod([x, yc + 0.3, z], [x, loftTop - 0.1, z], 0.06, 4));
+    // Both ends are let into the timber rings.
+    crown.push(polygonWall(4, .049, .049, yc + .3, loftTop - .1).translate(x, 0, z));
   }
   b.add('crown_loft', combine(crown), 'wood', { shade: 0.95 });
-  b.add('crown_loft_back', polygonWall(8, crownA - 0.12, crownA - 0.12, yc + 0.3, loftTop - 0.15, { inward: true }), 'shadow', { shade: 1.4 });
-  b.add('drum', rod([-0.42, yc + 0.68, 0.25], [0.42, yc + 0.68, 0.25], 0.3, 10), 'drum');
+  b.add('loft_floor', polygonCap(8, crownA, yc), 'wood');
+  // The crossbeam spans two opposite posts on the octagonal loft.
+  const beamZ = (crownA - .04) * Math.tan(Math.PI / 8);
+  const beamY = loftTop - .18;
+  const drumY = yc + .735;
+  b.add('drum_beam', box([2 * crownA, .14, .16], [0, beamY, beamZ]), 'wood');
+  const horizontal = (g: BufferGeometry) => g.rotateZ(-Math.PI / 2).translate(0, drumY, beamZ);
+  b.add('drum', horizontal(lathe([[.32, -.82], [.26, -.49], [.19, 0], [.26, .49], [.32, .82]], 10)), 'drum');
+  for (const side of [-1, 1]) {
+    const key = side < 0 ? 'left_' : 'right_';
+    const skin = lathe([[.32, .82], [.33, .86], [0, .86]], 10);
+    if (side < 0) skin.rotateX(Math.PI);
+    b.add(key + 'drumhead', horizontal(skin), 'drum_hide');
+    const x = side * .49;
+    b.add(key + 'drum_band', horizontal(ring(.247, .282, x - .04, x + .04, 10)), 'sling');
+    b.add(key + 'drum_strap', box([.07, beamY - drumY - .25, .05],
+      [x, (beamY + drumY + .25) / 2, beamZ]), 'sling');
+  }
   let yr = loftTop;
   let roofA = crownA + 0.2;
   if (p.honeycomb) {
     const bands: BufferGeometry[][] = [[], []];
     for (let k = 0; k < 3; k++) {
-      const [a0, a1] = [crownA + 0.05 + k * 0.28, crownA + 0.33 + k * 0.28];
+      const [a0, a1] = [crownA + k * .28, crownA + (k + 1) * .28];
       bands[k % 2]!.push(polygonWall(8, a0, a1, yr, yr + 0.3), polygonWall(8, a1, a1 - 0.06, yr + 0.3, yr + 0.3));
       yr += 0.3;
     }
@@ -257,6 +299,8 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
     b.add('honeycomb_b', combine(bands[1]!), 'paint_red', { shade: 0.95 });
     roofA = crownA + 0.95;
   }
+  const seat = p.honeycomb ? crownA + .84 : crownA;
+  b.add('roof_seat', combine([polygonWall(8, seat, seat, yr, yr + .45), polygonCap(8, seat, yr, true)]), 'wood');
   const cr = polygonEave({ sides: 8, outer: roofA + 0.75, inner: 0.55, y0: yr + 0.15, y1: yr + 1.55, lift: 0.32, board: 0.14, ridge: 0.06 });
   const tip = polygonEave({ sides: 8, outer: 0.55, inner: 0.02, y0: yr + 1.55, y1: yr + 2.55, board: 0 });
   b.add('crown_roof', combine([cr.tiles, tip.tiles]), 'roof', { shade: 1.05 });

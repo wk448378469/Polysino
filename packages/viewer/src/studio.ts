@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeAsset, type AssetModule } from '@polysino/core';
-import { composition, viewDirection } from './composition.ts';
+import { composition, detailView, viewDirection } from './composition.ts';
 
 function lighting(scene: THREE.Scene) {
   const sky = new THREE.HemisphereLight('#fffaf0', '#b9c4c1', 1.7);
@@ -66,6 +66,7 @@ export function createStudio(stage: HTMLElement, onStop: () => void) {
   const camera = new THREE.PerspectiveCamera(29);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
+  controls.zoomToCursor = true;
   controls.dampingFactor = .11;
   controls.autoRotateSpeed = .7;
   stage.append(renderer.domElement);
@@ -125,6 +126,7 @@ export function createStudio(stage: HTMLElement, onStop: () => void) {
       if (!object) return;
       clock.update(time);
       controls.update(Math.min(clock.getDelta(), .05));
+      stage.classList.toggle('zoomed', controls.getDistance() < fitDistance * .86);
       renderer.render(scene, camera);
       if (controls.autoRotate) requestRender();
     });
@@ -136,7 +138,7 @@ export function createStudio(stage: HTMLElement, onStop: () => void) {
     requestRender();
   });
 
-  function frame(reset = false) {
+  function frame(reset = false, resizing = false) {
     if (!object) return;
     const zoom = reset || !fitDistance ? 1 : controls.getDistance() / fitDistance;
     const dir = reset ? viewDirection(assetId, size) : camera.position.clone().sub(controls.target).normalize();
@@ -144,14 +146,49 @@ export function createStudio(stage: HTMLElement, onStop: () => void) {
     fitDistance = fit.distance;
     controls.minDistance = fitDistance * .18;
     controls.maxDistance = fitDistance * 4;
-    controls.target.copy(fit.target);
-    camera.position.copy(fit.target).addScaledVector(dir, fitDistance * zoom);
+    if (!resizing || reset || zoom >= .95) controls.target.copy(fit.target);
+    camera.position.copy(controls.target).addScaledVector(dir, fitDistance * zoom);
     camera.near = fitDistance * .002;
     camera.far = fitDistance * 30;
     camera.updateProjectionMatrix();
     controls.update();
     requestRender();
   }
+  function inspect(clientX: number, clientY: number) {
+    if (!object) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    const detail = detailView(object, camera, 2 * (clientX - rect.left) / rect.width - 1,
+      1 - 2 * (clientY - rect.top) / rect.height, fitDistance);
+    onStop();
+    if (!detail) return frame(true);
+    controls.target.copy(detail.target);
+    camera.position.copy(detail.position);
+    controls.update();
+    requestRender();
+  }
+
+  // Recognise two short taps without turning a drag or a pinch into a zoom.
+  let start: PointerEvent | undefined, lastTap: PointerEvent | undefined;
+  const clearTap = () => { start = lastTap = undefined; };
+  const canvas3d = renderer.domElement;
+  canvas3d.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return clearTap();
+    start = e;
+  });
+  canvas3d.addEventListener('pointermove', e => {
+    if (start && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 7) clearTap();
+  });
+  canvas3d.addEventListener('pointercancel', clearTap);
+  canvas3d.addEventListener('pointerup', e => {
+    const gap = (p: PointerEvent) => Math.hypot(e.clientX - p.clientX, e.clientY - p.clientY);
+    if (!start || e.pointerId !== start.pointerId || e.timeStamp - start.timeStamp > 350 || gap(start) > 7) return clearTap();
+    start = undefined;
+    if (lastTap && e.timeStamp - lastTap.timeStamp < 350 && gap(lastTap) < 22) {
+      clearTap();
+      inspect(e.clientX, e.clientY);
+    } else lastTap = e;
+  });
+
   function resize() {
     const { clientWidth: w, clientHeight: h } = stage;
     if (!w || !h) return;
@@ -159,12 +196,13 @@ export function createStudio(stage: HTMLElement, onStop: () => void) {
     renderer.getDrawingBufferSize(resolution);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    frame();
+    frame(false, true);
   }
   resize();
   new ResizeObserver(resize).observe(stage);
 
   function show(id: string, model: THREE.Object3D, reset: boolean) {
+    clearTap();
     if (object) {
       scene.remove(object);
       disposeModel(object);

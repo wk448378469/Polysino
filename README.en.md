@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 68 models across 18 ethnic groups. The viewer lists shared traditions under each relevant group.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 70 models across 20 ethnic groups. The viewer lists shared traditions under each relevant group.
 
 ## Features
 
@@ -168,9 +168,21 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Kazakh kobyz](packages/assets/instruments/kazakh-kobyz/culture.md) | Instruments | body, pegs |
 | [Kazakh syrmak felt carpet](packages/assets/household/kazakh-syrmak-felt/culture.md) | Household | central motif, perimeter border, fringe |
 
+### She
+
+| Model | Category | Main params |
+|---|---|---|
+| [She woven bamboo hat](packages/assets/clothing/she-bamboo-hat/culture.md) | Clothing | brim diameter, silk ties, beaded tassels, bamboo and pattern colours |
+
+### Li
+
+| Model | Category | Main params |
+|---|---|---|
+| [Li tube skirt](packages/assets/clothing/li-tube-skirt/culture.md) | Clothing | opening, woven figures, ground and yarn colours |
+
 ## Explore the collection
 
-Pick a thumbnail or use the left and right arrow keys. Open **Collection** to search in English or Chinese and filter by people and category. **Read story** opens cultural notes, etiquette and sources, with credited reference photographs where available.
+Pick a thumbnail or use the left and right arrow keys. Open **Collection** to search in English or Chinese and filter by people and category. Double-click or double-tap a detail to zoom in. Double-click the background or choose **Reset view** to return to the full object. **Read story** opens cultural notes, etiquette and sources, with credited reference photographs where available.
 
 **Customize** updates the live model. **Export model** downloads a GLB with vertex colors or named materials. A URL ending in `#ger`, for example, opens the ger with its default settings.
 

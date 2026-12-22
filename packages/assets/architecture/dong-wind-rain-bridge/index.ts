@@ -13,6 +13,7 @@ import {
   box,
   combine,
   defineParams,
+  extrudeSide,
   lathe,
   lerp,
   loft,
@@ -27,7 +28,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'dong-wind-rain-bridge',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'architecture',
   ethnicGroups: ['dong'],
   name: { zh: '侗族风雨桥', en: 'Dong wind-and-rain bridge' },
@@ -141,6 +142,13 @@ function pier(x: number, y1: number, hw: number, hl: number): BufferGeometry[] {
       const j = (i + 1) % 6;
       list.push([[x + a[i]![0], y1 * t0, a[i]![1]], [x + a[j]![0], y1 * t0, a[j]![1]], [x + b[j]![0], y1 * t1, b[j]![1]], [x + b[i]![0], y1 * t1, b[i]![1]]]);
     }
+    // Close the two ends of the masonry, sharing the six course corners.
+    if (c === 0 || c === courses.length - 2) {
+      const top = c !== 0;
+      const cap = (top ? b : a).map(([dx, z]): Vector3Tuple => [x + dx, top ? y1 : 0, z]);
+      if (!top) cap.reverse();
+      list.push([cap[0]!, cap[1]!, cap[2]!, cap[3]!], [cap[0]!, cap[3]!, cap[4]!, cap[5]!]);
+    }
     out.push(quadMesh(list));
   }
   return out;
@@ -188,21 +196,29 @@ export function createAsset(input: Partial<DongWindRainBridgeParams> = {}) {
   // Cantilevered log layers on every support, long beams across the spans
   const logs: BufferGeometry[] = [];
   const zs = [-1.5, -0.5, 0.5, 1.5];
-  const log = (x0: number, x1: number, y: number, z: number, cap: boolean) =>
-    loft([{ at: [x0, y, z], rx: 0.2, ry: 0.2 }, { at: [x1, y, z], rx: 0.2, ry: 0.2 }], { sides: 5, side: [0, 0, 1], capStart: cap, capEnd: cap });
+  // Derive the three courses from the available depth. Flat bearing
+  // faces meet at each level, even on the shortest span.
+  const deckThickness = .22;
+  const rise = (D - deckThickness - pierTop) / 3;
+  const r = rise / 2;
+  const log = (x0: number, x1: number, layer: number, z: number) =>
+    extrudeSide([[-r * 1.15, 0], [-r * .58, -r], [r * .58, -r],
+      [r * 1.15, 0], [r * .58, r], [-r * .58, r]], x1 - x0)
+      .translate((x0 + x1) / 2, pierTop + (layer + .5) * rise, z);
   for (let k = 0; k <= spans; k++) {
-    for (const [reach, y] of [[2.4, pierTop + 0.2], [4.0, pierTop + 0.6]] as const) {
-      // on the abutments the logs reach out over the span only
-      const [l, r] = [k === 0 ? 0.6 : reach, k === spans ? 0.6 : reach];
-      for (const z of zs) logs.push(log(xs[k]! - l, xs[k]! + r, y, z, true));
+    for (const [layer, reach] of [2.4, 4].entries()) {
+      const left = k === 0 ? .6 : reach, right = k === spans ? .6 : reach;
+      for (const z of zs) logs.push(log(xs[k]! - left, xs[k]! + right, layer, z));
     }
   }
-  for (let k = 0; k < spans; k++) for (const z of zs) logs.push(log(xs[k]! - 1, xs[k + 1]! + 1, pierTop + 1.0, z, false));
-  b.add('cantilever_logs', combine(logs), 'wood', { shade: 0.78 });
+  b.add('cantilever_logs', combine(logs), 'wood', { shade: .78 });
+  // Adjacent long beams meet end to end over the supports. Build their
+  // continuous silhouette without hidden faces at these joints.
+  b.add('span_beams', combine(zs.map(z => log(xs[0]! - 1, xs[spans]! + 1, 2, z))), 'wood', { shade: .89 });
 
   // Deck, posts, railings and benches
   const len = ends[1] - ends[0];
-  b.add('deck', box([len, 0.22, hz * 2 + 0.7], [0, D - 0.11, 0]), 'wood', { shade: 0.7 });
+  b.add('deck', box([len, deckThickness, hz * 2 + 0.7], [0, D - deckThickness / 2, 0]), 'wood', { shade: 0.7 });
   const posts: BufferGeometry[] = [];
   const nb = Math.round(len / 3);
   for (let i = 0; i <= nb; i++) {
@@ -213,8 +229,8 @@ export function createAsset(input: Partial<DongWindRainBridgeParams> = {}) {
   const rails: BufferGeometry[] = [];
   const benches: BufferGeometry[] = [];
   for (const s of [-1, 1]) {
-    rails.push(box([len, 0.75, 0.06], [0, D + 0.4, s * (hz + 0.12)]), box([len, 0.08, 0.2], [0, D + 0.82, s * (hz + 0.12)]));
-    benches.push(box([len - 0.4, 0.06, 0.4], [0, D + 0.45, s * (hz - 0.25)]), box([len - 0.4, 0.4, 0.05], [0, D + 0.22, s * (hz - 0.43)]));
+    rails.push(box([len, .78, .06], [0, D + .39, s * (hz + 0.12)]), box([len, 0.08, 0.2], [0, D + 0.82, s * (hz + 0.12)]));
+    benches.push(box([len - 0.4, 0.06, 0.4], [0, D + 0.45, s * (hz - 0.25)]), box([len - 0.4, .42, .05], [0, D + .21, s * (hz - 0.43)]));
   }
   b.add('railings', combine(rails), 'wood', { shade: 1.05 });
   b.add('benches', combine(benches), 'wood', { shade: 1.18 });
@@ -223,6 +239,9 @@ export function createAsset(input: Partial<DongWindRainBridgeParams> = {}) {
   const ye = D + 2.75;
   const yr = D + 3.85;
   const ze = hz + 1.0;
+  const beamTop = yr + (ye - yr) * hz / ze - .08;
+  b.add('gallery_beams', combine([-1, 1].map(s =>
+    box([len, beamTop - (D + 2.7), .22], [0, (beamTop + D + 2.7) / 2, s * hz]))), 'wood');
   b.add('gallery_roof', combine([sheet(ends[0] - 0.4, ends[1] + 0.4, [0, yr], [ze, ye]), sheet(ends[0] - 0.4, ends[1] + 0.4, [0, yr], [-ze, ye])]), 'roof');
   b.add('gallery_trim', combine([
     box([len + 0.8, 0.12, 0.08], [0, ye - 0.06, ze]),
@@ -264,12 +283,12 @@ export function createAsset(input: Partial<DongWindRainBridgeParams> = {}) {
       soffits.push(shift(e.soffit));
       ridges.push(...e.ridges.map(shift));
       const next = y + 0.95;
-      if (t < tiers - 1) walls.push(shift(polygonWall(n, inner, inner, y + 0.5, next - 0.1)));
+      if (t < tiers - 1) walls.push(shift(polygonWall(n, inner, inner, y + 0.5, next + 0.165)));
       a = inner + 0.35;
       y = next;
     }
     // pointed top
-    const yt = y - 0.95 + 0.5;
+    const yt = y - 0.95 + 0.55;
     const top = polygonEave({ sides: n, outer: a - 0.35, inner: 0.03, y0: yt, y1: yt + 1.2, board: 0 });
     tiles.push(shift(top.tiles));
     finials.push(shift(combine([

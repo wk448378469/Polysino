@@ -124,6 +124,10 @@ main { position: relative; min-height: 0; isolation: isolate; }
   font-size: 13px; color: var(--muted); inset: auto 0 30px;
 }
 .gesture svg { width: 16px; }
+#stage.zoomed ~ .gesture { display: none; }
+@media (max-width: 1150px) {
+  html:lang(en) .gesture { right: 12%; }
+}
 #caption {
   position: absolute; left: 7.3vw; top: 47%; transform: translateY(-50%);
   width: min(30vw, 510px); max-height: 100%; overflow: auto;

@@ -70,14 +70,23 @@ export function polygonEave(o: PolygonEaveOptions) {
       tiles.push([rim(i, t0, 0), rim(i, t1, 0), polygonSide(n, i, t1, o.inner, o.y1), polygonSide(n, i, t0, o.inner, o.y1)]);
       if (board > 0) boards.push([rim(i, t0, -board), rim(i, t1, -board), rim(i, t1, 0), rim(i, t0, 0)]);
     }
-    soffit.push([rim(i, 1, -board), rim(i, 0, -board), polygonSide(n, i, 0, o.inner, yi), polygonSide(n, i, 1, o.inner, yi)]);
+    // Follow all four vertices under a lifted board. A single quad would
+    // bridge the raised corners and leave the middle of the fascia open.
+    const left = polygonSide(n, i, 0, o.inner, yi);
+    const right = polygonSide(n, i, 1, o.inner, yi);
+    if (lift) {
+      const a = rim(i, .2, -board), b = rim(i, .8, -board);
+      soffit.push([a, rim(i, 0, -board), left, left], [b, a, left, right],
+        [rim(i, 1, -board), b, right, right]);
+    } else soffit.push([rim(i, 1, -board), rim(i, 0, -board), left, right]);
   }
   const ridges: BufferGeometry[] = [];
   const r = o.ridge ?? 0;
   if (r > 0) {
     for (let i = 0; i < n; i++) {
-      const top = polygonCorner(n, i, o.inner, o.y1 + r);
-      const eave = rim(i, 0, r);
+      // Seat the triangular hip ridge in the tiles along its lower edge.
+      const top = polygonCorner(n, i, o.inner, o.y1 + r * .2);
+      const eave = rim(i, 0, r * .2);
       const tip = polygonCorner(n, i, o.outer * (1.03 + (lift ? 0.07 : 0.02)), o.y0 + lift * 1.6 + r * 2.5);
       ridges.push(loft([{ at: top, rx: r, ry: r }, { at: eave, rx: r, ry: r }, { at: tip, rx: r * 0.6, ry: r * 0.9 }], { sides: 3, side: [0, 1, 0], capStart: false, capEnd: false }));
     }

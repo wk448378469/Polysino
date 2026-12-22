@@ -3,7 +3,7 @@ import { Box3, Mesh, PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { assets, ethnicGroups, getAsset } from '@polysino/assets';
 import { collection, matches } from '../packages/viewer/src/catalog.ts';
-import { composition, viewDirection } from '../packages/viewer/src/composition.ts';
+import { composition, detailView, viewDirection } from '../packages/viewer/src/composition.ts';
 import { introduction } from '../packages/viewer/src/labels.ts';
 import { firstPhoto, sourceLinks } from '../packages/viewer/src/references.ts';
 
@@ -24,7 +24,26 @@ describe('collection', () => {
     expect(matches(getAsset('ger')!, '蒙古包', 'dong', '')).toBe(false);
   });
 
+  it.each(['li', 'she', 'yi', 'dai', 'mongol'])('matches the exact English name of %s as a people', group => {
+    const query = ethnicGroups[group]!.en.toUpperCase();
+    expect(collection.filter(a => matches(a, query, '', ''))).toEqual(collection.filter(a => a.meta.ethnicGroups.includes(group)));
+  });
+
+  it('combines a people with material, location and category queries', () => {
+    expect(matches(getAsset('li-tube-skirt')!, 'Li 海南', '', 'clothing')).toBe(true);
+    expect(matches(getAsset('she-bamboo-hat')!, 'She 竹编', 'she', 'clothing')).toBe(true);
+    expect(matches(getAsset('li-tube-skirt')!, 'She', 'li', '')).toBe(false);
+    expect(matches(getAsset('morin-khuur')!, 'Mongolian', '', '')).toBe(true);
+  });
+
   it.each([
+    ['dong-drum-tower', { hearth: false }, '长鼓', 'drum'],
+    ['she-bamboo-hat', { trim: 'none' }, '笠腔', 'hollow'],
+    ['she-bamboo-hat', { trim: 'ties' }, '绸带', 'ribbons'],
+    ['li-tube-skirt', { figures: false }, '素色', 'plain'],
+    ['li-tube-skirt', { drape: 0 }, '平铺', 'flat'],
+    ['li-tube-skirt', { drape: 1 }, '裙口', 'open waist'],
+    ['jingxi-ball', { sideTassels: false }, '底穗', 'single tassel'],
     ['yengisar-pottery-jar', { lid: false }, '内壁', 'chamber'],
     ['yengisar-pottery-jar', { glazed: false }, '素陶', 'bare clay'],
     ['tibetan-wooden-bowl', { silverRim: true }, '银边', 'silver'],
@@ -82,6 +101,34 @@ describe('collection', () => {
     expect(categories.has('clothing')).toBe(true);
     expect(categories.has('dwellings')).toBe(true);
     expect(categories.has('household')).toBe(true);
+  });
+});
+
+describe('detail camera', () => {
+  it('centres a visible surface at the picked point without changing the view angle', () => {
+    const model = getAsset('li-tube-skirt')!.createAsset();
+    const camera = new PerspectiveCamera(29, 1, .001, 10);
+    camera.position.set(0, .16, 1);
+    const detail = detailView(model, camera, .24, .34, 1)!;
+    expect(detail.target.z).toBeGreaterThan(0);
+    const picked = detail.target.clone().project(camera);
+    expect(picked.x).toBeCloseTo(.24, 5);
+    expect(picked.y).toBeCloseTo(.34, 5);
+    expect(detail.position.distanceTo(detail.target)).toBeCloseTo(1 / 3, 5);
+    camera.position.copy(detail.position);
+    camera.updateMatrixWorld();
+    const centered = detail.target.clone().project(camera);
+    expect(Math.hypot(centered.x, centered.y)).toBeLessThan(1e-6);
+    expect(detailView(model, camera, 0, 0, 1)!.position.distanceTo(detail.target)).toBeLessThan(.2);
+  });
+
+  it('returns no detail for the background or an opening', () => {
+    const skirt = getAsset('li-tube-skirt')!.createAsset({ drape: 1 });
+    const camera = new PerspectiveCamera(29, 1, .001, 10);
+    camera.position.set(0, 1, 0);
+    camera.lookAt(0, 0, 0);
+    expect(detailView(skirt, camera, 0, 0, 1)).toBeUndefined();
+    expect(detailView(skirt, camera, .98, .96, 1)).toBeUndefined();
   });
 });
 

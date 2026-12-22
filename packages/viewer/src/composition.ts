@@ -1,8 +1,9 @@
-import { Box3, Mesh, Object3D, PerspectiveCamera, Vector3 } from 'three';
+import { Box3, Mesh, Object3D, PerspectiveCamera, Raycaster, Vector2, Vector3 } from 'three';
 
 // Azimuth and elevation in degrees. Face details need a shallower angle than
 // roofs, horizontal instruments and open containers.
 const angles: Record<string, [number, number]> = {
+  'she-bamboo-hat': [-19, 14], 'li-tube-skirt': [20, 22],
   'tibetan-wooden-bowl': [19, 30], 'yengisar-pottery-jar': [-16, 24],
   'yi-lacquer-dish': [11, 18], 'dong-drum-tower': [32, 13], 'dong-wind-rain-bridge': [-32, 16],
   'miao-stilt-house': [35, 20], ger: [32, 21], 'daur-house': [-29, 19],
@@ -18,6 +19,20 @@ export function viewDirection(id: string, size: Vector3) {
   const tall = size.y > 1.6 * Math.max(size.x, size.z);
   const [yaw, tilt] = angles[id] ?? (tall ? [23, 10] : [32, 21]);
   return new Vector3().setFromSphericalCoords(1, (90 - tilt) * Math.PI / 180, yaw * Math.PI / 180);
+}
+
+// Pick the visible surface in normalized device coordinates. Keep the same
+// viewing angle as we move the orbit centre to the selected detail.
+export function detailView(object: Object3D, camera: PerspectiveCamera, x: number, y: number, fitDistance: number) {
+  camera.updateMatrixWorld();
+  object.updateMatrixWorld();
+  const ray = new Raycaster();
+  ray.setFromCamera(new Vector2(x, y), camera);
+  const hit = ray.intersectObject(object)[0];
+  if (!hit) return;
+  const back = camera.getWorldDirection(new Vector3()).negate();
+  const distance = Math.min(fitDistance / 3, hit.distance / 2);
+  return { target: hit.point, position: hit.point.clone().addScaledVector(back, distance) };
 }
 
 // Fit the projected silhouette, not a bounding sphere. Each vertex at depth z

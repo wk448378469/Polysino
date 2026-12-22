@@ -61,6 +61,8 @@ import * as uyghurAijieke from './instruments/uyghur-aijieke/index.ts';
 import * as uyghurQalun from './instruments/uyghur-qalun/index.ts';
 import * as uyghurKhushtar from './instruments/uyghur-khushtar/index.ts';
 import * as hezhenFishSkinCoat from './clothing/hezhen-fish-skin-coat/index.ts';
+import * as sheBambooHat from './clothing/she-bamboo-hat/index.ts';
+import * as liTubeSkirt from './clothing/li-tube-skirt/index.ts';
 import * as mongolianDeel from './clothing/mongolian-deel/index.ts';
 import * as uyghurDoppa from './clothing/uyghur-doppa/index.ts';
 import * as uyghurFlowerFelt from './household/uyghur-flower-felt/index.ts';
@@ -138,6 +140,8 @@ export const assets: readonly AssetModule[] = [
   yiLacquerDish,
   yengisarPotteryJar,
   tibetanWoodenBowl,
+  sheBambooHat,
+  liTubeSkirt,
 ] as unknown as AssetModule[];
 
 /**
@@ -163,6 +167,8 @@ export const ethnicGroups: Readonly<Record<string, Localized>> = {
   bai: { zh: '白族', en: 'Bai' },
   yi: { zh: '彝族', en: 'Yi' },
   kazakh: { zh: '哈萨克族', en: 'Kazakh' },
+  she: { zh: '畲族', en: 'She' },
+  li: { zh: '黎族', en: 'Li' },
 };
 
 export function getAsset(id: string): AssetModule | undefined {

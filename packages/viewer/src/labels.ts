@@ -32,7 +32,7 @@ export const UI: Record<string, Localized> = {
   failed: { zh: '导出失败，请重试。', en: 'Export failed. Try again.' },
   triangles: { zh: '三角面', en: 'triangles' }, parts: { zh: '部件', en: 'parts' },
   drawCalls: { zh: '次绘制', en: 'draw calls' },
-  gesture: { zh: '拖动旋转 · 滚轮缩放', en: 'Drag to rotate · Scroll to zoom' },
+  gesture: { zh: '拖动旋转 · 双击看细节', en: 'Drag to rotate · Double-click for detail' },
   rotate: { zh: '自动旋转', en: 'Auto-rotate' }, reset: { zh: '重置视角', en: 'Reset view' },
   focus: { zh: '沉浸查看', en: 'Focus view' }, leave: { zh: '退出沉浸查看', en: 'Exit focus view' },
   next: { zh: '下一件', en: 'Next object' }, prev: { zh: '上一件', en: 'Previous object' },
@@ -166,6 +166,14 @@ const labels: Record<string, Localized> = {
     zh: '一只干葫芦，几根竹管。云南梁河的傣族、德昂族和阿昌族都吹奏这种乐器。正面有六个按音孔，第七个藏在背面。',
     en: 'In Lianghe, musicians fit bamboo pipes into a dried gourd. Six finger holes face the player’s audience. The seventh is hidden on the back.',
   },
+  'she-bamboo-hat': {
+    zh: '从笠尖往下看，深色折纹刚好围成一圈。把斗笠翻过来，能看见两条绸带从哪里系上竹圈。',
+    en: 'Trace the dark zigzag around the peak. Turn the hat over to see where the two silk ties meet the bamboo hoop.',
+  },
+  'li-tube-skirt': {
+    zh: '先找一找横纹和格纹之间的小人。顺着一双双弯曲的手臂绕到裙背，人纹在接缝处又连回了起点。',
+    en: 'Find the figures between the stripes and checks. Follow their bent arms around the skirt to see where the pattern meets again.',
+  },
   'jingxi-ball': {
     zh: '十二片绣瓣，十二个月的祝福。靖西的绣娘把布瓣一片片填实，叶尖对叶尖，缝出一颗圆球。',
     en: 'Twelve panels carry good wishes for the twelve months. Embroiderers in Jingxi fill each leaf of cloth and stitch the tips together.',
@@ -243,6 +251,42 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'dong-drum-tower': p => {
+    if (p.hearth === false) return {
+      zh: '从敞开的底层往上看，杉木柱托起层层飞檐。宝顶下留出一圈空窗，细腰长鼓就悬在里面。',
+      en: 'Follow the posts from the open hall to the tiers of eaves. A long, narrow-waisted drum hangs in the open loft below the roof.',
+    };
+  },
+  'she-bamboo-hat': p => {
+    if (p.trim === 'none') return {
+      zh: '翻到笠底，竹圈围住一道开口。顺着里面往深处看，笠腔在尖顶下方慢慢收窄。',
+      en: 'Look underneath the brim. A bamboo hoop frames the opening and the hollow crown tapers to a point above it.',
+    };
+    if (p.trim === 'ties') return {
+      zh: '绸带从笠内两侧垂下。靠近竹圈的地方，带子收得很窄，离开圈口才舒展开来。',
+      en: 'The two ribbons hang from opposite sides of the hoop. Each one widens just below its narrow attachment.',
+    };
+  },
+  'li-tube-skirt': p => {
+    if (p.figures === false) return {
+      zh: '中间留出一条素色裙身，更容易看清上下两道接缝。再往下，裙尾的两幅格纹也各有一条细边。',
+      en: 'The plain central band reveals the two seams that join the sections. Each checked strip below has its own narrow border.',
+    };
+    if (p.drape === 0) return {
+      zh: '近乎平铺时，裙头的菱形排成三行。最上和最下两行是实心的，中间一行换了颜色，还多了一圈细边。',
+      en: 'Laid nearly flat, the upper panel shows three rows of diamonds. The middle row has contrasting centres and narrow outlines.',
+    };
+    if (p.drape === 1) return {
+      zh: '从裙口往下看，可以一直望到下摆。撑开后，整圈人纹依旧首尾相接，裙头与裙尾也一样宽。',
+      en: 'Look through the open waist to the hem. The figures still form a continuous ring, with the same circumference at both ends.',
+    };
+  },
+  'jingxi-ball': p => {
+    if (p.sideTassels === false) return {
+      zh: '只留一束底穗，仔细看绣球下半部。金线顺着十二片绣瓣的边缘，在球底汇成一点。',
+      en: 'With a single tassel remaining, follow the gold edging down the twelve embroidered panels to the bottom of the ball.',
+    };
+  },
   'yengisar-pottery-jar': p => {
     if (p.lid === false) return {
       zh: '罐口外翻，向下收成细颈。把视角移到正上方，沿着内壁能看见罐腹怎样向两侧展开。',

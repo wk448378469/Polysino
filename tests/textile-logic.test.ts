@@ -1,6 +1,7 @@
 import { Box3, Mesh, Raycaster, Triangle, Vector3, type Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
 import { getAsset } from '@polysino/assets';
+import { checkShell } from './mesh-assertions.ts';
 
 function bounds(root: Object3D, name: string) {
   const part = root.getObjectByName(name);
@@ -148,6 +149,45 @@ describe('deel construction', () => {
     expect(across.intersectObject(closed.getObjectByName('deel_body')!).length).toBeGreaterThan(0);
     for (const name of ['side_slit_left', 'side_slit_right', 'waist_sash', 'sash_tail', 'sash_knot', 'hem_trim']) {
       expect(closed.getObjectByName(name), name).toBeUndefined();
+    }
+  });
+});
+
+describe('Jingxi embroidery', () => {
+  it.each([.06, .09, .1])('sews each cord into the quilted shell at diameter %s', diameter => {
+    const ball = getAsset('jingxi-ball')!;
+    for (const sideTassels of [true, false]) {
+      const g = ball.createAsset({ diameter, sideTassels });
+      checkShell(g);
+      const panels = g.children.filter(o => o.name.startsWith('panel_'));
+      expect(panels).toHaveLength(12);
+      const shell = panels.concat(g.children.filter(o => o.name.endsWith('_flowers') || o.name === 'embroidery'));
+      const center = bounds(g, 'embroidery').getCenter(new Vector3());
+      const ties = g.children.filter(o => o.name.endsWith('_tie'));
+      expect(ties).toHaveLength(sideTassels ? 5 : 1);
+      for (const tie of ties) {
+        const cord = vertices(g, tie.name);
+        // Compare radial distances with the actual sewn surface, not the
+        // ball's bounding box, which also encloses air around each cord.
+        const depths = cord.map(v => {
+          const dir = v.clone().sub(center).normalize();
+          const ray = new Raycaster(center.clone().add(dir), dir.negate());
+          const hit = ray.intersectObjects(shell)[0]!;
+          return hit.point.distanceTo(center) - v.distanceTo(center);
+        });
+        expect(Math.max(...depths), tie.name).toBeGreaterThan(diameter * .005);
+        expect(Math.min(...depths), tie.name).toBeLessThan(-diameter * .04);
+        const prefix = tie.name.slice(0, -3);
+        const bead = bounds(g, prefix + 'bead');
+        expect(cord.some(v => bead.containsPoint(v))).toBe(true);
+        for (const [above, below] of [['bead', 'knot'], ['knot', 'binding'], ['binding', 'fringe']] as const) {
+          expect(bounds(g, prefix + above).min.y).toBeCloseTo(bounds(g, prefix + below).max.y, 6);
+        }
+      }
+      const knot = bounds(g, 'knot');
+      for (const sign of [-1, 1]) {
+        expect(vertices(g, 'loop').some(v => v.x * sign > 0 && knot.containsPoint(v))).toBe(true);
+      }
     }
   });
 });
