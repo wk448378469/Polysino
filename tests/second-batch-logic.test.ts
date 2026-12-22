@@ -496,3 +496,35 @@ describe('Rawap', () => {
     }
   });
 });
+
+describe('Sülde', () => {
+  const box = (g: ReturnType<typeof make>, n: string) => new Box3().setFromObject(part(g, n));
+
+  it.each([{}, { tip: 'trident' }, { base: 'platform', height: 2.4 }, { base: 'none', straps: false, khadag: false, height: 4.5 }])('joins every part on %j', input => {
+    expect(floatingParts(make('sulde', input), .001)).toEqual([]);
+  });
+
+  it('measures the spear and the whole banner', () => {
+    for (const height of [2.4, 3.6, 4.5]) for (const tip of ['single', 'trident']) {
+      const all = new Box3().setFromObject(make('sulde', { height, tip }));
+      expect(Math.abs(all.max.y - height)).toBeLessThan(.01);
+    }
+    const spear = box(make('sulde'), 'blade').getSize(new Vector3());
+    expect(spear.y).toBeCloseTo(.39, 3);
+    expect(spear.x).toBeCloseTo(.039, 3);
+  });
+
+  it('lets the horsehair fall straight from the cap', () => {
+    const g = make('sulde'), cap = box(g, 'disc'), hair = box(g, 'horsehair');
+    expect(hair.max.x - hair.min.x).toBeLessThan((cap.max.x - cap.min.x) * 1.1);
+    expect(hair.max.y - hair.min.y).toBeGreaterThan((cap.max.x - cap.min.x) * 1.8);
+    expect(touches(part(g, 'horsehair'), part(g, 'disc'))).toBe(true);
+  });
+
+  it('keeps the scarf clear of the base', () => {
+    for (const base of ['pier', 'platform', 'none']) {
+      const g = make('sulde', { base, height: 2.4 });
+      expect(box(g, 'khadag_tail').min.y).toBeGreaterThan(base === 'none' ? .05 : base === 'pier' ? .34 : .44);
+    }
+  });
+});

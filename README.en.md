@@ -35,7 +35,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Ordos headdress](packages/assets/adornment/ordos-headdress/culture.md) | Adornment | back panel (none/small/large), side pendant length, forehead fringe, braid sheaths, cap, display head |
 | [Lele cart](packages/assets/vehicles/lele-cart/culture.md) | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
 | [Ovoo](packages/assets/ritual/ovoo/culture.md) | Ritual (sacred) | tiers, pole and branches/single pole, khadags, prayer flag lines |
-| [Sülde](packages/assets/ritual/sulde/culture.md) | Ritual (sacred) | height, trident/single blade, stone base, khadag; black/white presets |
+| [Sülde](packages/assets/ritual/sulde/culture.md) | Ritual (sacred) | height, single spear/flame trident, base (pier/platform/none), straps, khadag; black/white presets |
 | [Mongolian deel](packages/assets/clothing/mongolian-deel/culture.md) | Clothing | robe length, hem width, trim style, side vents, sash |
 
 ### Oroqen

@@ -334,6 +334,10 @@ const labels: Record<string, Localized> = {
     zh: '青石桥墩托起一条长廊，亭子沿河面一字排开。过河的人可以在檐下避雨，也可以坐一会儿再赶路。',
     en: 'Stone piers support a roofed walkway across the river. Travelers pause in its pavilions to rest or wait out the rain.',
   },
+  sulde: {
+    zh: '矛尖之下，公马鬃从金属圆盖里密密垂落，用皮条束住。黑苏力德象征战争与守护，每年大祭时要为它添缨。',
+    en: 'Below the spear, stallion’s mane falls thickly from a metal cap, held by hide straps. The black banner stands for war and protection, and fresh hair is added at the great yearly rite.',
+  },
   sihu: {
     zh: '四根长弦轴从背后穿过琴杆，弦绕在前面的细端。弓毛分成两股，一直夹在弦与弦之间，放下琴也不取出来。',
     en: 'Four long pegs run through the neck from behind, with the strings wound on their front tips. The bow’s two hanks of hair stay threaded between the strings even at rest.',
@@ -454,6 +458,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.soundboard === 'skin') return {
       zh: '老式的琴在箱口绷一张皮，不开音孔。弯颈的马头下面，两只粗大的弦轴各管一根马尾弦。',
       en: 'Older fiddles have a skin stretched over the box and no sound holes. Below the arched horse’s head, each stout peg tunes one horsehair string.',
+    };
+    return undefined;
+  },
+  sulde: p => {
+    if (p.tip === 'trident') return {
+      zh: '三支叉尖做成火焰的样子，下面垂着浓密的公马鬃。苏力德是神圣之物，人们向它敬献哈达和奶食。',
+      en: 'Three prongs end in flames above a thick fall of stallion’s mane. The banner is sacred, and people offer it silk scarves and dairy foods.',
     };
     return undefined;
   },

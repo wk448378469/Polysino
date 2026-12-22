@@ -4,18 +4,24 @@
 - 民族：蒙古族
 - 类别：宗教礼俗 · **神圣之物**
 
-> 状态：v0.2，已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
+> 状态：模型 v0.2，2026-12-23 按乌兰巴托供奉处和国家仪式的两张照片、国家非遗网和制作者的说明重做；文字已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
 
 ## 形制要点（建模依据）
 
-- 一根长木杆，顶端是金属矛头（三叉或单矛，`tip`）。
-- 矛头下面是一个圆盘，四周垂挂马鬃缨子。
+- 国家非遗网列出四个部分：矛（顶尖）、托盘、马鬃缨子和旗杆。
+- 顶尖（`tip`）：黑苏力德多为细长的单矛；三叉、叉尖作火焰形的，见于白缨的苏力德照片。呼和浩特一位制作者的小苏力德，矛尖长 39 厘米、宽 3.9 厘米，模型的单矛用这个尺寸。
+- 托盘（`disc`）：矛头下面的金属圆盖，边上有鎏金花饰，马鬃从盖下垂出。
+- 缨子（`horsehair`）：必须用公马的顶鬃，浓密直垂，末端参差，不向外撑开。
+- 皮条（`straps`）：成吉思汗陵添缨时用山羊皮条固定马鬃；照片里是一圈横带加若干竖条。
+- 旗杆高三米多，插在石墩底座里（`base` 的 `pier`，默认）。`height` 是连底座的总高。
 - **黑苏力德**：黑马鬃，象征战争、威力与守护（预设 `black`）。
 - **白苏力德**（察干苏力德）：白马鬃，是和平时期的象征，历史上更是大蒙古国国家与汗权的最高象征（预设 `white`）。
 - 另有黑白鬃相间的**花苏力德**（阿拉格苏力德）。本模型的缨子只有一种颜色，暂未表现。
+- 缨子用了多少匹马的鬃，说法不一：成吉思汗陵官网的景点介绍写九十九匹，同页的传说写八十一匹，百科也写八十一匹；每年农历七月十四的大祭，用九匹枣骝公马的鬃添缨。
 - 三种用途不同：白苏力德立在可汗宫帐前，黑苏力德用于出征，花苏力德作为部落标识。
 - 汉语又写作「苏鲁锭」「苏勒德」，蒙古语原意为「长矛」或「旗帜」。成吉思汗陵每年农历三月十七日举行苏力德祭祀。
-- 常立在石台或祭台上（`base`）。
+- 也立在石台或祭台上（`base` 的 `platform`）。
+- 圆盖直径 26 厘米、缨子长约 54 厘米、石墩和三叉的大小按照片比例估计。
 - 鄂尔多斯成吉思汗陵（伊金霍洛）供奉苏力德，并有专门的祭祀；主苏力德周围还立有四根较小的苏力德。本模型只做单根，不复刻任何具体的祭祀场所。
 
 ## 礼俗
@@ -68,6 +74,6 @@ Commons 上能找到的合适图片很少，建议补充自己拍摄或其他开
 
 ## English summary
 
-The sülde is the sacred Mongolian spirit banner: a tall pole topped with a metal spearhead (trident or single blade) above a disc hung with horsehair. The black sülde (black hair) stands for war, power and protection; the white sülde (white hair) for peace, and historically was the supreme emblem of the Mongol state and the khan's authority. It is deeply revered as a symbol of Chinggis Khaan and the Mongolian spirit, and receives offerings of ceremonial scarves and dairy foods.
+The sülde is the sacred Mongolian spirit banner: a pole over three meters tall, set in a stone pier and topped with a metal spearhead above a round cap. A dense fall of stallion’s mane hangs from the cap, held by hide straps. The black sülde usually carries a slim single spear; the white one often has three flame-tipped prongs. The black sülde (black hair) stands for war, power and protection; the white sülde (white hair) for peace, and historically was the supreme emblem of the Mongol state and the khan's authority. It is deeply revered as a symbol of Chinggis Khaan and the Mongolian spirit, and receives offerings of ceremonial scarves and dairy foods.
 
 **For games and scenes:** never make it a pickup weapon, a trophy, an enemy flag or a breakable prop, and never use it mockingly.
