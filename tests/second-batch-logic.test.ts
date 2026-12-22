@@ -204,3 +204,18 @@ describe('Conical pole lodge', () => {
     expect(hits(g, [0, .5, 5], [0, 0, -1])[0]!.point.z).toBeLessThan(0);
   });
 });
+
+describe('Tibetan six-string lute', () => {
+  it.each([{}, { head: 'plain', ornament: false }, { length: 1, soundbox: .48 }, { length: 1.3, soundbox: .26 }])('holds its carving, paint and strings together on %j', input => {
+    const g = make('tibetan-lute', input);
+    expect(floatingParts(g, .0016)).toEqual([]);
+  });
+
+  it('flares the neck into the body and hangs the dragon in front of the pegs', () => {
+    const g = make('tibetan-lute');
+    const width = (y: number) => { return -2 * hits(g, [-1, y, .02], [1, 0, 0]).find(h => h.object.name === 'neck')!.point.x; };
+    expect(width(.33)).toBeGreaterThan(width(.8) * 1.7);
+    const dragon = new Box3().setFromObject(part(g, 'dragon_head')), pegs = new Box3().setFromObject(part(g, 'pegs'));
+    expect(dragon.min.z).toBeGreaterThan(pegs.max.z);
+  });
+});

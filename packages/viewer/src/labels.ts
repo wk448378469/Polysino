@@ -287,8 +287,8 @@ const labels: Record<string, Localized> = {
     en: 'Tea, butter and salt go into the wooden churn. Each stroke sends the mixture through four holes in the wooden disc at the bottom of the handle.',
   },
   'tibetan-lute': {
-    zh: '半个葫芦似的琴箱上蒙着羊皮，六根弦两两成对。弹唱时，乐手可以把琴挎在肩上，边弹边跳。',
-    en: 'Six strings run in pairs over a sheepskin face. A shoulder strap leaves the musician free to dance while playing.',
+    zh: '彩绘的琴杆越往下越宽，稳稳接住葫芦似的琴箱。琴头卷过来，末端垂着一只龙头。乐手把琴挎在肩上，边弹边跳。',
+    en: 'The painted neck widens into a gourd-shaped body, and the head curls over to end in a dragon. Musicians sling it from the shoulder and dance as they play.',
   },
   rawap: {
     zh: '喀什热瓦普的琴杆根部伸出一对弯角。弹响一根主奏弦，旁边的几根弦也随之共鸣。',

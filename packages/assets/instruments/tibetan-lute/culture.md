@@ -4,24 +4,25 @@
 - 民族：藏族
 - 类别：乐器 · 弹拨乐器
 
-> 状态：v0.1，形制读过原文；尺寸数字只见于搜索摘录，音箱轮廓细节是推定的（见文末）。
+> 状态：v0.2，2026-12-23 按大吉岭喜马拉雅西藏博物馆的一件近现代琴重做轮廓。尺寸数字只见于搜索摘录，但照片里音箱约占全长 27%，和 29 / 108 厘米相符。
 
 ## 形制要点（建模依据）
 
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
 | 大小 | 全长约 108 厘米，音箱长约 29 厘米；改良的低音琴全长约 126 厘米、音箱约 48 厘米 | `length`、`soundbox` |
-| 音箱 | 半葫芦形，上部较小呈棱形，下部较大呈椭圆形 | `body`，上小下大、中间收腰 |
-| 蒙皮 | 山羊皮或獐子皮；20 世纪 60 年代起的改良琴蒙蟒皮 | `skin`，蒙在下部 |
-| 音孔 | 花朵形，不是单个大圆孔 | `sound_hole`、`rosette` |
-| 琴杆 | 细长，无品 | `neck` |
-| 琴头 | 向后弯成半弧，六个弦轴分列两侧，顶端雕龙头或无饰 | `head_arc`、`pegs`、`dragon_*` |
+| 音箱 | 半葫芦形，上部较小，下部较大；照片里下腔近圆形，上腔短而宽 | `body`，上小下大、中间收腰；上腔盖蓝色木面板 `upper_panel` |
+| 蒙皮 | 山羊皮或獐子皮，两件参考实物的皮面都带绿色；20 世纪 60 年代起的改良琴蒙蟒皮 | `skin`，蒙在下部 |
+| 音孔 | 文字资料说是花朵形；照片里是两头卷起的云头形 | 按照片做成云头，`sound_hole` |
+| 琴杆 | 细长，无品；根部很宽，用近一半的长度才慢慢收细，上面画宝珠、花瓣和彩带 | `neck`、`neck_*` |
+| 琴头 | 向后弯成半弧，六个弦轴分列两侧，末端向前卷回、龙头朝下，也有无饰的 | `head_arc`、`pegs`、`dragon_*` |
 | 琴弦 | 六根，两根一组，共三组 | `strings` |
 
 ## 容易做错的地方
 
 - 六根弦分三组，不是均匀排开；琴杆上没有品。
-- 琴头是向后弯的弧，不是直的。
+- 琴头是向后弯再卷回来的弧，不是直的；龙头朝下垂，不是昂着头。
+- 琴杆不是从头到尾一样细，根部像喇叭口一样接到音箱上。
 - 弦轴左右各三个。
 
 ## 用途与礼俗
@@ -36,15 +37,16 @@
 - 中国非物质文化遗产网：藏族扎木聂弹唱 — <https://www.ihchina.cn/project_details/12733/>
 - 百度百科：扎年琴 — <https://baike.baidu.com/item/%E6%89%8E%E5%B9%B4%E7%90%B4/9372816>
 
-模型依据的是通用形制，龙头和饰边是自拟的简化造型，不复刻任何一件馆藏或任何一位制作者的作品。
+模型依据的是通用形制，龙头和彩绘是简化造型，不复刻任何一件馆藏或任何一位制作者的作品。
 
 ## 参考图片
 
 | 文件 | 内容 | 作者 | 许可 | 来源 |
 |---|---|---|---|---|
 | `refs/01-met-early-lute.jpg` | 14–16 世纪的早期琴（大都会艺术博物馆藏） | 未署名（大都会艺术博物馆） | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sgra-Snyan_MET_DP302734.jpg) |
+| `refs/02-himalayan-tibet-museum.jpg` | 大吉岭喜马拉雅西藏博物馆的彩绘六弦琴，展签写“西藏吉他”（裁切并提亮） | Amitabha Gupta | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Exhibits_on_the_ground_floor_of_Himalayan_Tibet_Museum_in_Darjeeling_26.jpg) |
 
-这件早期琴上下两个腔都蒙皮，是少见的古老形式，和今天通行的琴不同，这里只用来参考琴头弯弧和弦轴。没有找到近现代扎木聂的开放授权照片。
+第一件早期琴上下两个腔都蒙皮，是少见的古老形式，和今天通行的琴不同，这里只用来参考琴头弯弧和弦轴。第二件是模型轮廓、音孔和彩绘布局的主要依据，彩绘纹样只取大意；它收藏在印度，国内各地的琴是否同样，还缺照片对照。
 
 ## 复核来源
 
@@ -59,4 +61,4 @@
 
 ## English summary
 
-The six-string lute of the Tibetans accompanies song and dance. Its body resembles half a gourd, small above and large below, faced with goat or deer skin; modern instruments developed since the 1960s use python skin, shown here only as a pattern. The long neck has no frets, and the head bows backward in a half arc with three pegs on each side, ending in a carved dragon or left plain. The six strings run in three pairs and are plucked with a horn pick, the lute slung from the shoulder. The traditional size is about 108 cm. Singing to this lute has been on China's national intangible heritage list since 2008 (Hainan Tibetan Autonomous Prefecture, Qinghai). The exact outline of the body, the rosette and the dragon head are our simplifications.
+The six-string lute of the Tibetans accompanies song and dance. Its body resembles half a gourd, small above and large below, faced with goat or deer skin; modern instruments developed since the 1960s use python skin, shown here only as a pattern. The long neck flares into the body and has no frets. The head bows backward and curls forward again, with three pegs on each side, ending in a carved dragon or left plain. The six strings run in three pairs and are plucked with a horn pick, the lute slung from the shoulder. The traditional size is about 108 cm. Singing to this lute has been on China's national intangible heritage list since 2008 (Hainan Tibetan Autonomous Prefecture, Qinghai). The outline, cloud-shaped sound hole and painted neck follow a modern lute in the Himalayan Tibet Museum, Darjeeling. The dragon head and painting are simplified.
