@@ -4,6 +4,7 @@ import { categories } from './labels.ts';
 
 // A small cross-section first, then the rest of the registry in its original order.
 const featured = ['dong-drum-tower', 'ger', 'morin-khuur', 'yi-lacquer-dish', 'jingxi-ball', 'miao-stilt-house', 'mongolian-deel',
+  'jingpo-festival-pillars', 'maonan-flower-hat', 'tao-plank-boat', 'dai-bamboo-house', 'manchu-platform-shoes', 'qiang-watchtower', 'jino-sun-drum', 'tujia-brocade', 'kyrgyz-felt-hat',
   'she-bamboo-hat', 'li-tube-skirt', 'yengisar-pottery-jar', 'miao-silver-bracelet', 'tibetan-wooden-bowl',
   'janggu', 'lele-cart', 'hulusi', 'dong-wind-rain-bridge', 'ordos-headdress', 'tibetan-prayer-wheel',
   'dai-elephant-drum', 'zhuang-bronze-drum', 'miao-silver-collar', 'hani-mushroom-house', 'bai-tie-dye-cloth', 'yi-four-string', 'hezhen-fish-skin-coat', 'uyghur-doppa', 'uyghur-flower-felt', 'uyghur-atlas-silk', 'uyghur-aywan-house', 'kazakh-syrmak-felt', 'xianrenzhu', 'rawap', 'daur-house', 'evenki-cradle', 'hezhen-sled'];

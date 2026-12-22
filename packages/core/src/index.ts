@@ -8,3 +8,4 @@ export * from './noise.ts';
 export * from './geometry2.ts';
 export * from './blades.ts';
 export * from './roofs.ts';
+export * from './surfaces.ts';

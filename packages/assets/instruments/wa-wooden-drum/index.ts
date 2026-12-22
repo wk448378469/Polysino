@@ -1,0 +1,114 @@
+import type { Vector3Tuple } from 'three';
+import {
+  AssetBuilder, box, combine, defineParams, loft, quadMesh, resolveParams, triMesh,
+  type AssetMeta, type Localized, type ParamValues,
+} from '@polysino/core';
+
+export const meta: AssetMeta = {
+  id: 'wa-wooden-drum', version: '0.1.0', category: 'instruments', ethnicGroups: ['wa'],
+  name: { zh: '佤族木鼓', en: 'Wa log drums' },
+  summary: {
+    zh: '云南沧源、西盟的佤族村寨把木鼓看作通天的神器。人们进山砍下大树，全寨一同把树段拉回来，在中间开一道长槽，再从槽口向里掏空。木鼓成对供放，大的称母鼓，小的称公鼓。敲鼓的人手握两头粗、中间细的木槌，向鼓身两侧杵击。',
+    en: 'In the Wa villages of Cangyuan and Ximeng, Yunnan, log drums are held sacred. The whole village hauls a tree trunk home from the forest, then carvers hollow it through one long slot. The drums are kept in pairs, a larger mother drum and a smaller father drum. Players strike the sides with dumbbell-shaped mallets.',
+  },
+  tags: ['云南', '沧源', '西盟', '木鼓房', '拉木鼓', '祭祀', 'Yunnan', 'Cangyuan', 'Ximeng', 'slit drum', 'percussion', 'sacred'],
+  dimensions: [1.75, 0.76, 2.115], triangleBudget: 2000, license: 'CC-BY-4.0', sacred: true,
+  etiquette: {
+    zh: '木鼓在佤族传统中是神圣的器物，供在木鼓房里，不随意敲击。请不要把它做成可破坏的道具或戏谑的摆设。',
+    en: 'Log drums are sacred in Wa tradition. They are kept in a drum house and not struck casually. Please never use them as destructible or comic props.',
+  },
+};
+
+export const params = defineParams({
+  set: {
+    type: 'choice', options: ['pair', 'mother', 'father'], default: 'pair', affects: 'geometry',
+    label: { zh: '陈设', en: 'Drums' },
+    optionLabels: { pair: { zh: '一对', en: 'Pair' }, mother: { zh: '母鼓', en: 'Mother drum' }, father: { zh: '公鼓', en: 'Father drum' } },
+    describe: { zh: '成对供放，或单看大的母鼓、小的公鼓。', en: 'Show the pair, or only the larger mother or smaller father drum.' },
+  },
+  length: {
+    type: 'range', default: 1.8, min: 1.5, max: 2, step: .05, unit: 'm', affects: 'geometry',
+    label: { zh: '母鼓长', en: 'Mother drum length' },
+    describe: { zh: '按母鼓的长度缩放整组木鼓。', en: 'Scale the whole set by the length of the mother drum.' },
+  },
+  mallets: {
+    type: 'toggle', default: true, affects: 'geometry',
+    label: { zh: '鼓槌', en: 'Mallets' },
+    describe: { zh: '两头粗、中间细的一副木槌。', en: 'A pair of mallets, thick at both ends and thin in the middle.' },
+  },
+  barkColor: { type: 'color', default: '#6b4128', label: { zh: '鼓身', en: 'Log' }, describe: { zh: '原木外表的颜色。', en: 'Outer surface of the log.' } },
+  cutColor: { type: 'color', default: '#b98552', label: { zh: '木茬', en: 'Cut wood' }, describe: { zh: '两端断面和槽口的颜色。', en: 'Cut ends and lips of the slot.' } },
+  standColor: { type: 'color', default: '#8a7355', label: { zh: '垫木', en: 'Supports' }, describe: { zh: '托起鼓身的木料。', en: 'Timbers that lift the drums off the ground.' } },
+});
+
+export type WaDrumParams = ParamValues<typeof params>;
+export const presets = {
+  pair: {}, mother: { set: 'mother' }, weathered: { barkColor: '#5b5044', cutColor: '#94806a', standColor: '#6d6457' },
+} satisfies Record<string, Partial<WaDrumParams>>;
+export const presetLabels: Record<keyof typeof presets, Localized> = {
+  pair: { zh: '一对木鼓', en: 'Pair of drums' }, mother: { zh: '母鼓', en: 'Mother drum' }, weathered: { zh: '旧木色', en: 'Weathered' },
+};
+
+const FACES = 14;
+
+/** A hollow log along Z: outer skin, slot lips and the carved chamber are one closed shell. */
+function log(b: AssetBuilder, name: string, x: number, y: number, R: number, L: number) {
+  const S = L * .3;
+  const slot: [number, number][] = [[S, 0], [S - .03, .075], [S - .14, .075], [S - .2, .04]];
+  const stations = [...slot.map(([z, w]) => [-z, w]), ...slot.reverse()] as [number, number][];
+  const ringAt = (z: number, r: number, w: number): Vector3Tuple[] => {
+    const a0 = Math.asin(w / r);
+    return Array.from({ length: FACES + 1 }, (_, k) => {
+      const a = a0 + (2 * Math.PI - 2 * a0) * k / FACES;
+      return [x + r * Math.sin(a), y + r * Math.cos(a), z];
+    });
+  };
+  const outer = [ringAt(-L / 2, R * .93, 0), ringAt(-L / 2 + .05, R, 0),
+    ...stations.map(([z, w]) => ringAt(z, R, w)), ringAt(L / 2 - .05, R, 0), ringAt(L / 2, R * .93, 0)];
+  const inner = stations.map(([z, w], i) => ringAt(z, R * (i === 0 || i === stations.length - 1 ? .5 : .78), w));
+  const skin: Vector3Tuple[][] = [], chamber: Vector3Tuple[][] = [], lips: Vector3Tuple[][] = [];
+  for (let i = 0; i < outer.length - 1; i++) for (let k = 0; k < FACES; k++) {
+    skin.push([outer[i]![k]!, outer[i + 1]![k]!, outer[i + 1]![k + 1]!, outer[i]![k + 1]!]);
+  }
+  for (let i = 0; i < inner.length - 1; i++) {
+    const [i0, i1, o0, o1] = [inner[i]!, inner[i + 1]!, outer[i + 2]!, outer[i + 3]!];
+    for (let k = 0; k < FACES; k++) chamber.push([i0[k + 1]!, i1[k + 1]!, i1[k]!, i0[k]!]);
+    lips.push([o0[0]!, i0[0]!, i1[0]!, o1[0]!], [o1[FACES]!, i1[FACES]!, i0[FACES]!, o0[FACES]!]);
+  }
+  const fan = (ring: Vector3Tuple[], towardZ: boolean) => Array.from({ length: FACES }, (_, k): Vector3Tuple[] => {
+    const c: Vector3Tuple = [x, y, ring[0]![2]];
+    return towardZ ? [c, ring[k + 1]!, ring[k]!] : [c, ring[k]!, ring[k + 1]!];
+  });
+  b.add(name + '_log', quadMesh(skin), 'bark');
+  b.add(name + '_slot_lips', quadMesh(lips), 'cut');
+  b.add(name + '_chamber', combine([quadMesh(chamber), triMesh([...fan(inner[0]!, true), ...fan(inner[inner.length - 1]!, false)])]), 'cut', { shade: .35 });
+  b.add(name + '_cut_ends', triMesh([...fan(outer[0]!, false), ...fan(outer[outer.length - 1]!, true)]), 'cut');
+}
+
+export function createAsset(input: Partial<WaDrumParams> = {}) {
+  const p = resolveParams(params, input);
+  const b = new AssetBuilder(meta.id).zone('bark', p.barkColor).zone('cut', p.cutColor).zone('stand', p.standColor);
+  const drums: [string, number, number, number][] = [];
+  if (p.set !== 'father') drums.push(['mother', p.set === 'pair' ? -.43 : 0, .33, 1.8]);
+  if (p.set !== 'mother') drums.push(['father', p.set === 'pair' ? .43 : 0, .31, 1.5]);
+  for (const [name, x, R, L] of drums) {
+    log(b, name, x, .1 + R, R, L);
+    // Wedges reach up under the curve of the log on both sides.
+    const wedge = (z: number, k: number) => {
+      const dx = R * .62, top = .1 + R - Math.sqrt(R * R - dx * dx);
+      return loft([{ at: [x + k * (dx + .05), .1, z], rx: .06, ry: .05 }, { at: [x + k * (dx + .03), top + .035, z], rx: .025, ry: .05 }], { rect: true });
+    };
+    b.add(name + '_wedges', combine([-.52, .52].flatMap((z) => [wedge(z, -1), wedge(z, 1)])), 'stand', { shade: .85 });
+  }
+  const w = p.set === 'pair' ? 1.75 : .95;
+  b.add('support_beams', combine([-.52, .52].map((z) => box([w, .115, .16], [0, .0575, z]))), 'stand');
+  if (p.mallets) for (const [i, z] of [1.02, 1.16].entries()) {
+    b.add('mallet_' + (i + 1), loft([[-.21, .024], [-.19, .032], [-.1, .03], [-.05, .016], [.05, .016], [.1, .03], [.19, .032], [.21, .024]]
+      .map(([dx, r]) => ({ at: [dx! + i * .05 - .025, .032, z + dx! * .12], rx: r!, ry: r! })), { sides: 7, side: [0, 0, 1] }), 'cut', { shade: .9 });
+  }
+  b.scale(p.length / 1.8);
+  b.centerOnGround();
+  return b.finish({ assetId: meta.id, params: p });
+}
+
+export default createAsset;

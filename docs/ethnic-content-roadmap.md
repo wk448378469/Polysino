@@ -15,7 +15,7 @@
 - [x] 苗族 · `lusheng`、`miao-silver-horns`、`miao-stilt-house`、`zhuang-bronze-drum`、`miao-silver-collar`、`miao-silver-bracelet`
 - [x] 侗族 · `lusheng`、`dong-drum-tower`、`dong-wind-rain-bridge`、`dong-pipa`、`zhuang-bronze-drum`
 - [x] 壮族 · `zhuang-bronze-drum`、`jingxi-ball`
-- [x] 傣族 · `hulusi`、`dai-elephant-drum`
+- [x] 傣族 · `hulusi`、`dai-elephant-drum`、`dai-bamboo-house`
 - [x] 德昂族 · `hulusi`（跨民族使用，文化说明需继续细分）
 - [x] 阿昌族 · `hulusi`（跨民族使用，文化说明需继续细分）
 - [x] 哈尼族 · `hani-mushroom-house`
@@ -23,10 +23,29 @@
 - [x] 彝族 · `yi-four-string`、`yi-lacquer-dish`
 - [x] 哈萨克族 · `dombra`、`kazakh-kobyz`、`kazakh-syrmak-felt`
 - [x] 畲族 · `she-bamboo-hat`
-- [x] 黎族 · `li-tube-skirt`
+- [x] 黎族 · `li-tube-skirt`、`li-boat-house`
+- [x] 京族 · `jing-monochord`
+- [x] 佤族 · `wa-wooden-drum`
+- [x] 羌族 · `qiang-watchtower`
+- [x] 土家族 · `tujia-brocade`
+- [x] 瑶族 · `yao-long-drum`
+- [x] 高山族 · `tao-plank-boat`
+- [x] 塔吉克族 · `tajik-eagle-flute`
+- [x] 柯尔克孜族 · `kyrgyz-felt-hat`
+- [x] 景颇族 · `jingpo-festival-pillars`
+- [x] 拉祜族 · `lahu-gourd-sheng`
+- [x] 毛南族 · `maonan-flower-hat`
+- [x] 保安族 · `baoan-knife`
+- [x] 傈僳族 · `lisu-crossbow`
+- [x] 满族 · `manchu-platform-shoes`
+- [x] 裕固族 · `yugur-tassel-hat`
+- [x] 回族 · `hui-ewer`
+- [x] 基诺族 · `jino-sun-drum`
+- [x] 土族 · `tu-wheel-swing`
 
 ## 本轮完成
 
+- [x] 2026-12-22 · 新增二十件器物，首次收录京、佤、羌、土家、瑶、高山（达悟人）、塔吉克、柯尔克孜、景颇、拉祜、毛南、保安、傈僳、满、裕固、回、基诺、土等十八个民族，并补上傣族竹楼和黎族船型屋
 - [x] 2026-12-22 · 侗族鼓楼与风雨桥，接合桥墩、挑梁、长梁和桥面，修正两座建筑的翘檐，补出鼓楼横梁与悬鼓
 - [x] 2026-12-22 · 畲族花斗笠，核对上博所藏霞浦竹笠尺寸、笠内竹圈、尖顶与绸带珠穗的连接
 - [x] 2026-12-22 · 黎族人纹筒裙，接合裙头、裙身和两幅格纹裙尾，检查平铺与撑开时的围度
@@ -50,6 +69,8 @@
 - [x] 彝族 · 龙头四弦的琴弦、琴桥、琴枕、弦轴和尾部固定复核
 - [x] 苗族、侗族、壮族 · 补齐代表性器物的来源和 3D 结构说明（苗族银项圈、侗族鼓楼、壮族靖西绣球）
 - [ ] 畲族、黎族 · 核对花斗笠绸带的系法、筒裙的实测围度和更多地方形制
+- [ ] 本轮十八个新民族 · 各补第二件器物，优先寻找有实测尺寸的馆藏
+- [ ] 尚未收录的民族 · 布依族、水族、仡佬族、仫佬族、纳西族、布朗族、普米族、怒族、独龙族、东乡族、撒拉族、锡伯族、塔塔尔族、乌孜别克族、俄罗斯族、门巴族、珞巴族
 - [ ] 鄂伦春族、鄂温克族、赫哲族 · 增加狩猎工具、舟具和居住器物的区域变体
 
 ## 每个新资产的完成条件

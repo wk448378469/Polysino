@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 70 models across 20 ethnic groups. The viewer lists shared traditions under each relevant group.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 90 models across 38 ethnic groups. The viewer lists shared traditions under each relevant group.
 
 ## Features
 
@@ -133,6 +133,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 |---|---|---|
 | [Gourd flute](packages/assets/instruments/hulusi/culture.md) (shared) | Instruments | one to three pipes, gourd, bamboo and binding colors |
 | [Long elephant-foot drum](packages/assets/instruments/dai-elephant-drum/culture.md) (Dai) | Instruments | length, body, waist and ring colors |
+| [Stilt house](packages/assets/dwellings/dai-bamboo-house/culture.md) (Dai) | Homes | thatch or tile roof, floor height, drying deck |
 
 ### Zhuang
 
@@ -179,6 +180,115 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Li tube skirt](packages/assets/clothing/li-tube-skirt/culture.md) | Clothing | opening, woven figures, ground and yarn colours |
+| [Li boat-shaped house](packages/assets/dwellings/li-boat-house/culture.md) | Homes | grounded or raised, length, things by the door |
+
+### Jing
+
+| Model | Category | Main params |
+|---|---|---|
+| [Jing monochord](packages/assets/instruments/jing-monochord/culture.md) | Instruments | body, length, harmonic marks, pick |
+
+### Wa
+
+| Model | Category | Main params |
+|---|---|---|
+| [Wa log drum](packages/assets/instruments/wa-wooden-drum/culture.md) | Instruments | pair or single drum, length, mallets |
+
+### Qiang
+
+| Model | Category | Main params |
+|---|---|---|
+| [Qiang stone watchtower](packages/assets/architecture/qiang-watchtower/culture.md) | Architecture | corners, wall height, crown, log ladder |
+
+### Tujia
+
+| Model | Category | Main params |
+|---|---|---|
+| [Tujia brocade](packages/assets/household/tujia-brocade/culture.md) | Household | hooks or diamonds, drape, fringe, colours |
+
+### Yao
+
+| Model | Category | Main params |
+|---|---|---|
+| [Yao long drum](packages/assets/instruments/yao-long-drum/culture.md) | Instruments | length, waist, bells |
+
+### Gaoshan
+
+| Model | Category | Main params |
+|---|---|---|
+| [Tao plank boat](packages/assets/vehicles/tao-plank-boat/culture.md) | Transport | size, painting, oars |
+
+### Tajik
+
+| Model | Category | Main params |
+|---|---|---|
+| [Tajik eagle-bone flute](packages/assets/instruments/tajik-eagle-flute/culture.md) | Instruments | pair or single flute, length, engraving, cord |
+
+### Kyrgyz
+
+| Model | Category | Main params |
+|---|---|---|
+| [Kyrgyz white felt hat](packages/assets/clothing/kyrgyz-felt-hat/culture.md) | Clothing | brim up or down, height, embroidery, tassel |
+
+### Jingpo
+
+| Model | Category | Main params |
+|---|---|---|
+| [Jingpo festival pillars](packages/assets/ritual/jingpo-festival-pillars/culture.md) | Ritual | height, crossed swords, carved birds |
+
+### Lahu
+
+| Model | Category | Main params |
+|---|---|---|
+| [Lahu gourd mouth organ](packages/assets/instruments/lahu-gourd-sheng/culture.md) | Instruments | height, tassel, colours |
+
+### Maonan
+
+| Model | Category | Main params |
+|---|---|---|
+| [Maonan patterned bamboo hat](packages/assets/clothing/maonan-flower-hat/culture.md) | Clothing | underside or worn view, diameter, strip colours |
+
+### Bonan
+
+| Model | Category | Main params |
+|---|---|---|
+| [Bonan belt knife](packages/assets/tools/baoan-knife/culture.md) | Tools | sheathed or beside, handle, length, chain |
+
+### Lisu
+
+| Model | Category | Main params |
+|---|---|---|
+| [Lisu crossbow](packages/assets/tools/lisu-crossbow/culture.md) | Tools | string at rest or drawn, stock length, quiver |
+
+### Manchu
+
+| Model | Category | Main params |
+|---|---|---|
+| [Manchu platform shoes](packages/assets/clothing/manchu-platform-shoes/culture.md) | Clothing | sole shape, platform height, embroidery |
+
+### Yugur
+
+| Model | Category | Main params |
+|---|---|---|
+| [Yugur red-tasselled hat](packages/assets/clothing/yugur-tassel-hat/culture.md) | Clothing | brim diameter, thread length, braid |
+
+### Hui
+
+| Model | Category | Main params |
+|---|---|---|
+| [Hui ablution ewer](packages/assets/household/hui-ewer/culture.md) | Household | height, lid, petal bands, material colour |
+
+### Jino
+
+| Model | Category | Main params |
+|---|---|---|
+| [Jino sun drum](packages/assets/instruments/jino-sun-drum/culture.md) | Instruments | pegs, body length, stand, mallets |
+
+### Tu
+
+| Model | Category | Main params |
+|---|---|---|
+| [Tu wheel swing](packages/assets/games/tu-wheel-swing/culture.md) | Games | spinning or still, ladder length, flags |
 
 ## Explore the collection
 

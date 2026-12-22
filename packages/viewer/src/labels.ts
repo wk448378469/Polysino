@@ -42,6 +42,86 @@ export const UI: Record<string, Localized> = {
 // Brief exhibition labels, drawn from each object's culture notes. The complete
 // descriptions, native scripts and etiquette stay together in the reading view.
 const labels: Record<string, Localized> = {
+  'jing-monochord': {
+    zh: '整张琴只有一根弦，从琴尾斜着拉到一根细摇杆上。推动摇杆，弦忽松忽紧，音也跟着滑动。',
+    en: 'One string climbs from the tail to a slender rod. Bend the rod and the pitch slides with the changing tension.',
+  },
+  'wa-wooden-drum': {
+    zh: '从上方往下看，鼓身开着一道窄槽。木匠就从这道槽伸进工具，把整段树干掏空。',
+    en: 'Look down to find the narrow slot in each drum. Carvers worked through it to hollow the entire log.',
+  },
+  'qiang-watchtower': {
+    zh: '墙面往上慢慢收窄，窗缝小得只容一瞥。底层没有门，真正的入口在独木梯上头。',
+    en: 'The walls lean in as they rise and the windows are mere slits. There is no door at ground level. The way in is at the top of the log ladder.',
+  },
+  'tujia-brocade': {
+    zh: '菱形里套着菱形，边上伸出一排排弯钩。织的时候花纹朝下，织工从背面数着纱线挑出图案。',
+    en: 'Hooks sprout from diamonds set within diamonds. The weaver works from the back, counting threads to build a pattern that stays hidden below.',
+  },
+  'yao-long-drum': {
+    zh: '两头像喇叭，中间细得一手就能握住。舞者抓着这截细腰，把鼓翻到肩上、转到膝下。',
+    en: 'The ends flare and the waist fits in one hand. Dancers grip it there as they turn the drum through each step.',
+  },
+  'tao-plank-boat': {
+    zh: '船头船尾一样高，木板之间用木钉相接。红、白、黑三色沿着船舷排开，三角纹一路连到两端。',
+    en: 'Both ends rise to the same height and wooden pegs join the planks. Red, white and black run along the hull in a chain of triangles.',
+  },
+  'tajik-eagle-flute': {
+    zh: '两支笛子长短相同，孔位也一样，传统上取自同一只鹰的双翅。数一数，管上只有三个音孔。',
+    en: 'These two flutes match in length and hole position. By tradition they come from the wings of one eagle. Each has just three finger holes.',
+  },
+  'kyrgyz-felt-hat': {
+    zh: '四片白毡在帽顶会合，黑边沿着接缝落下。帽檐翻起来，露出整圈黑色的里子。',
+    en: 'Four white panels meet at the peak, with black trim along each seam. Turn up the brim and its dark facing shows.',
+  },
+  'jingpo-festival-pillars': {
+    zh: '高牌上有太阳，矮牌上有月亮。沿着回旋的蕨叶纹往上看，那是祖先走过的路，也是舞队的路线。',
+    en: 'Suns top the tall boards and moons the lower pair. Follow the fern scrolls upward. They recall an ancestral journey and guide the dancers.',
+  },
+  'lahu-gourd-sheng': {
+    zh: '五根竹管穿过葫芦，葫芦弯弯的细颈正好作吹口。每根管子靠近葫芦的地方，都有一个小孔。',
+    en: 'Five bamboo pipes pass through a gourd, and its curved neck becomes the mouthpiece. Look for a small hole near the base of each pipe.',
+  },
+  'maonan-flower-hat': {
+    zh: '最细密的花藏在帽沿底下。黑黄两色的菱形排成圈，戴帽的人一抬头，旁人才看得见。',
+    en: 'The finest weaving hides beneath the brim. Rings of black and yellow diamonds appear only when the wearer looks up.',
+  },
+  'baoan-knife': {
+    zh: '铜、牛角、骨片和彩料叠成刀柄，磨平以后，每一层都成了一道色环。',
+    en: 'Copper, horn, bone and coloured layers form the grip. Ground flush, each one becomes a bright ring.',
+  },
+  'lisu-crossbow': {
+    zh: '弓片横穿木托，麻弦搭在两端。扳机是骨头做的，整张弩找不到一件金属。',
+    en: 'A wooden bow passes through the stock with a hemp string between its tips. The trigger is bone. There is no metal anywhere.',
+  },
+  'manchu-platform-shoes': {
+    zh: '鞋底只在脚心下面着地。从侧面看，木底中间收腰，到底部又张开，落在地上像一枚马蹄印。',
+    en: 'Only the block beneath the arch touches the ground. It narrows at the middle and flares again, leaving a print like a horse’s hoof.',
+  },
+  'yugur-tassel-hat': {
+    zh: '红缨从帽尖披下来，盖住白毡的尖顶。戴上这顶帽子，说明她已经出嫁。',
+    en: 'Red threads spill from the peak over white felt. The hat shows that its wearer is married.',
+  },
+  'hui-ewer': {
+    zh: '壶嘴又细又弯，像鹅的脖子。水从这里缓缓流出，冲洗时用的始终是干净的活水。',
+    en: 'The slender spout curves like a goose’s neck. It pours a thin stream, so the water for washing is always fresh and running.',
+  },
+  'jino-sun-drum': {
+    zh: '木条绕着鼓面伸开，像一轮太阳的光芒。它们也有实际用处，鼓皮就靠它们绷紧。',
+    en: 'Pegs spread around the head like rays of the sun. They do practical work too, keeping the skin tight.',
+  },
+  'tu-wheel-swing': {
+    zh: '车轴竖起来，两只车轮一上一下。上轮绑着长梯，梯子转起来，绳圈便向外飞去。',
+    en: 'A cart axle stands on end with a wheel above and another below. As the ladder on top spins, its rope loops fly outward.',
+  },
+  'dai-bamboo-house': {
+    zh: '一根根柱子把家托离湿地，楼下留给牲畜和农具。沿楼梯走上去，先到前廊，再到露天的晒台。',
+    en: 'Posts lift the home above damp ground, leaving room below for animals and tools. The stairs lead to a shaded porch, then an open drying deck.',
+  },
+  'li-boat-house': {
+    zh: '茅草从屋脊一直盖到近地处，像一条翻过来的船。门开在一头，泥墙躲在草檐后面。',
+    en: 'Thatch falls from the ridge almost to the ground, like an upturned boat. The door is at one end, in a mud wall sheltered by the roof.',
+  },
   'ordos-headdress': {
     zh: '额前是一道珠帘，两鬓的长串间缀着银花与小铃。转到背面，还能看见这顶鄂尔多斯盛装头饰的后帘。',
     en: 'A curtain of beads hangs over the forehead. Silver flowers and bells run down each side. Turn this festive headdress around to see the panel at the back.',
@@ -251,6 +331,52 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'jing-monochord': p => {
+    if (p.body === 'bamboo') return {
+      zh: '琴身就是一段粗竹筒，竹节还留在上面。摇杆立在琴头，杆上套着一只小葫芦。',
+      en: 'The body is a length of thick bamboo with its joints still showing. A small gourd sits on the rod at the head.',
+    };
+  },
+  'kyrgyz-felt-hat': p => {
+    if (p.brim === 'down') return {
+      zh: '帽檐放平，在脸上投下一圈阴影。黑边从檐口一直连到帽顶的四道接缝。',
+      en: 'Lowered, the brim shades the face all round. Black trim runs from its edge to the four seams of the crown.',
+    };
+  },
+  'maonan-flower-hat': p => {
+    if (p.display === 'worn') return {
+      zh: '平放时像一座矮矮的尖塔，圆锥连着宽平的帽沿。帽底还藏着另一层更细的花。',
+      en: 'Laid flat, the hat shows a low cone and a wide brim. A finer pattern is hidden underneath.',
+    };
+  },
+  'lisu-crossbow': p => {
+    if (p.string === 'drawn') return {
+      zh: '麻弦拉到弩身中段，扣进骨制弦槽。弓片向后弯，竹箭正落在它前面的凹槽里。',
+      en: 'The string is hooked in a bone notch halfway along the stock. The bow bends back and a bamboo bolt lies in the groove ahead.',
+    };
+  },
+  'manchu-platform-shoes': p => {
+    if (p.sole === 'flowerpot') return {
+      zh: '木底上宽下窄，像一只花盆托着鞋身。白布包住木头，鞋口镶着深色宽边。',
+      en: 'The wooden block narrows toward the ground like a flowerpot. White cloth wraps it, and a broad dark band edges the shoe.',
+    };
+    if (p.sole === 'boat') return {
+      zh: '这双底子低矮，前后翘起，像一只小船。走路时脚掌着地的面积更大，也更稳当。',
+      en: 'This low sole curves up at both ends like a small boat. More of it meets the ground, which makes for a steadier step.',
+    };
+  },
+  'dai-bamboo-house': p => {
+    if (p.roof === 'tile') return {
+      zh: '屋顶铺着薄瓦，柱脚垫着石础。旧时普通人家不许这样盖，瓦房多属于头人。',
+      en: 'Thin tiles cover the roof and stone blocks support the posts. Ordinary households were once barred from building this way.',
+    };
+  },
+  'li-boat-house': p => {
+    if (p.floor === 'raised') return {
+      zh: '短柱把楼板抬离地面，几级木阶通到门前。上头仍是那道船底似的拱顶。',
+      en: 'Short posts raise the floor and a few steps lead to the door. Above is the same vault, curved like a hull.',
+    };
+  },
   'dong-drum-tower': p => {
     if (p.hearth === false) return {
       zh: '从敞开的底层往上看，杉木柱托起层层飞檐。宝顶下留出一圈空窗，细腰长鼓就悬在里面。',

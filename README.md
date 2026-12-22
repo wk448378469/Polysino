@@ -9,7 +9,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 - **poly**：多民族、多传统，也是 low-poly 的 poly
 - **Sino**：中国
 
-项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 70 件模型，涉及 20 个民族。同一件器物可以有多个民族标签。
+项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 90 件模型，涉及 38 个民族。同一件器物可以有多个民族标签。
 
 ## 特点
 
@@ -133,6 +133,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 |---|---|---|
 | [葫芦丝](packages/assets/instruments/hulusi/culture.md)（三族共有） | 乐器 | 一至三管、葫芦、竹色、缠线 |
 | [长象脚鼓](packages/assets/instruments/dai-elephant-drum/culture.md)（傣族） | 乐器 | 鼓长、鼓身、鼓腰、彩环漆色 |
+| [傣族竹楼](packages/assets/dwellings/dai-bamboo-house/culture.md)（傣族） | 居所 | 茅草顶或缅瓦顶、架空高度、晒台 |
 
 ### 壮族
 
@@ -179,6 +180,115 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [黎族人纹筒裙](packages/assets/clothing/li-tube-skirt/culture.md) | 服饰 | 撑开程度、裙身人纹、底布与织线配色 |
+| [黎族船型屋](packages/assets/dwellings/li-boat-house/culture.md) | 居所 | 落地或高架、屋长、门前物件 |
+
+### 京族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [京族独弦琴](packages/assets/instruments/jing-monochord/culture.md) | 乐器 | 琴身、琴长、泛音记号、挑片 |
+
+### 佤族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [佤族木鼓](packages/assets/instruments/wa-wooden-drum/culture.md) | 乐器 | 成对或单件、鼓长、木槌 |
+
+### 羌族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [羌族碉楼](packages/assets/architecture/qiang-watchtower/culture.md) | 建筑 | 棱角数、墙高、楼顶、独木梯 |
+
+### 土家族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [土家族织锦](packages/assets/household/tujia-brocade/culture.md) | 生活器具 | 勾纹与菱纹、垂坠、流苏、配色 |
+
+### 瑶族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [瑶族长鼓](packages/assets/instruments/yao-long-drum/culture.md) | 乐器 | 鼓长、鼓腰、小铃 |
+
+### 高山族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [达悟人拼板舟](packages/assets/vehicles/tao-plank-boat/culture.md) | 交通 | 大小、彩绘、船桨 |
+
+### 塔吉克族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [塔吉克族鹰笛](packages/assets/instruments/tajik-eagle-flute/culture.md) | 乐器 | 成对或单支、长度、刻纹、系绳 |
+
+### 柯尔克孜族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [柯尔克孜族白毡帽](packages/assets/clothing/kyrgyz-felt-hat/culture.md) | 服饰 | 帽檐翻放、帽高、绣纹、帽穗 |
+
+### 景颇族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [景颇族目瑙示栋](packages/assets/ritual/jingpo-festival-pillars/culture.md) | 礼俗 | 高度、交叉长刀、犀鸟与孔雀 |
+
+### 拉祜族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [拉祜族葫芦笙](packages/assets/instruments/lahu-gourd-sheng/culture.md) | 乐器 | 全高、彩穗、配色 |
+
+### 毛南族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [毛南族花竹帽](packages/assets/clothing/maonan-flower-hat/culture.md) | 服饰 | 看帽底或平放、直径、篾色 |
+
+### 保安族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [保安族腰刀](packages/assets/tools/baoan-knife/culture.md) | 工具 | 入鞘与否、刀柄、刀长、佩链 |
+
+### 傈僳族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [傈僳族弩](packages/assets/tools/lisu-crossbow/culture.md) | 工具 | 松弦与张弦、弩身长、箭筒 |
+
+### 满族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [满族高底鞋](packages/assets/clothing/manchu-platform-shoes/culture.md) | 服饰 | 鞋底样式、底高、绣花 |
+
+### 裕固族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [裕固族红缨帽](packages/assets/clothing/yugur-tassel-hat/culture.md) | 服饰 | 帽檐直径、红缨长短、彩绦 |
+
+### 回族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [回族汤瓶](packages/assets/household/hui-ewer/culture.md) | 生活器具 | 通高、壶盖、花瓣纹、材质色 |
+
+### 基诺族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [基诺族大鼓（太阳鼓）](packages/assets/instruments/jino-sun-drum/culture.md) | 乐器 | 木条数、鼓身长、木架、鼓槌 |
+
+### 土族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [土族轮子秋](packages/assets/games/tu-wheel-swing/culture.md) | 游艺 | 转动或静止、梯长、彩旗 |
 
 ## 浏览图鉴
 
