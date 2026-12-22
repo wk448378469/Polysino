@@ -12,7 +12,7 @@ export const meta: AssetMeta = {
     en: 'Beside the Qiang villages of the upper Min River, towers rise in courses of split stone and yellow clay. Plans have four, six or eight corners. Masons work by eye. The inner face stays upright while the outside leans gently inward. The ground floor is sealed. A log ladder leads to a small door on the second level.',
   },
   tags: ['四川', '汶川', '茂县', '理县', '石砌', '片石', '独木梯', '瞭望', 'Sichuan', 'Wenchuan', 'tower', 'stone', 'defense'],
-  dimensions: [6.4, 21.66, 7.827], triangleBudget: 5000, license: 'CC-BY-4.0',
+  dimensions: [6.4, 21.66, 7.826], triangleBudget: 5000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -105,8 +105,12 @@ export function createAsset(input: Partial<WatchtowerParams> = {}) {
   b.add('door_frame', combine([onSide(0, .14, 1.5, .3, -.44, sill + .75, .12), onSide(0, .14, 1.5, .3, .44, sill + .75, .12),
     onSide(0, 1.3, .18, .3, 0, sill + 1.58, .12), onSide(0, 1.2, .14, .45, 0, sill - .06, .3)]), 'wood');
   if (p.ladder) {
-    const foot: Vector3Tuple = [0, .1, base + 1.25], head: Vector3Tuple = [0, sill + .3, a(sill) + .32];
-    b.add('log_ladder', rod(foot, head, .13, 7, .11), 'wood', { shade: 1.25 });
+    const foot: Vector3Tuple = [0, 0, base + 1.25], head: Vector3Tuple = [0, sill + .3, a(sill) + .26];
+    const ladder = rod(foot, head, .13, 7, .11);
+    // Cut the foot level with the ground, preserving the angle at the sill.
+    const pos = ladder.getAttribute('position');
+    for (let i = 0; i < pos.count; i++) if (pos.getY(i) < .13) pos.setY(i, 0);
+    b.add('log_ladder', ladder, 'wood', { shade: 1.25 });
     b.add('ladder_notches', combine(Array.from({ length: 8 }, (_, i) => {
       const t = (i + .8) / 9;
       return box([.22, .05, .12], [0, foot[1] + (head[1] - foot[1]) * t, foot[2] + (head[2] - foot[2]) * t + .1]);

@@ -1,5 +1,6 @@
+import type { Vector3Tuple } from 'three';
 import {
-  AssetBuilder, combine, defineParams, lathe, loft, resolveParams, surfaceRibbon,
+  AssetBuilder, combine, defineParams, flip, lathe, loft, quadMesh, resolveParams, surfaceRibbon,
   type AssetMeta, type Localized, type ParamValues, type Point2, type SurfacePoint,
 } from '@polysino/core';
 
@@ -24,6 +25,12 @@ export const params = defineParams({
     label: { zh: '通高', en: 'Height' },
     describe: { zh: '连盖钮的总高，整壶等比缩放。', en: 'Overall height with the lid knob. The whole ewer scales together.' },
   },
+  finish: {
+    type: 'choice', options: ['metal', 'glaze'], default: 'metal',
+    label: { zh: '材质', en: 'Finish' },
+    optionLabels: { metal: { zh: '金属', en: 'Metal' }, glaze: { zh: '釉陶', en: 'Glazed clay' } },
+    describe: { zh: '选择金属光泽或陶釉反光。', en: 'Choose the sheen of metal or glazed clay.' },
+  },
   lid: {
     type: 'toggle', default: true, affects: 'geometry',
     label: { zh: '壶盖', en: 'Lid' },
@@ -40,7 +47,7 @@ export const params = defineParams({
 
 export type EwerParams = ParamValues<typeof params>;
 export const presets = {
-  copper: {}, brass: { metalColor: '#c79a45', trimColor: '#f0d28a' }, glazed: { metalColor: '#3f7f6d', trimColor: '#d8cfa8', bands: false }, open: { lid: false },
+  copper: {}, brass: { metalColor: '#c79a45', trimColor: '#f0d28a' }, glazed: { finish: 'glaze', metalColor: '#3f7f6d', trimColor: '#d8cfa8', bands: false }, open: { lid: false },
 } satisfies Record<string, Partial<EwerParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   copper: { zh: '红铜', en: 'Red copper' }, brass: { zh: '黄铜', en: 'Brass' }, glazed: { zh: '绿釉陶', en: 'Green glaze' }, open: { zh: '开盖', en: 'Open' },
@@ -51,19 +58,43 @@ const wall: Point2[] = [[50, 10], [70, 28], [82, 56], [84, 78], [77, 104], [60, 
 
 export function createAsset(input: Partial<EwerParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id).zone('metal', p.metalColor).zone('trim', p.trimColor).zone('shadow', '#2a1a14');
+  const body = p.finish;
+  const b = new AssetBuilder(meta.id).zone(body, p.metalColor).zone('trim', p.trimColor);
   b.add('foot', lathe([[0, 5], [44, 5], [46, 0], [55, 0], [55, 5], [50, 10]], S), 'trim', { shade: .8 });
-  b.add('body', lathe(wall, S), 'metal');
   b.add('lip', lathe([[37, 238], [40, 241], [37, 244], [32, 243]], S), 'trim');
-  b.add('inside', lathe([[32, 243], [22, 206], [24, 188], [56, 134], [79, 78], [65, 32], [44, 16], [0, 16]], S), 'metal', { shade: .5 });
-  // Swan-neck spout: broad at the belly, rising level with the lip.
-  const spout = [[-68, 74, 19], [-92, 84, 16], [-112, 104, 12.5], [-122, 134, 10], [-125, 166, 8.5], [-131, 196, 7.5], [-146, 217, 7], [-164, 222, 7.5], [-176, 216, 8.5]];
-  b.add('spout', loft(spout.map(([x, y, r]) => ({ at: [x!, y!, 0], rx: r!, ry: r! })), { sides: 8, side: [0, 0, 1] }), 'metal');
-  const [ex, ey] = [-176, 216], [nx, ny] = [-.894, -.447];
-  b.add('spout_hole', loft([{ at: [ex + nx * .2, ey + ny * .2, 0], rx: 5, ry: 5 }, { at: [ex + nx * .8, ey + ny * .8, 0], rx: 5, ry: 5 }], { sides: 8, side: [0, 0, 1] }), 'shadow');
-  b.add('spout_collar', loft([{ at: [-72, 76, 0], rx: 23, ry: 23 }, { at: [-82, 80, 0], rx: 19, ry: 19 }], { sides: 10, side: [0, 0, 1] }), 'trim');
+  const spout = [[-85, 78, 18], [-96, 84, 16], [-112, 104, 12.5], [-122, 134, 10], [-125, 166, 8.5], [-131, 196, 7.5], [-146, 217, 7], [-164, 222, 7.5], [-176, 216, 8.5]] as const;
+  // Leave two facets on either side of the spout axis open between y=56 and 104.
+  // Join each cut perimeter to its matching octagon on the neck.
+  const skin = (profile: Point2[], inset: number) => {
+    const tube = loft(spout.map(([x, y, r]) => ({ at: [x, y, 0], rx: r - inset, ry: r - inset })),
+      { sides: 8, side: [0, 0, 1], capStart: false, capEnd: false });
+    const vertex = (row: number, j: number): Vector3Tuple => {
+      const [r, y] = profile[row]!, angle = j * Math.PI * 2 / S;
+      return [r * Math.sin(angle), y, r * Math.cos(angle)];
+    };
+    const faces: Vector3Tuple[][] = [];
+    for (let i = 0; i < profile.length - 1; i++) for (let j = 0; j < S; j++) {
+      if ((i === 2 || i === 3) && (j === 11 || j === 12)) continue;
+      faces.push([vertex(i, j), vertex(i, j + 1), vertex(i + 1, j + 1), vertex(i + 1, j)]);
+    }
+    const edge = [vertex(3, 13), vertex(4, 13), vertex(4, 12), vertex(4, 11),
+      vertex(3, 11), vertex(2, 11), vertex(2, 12), vertex(2, 13)];
+    const position = tube.getAttribute('position');
+    const at = (i: number): Vector3Tuple => [position.getX(i), position.getY(i), position.getZ(i)];
+    const collar = edge.map((p, i) => [p, edge[(i + 1) % 8]!, at((i + 1) % 8), at(i)]);
+    const end = spout.length * 8 - 8;
+    return { shell: quadMesh(faces), collar: quadMesh(collar), tube, rim: edge.map((_, i) => at(end + i)) };
+  };
+  const outer = skin(wall, 0);
+  const inner = skin([[0, 16], [65, 32], [75, 56], [79, 78], [70, 104], [56, 134], [24, 188], [22, 206], [32, 243]], 3.5);
+  b.add('body', outer.shell, body);
+  b.add('spout_collar', outer.collar, 'trim');
+  b.add('spout', outer.tube, body);
+  b.add('inside', flip(inner.shell), body, { shade: .5 });
+  b.add('spout_hole', flip(combine([inner.collar, inner.tube])), body, { shade: .42 });
+  b.add('spout_rim', quadMesh(outer.rim.map((p, i) => [p, outer.rim[(i + 1) % 8]!, inner.rim[(i + 1) % 8]!, inner.rim[i]!])), 'trim');
   const ear = [[25, 208, 7, 5], [50, 226, 7, 5], [82, 230, 7, 5], [107, 214, 7.5, 5], [114, 184, 8, 5], [106, 150, 7.5, 5], [90, 122, 7, 5], [70, 104, 9, 5]];
-  b.add('handle', loft(ear.map(([x, y, rx, ry]) => ({ at: [x!, y!, 0], rx: rx!, ry: ry! })), { sides: 6, side: [0, 0, 1] }), 'metal', { shade: .92 });
+  b.add('handle', loft(ear.map(([x, y, rx, ry]) => ({ at: [x!, y!, 0], rx: rx!, ry: ry! })), { sides: 6, side: [0, 0, 1] }), body, { shade: .92 });
   const ring = (y: number, r: number, t = 2.4) => lathe([[r - 1, y - t], [r + 1.6, y], [r - 1, y + t]], S);
   b.add('neck_rings', combine([ring(188, 28.6), ring(206, 26.6)]), 'trim');
   if (p.bands) {
@@ -77,6 +108,7 @@ export function createAsset(input: Partial<EwerParams> = {}) {
     };
     const petals = [];
     for (let i = 0; i < 10; i++) {
+      if (i === 7 || i === 8) continue;
       const c = i / 10 * Math.PI * 2 + .001, w = Math.PI / 10;
       petals.push(surfaceRibbon(belly, [[c - w, 62], [c - w * .9, 82], [c - w * .5, 95], [c, 102], [c + w * .5, 95], [c + w * .9, 82], [c + w, 62]], 2.6, .9));
     }
@@ -84,7 +116,7 @@ export function createAsset(input: Partial<EwerParams> = {}) {
     b.add('belly_rings', combine([ring(56, 82.4, 2), ring(110, 74, 2), ring(136, 60.4, 2)]), 'trim');
   }
   if (p.lid) {
-    b.add('lid', lathe([[0, 236], [25, 236], [27, 242], [38, 244.2], [36, 250], [25, 260], [12, 268], [6, 271]], S), 'metal', { shade: 1.06 });
+    b.add('lid', lathe([[0, 236], [25, 236], [27, 242], [38, 244.2], [36, 250], [25, 260], [12, 268], [6, 271]], S), body, { shade: 1.06 });
     b.add('lid_knob', lathe([[6, 271], [5, 276], [10, 284], [8, 292], [3, 296], [0, 300]], 12), 'trim');
   }
   b.scale(p.height / 300);

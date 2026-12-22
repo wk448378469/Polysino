@@ -113,6 +113,9 @@ export function createAsset(input: Partial<FestivalPillarsParams> = {}) {
     b.add(name + '_sword_blade', put(extrudeFront([[-.05, -.75], [.05, -.75], [.06, .95], [.05, 1.15], [-.05, 1.05]], .04)), 'steel');
     b.add(name + '_sword_hilt', put(combine([box([.17, .06, .09], [0, -.76, 0]), loft([{ at: [0, -.76, 0], rx: .035, ry: .035 }, { at: [0, -1.15, 0], rx: .045, ry: .04 }], { sides: 6 })])), 'gold', { shade: .8 });
   }
+  // A small pin links both blades at the crossing.
+  if (p.swords) b.add('crossing_pin', lathe([[0, -.07], [.045, -.07], [.045, .07], [0, .07]], 8)
+    .rotateX(Math.PI / 2).translate(0, 4.55, 0), 'gold');
   if (p.birds) {
     const y = 2.53;
     const bird = (k: number, pts: Point2[]) => extrudeFront(k > 0 ? pts.map(([x, v]): Point2 => [3.05 + x, y + v]) : pts.map(([x, v]): Point2 => [-3.05 - x, y + v]).reverse(), .14, { bevel: .02 });

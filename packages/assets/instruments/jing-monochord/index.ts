@@ -1,5 +1,6 @@
+import type { Vector3Tuple } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, lathe, loft, resolveParams, rod,
+  AssetBuilder, box, combine, defineParams, lathe, loft, quadMesh, resolveParams, ring, rod,
   type AssetMeta, type Localized, type LoftSection, type ParamValues,
 } from '@polysino/core';
 
@@ -55,13 +56,47 @@ export function createAsset(input: Partial<MonochordParams> = {}) {
     .zone('horn', '#2b2420').zone('shell', '#e6e0d0').zone('string', '#d9d9d4').zone('shadow', '#1d1512');
   const half = p.length / 2;
   const wood = p.body === 'wood';
-  const deck = wood ? .096 : .118;
+  const pegX = half - .045, pegY = wood ? .06 : .07, pegR = .006;
+  const holeX = pegX + pegR;
+  const deck = wood ? .096 : .117;
+  // The tail slot is part of the loft. Split the top facet on both sides of
+  // the string so the visible eyelet opens into the body on either model.
+  const slotted = (rows: LoftSection[], slot: number, kind: 'board' | 'box' | 'tube') => {
+    const tube = kind === 'tube', sides = tube ? 12 : 4;
+    const geo = loft(rows, { rect: !tube, sides, side: [0, 0, 1] });
+    const idx = geo.getIndex()!, pos = geo.getAttribute('position');
+    // The sweep starts on +Z and turns towards -Y. Open the board's underside too.
+    const top = tube ? 8 : 2;
+    const cut = tube ? [8, 9] : kind === 'board' ? [0, 2] : [2];
+    const keep: number[] = [];
+    for (let i = 0; i < idx.count; i++) {
+      if (!cut.includes(Math.floor(i / 6) - slot * sides)) keep.push(idx.getX(i));
+    }
+    geo.setIndex(keep);
+    const strips: Vector3Tuple[][] = [];
+    for (const k of [-1, 1]) {
+      const edge = (row: number, inner: boolean): Vector3Tuple => {
+        const i = row * sides + (k < 0 ? top : sides - (tube ? 2 : 1));
+        const z = inner ? k * .003 : pos.getZ(i);
+        const y = inner && tube ? .117 - Math.abs(z) * Math.tan(Math.PI / 12) : pos.getY(i);
+        return [pos.getX(i), y, z];
+      };
+      const q = [edge(slot, false), edge(slot, true), edge(slot + 1, true), edge(slot + 1, false)];
+      if (k > 0) q.reverse();
+      strips.push(q);
+      if (kind === 'board') strips.push(q.map(([x, , z]): Vector3Tuple => [x, .088, z]).reverse());
+    }
+    return combine([geo, quadMesh(strips)]);
+  };
   const widthAt = (x: number) => .056 - .014 * (x + half) / p.length;
 
   if (wood) {
     const s = (x: number, k = 1): LoftSection => ({ at: [x, .055, 0], rx: widthAt(x) * k, ry: .035 * k });
-    b.add('soundbox', loft([s(-half, .9), s(-half + .012), s(half - .012), s(half, .9)], { rect: true, side: [0, 0, 1] }), 'body');
-    b.add('top_board', loft([-half + .01, half - .01].map((x) => ({ at: [x, .092, 0], rx: widthAt(x) - .006, ry: .004 })), { rect: true, side: [0, 0, 1] }), 'top');
+    const tail = [holeX - .003, holeX + .003];
+    b.add('soundbox', slotted([s(-half, .9), s(-half + .012), ...tail.map(x => s(x)), s(half - .012), s(half, .9)], 2, 'box'), 'body');
+    b.add('top_board', slotted([-half + .01, ...tail, half - .01].map(x => ({
+      at: [x, .092, 0], rx: widthAt(x) - .006, ry: .004,
+    })), 1, 'board'), 'top');
     b.add('feet', combine([-half + .09, half - .09].flatMap((x) => [-1, 1].map((k) => box([.03, .022, .02], [x, .011, k * (widthAt(x) - .014)])))), 'body', { shade: .6 });
   } else {
     const at: LoftSection[] = [];
@@ -72,8 +107,9 @@ export function createAsset(input: Partial<MonochordParams> = {}) {
       const x = -half + p.length * (i + .5) / nodes;
       tube(x - .012, .047); tube(x, .051); tube(x + .012, .047);
     }
-    tube(half, .046);
-    b.add('soundbox', loft(at, { sides: 12, side: [0, 0, 1] }), 'body');
+    const slot = at.length;
+    tube(holeX - .003, .047); tube(holeX + .003, .047); tube(half, .046);
+    b.add('soundbox', slotted(at, slot, 'tube'), 'body');
     b.add('tube_ends', combine([-1, 1].map((k) => rod([k * half, .07, 0], [k * (half + .002), .07, 0], .036, 12))), 'shadow');
     b.add('feet', combine([-half + .1, half - .1].map((x) => box([.03, .03, .1], [x, .015, 0]))), 'top', { shade: .7 });
   }
@@ -84,15 +120,26 @@ export function createAsset(input: Partial<MonochordParams> = {}) {
     .map(([x, y, r]) => ({ at: [rodX + x!, deck + y!, 0], rx: r!, ry: r! }));
   b.add('rod_socket', lathe([[0, deck - .004], [.02, deck - .004], [.018, deck + .008], [0, deck + .008]], 10).translate(rodX, 0, 0), 'shell');
   b.add('rod', loft(bend, { sides: 6, side: [0, 0, 1] }), 'horn');
-  const gy = deck + .085;
-  b.add('gourd', lathe([[0, 0], [.02, .002], [.034, .018], [.032, .038], [.018, .052], [.013, .06], [.019, .07], [.016, .082], [0, .088]], 10).translate(rodX + .002, gy, 0), 'gourd');
+  // The gourd opens towards the bridge. The tie is visible inside the flared mouth.
+  const gy = deck + .113;
+  const x0 = rodX + .0019, x1 = half - .09;
+  b.add('gourd', lathe([[0, -.023], [.014, -.021], [.022, -.01], [.024, .005], [.021, .015],
+    [.031, .031], [.036, .036], [.032, .036], [.017, .017], [.018, .002], [.012, -.012], [0, -.014]], 12)
+    .rotateZ(-Math.PI / 2).translate(x0, gy, 0), 'gourd');
+  b.add('string_tie', ring(.005, .008, gy - .003, gy + .003, 10).translate(x0, 0, 0), 'string');
 
-  // One uninterrupted line: rod, bridge, then down to the peg behind the bridge.
-  const x0 = rodX + .03, y0 = gy + .028, x1 = half - .09, y1 = deck + .014;
-  b.add('bridge', box([.008, .018, .034], [x1, deck + .005, 0]), 'shell');
-  b.add('string', combine([rod([x0, y0, 0], [x1, y1, 0], .0011, 3), rod([x1, y1, 0], [half - .045, deck - .004, 0], .0011, 3)]), 'string');
-  b.add('string_hole', box([.012, .002, .012], [half - .045, deck, 0]), 'shadow');
-  b.add('tuning_peg', combine([rod([half - .045, .06, .02], [half - .045, .06, .078], .006, 6), box([.026, .012, .02], [half - .045, .06, .086])]), 'horn');
+  // A shared path keeps both bends continuous, even when the deck height changes.
+  const string: Vector3Tuple[] = [[x0 + .004, gy, 0], [x1, deck + .0145, 0], [holeX, deck, 0]];
+  for (let i = 0; i <= 12; i++) {
+    const a = i * Math.PI / 4;
+    string.push([pegX + pegR * Math.cos(a), pegY - pegR * Math.sin(a), i * .00035]);
+  }
+  b.add('bridge', loft([{ at: [x1, deck - .004, 0], rx: .006, ry: .017 },
+    { at: [x1, deck + .014, 0], rx: .0015, ry: .014 }], { rect: true }), 'shell');
+  b.add('string', combine(string.slice(1).map((end, i) => rod(string[i]!, end, .0011, 5))), 'string');
+  b.add('string_hole', ring(.0025, .0055, deck - .002, deck + .0004, 12).translate(holeX, 0, 0), 'shadow');
+  b.add('tuning_peg', combine([rod([pegX, pegY, -.02], [pegX, pegY, .078], pegR, 10),
+    box([.026, .012, .02], [pegX, pegY, .086])]), 'horn');
   if (p.marks) {
     b.add('harmonic_marks', combine([2, 3, 4, 5, 6].map((n) =>
       lathe([[0, deck - .001], [.0048, deck - .001], [.0048, deck + .0012], [0, deck + .0012]], 6).translate(x1 - (x1 - x0) / n, 0, wood ? .024 : 0))), 'shell');

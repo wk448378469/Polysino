@@ -276,7 +276,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Hui ablution ewer](packages/assets/household/hui-ewer/culture.md) | Household | height, lid, petal bands, material colour |
+| [Hui ablution ewer](packages/assets/household/hui-ewer/culture.md) | Household | height, finish, lid, petal bands, body colour |
 
 ### Jino
 

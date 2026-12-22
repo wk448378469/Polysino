@@ -93,7 +93,9 @@ export function createAsset(input: Partial<BoatHouseParams> = {}) {
   const zw = h - porch + .08;
   b.add('door_opening', box([.92, 1.78, .06], [-.25, floorY + .9, zw + .01]), 'shadow');
   b.add('door_frame', combine([box([.1, 1.86, .14], [-.76, floorY + .93, zw + .04]), box([.1, 1.86, .14], [.26, floorY + .93, zw + .04]), box([1.3, .1, .16], [-.25, floorY + 1.87, zw + .04]), box([1.2, .1, .2], [-.25, floorY + .05, zw + .05])]), 'wood');
-  b.add('door_leaf', combine(Array.from({ length: 4 }, (_, i) => box([.2, 1.72, .035], [.1 + i * .215, 0, 0]))).rotateY(-.95).translate(.26, floorY + .93, zw + .1), 'wood', { shade: 1.25 });
+  const boards = Array.from({ length: 4 }, (_, i) => box([.2, 1.72, .035], [.1 + i * .215, 0, 0]));
+  const cleats = [-.56, .56].map(y => box([.81, .085, .04], [.42, y, -.035]));
+  b.add('door_leaf', combine([...boards, ...cleats]).rotateY(-.95).translate(.26, floorY + .93, zw + .1), 'wood', { shade: 1.25 });
   b.add('wall_studs', combine([-1.45, .95, 1.6].map((x) => box([.06, 1.2, .05], [x, floorY + .62, zw + .02]))), 'wood', { shade: .85 });
   const zp = h - .22;
   const ribs = [zp, -zp].flatMap((z) => Array.from({ length: 12 }, (_, i) => { const [x0, y0] = arch(i / 12 * Math.PI, -.05), [x1, y1] = arch((i + 1) / 12 * Math.PI, -.05); return rod([x0, y0, z], [x1, y1, z], .045, 5); }));
@@ -115,7 +117,7 @@ export function createAsset(input: Partial<BoatHouseParams> = {}) {
       return [q(r0, y0, j), q(r0, y0, j + 1), q(r1, y1, j + 1), q(r1, y1, j)];
     }))), 'clay');
     b.add('water_jar_lid', combine([rod([1.35, G + .47, h - .72], [1.35, G + .53, h - .72], .2, 10)]), 'wood');
-    b.add('firewood', combine([[-1.62, .07], [-1.46, .07], [-1.3, .07], [-1.54, .2], [-1.38, .2]].map(([x, y]) => rod([x!, G + y!, h - .95], [x!, G + y!, h - .4], .072, 6))), 'wood', { shade: 1.35 });
+    b.add('firewood', combine([[-1.62, .07], [-1.46, .07], [-1.3, .07], [-1.54, .167], [-1.38, .167]].map(([x, y]) => rod([x!, G + y!, h - .95], [x!, G + y!, h - .4], .072, 6))), 'wood', { shade: 1.35 });
   }
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });

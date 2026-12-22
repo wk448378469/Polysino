@@ -37,6 +37,12 @@ describe('collection', () => {
   });
 
   it.each([
+    ['qiang-watchtower', { ladder: false }, '二层', 'second level'],
+    ['tajik-eagle-flute', { set: 'single' }, '一支', 'single flute'],
+    ['tao-plank-boat', { painted: false }, '白船', 'plain white'],
+    ['tujia-brocade', { pattern: 'diamonds' }, '菱纹', 'Nested diamonds'],
+    ['baoan-knife', { handle: 'horn' }, '一整块牛角', 'piece of horn'],
+    ['dai-bamboo-house', { deck: false }, '前廊', 'covered porch'],
     ['dong-drum-tower', { hearth: false }, '长鼓', 'drum'],
     ['she-bamboo-hat', { trim: 'none' }, '笠腔', 'hollow'],
     ['she-bamboo-hat', { trim: 'ties' }, '绸带', 'ribbons'],

@@ -117,7 +117,7 @@ export function createAsset(input: Partial<DaiHouseParams> = {}) {
   b.add('roof_course_edges', quadMesh(edges), 'roof', { shade: .68 });
   b.add('roof_underside', quadMesh(under), 'roof', { shade: .5 });
   b.add('gable_screens', triMesh([1, -1].flatMap((k) => {
-    const g: Vector3Tuple[] = [[k * (bx - .05), yb - .1, k * bz], [k * (bx - .05), yb - .1, -k * bz], [k * (bx - .05), yr - .1, 0]];
+    const g: Vector3Tuple[] = [[k * (bx - .05), yb - .1, k * bz], [k * (bx - .05), yb - .1, -k * bz], [k * (bx - .05), yr - .035, 0]];
     return [g, [g[0]!, g[2]!, g[1]!]];
   })), 'wall', { shade: .8 });
   b.add('hip_ridges', combine(E.map((q, i) => { const m = M[i]!; return loft([{ at: [q[0], q[1] + .06, q[2]], rx: .11, ry: .1 }, { at: [m[0], m[1] + .06, m[2]], rx: .11, ry: .1 }], { sides: 5 }); })), 'roof', { shade: .8 });
@@ -125,10 +125,10 @@ export function createAsset(input: Partial<DaiHouseParams> = {}) {
   if (thatch) b.add('ridge_pins', combine(Array.from({ length: 8 }, (_, i) => { const x = -rx + .4 + (2 * rx - .8) * i / 7; return [rod([x, yr + .42, .3], [x, yr - .28, -.42], .035, 4), rod([x, yr + .42, -.3], [x, yr - .28, .42], .035, 4)]; }).flat()), 'bamboo');
 
   // The porch keeps its rail except where the stairs arrive.
-  const rail = (a: Vector3Tuple, c: Vector3Tuple) => {
+  const rail = (a: Vector3Tuple, c: Vector3Tuple, base = f) => {
     const len = Math.hypot(c[0] - a[0], c[2] - a[2]), n = Math.max(2, Math.round(len / .3));
     const mix = (s: number, y: number): Vector3Tuple => [a[0] + (c[0] - a[0]) * s, y, a[2] + (c[2] - a[2]) * s];
-    return [rod(mix(0, F + .85), mix(1, F + .85), .045, 5), rod(mix(0, F + .2), mix(1, F + .2), .03, 4), ...Array.from({ length: n + 1 }, (_, i) => rod(mix(i / n, F + .04), mix(i / n, F + .85), .022, 4))];
+    return [rod(mix(0, F + .85), mix(1, F + .85), .045, 5), rod(mix(0, F + .2), mix(1, F + .2), .03, 4), ...Array.from({ length: n + 1 }, (_, i) => rod(mix(i / n, base), mix(i / n, F + .85), .022, 4))];
   };
   const rails = [...rail([porch + .35, 0, Z + .15], [3.15, 0, Z + .15]), ...rail([5.15, 0, -Z - .1], [porch + .3, 0, -Z - .1])];
   const D = X + 3, dz: [number, number] = [-2.6, 1.6];
@@ -136,7 +136,13 @@ export function createAsset(input: Partial<DaiHouseParams> = {}) {
     b.add('deck_floor', combine(Array.from({ length: 9 }, (_, i) => box([(D - X - .3) / 9 - .03, .07, dz[1] - dz[0]], [X + .32 + (D - X - .3) * (i + .5) / 9, F - .05, (dz[0] + dz[1]) / 2]))), 'bamboo');
     b.add('deck_posts', combine([X + 1.4, D - .15].flatMap((x) => [dz[0] + .2, -.5, dz[1] - .2].map((z) => rod([x, 0, z], [x, F - .18, z], .085, 6)))), 'wood');
     b.add('deck_beams', combine([dz[0] + .2, -.5, dz[1] - .2].map((z) => box([D - X, .13, .11], [(D + X) / 2, F - .14, z]))), 'wood', { shade: .85 });
-    rails.push(...rail([5.35, 0, dz[1]], [D - .05, 0, dz[1]]), ...rail([D - .05, 0, dz[1]], [D - .05, 0, dz[0]]), ...rail([D - .05, 0, dz[0]], [5.35, 0, dz[0]]), ...rail([5.2, 0, Z + .1], [5.2, 0, dz[1]]));
+    // Keep the posts inside the deck edge and land them on the lower planks.
+    const deckY = F - .015, left = X + .47, right = D - .13;
+    const front = dz[1] - .03, back = dz[0] + .03;
+    rails.push(...rail([left, 0, front], [right, 0, front], deckY),
+      ...rail([right, 0, front], [right, 0, back], deckY),
+      ...rail([right, 0, back], [left, 0, back], deckY),
+      ...rail([5.2, 0, Z + .1], [5.2, 0, dz[1]]));
     b.add('water_jars', combine([[D - .5, -2.1], [D - .55, -1.5]].map(([x, z]) => loft([[.0, .13], [.14, .22], [.32, .2], [.42, .12], [.47, .15]].map(([y, r]) => ({ at: [x!, F - .015 + y!, z!] as Vector3Tuple, rx: r!, ry: r! })), { sides: 9 }))), 'stone', { shade: .75 });
   } else rails.push(...rail([5.2, 0, Z + .1], [5.2, 0, -Z]));
   b.add('railings', combine(rails), 'bamboo', { shade: .9 });

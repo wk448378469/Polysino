@@ -13,14 +13,14 @@
 ## 模型取舍
 
 - 帽高、帽围、毡厚和绣纹尺寸按照片估计。绣纹是概括后的羊角纹。
-- 联合国教科文组织的资料摘录提到帽形像雪峰、四面与四种元素相连，原页没能打开，正文只保留外形上的比拟。
+- 雪峰的比拟参考吉尔吉斯斯坦的白毡帽资料。帽高从帽口量至外毡顶，不含穗子。
 
 ## 来源
 
 2026-12-22 检索。
 
 - [中国非物质文化遗产网 · 柯尔克孜族服饰](https://www.ihchina.cn/project_details/15330.html)，白毡帽。
-- [联合国教科文组织 · 白毡帽制作与佩戴](https://www.unesco.org/archives/multimedia/document-4927)，帽形与象征，只读到搜索摘录，原页未能打开。
+- [联合国教科文组织 · 白毡帽制作与佩戴](https://ich.unesco.org/en/RL/ak-kalpak-craftsmanship-traditional-knowledge-and-skills-in-making-and-wearing-kyrgyz-mens-headwear-01496)，吉尔吉斯斯坦的相关传统和帽形。
 
 ## 参考图片
 

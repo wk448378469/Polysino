@@ -12,7 +12,7 @@ export const meta: AssetMeta = {
     en: 'In Huanjiang, Guangxi, its Maonan name means the flower beneath the hat. Bamboo is split as fine as hair and dyed black and yellow, then woven outward in a six-sided mesh. The finest band hides on the underside of the brim. The hat keeps off rain and serves as a love token and part of a bride’s dowry.',
   },
   tags: ['广西', '环江', '竹编', '竹笠', '顶卡花', '定情', 'Guangxi', 'Huanjiang', 'bamboo', 'weaving', 'dowry'],
-  dimensions: [0.62, 0.606, 0.287], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.62, 0.604, 0.287], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -25,7 +25,7 @@ export const params = defineParams({
   diameter: {
     type: 'range', default: .62, min: .5, max: .7, step: .01, unit: 'm', affects: 'geometry',
     label: { zh: '直径', en: 'Diameter' },
-    describe: { zh: '帽沿外径，传统上约二尺。', en: 'Outside diameter of the brim, traditionally about two Chinese feet.' },
+    describe: { zh: '帽沿的外径，默认取 62 厘米。', en: 'The outer diameter of the brim defaults to 62 cm.' },
   },
   yellowColor: { type: 'color', default: '#dba83a', label: { zh: '黄篾', en: 'Yellow strips' }, describe: { zh: '用黄栀子染成的竹篾。', en: 'Strips dyed with gardenia fruit.' } },
   blackColor: { type: 'color', default: '#2a2530', label: { zh: '黑篾', en: 'Black strips' }, describe: { zh: '用蓝靛染成的深色竹篾。', en: 'Dark strips dyed with indigo.' } },
@@ -101,7 +101,11 @@ export function createAsset(input: Partial<FlowerHatParams> = {}) {
     const c = Math.cos(lean), s = Math.sin(lean);
     const back = (x: number, z: number, y: number): Vector3Tuple => [x, y * c + z * s, -y * s + z * c];
     const floor = -310 * s + 8 * c;
-    const legs = [-1, 1].map((k) => rod([k * 120, floor, -215], back(k * 95, 170, 33), 7, 6));
+    const legs = [-1, 1].map((k) => {
+      const leg = rod([k * 120, floor, -215], back(k * 95, 170, 24), 7, 6);
+      leg.computeBoundingBox();
+      return leg.translate(0, floor - leg.boundingBox!.min.y, 0);
+    });
     b.add('display_stand', combine([...legs, rod([-122, floor + 60, -199], [122, floor + 60, -199], 5, 5)]), 'stand');
   }
   b.scale(p.diameter / 620);

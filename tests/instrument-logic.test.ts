@@ -1,6 +1,7 @@
-import { Box3, Vector3, type Object3D } from 'three';
+import { Box3, Raycaster, Vector3, type Mesh, type Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
 import { assets } from '@polysino/assets';
+import { touches } from './mesh-assertions.ts';
 
 const meshes = (root: Object3D) => {
   const out: { name: string; box: Box3 }[] = [];
@@ -765,6 +766,31 @@ describe('instrument structural logic', () => {
       expect(overlap(surface, bridge, 'x'), `${id} bridge misses surface width`).toBeGreaterThan(0);
       if (id === 'uyghur-qalun') expect(overlap(surface, bridge, 'y'), `${id} bridge misses horizontal surface thickness`).toBeGreaterThan(0);
       else expect(overlap(surface, bridge, 'y'), `${id} bridge misses surface length`).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('Jing monochord string path', () => {
+  it.each(['wood', 'bamboo'])('ties both ends and seats the bridge on the %s body', body => {
+    for (const length of [.8, 1.05, 1.2]) {
+      const root = assets.find(a => a.meta.id === 'jing-monochord')!.createAsset({ body, length });
+      const part = (name: string) => root.getObjectByName(name) as Mesh;
+      const string = part('string'), bridge = part('bridge');
+      for (const name of ['rod', 'string_tie', 'bridge', 'tuning_peg']) {
+        expect(touches(string, part(name)), name).toBe(true);
+      }
+      expect(touches(bridge, part(body === 'wood' ? 'top_board' : 'soundbox'))).toBe(true);
+      const eye = new Box3().setFromObject(part('string_hole')).getCenter(new Vector3());
+      const top = new Box3().setFromObject(bridge).max;
+      const tie = new Box3().setFromObject(part('string_tie')).getCenter(new Vector3());
+      expect(tie.x).toBeLessThan(top.x);
+      expect(top.x).toBeLessThan(eye.x);
+      expect(top.y).toBeLessThan(tie.y);
+      expect(top.y).toBeGreaterThan(eye.y + .01);
+      const down = new Raycaster(eye.clone().add(new Vector3(0, .01, 0)), new Vector3(0, -1, 0), 0, .025);
+      const deck = body === 'wood' ? [part('top_board'), part('soundbox')] : [part('soundbox')];
+      expect(down.intersectObjects(deck)).toHaveLength(0);
+      expect(down.intersectObject(string).length).toBeGreaterThan(0);
     }
   });
 });

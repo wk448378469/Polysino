@@ -6,22 +6,22 @@
 
 ## 看点与建模
 
-- 船身由弧形木板拼合，用木钉相接，不用铁钉。报道记大船 27 块板、小船 21 块。
+- 船身由弧形木板拼合，用木钉相接，不用铁钉。教育广播电台所举十人船用 27 块板、五六人船用 21 块板。该例的用板数不适用于所有船型。
 - 船头船尾同样高翘。参考照片里的船多以白色作底，配红、黑两色，舷边有连续的三角纹，两端各有一个同心圆纹。
-- 有雕纹的船下水时要举行仪式，没有雕纹的白船不必举行。
+- 据兰屿观光发展协会的调查，雕纹船会举行下水礼，未雕刻的白船不举行这种仪式。
 
 ## 模型取舍
 
-- 同心圆纹按照片画出，没有查到可靠释义，这里不作解释。人形纹没有画。
+- 船首尾的圆纹参考照片与博物馆藏品说明，表现带放射状边缘的船眼纹。人形纹没有画。
 - 长宽和起翘曲线按照片估计，外壳没有按实际板数逐块拆分。桨的数量为示意。
 
 ## 来源
 
 2026-12-22 检索。
 
-- [开放博物馆 · 达悟拼板舟](https://openmuseum.tw/muse/digi_object/fe05d4040d3efcc38714a2c9384bbe38)，颜色、雕纹船与下水礼，只读到搜索摘录，原页未能打开。
-- [微笑台湾 · 兰屿拼板舟](https://smiletaiwan.cw.com.tw/article/6968)，只读到搜索摘录，原页未能打开。
-- [中时新闻网 · 拼板舟](https://www.chinatimes.com/newspapers/20210212000222-260114)，板数、不用铁钉，只读到搜索摘录，原页未能打开。
+- [台东县兰屿观光发展协会 · 达悟（雅美）心护海](https://www.oca.gov.tw/filedownload?file=sustainable%2F202602021606110.pdf&filedisplay=45-%E8%87%BA%E6%9D%B1%E7%B8%A3%E8%98%AD%E5%B6%BC%E8%A7%80%E5%85%89%E7%99%BC%E5%B1%95%E5%8D%94%E6%9C%83-114%E6%88%90%E6%9E%9C%E5%A0%B1%E5%91%8A1207.pdf&flag=doc#page=67)，PDF 第 67 页，船身配色、雕纹和下水礼。
+- [国立台湾历史博物馆 · 达悟族拼板舟模型](https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2004.028.0799&a=132)，船首和船尾的船眼纹。
+- [国立教育广播电台 · 达悟拼板舟与飞鱼](https://channelplus.ner.gov.tw/episode/9e24c195-24c1-42d3-9a8b-b1c582c7b3d0)，不同船型的板数示例、三色与圆纹。
 
 ## 参考图片
 
@@ -35,4 +35,4 @@
 
 ## English summary
 
-A fishing boat of the Tao of Orchid Island, Taiwan. Curved planks are pegged together without iron nails, 27 for a large boat and 21 for a small one. Carved boats are launched with a ceremony. The concentric motif follows photographs and its meaning is left open. Hull lines are estimated and individual planks are not separated.
+A fishing boat of the Tao of Orchid Island, Taiwan. Curved planks are pegged together without iron nails, with the plank count varying by boat size. Carved boats are launched with a ceremony. The radiating circles represent the eyes of the boat. Hull lines are estimated and individual planks are not separated.

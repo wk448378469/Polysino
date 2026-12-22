@@ -87,10 +87,20 @@ export function createAsset(input: Partial<SunDrumParams> = {}) {
     b.add('stand_bars', combine([...bars, ...[-1, 1].map((x) => box([.05, .05, 2 * z + .05], [x * .415, .14, 0]))]), 'stand', { shade: .9 });
     b.add('stand_cradles', combine(cradles), 'stand', { shade: 1.15 });
   }
-  if (p.mallets) b.add('mallets', combine([-.055, .055].map((x) => loft([
-    { at: [x * 1.7, cy + R + .018, -.2], rx: .009, ry: .009 }, { at: [x, cy + R + .024, .03], rx: .01, ry: .01 },
-    { at: [x * .9, cy + R + .024, .04], rx: .02, ry: .02 }, { at: [x * .6, cy + R + .026, .13], rx: .02, ry: .02 },
-  ], { sides: 7 }))), 'peg', { shade: .85 });
+  if (p.mallets) {
+    // The heads rest on the first facet either side of the drum's highest ridge.
+    const slope = Math.tan(Math.PI / S);
+    const mallet = (k: number) => {
+      const x = .046, z = .025, r = .02;
+      const contact = cy + R + .008 - .008 * z / (h * .5) - x * slope;
+      const y = contact + r;
+      return loft([
+        { at: [k * .083, y - .012, -.2], rx: .009, ry: .009 }, { at: [k * x, y, z - .01], rx: .01, ry: .01 },
+        { at: [k * x, y, z], rx: r, ry: r }, { at: [k * x, y, .13], rx: r, ry: r },
+      ], { sides: 6, side: [0, -1, 0] });
+    };
+    b.add('mallets', combine([mallet(-1), mallet(1)]), 'peg', { shade: .85 });
+  }
   b.centerOnGround({ z: false });
   return b.finish({ assetId: meta.id, params: p });
 }

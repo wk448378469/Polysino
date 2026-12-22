@@ -1,6 +1,6 @@
 import {
-  AssetBuilder, combine, defineParams, lathe, loft, pipe, resolveParams, surfaceDisc,
-  type AssetMeta, type Localized, type ParamValues, type SurfacePoint,
+  AssetBuilder, combine, defineParams, lathe, loft, pipeWithHoles, resolveParams, flip,
+  type AssetMeta, type Localized, type ParamValues, type LoftSection,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
@@ -44,17 +44,22 @@ export function createAsset(input: Partial<GourdShengParams> = {}) {
     .zone('wax', '#3a2a1c').zone('shadow', '#1c140e');
   // Millimetres. The bulb is the wind chamber, the curved neck the mouthpiece.
   const path = [[-59, 64, 5], [-53, 62, 25], [-34, 59, 42], [-6, 58, 50], [22, 60, 45], [44, 66, 30], [64, 76, 17], [92, 92, 11.5], [126, 107, 10], [160, 115, 9.5], [184, 117, 11]];
-  b.add('gourd', loft(path.map(([x, y, r]) => ({ at: [x!, y!, 0], rx: r!, ry: r! })), { sides: 12, side: [0, 0, 1] }), 'gourd');
-  b.add('mouth_hole', lathe([[0, 0], [5, 0], [5, 1], [0, 1]], 8).rotateZ(-Math.PI / 2).translate(183.6, 117, 0), 'shadow');
+  const sections = path.map(([x, y, r]): LoftSection => ({ at: [x!, y!, 0], rx: r!, ry: r! }));
+  const neck = sections.slice(-5).map(s => ({ ...s, rx: s.rx - 4, ry: s.ry - 4 }));
+  const open = { sides: 10, side: [0, 0, 1] as [number, number, number], capEnd: false };
+  b.add('gourd', loft(sections, open), 'gourd');
+  b.add('mouth_hole', flip(loft(neck, { ...open, capStart: false })), 'shadow');
+  b.add('mouth_rim', lathe([[11, 0], [7, 0]], 10).rotateZ(Math.atan2(2, 24) - Math.PI / 2).translate(184, 117, 0), 'gourd');
   const tops = [560, 395, 470, 330, 270];
   const pipes = [], holes = [], binds = [];
   for (let i = 0; i < 5; i++) {
     const a = i / 5 * Math.PI * 2 + .3, x = -4 + 19 * Math.sin(a), z = 19 * Math.cos(a), top = tops[i]!;
     const at = (y: number, r: number) => ({ at: [x, y, z] as [number, number, number], rx: r, ry: r });
     const node = 150 + (top - 150) * .52;
-    pipes.push(pipe([at(0, 9), at(node - 5, 8.4), at(node, 9.6), at(node + 5, 8.4), at(top, 8)], 2.2, { sides: 8 }));
-    const wall: SurfacePoint = (u, v) => [x + 8.8 * Math.sin(u), v, z + 8.8 * Math.cos(u)];
-    holes.push(surfaceDisc(wall, a, 134, 3.1, .5, 8));
+    const pierced = pipeWithHoles([at(0, 9), at(130, 8.8), at(138, 8.8), at(node - 5, 8.4), at(node, 9.6), at(node + 5, 8.4), at(top, 8)],
+      2.2, [1], { sides: 7, side: [Math.sin(a), 0, Math.cos(a)] });
+    pipes.push(pierced.tube);
+    holes.push(pierced.holes);
     binds.push(lathe([[8, 104], [13, 106], [10, 113], [8, 115]], 8).translate(x, 0, z));
   }
   b.add('bamboo_pipes', combine(pipes), 'bamboo');

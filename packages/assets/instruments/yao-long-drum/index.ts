@@ -74,8 +74,8 @@ export function createAsset(input: Partial<LongDrumParams> = {}) {
     const N = 7, tie = (i: number, r: number, y: number): [number, number, number] => [r * Math.sin(i / N * Math.PI), k * y, r * Math.cos(i / N * Math.PI)];
     b.add(name + '_cords', lay(combine(Array.from({ length: 2 * N }, (_, i) =>
       i % 2 ? rod(tie(i, ringR + .005, ringY), tie(i + 1, R + .005, h - .018), .0016, 3) : rod(tie(i, R + .005, h - .018), tie(i + 1, ringR + .005, ringY), .0016, 3)))), 'rope');
-    // u runs around the drum and v along it, measured in body lengths.
-    const skin: SurfacePoint = (u, v) => [radius(v * h) * Math.sin(u), k * v * h, radius(v * h) * Math.cos(u)];
+    // Reverse both surface axes on the left so the paint lifts outwards on both halves.
+    const skin: SurfacePoint = (u, v) => [k * radius(v * h) * Math.sin(u), k * v * h, radius(v * h) * Math.cos(u)];
     const clouds = Array.from({ length: 5 }, (_, i) => {
       const u = (i + .5) / 5 * Math.PI * 2;
       const curl = spiral(0, 0, 1, .28, k * -2.6, k * 1.2, 7).map(([x, y]): [number, number] => [u + x * .34, .68 + y * .11]);
@@ -84,9 +84,11 @@ export function createAsset(input: Partial<LongDrumParams> = {}) {
     b.add(name + '_clouds', lay(combine(clouds)), 'paint');
     const band = (y: number, t: number): Point2[] => [[radius(y - t) - .0005, y - t], [radius(y) + .003, y], [radius(y + t) - .0005, y + t]];
     b.add(name + '_painted_rings', lay(combine([(g + .015) * h, (g + .11) * h].map((y) => lathe(k > 0 ? band(y, .008) : both(band(y, .008)), SIDES)))), 'paint');
-    if (p.bells) b.add(name + '_bells', lay(combine([0, 1, 2, 3].map((i) => {
-      const y = (g + .17) * h, r = radius(y) + .009, u = i / 4 * Math.PI * 2 + .4;
-      return lathe([[0, -.011], [.008, -.008], [.01, 0], [.006, .008], [0, .01]], 5).translate(r * Math.sin(u), k * y, r * Math.cos(u));
+    if (p.bells) b.add(name + '_bells', lay(combine([0, 1, 2, 3].flatMap((i) => {
+      const y = (g + .17) * h, r = radius(y) + .013, u = i / 4 * Math.PI * 2 + .4;
+      const point = (d: number): [number, number, number] => [d * Math.sin(u), k * y, d * Math.cos(u)];
+      return [rod(point(radius(y) - .002), point(r - .005), .002, 4),
+        lathe([[0, -.011], [.008, -.008], [.01, 0], [.006, .008], [0, .01]], 5).translate(...point(r))];
     }))), 'bell');
   }
   b.centerOnGround();

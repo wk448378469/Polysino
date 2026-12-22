@@ -61,9 +61,14 @@ export function createAsset(input: Partial<WheelSwingParams> = {}) {
   }
   b.add('axle', lathe([[.075, low + .09], [.06, .5], [.055, 1.4], [.07, high - .08]], 10), 'wood', { shade: .72 });
   b.add('axle_bands', combine([.24, 1.76].map((y) => ring(.05, .082, y - .025, y + .025, 10))), 'iron');
+  // Place each stone on a spoke. Align its lowest vertex over the timber.
   b.add('ballast_stones', combine(Array.from({ length: 9 }, (_, i) => {
-    const a = i / 9 * Math.PI * 2 + .2, r = .43 + (i % 3) * .035;
-    return rock(.15 + (i % 2) * .025, 31 + i, .75).translate(r * Math.sin(a), low + .13, r * Math.cos(a));
+    const angle = Math.round(i * 14 / 9) * Math.PI * 2 / 14;
+    const stone = rock(.132 + (i % 2) * .014, 31 + i, .75);
+    const p = stone.getAttribute('position');
+    let bottom = 0;
+    for (let j = 1; j < p.count; j++) if (p.getY(j) < p.getY(bottom)) bottom = j;
+    return stone.translate(-p.getX(bottom), low + .0175 - p.getY(bottom), i % 2 ? .46 : .37).rotateY(angle);
   })), 'stone');
 
   // The ladder lies on the upper wheel, lashed where its rails cross the rim.

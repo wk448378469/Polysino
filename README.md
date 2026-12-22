@@ -276,7 +276,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [回族汤瓶](packages/assets/household/hui-ewer/culture.md) | 生活器具 | 通高、壶盖、花瓣纹、材质色 |
+| [回族汤瓶](packages/assets/household/hui-ewer/culture.md) | 生活器具 | 通高、材质、壶盖、花瓣纹、壶身色 |
 
 ### 基诺族
 

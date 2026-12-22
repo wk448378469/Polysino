@@ -25,6 +25,15 @@ export function flip(g: BufferGeometry): BufferGeometry {
 
 /** An open pipe with real wall thickness: outside, inside and both end rings. */
 export function pipe(sections: readonly LoftSection[], wall: number, opts: LoftOptions = {}): BufferGeometry {
+  return pipeWithHoles(sections, wall, [], opts).tube;
+}
+
+/**
+ * Cut octagonal tone holes through both walls. Each index selects the span
+ * between that section and the next. The loft's side axis points at the holes.
+ * Keep the reveals separate so they can be shaded without capping the bore.
+ */
+export function pipeWithHoles(sections: readonly LoftSection[], wall: number, spans: readonly number[], opts: LoftOptions = {}) {
   const open = { ...opts, capStart: false, capEnd: false };
   const inner = sections.map((s) => ({ ...s, rx: s.rx - wall, ry: s.ry - wall }));
   const outside = loft(sections, open);
@@ -47,7 +56,48 @@ export function pipe(sections: readonly LoftSection[], wall: number, opts: LoftO
     quad(0, true);
     quad(last, false);
   }
-  return combine([outside, flip(inside), triMesh(ends)]);
+  const reveals: Vector3Tuple[][] = [];
+  if (spans.length) {
+    // Replace the two faces straddling vertex zero in each selected span.
+    const cut = (g: BufferGeometry) => {
+      const index = g.getIndex()!;
+      const keep: number[] = [];
+      for (let i = 0; i < index.count; i += 6) {
+        const face = i / 6, side = face % sides;
+        if ((side === 0 || side === sides - 1) && spans.includes(Math.floor(face / sides))) continue;
+        for (let j = 0; j < 6; j++) keep.push(index.getX(i + j));
+      }
+      g.setIndex(keep);
+    };
+    cut(outside);
+    cut(inside);
+    const opening = (p: typeof a, row: number, inward: boolean) => {
+      const pt = (i: number, j: number) => at(p, i, j + sides);
+      const corners = [pt(row, -1), pt(row, 0), pt(row, 1), pt(row + 1, 1),
+        pt(row + 1, 1), pt(row + 1, 0), pt(row + 1, -1), pt(row, -1)];
+      const loop = corners.map((_, i) => {
+        const angle = (i - 1) * Math.PI / 4;
+        const u = .8 * Math.sin(angle), v = .5 - .4 * Math.cos(angle);
+        const along = (r: number) => new Vector3(...pt(r, 0)).lerp(new Vector3(...pt(r, Math.sign(u))), Math.abs(u));
+        return along(row).lerp(along(row + 1), v).toArray();
+      });
+      const add = (t: Vector3Tuple[]) => ends.push(inward ? t.reverse() : t);
+      for (let i = 0; i < 8; i++) {
+        const j = (i + 1) % 8;
+        if (i !== 3 && i !== 7) add([corners[i]!, corners[j]!, loop[j]!]);
+        add([corners[i]!, loop[j]!, loop[i]!]);
+      }
+      return loop;
+    };
+    for (const row of spans) {
+      const outer = opening(a, row, false), inner = opening(b, row, true);
+      for (let i = 0; i < 8; i++) {
+        const j = (i + 1) % 8;
+        reveals.push([outer[i]!, outer[j]!, inner[j]!], [outer[i]!, inner[j]!, inner[i]!]);
+      }
+    }
+  }
+  return { tube: combine([outside, flip(inside), triMesh(ends)]), holes: triMesh(reveals) };
 }
 
 /** Position and outward normal of a surface, by central differences. */

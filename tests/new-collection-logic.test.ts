@@ -1,7 +1,7 @@
-import { Box3, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3, type Group } from 'three';
+import { Box3, BufferAttribute, BufferGeometry, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3, type Group } from 'three';
 import { describe, expect, it } from 'vitest';
 import { assets } from '@polysino/assets';
-import { checkShell } from './mesh-assertions.ts';
+import { checkShell, touches } from './mesh-assertions.ts';
 
 const make = (id: string, input = {}) => assets.find(a => a.meta.id === id)!.createAsset(input) as Group;
 const part = (group: Group, name: string) => {
@@ -11,8 +11,8 @@ const part = (group: Group, name: string) => {
 };
 const box = (group: Group, name: string) => new Box3().setFromObject(part(group, name));
 const gap = (a: Box3, b: Box3) => Math.max(...(['x', 'y', 'z'] as const).map(k => Math.max(a.min[k] - b.max[k], b.min[k] - a.max[k])));
+const both = new MeshBasicMaterial({ side: DoubleSide });
 const firstHit = (group: Group, from: Vector3, to: Vector3) => {
-  const both = new MeshBasicMaterial({ side: DoubleSide });
   group.traverse(o => { if (o instanceof Mesh) o.material = both; });
   group.updateMatrixWorld(true);
   return new Raycaster(from, to.clone().normalize()).intersectObjects(group.children)[0];
@@ -21,6 +21,19 @@ const only = (group: Group, keep: RegExp) => {
   for (const child of [...group.children]) if (!keep.test(child.name)) group.remove(child);
   return group;
 };
+
+// combine() concatenates identical copies in order. Check each copy so
+// one grounded oar or beater can't hide its suspended neighbours.
+function checkEachContact(copies: Mesh, count: number, support: Mesh) {
+  const xyz = copies.geometry.getAttribute('position').array;
+  const size = xyz.length / count;
+  expect(size % 9).toBe(0);
+  for (let i = 0; i < count; i++) {
+    const points = new BufferAttribute(xyz.subarray(i * size, (i + 1) * size), 3);
+    const copy = new Mesh(new BufferGeometry().setAttribute('position', points), both);
+    expect(touches(copy, support), copies.name + ' #' + (i + 1)).toBe(true);
+  }
+}
 
 describe('continuous hats', () => {
   it.each([
@@ -101,5 +114,147 @@ describe('strings, supports and joints', () => {
       const house = make('li-boat-house', { floor });
       expect(gap(box(house, 'vault_inside'), box(house, 'floor'))).toBeLessThan(.15);
     }
+  });
+});
+
+describe('open wind instruments and vessels', () => {
+  it.each(['single', 'pair'])('keeps the %s eagle flute open with and without its trim', set => {
+    for (const engraving of [false, true]) for (const cord of [false, true]) {
+      const g = make('tajik-eagle-flute', { set, engraving, cord });
+      const names = set === 'single' ? ['single'] : ['left', 'right'];
+      for (const name of names) {
+        // Average the near end ring to recover its centre after centring the model.
+        const tube = part(g, name + '_flute'), pos = tube.geometry.getAttribute('position');
+        const start = new Vector3(), p = new Vector3();
+        const ring = new Map<string, Vector3>();
+        const min = box(g, tube.name).min.x;
+        for (let i = 0; i < pos.count; i++) {
+          p.fromBufferAttribute(pos, i);
+          if (p.x < min + .004) ring.set(p.toArray().join(','), p.clone());
+        }
+        for (const v of ring.values()) start.add(v);
+        start.divideScalar(ring.size);
+        const at = (t: number) => start.clone().add(new Vector3(.25 * t, 0, (name === 'right' ? -1 : 1) * .011 * Math.sin(Math.PI * t)));
+        for (let i = 0; i < 20; i++) {
+          const from = at(i / 20), to = at((i + 1) / 20);
+          const hit = firstHit(g, from, to.clone().sub(from));
+          expect(hit?.distance ?? Infinity).toBeGreaterThan(from.distanceTo(to));
+        }
+        for (const t of [.66, .77, .88]) {
+          const from = at(t);
+          expect(firstHit(g, from, new Vector3(0, 1, 0))).toBeUndefined();
+          expect(firstHit(g, from, new Vector3(0, -1, 0))?.object.name).toBe(tube.name);
+        }
+      }
+    }
+  });
+
+  it('joins tone hole walls to both sides of each pipe', () => {
+    checkShell(only(make('tajik-eagle-flute', { set: 'single' }), /^single_(flute|finger_holes)$/));
+    checkShell(only(make('lahu-gourd-sheng'), /^(bamboo_pipes|finger_holes)$/));
+    const organ = make('lahu-gourd-sheng');
+    const centre = box(organ, 'pipe_binding').getCenter(new Vector3());
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * 2 * Math.PI + .3, out = new Vector3(Math.sin(a), 0, Math.cos(a));
+      const from = new Vector3(centre.x, .134, centre.z).addScaledVector(out, .019);
+      expect(firstHit(organ, from, out)).toBeUndefined();
+      expect(firstHit(organ, from, out.clone().negate())?.object.name).toBe('bamboo_pipes');
+    }
+    const mouth = box(organ, 'mouth_rim').getCenter(new Vector3());
+    const inward = new Vector3(-1, -2 / 24, 0);
+    expect(firstHit(organ, mouth.addScaledVector(inward, -.002), inward)?.distance ?? Infinity).toBeGreaterThan(.025);
+  });
+
+  it('joins the hollow spout to both ewer walls and uses glaze on the ceramic version', () => {
+    const ewer = make('hui-ewer', { finish: 'glaze' });
+    expect(part(ewer, 'body').userData.zone).toBe('glaze');
+    expect(part(make('hui-ewer'), 'body').userData.zone).toBe('metal');
+    checkShell(only(ewer, /^(body|inside|lip|spout.*|foot)$/));
+    const origin = box(ewer, 'body').getCenter(new Vector3());
+    origin.y = .078;
+    const hit = firstHit(ewer, origin, new Vector3(-1, 0, 0))!;
+    expect(hit.distance).toBeGreaterThan(.09);
+    expect(hit.object.name).toBe('spout_hole');
+    const rim = box(ewer, 'spout_rim').getCenter(new Vector3());
+    expect(firstHit(ewer, rim, new Vector3(1, .5, 0))!.distance).toBeGreaterThan(.01);
+  });
+});
+
+describe('visible surfaces and supports', () => {
+  it.each(['up', 'down'])('keeps the lining below the felt crown with the brim %s', brim => {
+    for (const height of [.2, .26, .32]) {
+      const hat = make('kyrgyz-felt-hat', { brim, height, tassel: false });
+      const hit = firstHit(hat, new Vector3(.0007, 1, .0003), new Vector3(0, -1, 0))!;
+      expect(hit.object.name).toMatch(/^crown_/);
+      expect(hit.point.y).toBeCloseTo(height, 3);
+      expect(box(hat, 'lining_peak').max.y).toBeLessThan(hit.point.y);
+    }
+  });
+
+  it.each(['slender', 'stout'])('faces both sets of painted clouds outwards on the %s drum', waist => {
+    const drum = make('yao-long-drum', { waist });
+    const c = box(drum, 'body').getCenter(new Vector3());
+    const shell = part(drum, 'body');
+    shell.material = both;
+    for (const side of ['left', 'right']) {
+      const g = part(drum, side + '_clouds').geometry;
+      const pos = g.getAttribute('position'), normal = g.getAttribute('normal');
+      for (let i = 0; i < pos.count; i += 3) {
+        const mid = new Vector3();
+        for (let j = 0; j < 3; j++) mid.add(new Vector3().fromBufferAttribute(pos, i + j));
+        mid.divideScalar(3);
+        const origin = new Vector3(mid.x, c.y, c.z), radial = mid.clone().sub(origin);
+        expect(new Vector3().fromBufferAttribute(normal, i).dot(radial)).toBeGreaterThan(0);
+        const radius = new Raycaster(origin, radial.clone().normalize()).intersectObject(shell)[0]!.distance;
+        expect(radial.length()).toBeGreaterThan(radius);
+      }
+    }
+  });
+
+  it.each(['four', 'six', 'eight'])('grounds the %s corner tower ladder against the sill', corners => {
+    for (const height of [12, 20, 30]) {
+      const tower = make('qiang-watchtower', { corners, height });
+      expect(box(tower, 'log_ladder').min.y).toBeCloseTo(0, 5);
+      expect(touches(part(tower, 'log_ladder'), part(tower, 'door_frame'))).toBe(true);
+    }
+  });
+
+  it.each(['large', 'small'])('rests the oars and projects the eyes on the %s hull', size => {
+    const boat = make('tao-plank-boat', { size });
+    const rail = part(boat, 'gunwales'), oars = part(boat, 'oars');
+    checkEachContact(oars, size === 'large' ? 6 : 2, rail);
+    const eye = part(boat, 'eye_ring_1').geometry.getAttribute('position');
+    only(boat, /^hull_(white|red|black)$/);
+    for (let i = 0; i < eye.count; i += 3) {
+      const p = new Vector3().fromBufferAttribute(eye, i);
+      const hit = firstHit(boat, p, new Vector3(0, 0, -Math.sign(p.z)))!;
+      expect(hit.distance).toBeCloseTo(.0006, 5);
+    }
+  });
+
+  it('rests both beaters on the drum across the depth range', () => {
+    for (const depth of [.6, .74, 1.1]) {
+      const drum = make('jino-sun-drum', { depth });
+      checkEachContact(part(drum, 'mallets'), 2, part(drum, 'shell'));
+    }
+  });
+
+  it('seats the deck rails, display stand, sword pin and bolts', () => {
+    for (const [id, a, b] of [
+      ['dai-bamboo-house', 'railings', 'deck_floor'],
+      ['maonan-flower-hat', 'display_stand', 'top_mesh_middle'],
+      ['jingpo-festival-pillars', 'crossing_pin', 'right_sword_blade'],
+      ['lisu-crossbow', 'spare_bolts', 'quiver_base'],
+    ] as const) {
+      const model = make(id);
+      expect(touches(part(model, a), part(model, b)), id).toBe(true);
+    }
+  });
+
+  it('keeps the blade clear of the sheath wall when seated', () => {
+    const knife = make('baoan-knife', { display: 'sheathed' });
+    const blade = part(knife, 'blade'), sheath = part(knife, 'sheath');
+    expect(touches(blade, sheath)).toBe(false);
+    expect(touches(part(knife, 'bolster'), part(knife, 'sheath_mouth'))).toBe(true);
   });
 });

@@ -331,6 +331,36 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'qiang-watchtower': p => {
+    if (p.ladder === false) return {
+      zh: '独木梯撤走了。沿着向上收窄的石墙找一找，入口开在二层，门槛高出地面一大截。',
+      en: 'With the ladder removed, look up the tapering stone wall. The entrance sits on the second level, high above the ground.',
+    };
+  },
+  'tajik-eagle-flute': p => {
+    if (p.set === 'single') return {
+      zh: '单看一支鹰笛，能看清骨管微微弯曲，三枚音孔排在较细的一端。',
+      en: 'A single flute shows the gentle curve of the bone. Three finger holes line its narrower end.',
+    };
+  },
+  'tao-plank-boat': p => {
+    if (p.painted === false) return {
+      zh: '这艘白船保留了素净的船身。顺着船舷看，弧形拼板从船中向两端翘起，船头船尾一样高。',
+      en: 'Follow the gunwales of this plain white boat. Curved planks sweep up from the middle to a bow and stern of equal height.',
+    };
+  },
+  'tujia-brocade': p => {
+    if (p.pattern === 'diamonds') return {
+      zh: '层层菱纹从中心向外展开，左右两边相互呼应。织工从背面数着经线，用彩纬挑出图案。',
+      en: 'Nested diamonds spread out from the centre. The weaver counts warp threads from the back to place each coloured weft.',
+    };
+  },
+  'baoan-knife': p => {
+    if (p.handle === 'horn') return {
+      zh: '刀柄中段是一整块牛角，握处微微鼓起。两端包铜，金属的光泽衬出牛角的深色。',
+      en: 'A single piece of horn swells gently at the grip. Copper caps at either end frame the dark horn.',
+    };
+  },
   'jing-monochord': p => {
     if (p.body === 'bamboo') return {
       zh: '琴身就是一段粗竹筒，竹节还留在上面。摇杆立在琴头，杆上套着一只小葫芦。',
@@ -366,6 +396,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'dai-bamboo-house': p => {
+    if (p.deck === false) return {
+      zh: '木梯通到有屋檐遮蔽的前廊。沿着楼板往下看，成排的柱子把住人的一层托离地面。',
+      en: 'The stairs lead to a covered porch. Below the floor, rows of posts lift the living quarters above the ground.',
+    };
     if (p.roof === 'tile') return {
       zh: '屋顶铺着薄瓦，柱脚垫着石础。旧时普通人家不许这样盖，瓦房多属于头人。',
       en: 'Thin tiles cover the roof and stone blocks support the posts. Ordinary households were once barred from building this way.',

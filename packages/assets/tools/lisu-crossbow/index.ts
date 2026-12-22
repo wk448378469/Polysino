@@ -83,7 +83,7 @@ export function createAsset(input: Partial<CrossbowParams> = {}) {
     b.add('quiver', pipe([s(a, .03), s(a + .1, .029), s(a + .105, .0315), s(a + .11, .029), s(e, .029)], .004, { sides: 10 }), 'bamboo');
     b.add('quiver_base', loft([s(a + .002, .027), s(a + .01, .027)], { sides: 10 }), 'bamboo', { shade: .7 });
     b.add('quiver_bindings', combine([a + .03, e - .03].map((z) => loft([s(z - .012, .0312), s(z + .012, .0312)], { sides: 10 , capStart: false, capEnd: false }))), 'hemp', { shade: .7 });
-    b.add('spare_bolts', combine([[0, .01], [.012, -.004], [-.012, -.004], [.002, -.014]].map(([dx, dy], i) => rod([x + dx!, y + dy!, a + .02], [x + dx!, y + dy!, e + .035 + i * .006], .0026, 5))), 'bamboo', { shade: .88 });
+    b.add('spare_bolts', combine([[0, .01], [.012, -.004], [-.012, -.004], [.002, -.014]].map(([dx, dy], i) => rod([x + dx!, y + dy!, a + .01], [x + dx!, y + dy!, e + .035 + i * .006], .0026, 5))), 'bamboo', { shade: .88 });
     b.add('quiver_strap', loft([[x + .031, y, a + .03], [x + .07, .006, a + .06], [x + .105, .005, a + .15], [x + .07, .006, e - .06], [x + .031, y, e - .03]].map((q) => ({ at: q as Vector3Tuple, rx: .007, ry: .0016 })), { rect: true, side: [0, 0, 1] }), 'hemp');
   }
   b.centerOnGround({ z: false });

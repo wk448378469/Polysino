@@ -11,7 +11,7 @@ export const meta: AssetMeta = {
     en: 'In Dahejia, below the Jishi Mountains of Gansu, Bonan smiths have forged knives for generations. A fine one takes forty to eighty steps, with steel set into the blank and careful quenching. The many-coloured handle stacks copper, horn, bone and dyed layers, then grinds them flush.',
   },
   tags: ['甘肃', '积石山', '大河家', '什样锦', '锻制', '铜鞘', 'Gansu', 'Jishishan', 'Dahejia', 'Baoan', 'blade', 'metalwork'],
-  dimensions: [0.112, 0.288, 0.022], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.114, 0.288, 0.022], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -69,7 +69,7 @@ export function createAsset(input: Partial<BonanKnifeParams> = {}) {
     b.add('blade_inlay', place(combine([1, -1].flatMap((k) => [-22, -34, -46].map((y) => surfaceDisc(face(k), k * -1.5, y, 2.9, .3, 10, .5))))), 'copper');
   }
   const sec = (y: number, rx: number, rz: number) => ({ at: [0, y, 0] as [number, number, number], rx, ry: rz });
-  b.add('bolster', place(loft([sec(-1, 13.5, 6.5), sec(2, 14.5, 7.5), sec(8, 13, 7.5)], { sides: 10 })), 'silver');
+  b.add('bolster', place(loft([sec(-1, 16, 7.8), sec(2, 14.5, 7.5), sec(8, 13, 7.5)], { sides: 10 })), 'silver');
   // The grip swells in the palm; every layer is a slice of that one form.
   const grip = (y: number) => { const t = (y - 8) / 88; return sec(y, 11.4 + 2.4 * Math.sin(t * Math.PI) + 1.6 * t, 7.4 + 1.5 * Math.sin(t * Math.PI) + .6 * t); };
   const layers: Record<string, ReturnType<typeof loft>[]> = {};
@@ -89,9 +89,9 @@ export function createAsset(input: Partial<BonanKnifeParams> = {}) {
   b.add('grip_rivets', place(combine([30, 74].map((y) => { const s = grip(y); return lathe([[0, -s.ry - .6], [2, -s.ry - .6], [2, s.ry + .6], [0, s.ry + .6]], 7).rotateX(Math.PI / 2).translate(0, y, 0); }))), 'silver');
 
   const S = (y: number, rx: number, rz: number) => ({ at: [sx, y, 0] as [number, number, number], rx, ry: rz });
-  const width = (y: number) => 12.5 + 5 * Math.min(1, y / 120), depth = (y: number) => 7.2 + 2 * Math.min(1, y / 120);
-  b.add('sheath', pipe([S(8, width(8), depth(8)), S(60, width(60), depth(60)), S(120, width(120), depth(120)), S(mouth - 4, width(mouth), depth(mouth))], 2.2, { sides: 12 }), 'copper');
-  const band = (y0: number, y1: number, k = 1.4) => loft([S(y0, width(y0) + .2, depth(y0) + .2), S(y0 + 1.5, width(y0) + k, depth(y0) + k), S(y1 - 1.5, width(y1) + k, depth(y1) + k), S(y1, width(y1) + .2, depth(y1) + .2)], { sides: 12, capStart: false, capEnd: false });
+  const width = (y: number) => 13.5 + 4 * Math.min(1, y / 84), depth = (y: number) => 7.2 + 2 * Math.min(1, y / 120);
+  b.add('sheath', pipe([S(8, width(8), depth(8)), S(60, width(60), depth(60)), S(84, width(84), depth(84)), S(120, width(120), depth(120)), S(mouth - 4, width(mouth), depth(mouth))], 2.2, { sides: 12 }), 'copper');
+  const band = (y0: number, y1: number, k = 1.4) => loft([S(y0, width(y0) - .15, depth(y0) - .15), S(y0 + 1.5, width(y0) + k, depth(y0) + k), S(y1 - 1.5, width(y1) + k, depth(y1) + k), S(y1, width(y1) - .15, depth(y1) - .15)], { sides: 12, capStart: false, capEnd: false });
   b.add('sheath_bands', combine([band(28, 38), band(84, 96), band(138, 150)]), 'silver');
   b.add('sheath_mouth', pipe([S(mouth - 9, width(mouth) + 1.6, depth(mouth) + 1.6), S(mouth, width(mouth) + 1.6, depth(mouth) + 1.6)], 3.6, { sides: 12 }), 'silver');
   b.add('sheath_tip', loft([S(0, 5, 4), S(4, 10, 6.6), S(12, width(12) + 1.4, depth(12) + 1.4), S(14, width(14) + .2, depth(14) + .2)], { sides: 12, capEnd: false }), 'silver');

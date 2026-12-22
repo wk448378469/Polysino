@@ -12,7 +12,7 @@ export const meta: AssetMeta = {
     en: 'Kyrgyz men between the Pamirs and the Tianshan wear this tall white hat, known from the epic of Manas. Four panels of wool felt meet in a crown that is part square, part round, like a snowy peak. The turned-up brim shows its black edge and can be lowered against the sun.',
   },
   tags: ['新疆', '克孜勒苏', '阿图什', '玛纳斯', '羊毛毡', '毡帽', 'Xinjiang', 'Kizilsu', 'felt', 'headwear'],
-  dimensions: [0.217, 0.247, 0.256], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.217, 0.269, 0.256], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -59,7 +59,9 @@ const angle = (i: number) => ANGLES[((i % N) + N) % N]! + Math.PI * 2 * Math.flo
 export function createAsset(input: Partial<FeltHatParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('felt', p.feltColor).zone('trim', p.trimColor).zone('thread', p.threadColor);
-  const tall = (p.height * 1000 - 20) / 240;
+  const lipY = p.brim === 'up' ? 1 : 0;
+  const top = lipY + p.height * 1000;
+  const tall = (top - 20) / 219;
   // r is the side-to-side half width; heads are longer than they are wide.
   const point = (r: number, y: number, square: number, th: number): Vector3Tuple => {
     const k = r * (1 + square * Math.cos(4 * th));
@@ -67,7 +69,7 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
   };
   type Row = (i: number) => Vector3Tuple;
   const row = (r: number, y: number, square = 0): Row => (i) => point(r, y, square, angle(i));
-  let last: Row = row(0, 20 + 228 * tall);
+  let last: Row = row(0, top - 9);
   const strip = (name: string, next: Row, zone: string, shade = 1, seam = zone) => {
     const main: Vector3Tuple[][] = [], dark: Vector3Tuple[][] = [];
     for (let i = 0; i < N; i++) (seam !== zone && i % 5 === 4 ? dark : main).push([last(i), last(i + 1), next(i + 1), next(i)]);
@@ -117,7 +119,6 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
         surfaceRibbon(s, [[36, 150], [45, 162], [54, 150]], 3.4, 1.5)]), 'thread');
     }
   }
-  const top = 20 + 219 * tall;
   if (p.tassel) b.add('tassel', loft(([[0, top - 3, 0, 4], [3, top + 5, 6, 4], [14, top - 4, 24, 3.4], [30, top - 26, 49, 3.6], [42, top - 52, 68, 4.4], [45, top - 58, 73, 7], [52, top - 100, 84, 9.5]] as const)
     .map(([x, y, z, r]) => ({ at: [x, y, z] as Vector3Tuple, rx: r, ry: r })), { sides: 6 }), 'trim');
   b.scale(.001);

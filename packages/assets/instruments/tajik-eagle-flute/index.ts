@@ -1,5 +1,5 @@
 import {
-  AssetBuilder, combine, defineParams, loft, pipe, resolveParams, surfaceDisc,
+  AssetBuilder, combine, defineParams, loft, pipeWithHoles, resolveParams, surfaceDisc,
   type AssetMeta, type Localized, type LoftSection, type ParamValues, type SurfacePoint,
 } from '@polysino/core';
 
@@ -11,7 +11,7 @@ export const meta: AssetMeta = {
     en: 'For the Tajik people of the Pamirs the eagle is a hero. These flutes are made from its wing bones, about 25 cm long, slightly curved and pierced by only three holes. Two bones from one bird become a matching pair. They sound with frame drums at weddings, horseback games and the eagle dance.',
   },
   tags: ['新疆', '塔什库尔干', '帕米尔', '鹰舞', '骨笛', '三孔', 'Xinjiang', 'Tashkurgan', 'Pamir', 'bone flute', 'eagle dance', 'wind'],
-  dimensions: [0.252, 0.017, 0.105], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.252, 0.018, 0.105], triangleBudget: 2000, license: 'CC-BY-4.0',
   etiquette: {
     zh: '鹰是受保护的野生动物。模型表现的是传统器物，不鼓励猎捕或买卖鹰骨。',
     en: 'Eagles are protected wildlife. This model records a traditional object and does not encourage hunting or trade in eagle bone.',
@@ -60,28 +60,36 @@ export function createAsset(input: Partial<EagleFluteParams> = {}) {
   const pair = p.set === 'pair';
   // Millimetre-scale bone: broad at the blowing end, narrower at the holes.
   const radius = (t: number) => .0078 - .0026 * t + .0012 * Math.max(0, 1 - t / .08) + .0009 * Math.max(0, (t - .93) / .07);
+  // Tuck the edges into the bone without placing any faces across its bore.
+  const band = (t: number, k: number, w: number, rise: number) => {
+    const section = (v: number, lift: number): LoftSection => ({
+      at: [(v - .5) * L, .0092, (pair ? k * .017 : 0) + k * .011 * Math.sin(v * Math.PI)],
+      rx: radius(v) + lift, ry: radius(v) + lift,
+    });
+    return loft([section(t - w, -.0005), section(t - w * .8, rise), section(t + w * .8, rise), section(t + w, -.0005)],
+      { sides: 8, side: [0, 1, 0], capStart: false, capEnd: false });
+  };
   for (const [name, k] of (pair ? [['left', 1], ['right', -1]] : [['single', 1]]) as [string, number][]) {
     const z0 = pair ? k * .017 : 0;
     const axis = (t: number): [number, number, number] => [(t - .5) * L, .0092, z0 + k * .011 * Math.sin(t * Math.PI)];
     const at = (t: number): LoftSection => ({ at: axis(t), rx: radius(t), ry: radius(t) });
-    b.add(name + '_flute', pipe([0, .04, .1, .22, .36, .5, .64, .78, .9, .96, 1].map(at), .0018, { sides: 10, side: [0, 0, 1] }), 'bone');
+    const halfHole = .0036 / L;
+    const stations = [0, .04, .1, .22, .36, .5, ...[.66, .77, .88].flatMap(t => [t - halfHole, t + halfHole]), .96, 1];
+    const { tube, holes } = pipeWithHoles(stations.map(at), .0018, [6, 8, 10], { sides: 8, side: [0, 1, 0] });
+    b.add(name + '_flute', tube, 'bone');
+    b.add(name + '_finger_holes', holes, 'shadow');
     // u runs from the top towards +Z, v along the bone.
     const skin: SurfacePoint = (u, v) => { const [x, y, z] = axis(v); return [x, y + radius(v) * Math.cos(u), z + radius(v) * Math.sin(u)]; };
-    b.add(name + '_finger_holes', combine([.66, .77, .88].map((v) => surfaceDisc(skin, 0, v, .0027, .0005, 8))), 'shadow');
     if (p.engraving) {
       const rings = [.13, .15, .55, .57, .95];
-      b.add(name + '_engraved_rings', combine(rings.map((t) => loft([at(t - .003), at(t + .003)].map((s) => ({ ...s, rx: s.rx + .0003, ry: s.ry + .0003 })), { sides: 10, side: [0, 0, 1] }))), 'line');
+      b.add(name + '_engraved_rings', combine(rings.map(t => band(t, k, .003, .0003))), 'line');
       b.add(name + '_engraved_diamonds', combine([.22, .28, .34, .4, .46].flatMap((v) => [0, 2.1, 4.2].map((u) => surfaceDisc(skin, u, v, .0032, .0005, 4)))), 'line');
     }
   }
   if (p.cord) {
-    const wrap = (t: number, k: number, w: number) => {
-      const s = (d: number): LoftSection => ({ at: [(t + d - .5) * L, .0092, (pair ? k * .017 : 0) + k * .011 * Math.sin(t * Math.PI)], rx: radius(t) + .0012, ry: radius(t) + .0012 });
-      return loft([s(-w), s(w)], { sides: 10, side: [0, 0, 1] });
-    };
     const zAt = (t: number, k: number) => (pair ? k * .017 : 0) + k * .011 * Math.sin(t * Math.PI);
     const t0 = .18, x = (t0 - .5) * L;
-    b.add('cord_wraps', combine(pair ? [wrap(t0, 1, .012), wrap(t0, -1, .012)] : [wrap(t0, 1, .012)]), 'cord');
+    b.add('cord_wraps', combine(pair ? [band(t0, 1, .012, .0012), band(t0, -1, .012, .0012)] : [band(t0, 1, .012, .0012)]), 'cord');
     const z = zAt(t0, 1), r = radius(t0);
     if (pair) b.add('cord_link', loft([{ at: [x, .012, z - r], rx: .0013, ry: .0013 }, { at: [x - .004, .006, 0], rx: .0013, ry: .0013 }, { at: [x, .012, -z + r], rx: .0013, ry: .0013 }], { sides: 5 }), 'cord');
     b.add('tassel', combine([

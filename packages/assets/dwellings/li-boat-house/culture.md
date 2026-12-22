@@ -21,7 +21,7 @@
 
 - [中国非物质文化遗产网 · 黎族船型屋营造技艺](https://www.ihchina.cn/project_details/10913.html)，骨架、茅草、屋型。
 - [新华网 · 白查村船型屋](https://www.news.cn/20260220/0bdacbb8ea7e41b081c903727e4b51a6/c.html)，村落与外形。
-- [人民日报 · 船型屋](https://paper.people.com.cn/rmrb/pc/content/202509/06/content_30103319.html)，柱子数量、铺草，只读到搜索摘录，原页未能打开。
+- [人民日报 · 船型屋](https://paper.people.com.cn/rmrb/pc/content/202509/06/content_30103319.html)，白查村船型屋的三根高柱与六根矮柱。
 
 ## English summary
 

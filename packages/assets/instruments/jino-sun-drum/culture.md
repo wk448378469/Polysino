@@ -18,8 +18,8 @@
 
 2026-12-22 检索。
 
-- [中国非物质文化遗产网 · 基诺族特懋克传承研究](https://www.ihchina.cn/luntan_details/24953.html)，年节与祭祀背景，鼓的部分只读到摘录。
-- [中国非物质文化遗产网 · 基诺大鼓舞](https://www.ihchina.cn/ccr_detail/1455.html)，大鼓舞。
+- [中国非物质文化遗产网 · 基诺族特懋克传承研究](https://www.ihchina.cn/luntan_details/24953.html)，年节祭鼓、祖先乘鼓避洪的传说与大鼓舞的传承。
+- [中国非物质文化遗产网 · 基诺大鼓舞传承人何桂英](https://www.ihchina.cn/ccr_detail/1455.html)，景洪市大鼓舞的传承与歌舞结合。
 - [云南探索 · 基诺大鼓舞](https://www.yunnanexploration.com/?p=43768)，大鼓舞与流传地。
 
 ## English summary

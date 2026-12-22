@@ -20,8 +20,8 @@
 2026-12-22 检索。
 
 - [中国非物质文化遗产网 · 土家族织锦技艺](https://www.ihchina.cn/project_details/14282.html)，织机、通经断纬、反面挑织、地区。
-- [百度百科 · 西兰卡普](https://baike.baidu.com/item/%E8%A5%BF%E5%85%B0%E5%8D%A1%E6%99%AE)，四十八勾。
-- [凤凰网转新华社 · 土家织锦](https://news.ifeng.com/c/8Ebnn32bQG2)，菱形结构与对称，只读到搜索摘录，原页未能打开。
+- [武汉市商务局 · 消博会上的西兰卡普](https://sw.wuhan.gov.cn/xwdt/mtbd/202404/t20240415_2388550.shtml)，四十八勾纹样。
+- [凤凰网转新华社 · 土家织锦](https://news.ifeng.com/c/8Ebnn32bQG2)，菱形结构、斜线和对称。
 
 ## 参考图片
 
