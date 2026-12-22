@@ -90,6 +90,10 @@ const labels: Record<string, Localized> = {
     zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
     en: 'The lugs and pot are one stone, with no joins to find. The wall is thinner at the lip and thicker below. Three hearth stones hold it.',
   },
+  'nu-bamboo-cup': {
+    zh: '口沿下的藤辫箍住竹筒，两只耳上端密密缠紧，下端插进杯壁。两边都有耳，正好两个人一起端。',
+    en: 'A rattan braid grips the bamboo below the rim. Each handle is tightly lashed above and let into the wall below. With one on either side, two people can lift it together.',
+  },
   'paiwan-linked-cup': {
     zh: '两只杯子和三段握柄出自同一块木头。柄上的三角纹是百步蛇的背，两端各有一个蛇头。',
     en: 'Both cups and all three lengths of handle come from one piece of wood. Dark triangles trace the snake’s back, with a head at each end.',
@@ -700,6 +704,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '离开灶石，平平的锅底看得更清楚。两只锅耳和锅身本是一块石头。',
       en: 'Away from the hearth, the flat base is easier to see. Both lugs belong to the same block as the pot.',
     };
+  },
+  'nu-bamboo-cup': p => {
+    if (p.liquor === true) return {
+      zh: '杯里盛着酒。喝同心酒时，两人搂着肩、贴着脸，一个用左手，一个用右手，同时把杯子送到嘴边。',
+      en: 'The cup is full. For one-heart wine, two people put their arms round each other, cheek to cheek, and raise it together, one with the left hand and one with the right.',
+    };
+    return undefined;
   },
   'paiwan-linked-cup': p => {
     if (p.carving === 'plain') return {

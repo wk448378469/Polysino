@@ -49,7 +49,7 @@
 - [x] 纳西族 · `naxi-star-cape`
 - [x] 布朗族 · `blang-ding`
 - [x] 普米族 · `pumi-goat-lute`
-- [x] 怒族 · `nu-dabiya`
+- [x] 怒族 · `nu-dabiya`、`nu-bamboo-cup`
 - [x] 独龙族 · `derung-blanket`
 - [x] 东乡族 · `dongxiang-felt-bow`
 - [x] 撒拉族 · `salar-wattle-house`

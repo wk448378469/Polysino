@@ -652,3 +652,21 @@ describe('Daur farmhouse', () => {
     }
   });
 });
+
+describe('Nu bamboo cup', () => {
+  it.each([{}, { height: .12, diameter: .12 }, { height: .2, diameter: .08, liquor: true }])('ties the braid and handles to the cup on %j', input => {
+    const g = make('nu-bamboo-cup', input);
+    for (const n of ['braid', 'handle_l', 'handle_r']) expect(touches(part(g, n), part(g, 'body'))).toBe(true);
+    for (const s of ['l', 'r']) expect(touches(part(g, `handle_${s}`), part(g, 'foot'))).toBe(true);
+    for (const n of ['handle_l', 'handle_r', 'braid']) expect(touches(part(g, n), part(g, 'inside'))).toBe(false);
+    expect(floatingParts(g, .001)).toEqual([]);
+  });
+
+  it('is open at the top and closed by the joint below', () => {
+    const g = make('nu-bamboo-cup');
+    const inside = new Box3().setFromObject(part(g, 'inside'));
+    expect(inside.max.y).toBeGreaterThan(.14);
+    expect(inside.min.y).toBeGreaterThan(.01);
+    expect(hits(g, [.01, .3, .012], [0, -1, 0])[0]!.object.name).toBe('inside');
+  });
+});
