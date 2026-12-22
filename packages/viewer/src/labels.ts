@@ -191,8 +191,8 @@ const labels: Record<string, Localized> = {
     en: 'A wooden bow passes through the stock with a hemp string between its tips. The trigger is bone. There is no metal anywhere.',
   },
   'manchu-platform-shoes': {
-    zh: '鞋底只在脚心下面着地。从侧面看，木底中间收腰，到底部又张开，落在地上像一枚马蹄印。',
-    en: 'Only the block beneath the arch touches the ground. It narrows at the middle and flares again, leaving a print like a horse’s hoof.',
+    zh: '鞋底只在脚心下面着地。木底中间收腰，越往下越宽，着地的地方比鞋身还宽，像一只马蹄。',
+    en: 'Only the block beneath the arch touches the ground. It draws in at the middle, then spreads wider than the shoe itself, like a horse’s hoof.',
   },
   'yugur-tassel-hat': {
     zh: '红缨从帽尖披下来，盖住白毡的尖顶。戴上这顶帽子，说明她已经出嫁。',
@@ -784,8 +784,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'The wooden block narrows toward the ground like a flowerpot. White cloth wraps it, and a broad dark band edges the shoe.',
     };
     if (p.sole === 'boat') return {
-      zh: '这双底子低矮，前后翘起，像一只小船。走路时脚掌着地的面积更大，也更稳当。',
-      en: 'This low sole curves up at both ends like a small boat. More of it meets the ground, which makes for a steadier step.',
+      zh: '这双的底子又厚又弯，鞋头高高翘起，像一只小船。着地的地方更长，走起路来也更稳当。',
+      en: 'This thick sole curves up under a raised toe like the bow of a boat. More of it meets the ground, which makes for a steadier step.',
     };
   },
   'dai-bamboo-house': p => {

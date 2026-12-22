@@ -355,3 +355,25 @@ describe('Kyrgyz felt hat', () => {
     expect(edge('white', .0003, 1) - edge('white', 1, .0003)).toBeLessThan(.003);
   });
 });
+
+describe('Manchu platform shoes', () => {
+  it.each(['horseHoof', 'flowerpot', 'boat'].flatMap(sole => [.05, .15].map(heel => ({ sole, heel }))))('fixes every ridge and flower to the shoe on %j', input => {
+    const g = make('manchu-platform-shoes', input);
+    expect(floatingParts(g, .0016)).toEqual([]);
+    // Straight down through the opening on to the footbed.
+    expect(hits(g, [.0541, 1, -.02], [0, -1, 0])[0]!.object.name).toBe('right_insole');
+  });
+
+  it('keeps to the size of the museum pairs', () => {
+    const size = new Box3().setFromObject(only(make('manchu-platform-shoes'), ...make('manchu-platform-shoes').children.map(c => c.name).filter(n => /^left_/.test(n)))).getSize(new Vector3());
+    expect(size.z).toBeGreaterThan(.205); expect(size.z).toBeLessThan(.229);
+    expect(size.x).toBeGreaterThan(.067); expect(size.x).toBeLessThan(.09);
+    expect(size.y).toBeGreaterThan(.12); expect(size.y).toBeLessThan(.17);
+  });
+
+  it('spreads the hoof wider than the shoe and tapers the flowerpot', () => {
+    const wide = (sole: string, name: string) => new Box3().setFromObject(part(make('manchu-platform-shoes', { sole }), name)).getSize(new Vector3()).x;
+    expect(wide('horseHoof', 'left_ground_pad')).toBeGreaterThan(wide('horseHoof', 'left_upper_1') + .008);
+    expect(wide('flowerpot', 'left_ground_pad')).toBeLessThan(wide('flowerpot', 'left_upper_1') - .008);
+  });
+});

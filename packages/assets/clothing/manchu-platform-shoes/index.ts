@@ -1,18 +1,18 @@
 import type { Vector3Tuple } from 'three';
 import {
-  AssetBuilder, combine, defineParams, loft, quadMesh, resolveParams, surfaceDisc, surfaceRibbon, triMesh,
+  AssetBuilder, combine, defineParams, lerp, loft, quadMesh, resolveParams, surfaceDisc, surfaceFrame, surfaceRibbon, triMesh,
   type AssetMeta, type Localized, type ParamValues, type SurfacePoint,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'manchu-platform-shoes', version: '0.1.0', category: 'clothing', ethnicGroups: ['manchu'],
+  id: 'manchu-platform-shoes', version: '0.2.0', category: 'clothing', ethnicGroups: ['manchu'],
   name: { zh: '满族高底鞋', en: 'Manchu platform shoes' },
   summary: {
-    zh: '清代满族妇女穿旗装时，脚下常是一双高底绣鞋。木底只在脚心处着地，外面裹白布。上宽下窄的叫花盆底，中间收腰、底部外撇的叫马蹄底，前后翘起的矮底叫元宝底。鞋面用绸缎，绣花鸟，左右脚不分。',
-    en: 'Under their long robes, Manchu women of the Qing dynasty often wore embroidered shoes on tall wooden platforms. Only the block beneath the arch touches the ground. The flowerpot narrows downward, the horse-hoof flares at the base and the low boat sole curves up at both ends. Left and right are interchangeable.',
+    zh: '清代满族妇女穿旗装时，脚下常是一双高底绣鞋。木底只在脚心处着地，外面裹白布。上宽下窄的叫花盆底，中间收腰、底部外撇的叫马蹄底，鞋头翘起的船形厚底叫元宝底。鞋面用绸缎，绣花鸟，左右脚不分。',
+    en: 'Under their long robes, Manchu women of the Qing dynasty often wore embroidered shoes on tall wooden platforms. Only the block beneath the arch touches the ground. The flowerpot narrows downward, the horse-hoof flares at the base and the thick boat sole curves up under the toe. Left and right are interchangeable.',
   },
   tags: ['东北', '北京', '清代', '旗鞋', '花盆底', '马蹄底', '元宝底', '刺绣', 'Beijing', 'Qing', 'footwear', 'embroidery', 'silk'],
-  dimensions: [0.179, 0.155, 0.226], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.191, 0.13, 0.225], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -23,9 +23,9 @@ export const params = defineParams({
     describe: { zh: '三种木底的轮廓。', en: 'Outline of the wooden sole.' },
   },
   heel: {
-    type: 'range', default: .1, min: .05, max: .2, step: .005, unit: 'm', affects: 'geometry',
+    type: 'range', default: .075, min: .05, max: .15, step: .005, unit: 'm', affects: 'geometry',
     label: { zh: '底高', en: 'Platform height' },
-    describe: { zh: '高底的高度。元宝底按其六成计算。', en: 'Height of the platform. Boat soles use sixty percent of it.' },
+    describe: { zh: '木底的高度，馆藏实物大多在六七厘米到十一二厘米。元宝底按其六成计算。', en: 'Height of the wooden block; museum pairs run from about 6 to 12 cm. Boat soles use sixty percent of it.' },
   },
   embroidery: {
     type: 'toggle', default: true, affects: 'geometry',
@@ -34,7 +34,7 @@ export const params = defineParams({
   },
   silkColor: { type: 'color', default: '#c98a9b', label: { zh: '鞋面', en: 'Silk' }, describe: { zh: '鞋帮的绸缎颜色。', en: 'Silk of the upper.' } },
   trimColor: { type: 'color', default: '#26366b', label: { zh: '镶边', en: 'Binding' }, describe: { zh: '鞋口的宽边。', en: 'Wide band around the opening.' } },
-  toeColor: { type: 'color', default: '#3f8f88', label: { zh: '包头', en: 'Toe and heel caps' }, describe: { zh: '鞋头与鞋跟的贴布。', en: 'Applied cloth at the toe and heel.' } },
+  toeColor: { type: 'color', default: '#3f8f88', label: { zh: '鞋头与后跟', en: 'Toe and heel strips' }, describe: { zh: '鞋头两道梁之间的夹条和后跟的布条。', en: 'The strip between the two ridges on the toe, and the one up the heel.' } },
   flowerColor: { type: 'color', default: '#b3243d', label: { zh: '花色', en: 'Flowers' }, describe: { zh: '绣花的主色。', en: 'Main colour of the embroidery.' } },
 });
 
@@ -46,66 +46,83 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   hoof: { zh: '马蹄底', en: 'Horse hoof' }, pot: { zh: '花盆底', en: 'Flowerpot' }, boat: { zh: '元宝底', en: 'Boat sole' },
 };
 
-const N = 24;
+// Facets are narrow at the toe and heel, where the ridges and strips run.
+const HALF = [0, 9, 30, 52, 73, 90, 107, 128, 150, 171];
+const ANGLES = [...HALF, ...HALF.map(d => d + 180)].map(d => d * Math.PI / 180);
+const N = ANGLES.length;
 type Row = (i: number) => Vector3Tuple;
+type Section = readonly [t: number, halfWidth: number, back: number, front: number];
+
+// Half width and reach to the heel and the toe, from the ground up to the sole.
+const BLOCKS: Record<string, readonly Section[]> = {
+  horseHoof: [[0, 41, 28, 28], [.06, 41.5, 28.5, 28.5], [.28, 37, 23, 23], [.52, 33, 21, 21], [.74, 31, 31, 30], [.9, 31.5, 63, 60], [1, 33, 104, 98]],
+  flowerpot: [[0, 27, 34, 34], [.06, 27.5, 35, 35], [.4, 29, 49, 47], [.75, 31, 78, 74], [1, 33, 104, 98]],
+  boat: [[0, 29, 62, 22], [.08, 30, 65, 32], [.35, 32, 78, 68], [.7, 33.5, 92, 98], [1, 34, 104, 112]],
+};
 
 export function createAsset(input: Partial<PlatformShoesParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('silk', p.silkColor).zone('trim', p.trimColor).zone('toe', p.toeColor).zone('flower', p.flowerColor)
-    .zone('leaf', '#4f8a4b').zone('cloth', '#ece6da').zone('pad', '#4c5b52');
+    .zone('leaf', '#4f8a4b').zone('cloth', '#ece6da').zone('pad', '#5a5a48');
   const boat = p.sole === 'boat';
   const Y = p.heel * 1000 * (boat ? .6 : 1);
-  // Millimetres, toe towards +Z. Toe and heel lift a little off a level line.
-  const curve = (z: number) => { const t = z / 112; return (boat ? 6 : 7) * Math.abs(t) ** 3 * (t > 0 ? 1.3 : .8); };
-  const oval = (rx: number, rz: number, cz: number, y: number, flat = false): Row => (i) => {
-    const a = i / N * Math.PI * 2, z = cz + rz * Math.cos(a);
-    return [rx * Math.sin(a) * (1 + .1 * Math.cos(a)), Y + y + (flat ? 0 : curve(z)), z];
+  // Millimetres, toe towards +Z. Only the boat sole lifts, mostly under the toe.
+  const lift = (z: number) => boat ? (z > 0 ? 24 * (z / 112) ** 2.4 : 4 * (z / 104) ** 2) : 0;
+  const row = (rx: number, back: number, front: number, y: number | ((z: number) => number), share = 1, power = 2.7): Row => (i) => {
+    const a = ANGLES[((i % N) + N) % N]!, c = Math.cos(a), s = Math.sin(a), k = 2 / power;
+    const z = Math.sign(c) * Math.abs(c) ** k * (c > 0 ? front : back);
+    return [Math.sign(s) * Math.abs(s) ** k * rx, (typeof y === 'number' ? y : y(z)) + lift(z) * share, z];
   };
-  for (const [side, x] of [['left', -52], ['right', 52]] as const) {
+  // The opening rises towards the heel and again at the throat.
+  const rim = (low: number, heel: number, throat: number) => (z: number) =>
+    Y + low + heel * Math.max(0, -z / 106) ** 1.5 + throat * Math.max(0, Math.min(1, (z - 14) / 44)) ** 2;
+
+  for (const [side, x] of [['left', -54], ['right', 54]] as const) {
     const put = <T extends { translate(x: number, y: number, z: number): T }>(g: T) => g.translate(x, 0, 0);
-    let last = oval(33, 103, 0, -10);
-    const strip = (name: string, next: Row, zone: string, shade = 1, caps?: string) => {
-      const main: Vector3Tuple[][] = [], ends: Vector3Tuple[][] = [];
-      for (let i = 0; i < N; i++) (caps && (i < 3 || i >= N - 3 || (i >= 10 && i < 14)) ? ends : main).push([last(i), last(i + 1), next(i + 1), next(i)]);
+    const blocks = BLOCKS[p.sole]!.map(([t, rx, zb, zf]) => row(rx, zb, zf, t * Y, t * t, boat ? 2.7 : lerp(5, 2.7, t)));
+    let last = blocks[0]!;
+    const ground = last;
+    b.add(side + '_ground', put(triMesh(Array.from({ length: N }, (_, i) => [[0, 0, 0] as Vector3Tuple, ground(i + 1), ground(i)]))), 'pad', { shade: .8 });
+    const strip = (name: string, next: Row, zone: string, shade = 1, ends?: string) => {
+      const main: Vector3Tuple[][] = [], caps: Vector3Tuple[][] = [];
+      for (let i = 0; i < N; i++) (ends && (i === 0 || i === N - 1 || i === N / 2 - 1 || i === N / 2) ? caps : main).push([last(i), last(i + 1), next(i + 1), next(i)]);
       b.add(`${side}_${name}`, put(quadMesh(main)), zone, { shade });
-      if (caps) b.add(`${side}_${name}_caps`, put(quadMesh(ends)), caps, { shade });
+      if (caps.length) b.add(`${side}_${name}_ends`, put(quadMesh(caps)), ends!, { shade });
       last = next;
     };
-    const under = last;
-    b.add(side + '_sole_underside', put(triMesh(Array.from({ length: N }, (_, i) => [[0, Y - 10, 0] as Vector3Tuple, under(i + 1), under(i)]))), 'cloth', { shade: .85 });
-    strip('sole_edge', oval(34, 107, 0, 0), 'cloth');
-    strip('welt', oval(36, 111, 0, 5), 'trim');
-    const lower = last;
-    strip('upper', oval(37, 113, 0, 33), 'silk', 1, 'toe');
-    const upper = last;
-    strip('vamp', oval(30, 91, -18, 46), 'trim');
-    strip('binding', oval(28.5, 89, -18, 50), 'silk', .75);
-    strip('binding_inside', oval(26.5, 86, -18, 48), 'trim');
-    strip('lining', oval(27, 92, -8, 8), 'cloth', .82);
+    blocks.slice(1).forEach((next, i) => strip(i ? 'block_' + i : 'ground_pad', next, i ? 'cloth' : 'pad'));
+    strip('welt', row(34, 105, boat ? 113 : 100, Y + 4), 'pad', 1.15);
+    // The silk swells past the sole at the toe, then closes over it.
+    const walls = [last, row(35, 107, 116, Y + 16), row(34.5, 108, 107, rim(25, 5, 7)), row(32.5, 108, 71, rim(31, 11, 13))] as const;
+    walls.slice(1).forEach((next, i) => strip('upper_' + (i + 1), next, 'silk', 1, 'toe'));
+    strip('band', row(29.5, 106, 58, rim(42, 13, 6)), 'trim');
+    strip('binding', row(27, 103, 55, rim(42, 13, 6)), 'trim', 1.3);
+    strip('lining', row(29, 101, 92, Y + 9), 'cloth', .82);
     const insole = last;
-    b.add(side + '_insole', put(triMesh(Array.from({ length: N }, (_, i) => [[0, Y + 8, -8] as Vector3Tuple, insole(i), insole(i + 1)]))), 'cloth', { shade: .95 });
+    b.add(side + '_insole', put(triMesh(Array.from({ length: N }, (_, i) => [[0, Y + 9 + lift(0), 0] as Vector3Tuple, insole(i), insole(i + 1)]))), 'cloth', { shade: .95 });
+
+    // u counts facets around the shoe, v climbs from the welt to the band.
+    const wall: SurfacePoint = (u, v) => {
+      const i = Math.floor(u), t = u - i, j = Math.max(0, Math.min(2, Math.floor(v * 3))), w = v * 3 - j;
+      const [a, c, d, e] = [walls[j]!(i), walls[j]!(i + 1), walls[j + 1]!(i), walls[j + 1]!(i + 1)];
+      return [0, 1, 2].map((k) => lerp(lerp(a[k]!, c[k]!, t), lerp(d[k]!, e[k]!, t), w)) as Vector3Tuple;
+    };
+    // Two stiffened ridges run from the throat over the toe to the sole; the boat shoe has one stitched seam.
+    const ridge = (u: number, width: number) => loft([0.02, 1 / 3, 2 / 3, 1].map((v) => {
+      const { p: at, normal } = surfaceFrame(wall, u + 1e-4, Math.min(v + 1e-4, .999));
+      return { at: at.addScaledVector(normal, .6).toArray() as Vector3Tuple, rx: width, ry: width };
+    }), { sides: 5 });
+    b.add(side + '_ridges', put(combine(boat ? [ridge(0, 1.6)] : [ridge(1, 2.1), ridge(-1, 2.1)])), 'trim', { shade: 1.15 });
+
     if (p.embroidery) {
-      // u counts facets around the shoe, v climbs from the welt to the band.
-      const wall: SurfacePoint = (u, v) => {
-        const i = Math.floor(u), t = u - i;
-        const [a, c, d, e] = [lower(i), lower(i + 1), upper(i), upper(i + 1)];
-        return [0, 1, 2].map((k) => (a[k]! * (1 - t) + c[k]! * t) * (1 - v) + (d[k]! * (1 - t) + e[k]! * t) * v) as Vector3Tuple;
-      };
       const sides = [(u: number) => u, (u: number) => N - u];
-      const blooms = [[4.45, .5, 6.4], [6.5, .56, 7.6], [8.6, .45, 6]];
-      b.add(side + '_vines', put(combine(sides.map((f) => surfaceRibbon(wall, [3.4, 4.2, 5.2, 6.2, 7.2, 8.2, 9.4].map((u, i) => [f(u), i % 2 ? .28 : .62] as const), 1.6, .8)))), 'leaf');
-      b.add(side + '_leaves', put(combine(sides.flatMap((f) => [3.75, 5.5, 7.55, 9.35].map((u, i) => surfaceDisc(wall, f(u), i % 2 ? .7 : .32, 5, .9, 8, .4))))), 'leaf', { shade: 1.15 });
-      b.add(side + '_blossoms', put(combine(sides.flatMap((f) => blooms.map(([u, v, r]) => surfaceDisc(wall, f(u!), v!, r!, 1.1, 10, .62))))), 'flower');
-      b.add(side + '_flower_centres', put(combine(sides.flatMap((f) => blooms.map(([u, v, r]) => surfaceDisc(wall, f(u!), v!, r! * .33, 1.5, 6))))), 'cloth');
+      const blooms = [[2.6, .52, 8], [4.6, .42, 6.6], [7.2, .5, 7.4]] as const;
+      const leaves = [[1.75, .62], [3.45, .66], [3.7, .24], [5.7, .62], [6.3, .26], [8.2, .62]] as const;
+      b.add(side + '_vines', put(combine(sides.map((f) => surfaceRibbon(wall, ([[1.7, .4], [2, .5], [3, .36], [4, .5], [5, .34], [6, .5], [7, .4], [7.8, .5]] as const).map(([u, v]) => [f(u), v] as const), 1.4, .9)))), 'leaf');
+      b.add(side + '_leaves', put(combine(sides.flatMap((f) => leaves.map(([u, v]) => surfaceDisc(wall, f(u), v, 4.6, 1.1, 8, .4))))), 'leaf', { shade: 1.15 });
+      b.add(side + '_blossoms', put(combine(sides.flatMap((f) => blooms.map(([u, v, r]) => surfaceDisc(wall, f(u), v, r, 1.4, 10, .62))))), 'flower');
+      b.add(side + '_flower_centres', put(combine(sides.flatMap((f) => blooms.map(([u, v, r]) => surfaceDisc(wall, f(u), v, r * .33, 1.9, 5))))), 'cloth');
     }
-    const T = Y - (boat ? 3 : 8);
-    const profile: [number, number, number][] = p.sole === 'horseHoof'
-      ? [[4, 34, 42], [.14, 33, 39], [.42, 25, 27], [.68, 24, 29], [.88, 28, 44], [1, 31, 72]]
-      : p.sole === 'flowerpot' ? [[4, 23, 27], [.35, 25, 33], [.7, 28, 42], [.9, 30, 56], [1, 32, 74]]
-        : [[4, 25, 58], [.35, 29, 74], [.7, 31, 88], [1, 32, 95]];
-    b.add(side + '_platform', put(loft(profile.map(([f, rx, rz], i) => ({ at: [0, i ? f * T : 4, 0] as Vector3Tuple, rx, ry: rz })), { sides: 14 })), 'cloth');
-    const [, rx, rz] = profile[0]!;
-    b.add(side + '_ground_pad', put(loft([{ at: [0, 0, 0], rx: rx - 1, ry: rz - 1 }, { at: [0, 4, 0], rx: rx + 1, ry: rz + 1 }], { sides: 14 })), 'pad');
   }
   b.scale(.001);
   b.centerOnGround();

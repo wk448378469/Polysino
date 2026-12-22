@@ -89,9 +89,10 @@ describe('strings, supports and joints', () => {
     expect(gap(s, box(bow, 'nut')) <= .001).toBe(string === 'drawn');
   });
   it('sets every platform shoe block against the sole', () => {
-    for (const sole of ['horseHoof', 'flowerpot', 'boat']) for (const heel of [.05, .1, .2]) {
+    for (const sole of ['horseHoof', 'flowerpot', 'boat']) for (const heel of [.05, .1, .15]) {
       const shoes = make('manchu-platform-shoes', { sole, heel });
-      expect(box(shoes, 'left_platform').max.y).toBeGreaterThan(box(shoes, 'left_sole_underside').min.y);
+      const block = Math.max(...shoes.children.filter(c => /^left_block_/.test(c.name)).map(c => box(shoes, c.name).max.y));
+      expect(block).toBeGreaterThanOrEqual(box(shoes, 'left_welt').min.y - 1e-6);
       expect(box(shoes, 'left_ground_pad').min.y).toBeCloseTo(0, 5);
     }
   });
