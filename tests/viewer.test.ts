@@ -43,6 +43,8 @@ describe('collection', () => {
     ['ovoo', { center: 'pole' }, '一根木杆', 'single pole'],
     ['ovoo', { tiers: 3 }, '一层层', 'tiers'],
     ['xianrenzhu', { cover: 'frame' }, '迁走', 'moved on'],
+    ['tulga', { style: 'openwork' }, '叶形的孔', 'leaf-shaped openings'],
+    ['tulga', { cauldron: false }, '锅取下来了', 'pot lifted off'],
     ['birch-bark-vessel', { form: 'bowl' }, '一整块桦皮', 'One sheet of bark'],
     ['birch-bark-vessel', { form: 'box' }, '扁长的盒子', 'long, low box'],
     ['birch-bark-vessel', { form: 'basket' }, '篓底是方的', 'square at the foot'],

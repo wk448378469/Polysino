@@ -4,16 +4,22 @@
 - 民族：蒙古族
 - 类别：生活器具 · 炉灶
 
-> 状态：v0.2，已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
+> 状态：v0.2，2026-12-23 按实物照片重做，此前已经过一轮联网复核（见文末「复核来源」）。仍标「待核实」「待补」的条目还没有可靠结论。
 
 ## 形制要点（建模依据）
 
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
-| 铁圈 | 水平铁圈，早期只有一道，后来多为三道，实物有一到六道；轮廓有上收、直筒、上部微敞等多种 | `rings` 1–5 |
-| 支腿 | 竖向铁腿把铁圈连成一体并落地。早期多三腿，日常最常见四腿，六腿多见于富户；腿顶有专门托锅的叶形铁片，外端常卷曲或做成鸟首、羊头等装饰（模型简化为向内弯的托锅端） | `legs` 3–6 |
-| 锅 | 大铁锅，也有铜锅，用来熬奶茶、煮肉 | `cauldron`，内盛奶茶 `tea` |
+| 铁圈 | 水平扁铁圈，早期只有一道，后来多为三道，实物有一到六道；轮廓有上收、直筒、上部微敞等多种。照片里的铁圈铆在支腿外侧 | `rings` 1–5，直筒，每个交点一颗铆钉 |
+| 支腿 | 早期多三腿，日常最常见四腿，六腿多见于富户。照片里的腿是扁铁条，下端外撇，上端高出最上一道圈，锅卡在几条腿之间 | `legs` 3–6 |
+| 腿顶 | 有的是直的，有的向外卷；讲究的做成鸟首、羊头 | 日常式样为直头，镂花式样外卷；没有做鸟首、羊头 |
+| 镂花与火撑台 | 讲究的饰以图案，还配有火撑台。照片里的一件筒身镂花，立在带脚的圆盘上 | `style`：`plain` / `openwork` |
+| 锅 | 铁锅或铜锅，圆肚、收口、撇沿，用来熬奶茶、煮肉 | `cauldron`，内盛奶茶 `tea`，锅肩两只提环 |
 | 燃料 | 晒干的牛粪（阿日嘎拉），也烧木柴 | `fire`：`argal` / `wood` / `none` |
+
+**依据照片的部分**：扁铁圈铆在腿外、腿顶高出、外撇的脚、镂花筒身、带脚的火撑台、圆肚撇沿锅，都见于《内蒙古画报》文章的配图。这些图没有开放授权，只用来看形制，没有收进本目录。
+
+**设计估计**：没有找到带尺寸的馆藏记录。圈径 34 厘米、腿高 44 厘米按照片里锅与旁边器物的比例推算；镂花的叶形是简化的通用纹样，没有照搬照片里那一件。
 
 更早的时候用三块石头架锅，铁制火撑子是后来的形式。现代蒙古包里也常用铁皮炉子加烟囱代替，见蒙古包资产的 `chimney`。
 
@@ -31,8 +37,9 @@
 
 ## 来源
 
+- [内蒙古画报 · 蒙古民族守护的“图拉嘎”](https://www.sohu.com/a/435911861_508040)，讲支柱三、四、六根，圈两、三、五道，旅行用的简单、家用的精美，富贵人家的带图案并配火撑台；祭火时祭品挂在四根撑手上。配图是本模型的主要形制依据。
 - [锡林郭勒盟行政公署 · 民族商品](https://www.xlgl.gov.cn/xlgl/mq/cyxm/gw/2022071116304396940/index.html)，文中提到火撑子的生铁支腿。
-- [内蒙古全民健身公共服务平台 · 苏力德和拖拉嘎是这样制成的](https://www.nmgesports.com/content/detail/34/4456.shtml)，该文介绍带三层腰箍的大型祭火器具。模型展示家用锅架，尺寸另作推定。
+- [内蒙古全民健身公共服务平台 · 苏力德和拖拉嘎是这样制成的](https://www.nmgesports.com/content/detail/34/4456.shtml)，该文介绍手工艺人制作的大型祭火器具：高 2 米、直径 3 米，三层腰箍，顶端羊头，底部云花。模型展示家用锅架，尺寸另作推定。
 - [鄂尔多斯文化资源大数据 · 蒙古族祭火节的来历](https://www.ordoswh.cn/resource/Res/info/id-102)，参照祭火习俗。
 
 
@@ -42,9 +49,9 @@
 
 | 文件 | 内容 | 作者 | 许可证 | 来源 |
 |---|---|---|---|---|
-| `refs/01-cooking-in-ger.jpg` | 蒙古包里生火、架锅做饭 | Al Jazeera English | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Life_in_a_Ger.jpg) |
+| `refs/01-cooking-in-ger.jpg` | 蒙古包里用铁皮炉子架锅做饭。**这是现代炉子，不是火撑子**，只用来看锅和炉灶在包里的位置 | Al Jazeera English | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Life_in_a_Ger.jpg) |
 
-Commons 上能找到的合适图片很少，建议补充自己拍摄或其他开放授权的照片。
+Commons 上没有找到火撑子本身的开放授权照片，建议补充自己拍摄或其他开放授权的照片。
 
 ## 复核来源
 
@@ -70,4 +77,4 @@ Commons 上能找到的合适图片很少，建议补充自己拍摄或其他开
 
 ## English summary
 
-The hearth stand is the iron frame at the center of the ger: horizontal iron rings joined by legs whose tops curve inward to hold a cauldron of milk tea or meat. The fire below traditionally burns dried cow dung, or wood. The hearth and its fire stand for the continuity of the family and are honored in the fire-offering ritual. Never step over the hearth, poke the fire with a blade, throw rubbish or pour water into it, or point your feet at it.
+The hearth stand is the iron frame at the center of the ger: flat iron hoops riveted around upright bars, whose tops stand clear of the hoops to hold a cauldron of milk tea or meat. Finer stands have a pierced drum and sit in a footed tray. The fire below traditionally burns dried cow dung, or wood. The hearth and its fire stand for the continuity of the family and are honored in the fire-offering ritual. Never step over the hearth, poke the fire with a blade, throw rubbish or pour water into it, or point your feet at it.

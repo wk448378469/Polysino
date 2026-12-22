@@ -280,3 +280,26 @@ describe('birch-bark vessels', () => {
     expect(reach(.05, Math.PI / 4 + .001) / reach(.05, .001)).toBeLessThan(1.05);
   });
 });
+
+describe('Mongolian hearth stand', () => {
+  const stands = ['plain', 'openwork'].flatMap(style => [3, 4, 5, 6].map(legs => ({ style, legs })));
+  it.each(stands)('rests the pot on every leg of %j', input => {
+    const g = make('tulga', input);
+    for (let k = 0; k < input.legs; k++) expect(touches(part(g, 'leg_' + k), part(g, 'cauldron')), 'leg_' + k).toBe(true);
+  });
+
+  it.each(stands.flatMap(s => ['argal', 'wood', 'none'].map(fire => ({ ...s, fire, rings: 5 }))))('joins all the ironwork of %j', input => {
+    const iron = /^(leg_|ring_|rivets|openwork|tray|cauldron)/;
+    expect(floatingParts(make('tulga', input), .0016).filter(n => iron.test(n))).toEqual([]);
+  });
+
+  it('lifts the arms clear of the top hoop and leaves the drum open to the fire', () => {
+    const g = make('tulga', { cauldron: false, fire: 'none' });
+    const top = (name: string) => new Box3().setFromObject(part(g, name)).max.y;
+    expect(top('leg_0') - top('ring_2')).toBeGreaterThan(.09);
+    expect(hits(g, [.003, 1, .002], [0, -1, 0])[0]!.point.y).toBeLessThan(.02);
+    const drum = only(make('tulga', { style: 'openwork' }), 'openwork'), box = new Box3().setFromObject(drum), a = Math.PI / 16;
+    // Straight through the middle of one leaf and out of the one opposite.
+    expect(hits(drum, [Math.sin(a), (box.min.y + box.max.y) / 2, Math.cos(a)], [-Math.sin(a), 0, -Math.cos(a)])).toHaveLength(0);
+  });
+});

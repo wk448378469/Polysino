@@ -28,7 +28,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [托布秀尔](packages/assets/instruments/tovshuur/culture.md) | 乐器 | 全长、琴箱形状（椭圆/梨形/梯形）、琴头（天鹅头/卷头/马头）、面板（皮/木）、镶边 |
 | [四胡](packages/assets/instruments/sihu/culture.md) | 乐器 | 类型（高音/中音/低音）、琴筒（八角/六角/圆筒）、琴头（弯月/平顶）、琴托、螺钿、琴弓 |
 | [蒙古包](packages/assets/dwellings/ger/culture.md) | 居所 | 哈那数（4–12）、围毡（放下/夏季掀起/冬季加厚）、天窗盖毡、烟囱、装饰带 |
-| [火撑子](packages/assets/household/tulga/culture.md) | 生活器具 | 铁圈数、支腿数、铁锅（盛奶茶）、火（牛粪/木柴/无） |
+| [火撑子](packages/assets/household/tulga/culture.md) | 生活器具 | 式样（扁铁圈/镂花）、铁圈数、支腿数、铁锅（盛奶茶）、火（牛粪/木柴/无） |
 | [铜奶茶壶](packages/assets/vessels/milk-tea-pot/culture.md) | 饮食器具 | 壶形（东布壶/提梁壶）、壶口、大小、饰带数、壶嘴 |
 | [蒙古刀](packages/assets/tools/mongolian-knife/culture.md) | 工具·佩饰 | 刀与筷子同鞘、火镰、银饰/素面、入鞘/半出鞘、银链/丝绳流苏、全长 |
 | [套马杆](packages/assets/tools/urga/culture.md) | 工具 | 全长（3.5–8 米）、两节/三节、平持/斜立、杆尾疙瘩、梢头马尾 |

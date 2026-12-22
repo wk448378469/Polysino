@@ -46,6 +46,10 @@ const labels: Record<string, Localized> = {
     zh: '石头是路过的人一块块添上去的。顶上立着旗杆，柳枝间系满蓝色哈达，经幡绳拉向四周。请顺时针绕行，不要攀爬或取走石头。',
     en: 'Passers-by have added these stones one at a time. Blue silk scarves crowd the branches on top. Walk around it clockwise, and never climb it or take a stone.',
   },
+  tulga: {
+    zh: '几道扁铁圈铆在四条铁腿外面，腿顶高出一截，正好把圆肚大锅卡住。圈里烧着干牛粪，锅里是热奶茶。',
+    en: 'Flat hoops are riveted around four iron bars, whose tops stand clear to cradle the round-bellied pot. Dried dung burns inside, and the milk tea stays hot.',
+  },
   'milk-tea-pot': {
     zh: '壶口朝前高高翘起，像一顶僧帽。一道道铜箍勒住细长的壶身，弯嘴从半腰伸出，倒的是热奶茶。',
     en: 'The collar sweeps up at the front like a monk’s cap. Copper hoops grip the slender body, and a curved spout rises from halfway up to pour hot milk tea.',
@@ -423,6 +427,17 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  tulga: p => {
+    if (p.style === 'openwork') return {
+      zh: '筒身镂出一圈叶形的孔，火光从孔里透出来。腿顶向外卷，下面的火撑台接住落灰。',
+      en: 'Firelight shows through a row of leaf-shaped openings. The arms curl outward at the top, and a footed tray below catches the ash.',
+    };
+    if (p.cauldron === false) return {
+      zh: '锅取下来了，看得见铁腿比最上面一道圈还高出一截。祭火时，祭品就挂在这几根撑手上。',
+      en: 'With the pot lifted off, the bars stand well clear of the top hoop. At the fire offering, the gifts are hung from these arms.',
+    };
+    return undefined;
+  },
   'birch-bark-vessel': p => {
     if (p.form === 'bowl') return {
       zh: '一整块桦皮折起四角，不用拼底，盛汤也不漏。碗底还是方的，一圈薄木条把碗口绷成了圆形。',

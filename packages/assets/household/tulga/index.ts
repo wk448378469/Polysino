@@ -4,11 +4,14 @@
  *
  * Meters, Y up, origin at bottom-center.
  */
-import type { Vector3Tuple } from 'three';
+import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
   AssetBuilder,
+  box,
+  combine,
   createRandom,
   defineParams,
+  extrudeShape,
   jitter,
   lathe,
   lerp,
@@ -17,14 +20,16 @@ import {
   ring,
   rock,
   rod,
+  shapeFrom,
   type AssetMeta,
   type Localized,
   type ParamValues,
+  type Point2,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
   id: 'tulga',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'household',
   ethnicGroups: ['mongol'],
   name: { zh: '火撑子', en: 'Hearth stand' },
@@ -34,7 +39,7 @@ export const meta: AssetMeta = {
     en: 'The iron hearth stand at the center of the ger, with the fire below and the cauldron on top; the hearth and its fire stand for the continuity of the family.',
   },
   tags: ['household', 'hearth', 'fire', 'iron', 'cauldron', 'ger-interior'],
-  dimensions: [0.66, 0.66, 0.66],
+  dimensions: [0.453, 0.618, 0.42],
   triangleBudget: 2000,
   etiquette: {
     zh: '敬火：不跨过火撑子和火，不用刀等尖物拨火，不往火里扔脏东西、不泼水，不把脚伸向火。',
@@ -44,6 +49,21 @@ export const meta: AssetMeta = {
 };
 
 export const params = defineParams({
+  style: {
+    type: 'choice',
+    default: 'plain',
+    options: ['plain', 'openwork'],
+    optionLabels: {
+      plain: { zh: '扁铁圈', en: 'Plain hoops' },
+      openwork: { zh: '镂花', en: 'Openwork' },
+    },
+    affects: 'geometry',
+    label: { zh: '式样', en: 'Style' },
+    describe: {
+      zh: '日常用的由扁铁圈和铁腿铆成；讲究的一种筒身镂花，下面带接灰的火撑台。',
+      en: 'The everyday stand is flat iron hoops riveted to bars; finer ones have a pierced drum and stand in a footed tray that catches the ash.',
+    },
+  },
   rings: {
     type: 'range',
     default: 3,
@@ -53,8 +73,8 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '铁圈数', en: 'Rings' },
     describe: {
-      zh: '水平铁圈的道数。早期只有一道，后来多为三道，实物有一到六道。',
-      en: 'Number of horizontal iron rings. Early stands had one; three became the most typical, and surviving pieces have one to six.',
+      zh: '水平铁圈的道数。早期只有一道，后来多为三道，实物有一到六道。镂花式样固定为上下两道，这一项不起作用。',
+      en: 'Number of horizontal iron rings. Early stands had one; three became the most typical, and surviving pieces have one to six. The openwork style always has two, so this has no effect on it.',
     },
   },
   legs: {
@@ -75,7 +95,7 @@ export const params = defineParams({
     default: true,
     affects: 'geometry',
     label: { zh: '铁锅', en: 'Cauldron' },
-    describe: { zh: '架上一口盛着奶茶的大铁锅。', en: 'A large iron cauldron of milk tea on top.' },
+    describe: { zh: '架上一口盛着奶茶的圆肚大锅，锅肩挂着两只提环。', en: 'A round-bellied cauldron of milk tea on top, with two rings to lift it by.' },
   },
   fire: {
     type: 'choice',
@@ -111,12 +131,14 @@ export type TulgaParams = ParamValues<typeof params>;
 
 export const presets = {
   iron: {},
+  openwork: { style: 'openwork', ironColor: '#2f2d2b', cauldronColor: '#8a6a3c' },
   copperCauldron: { cauldronColor: '#a8643a' },
   rusty: { ironColor: '#5a3c2c' },
 } satisfies Record<string, Partial<TulgaParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   iron: { zh: '铁', en: 'Iron' },
+  openwork: { zh: '镂花火撑', en: 'Openwork' },
   copperCauldron: { zh: '铜锅', en: 'Copper cauldron' },
   rusty: { zh: '旧铁', en: 'Rusty' },
 };
@@ -133,105 +155,113 @@ export function createAsset(input: Partial<TulgaParams> = {}) {
     .zone('flame_inner', '#f6c343');
   const rng = createRandom(41);
 
-  const H = 0.42; // top of the stand
-  const rTop = 0.26;
-  const rBot = 0.3;
-  const rAt = (y: number) => lerp(rBot, rTop, y / H);
-  const S = 16;
+  const H = 0.44; // top of the legs, where the pot rests
+  const R = 0.17; // outside of the rings
+  const T = 0.006;
+  const nLegs = Math.round(p.legs);
+  const S = nLegs === 5 ? 10 : nLegs === 4 ? 16 : 12; // so that every leg meets a corner of the rings
+  const openwork = p.style === 'openwork';
+  const base = openwork ? 0.15 : 0; // the ornate stand sits in a footed tray
+  const angle = (k: number) => (k / nLegs) * Math.PI * 2 + Math.PI / nLegs;
+  const polar = (a: number, r: number, y: number): Vector3Tuple => [r * Math.sin(a), y, r * Math.cos(a)];
+  const tangent = (a: number): Vector3Tuple => [Math.cos(a), 0, -Math.sin(a)];
 
-  // Horizontal flat iron rings
-  const nRings = Math.round(p.rings);
-  for (let i = 0; i < nRings; i++) {
-    const y = nRings === 1 ? H : lerp(0.08, H, i / (nRings - 1));
-    const r = rAt(y);
-    b.add(`ring_${i}`, ring(r - 0.014, r, y - 0.012, y + 0.012, S), 'iron', { shade: i === nRings - 1 ? 1 : 0.9 });
+  // Legs: flat bars inside the rings, a curled foot below and an arm rising clear of the top ring.
+  const rl = R - T - 0.0035;
+  for (let k = 0; k < nLegs; k++) {
+    const a = angle(k);
+    const path: [number, number][] = openwork
+      ? [[rl + 0.05, base + 0.004], [rl + 0.03, base + 0.01], [rl, base + 0.062], [rl, H + 0.002], [rl + 0.022, H + 0.034], [rl + 0.045, H + 0.038]]
+      : [[rl + 0.04, 0.0012], [rl + 0.034, 0.022], [rl + 0.012, 0.052], [rl, 0.072], [rl, H + 0.004]];
+    b.add(`leg_${k}`, loft(path.map(([r, y]) => ({ at: polar(a, r, y), rx: 0.0125, ry: 0.0035 })), { rect: true, side: tangent(a) }), 'iron', { shade: 1.08 });
   }
 
-  // Legs: curled foot on the ground, up the rings, a prong curling in to hold the pot
-  const nLegs = Math.round(p.legs);
-  for (let k = 0; k < nLegs; k++) {
-    const a = (k / nLegs) * Math.PI * 2 + Math.PI / nLegs;
-    const at = (r: number, y: number): Vector3Tuple => [r * Math.sin(a), y, r * Math.cos(a)];
-    const path: Vector3Tuple[] = [
-      at(rBot + 0.06, 0.008),
-      at(rBot + 0.02, 0.03),
-      at(rBot, 0.08),
-      at(rTop, H),
-      at(rTop - 0.01, H + 0.035),
-      at(rTop - 0.045, H + 0.045),
-    ];
-    const side: Vector3Tuple = [Math.cos(a), 0, -Math.sin(a)];
-    b.add(`leg_${k}`, loft(path.map((pt) => ({ at: pt, rx: 0.012, ry: 0.007 })), { rect: true, side }), 'iron');
+  const rivet = (a: number, y: number) => lathe([[0.0055, 0], [0, 0.0035]], 5).rotateX(Math.PI / 2).translate(0, y, R - 0.0004).rotateY(a);
+  if (openwork) {
+    // A drum of iron plates, each pierced with a leaf; solid margins run around it above and below.
+    const [y0, y1] = [base + 0.045, base + 0.205];
+    const half = R * Math.sin(Math.PI / S), depth = R * Math.cos(Math.PI / S) - T / 2, hh = (y1 - y0) / 2;
+    const leaf: Point2[] = [[0, -0.05], [half * 0.62, -0.02], [half * 0.62, 0.02], [0, 0.05], [-half * 0.62, 0.02], [-half * 0.62, -0.02]];
+    b.add('openwork', combine(Array.from({ length: S }, (_, i) => extrudeShape(shapeFrom([[-half, -hh], [half, -hh], [half, hh], [-half, hh]], [leaf.slice().reverse()]), T)
+      .translate(0, (y0 + y1) / 2, depth).rotateY(((i + 0.5) / S) * Math.PI * 2))), 'iron', { shade: 0.95 });
+    // Tray on four feet: it catches the ash and lifts the fire off the floor.
+    b.add('tray', lathe([[0, base - 0.006], [0.2, base - 0.006], [0.264, base + 0.013], [0.26, base + 0.017], [0.198, base], [0, base]], 16), 'iron', { shade: 1.15 });
+    for (let k = 0; k < 4; k++) {
+      const a = (k / 4) * Math.PI * 2 + Math.PI / 4;
+      b.add(`tray_leg_${k}`, loft([[0.196, base - 0.004], [0.204, 0.022], [0.224, 0.0034]].map(([r, y]) => ({ at: polar(a, r!, y!), rx: 0.011, ry: 0.0045 })), { rect: true, side: tangent(a) }), 'iron');
+    }
+  } else {
+    // Narrow flat hoops, riveted to the outside of every leg.
+    const nRings = Math.round(p.rings);
+    const rivets: BufferGeometry[] = [];
+    for (let i = 0; i < nRings; i++) {
+      const y = nRings === 1 ? 0.31 : lerp(0.095, 0.32, i / (nRings - 1));
+      b.add(`ring_${i}`, ring(R - T, R, y - 0.0115, y + 0.0115, S), 'iron', { shade: 0.92 });
+      for (let k = 0; k < nLegs; k++) rivets.push(rivet(angle(k), y));
+    }
+    b.add('rivets', combine(rivets), 'iron', { shade: 1.35 });
   }
 
   // Ash bed
-  b.add('ash', lathe([[0.25, 0], [0.22, 0.012], [0.001, 0.016]], 12), 'ash');
+  const bed = base + (openwork ? 0.0002 : 0);
+  b.add('ash', lathe([[0.146, bed], [0.12, bed + 0.012], [0.001, bed + 0.016]], 10), 'ash');
 
   if (p.fire !== 'none') {
     if (p.fire === 'argal') {
       for (let i = 0; i < 7; i++) {
         const a = (i / 7) * Math.PI * 2 + rng.range(-0.2, 0.2);
-        const r = rng.range(0.05, 0.14);
-        const piece = rock(rng.range(0.045, 0.065), 70 + i, 0.4);
+        const r = i === 6 ? 0.01 : rng.range(0.06, 0.082);
+        const piece = rock(rng.range(0.036, 0.046), 70 + i, 0.4);
         piece.computeBoundingBox();
-        piece.translate(r * Math.sin(a), 0.012 - piece.boundingBox!.min.y, r * Math.cos(a));
+        piece.translate(r * Math.sin(a), bed + 0.008 - piece.boundingBox!.min.y, r * Math.cos(a));
         b.add(`argal_${i}`, piece, 'fuel', { shade: rng.range(0.8, 1.05) });
       }
     } else {
       for (let i = 0; i < 4; i++) {
-        const a = (i / 4) * Math.PI;
-        const dx = 0.16 * Math.sin(a);
-        const dz = 0.16 * Math.cos(a);
-        const y = 0.04 + i * 0.022;
-        b.add(`log_${i}`, rod([-dx, y, -dz], [dx, y, dz], 0.022, 5), 'fuel', { shade: 0.8 + 0.06 * i });
+        const a = (i / 4) * Math.PI + 0.2;
+        const [dx, dz] = [0.115 * Math.sin(a), 0.115 * Math.cos(a)];
+        const y = bed + 0.028 + i * 0.022;
+        b.add(`log_${i}`, rod([-dx, y, -dz], [dx, y, dz], 0.018, 6), 'fuel', { shade: 0.8 + 0.06 * i });
       }
     }
     // Flames: jittered cones, an outer orange layer and an inner yellow core
+    const tall = (openwork ? 0.19 : 0.27) * (p.cauldron ? 1 : 1.25);
     const flames: [number, number, number, number][] = [
-      [0, 0, 0.26, 0.08],
-      [0.06, 0.03, 0.19, 0.06],
-      [-0.05, 0.04, 0.17, 0.055],
-      [0.02, -0.06, 0.2, 0.06],
-      [-0.04, -0.04, 0.15, 0.05],
+      [0, 0, 1, 0.055],
+      [0.045, 0.025, 0.74, 0.042],
+      [-0.042, 0.032, 0.66, 0.04],
+      [0.016, -0.05, 0.78, 0.042],
+      [-0.034, -0.032, 0.6, 0.036],
     ];
-    flames.forEach(([x, z, h, r], i) => {
-      const outer = jitter(lathe([[r, 0.03], [r * 0.6, 0.03 + h * 0.5], [0.001, 0.03 + h]], 6), [0.01, 0.015, 0.01], 90 + i);
+    flames.slice(0, openwork ? 3 : 5).forEach(([x, z, k, r], i) => {
+      const h = k * tall, y = bed + 0.03;
+      const outer = jitter(lathe([[r, y], [r * 0.8, y + h * 0.35], [r * 0.35, y + h * 0.7], [0.001, y + h]], 6), [0.008, 0.01, 0.008], 90 + i);
       outer.translate(x, 0, z);
       b.add(`flame_${i}`, outer, 'flame_outer');
       if (i < 3) {
-        const inner = lathe([[r * 0.55, 0.03], [r * 0.3, 0.03 + h * 0.4], [0.001, 0.03 + h * 0.7]], 5);
-        inner.translate(x, 0.005, z + 0.015);
+        const inner = lathe([[r * 0.7, y], [r * 0.5, y + h * 0.3], [0.001, y + h * 0.62]], 5);
+        inner.translate(x * 1.25, 0.004, z * 1.25 + (i ? 0.012 : 0.03));
         b.add(`flame_core_${i}`, inner, 'flame_inner');
       }
     });
   }
 
   if (p.cauldron) {
-    const y0 = H + 0.02;
-    b.add(
-      'cauldron',
-      lathe(
-        [
-          [0.001, y0 - 0.005],
-          [0.13, y0 + 0.005],
-          [0.23, y0 + 0.07],
-          [0.295, y0 + 0.17],
-          [0.305, y0 + 0.18],
-          [0.29, y0 + 0.18],
-          [0.22, y0 + 0.08],
-          [0.12, y0 + 0.02],
-          [0.001, y0 + 0.012],
-        ],
-        S,
-      ),
-      'cauldron',
-    );
-    b.add('tea', lathe([[0.27, y0 + 0.14], [0.001, y0 + 0.142]], S), 'tea');
-    for (const side of [-1, 1] as const) {
-      const lug = ring(0.012, 0.024, -0.006, 0.006, 6);
-      lug.rotateZ(Math.PI / 2);
-      lug.translate(side * 0.315, y0 + 0.16, 0);
-      b.add(side < 0 ? 'cauldron_lug_l' : 'cauldron_lug_r', lug, 'cauldron', { shade: 0.85 });
+    // A round-bellied pot settles between the arms until its sides rest on them.
+    const y = H;
+    const seat = R - T - 0.004;
+    b.add('cauldron', lathe([
+      [0, y - 0.052], [0.1, y - 0.042], [seat, y], [0.204, y + 0.054], [0.21, y + 0.095], [0.168, y + 0.152], [0.196, y + 0.172], [0.194, y + 0.178],
+      [0.158, y + 0.158], [0.2, y + 0.095], [0.193, y + 0.056], [0.094, y - 0.032], [0, y - 0.04],
+    ], 16), 'cauldron');
+    b.add('tea', lathe([[0.188, y + 0.112], [0, y + 0.114]], 16), 'tea');
+    // Loose rings to lift it by, hanging from an eye on each shoulder.
+    for (const s of [-1, 1] as const) {
+      const name = s < 0 ? 'l' : 'r';
+      b.add(`cauldron_eye_${name}`, box([0.016, 0.014, 0.014], [s * 0.21, y + 0.1, 0]), 'cauldron', { shade: 1.25 });
+      const lug = ring(0.026, 0.033, -0.0032, 0.0032, 8);
+      lug.rotateZ(Math.PI / 2 + s * 0.12).translate(s * 0.2195, y + 0.0705, 0);
+      b.add(`cauldron_ring_${name}`, lug, 'cauldron', { shade: 1.4 });
     }
   }
 
