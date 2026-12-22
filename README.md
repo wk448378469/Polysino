@@ -30,7 +30,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [蒙古包](packages/assets/dwellings/ger/culture.md) | 居所 | 哈那数（4–12）、围毡（放下/夏季掀起/冬季加厚）、天窗盖毡、烟囱、装饰带 |
 | [火撑子](packages/assets/household/tulga/culture.md) | 生活器具 | 铁圈数、支腿数、铁锅（盛奶茶）、火（牛粪/木柴/无） |
 | [铜奶茶壶](packages/assets/vessels/milk-tea-pot/culture.md) | 饮食器具 | 壶形（东布壶/提梁壶）、壶口、大小、饰带数、壶嘴 |
-| [蒙古刀](packages/assets/tools/mongolian-knife/culture.md) | 工具·佩饰 | 刀与筷子同鞘、火镰、银饰/素面、入鞘/半出鞘、全长 |
+| [蒙古刀](packages/assets/tools/mongolian-knife/culture.md) | 工具·佩饰 | 刀与筷子同鞘、火镰、银饰/素面、入鞘/半出鞘、银链/丝绳流苏、全长 |
 | [套马杆](packages/assets/tools/urga/culture.md) | 工具 | 全长（3.5–8 米）、两节/三节、平持/斜立、杆尾疙瘩、梢头马尾 |
 | [鄂尔多斯头饰](packages/assets/adornment/ordos-headdress/culture.md) | 饰品 | 后帘（无/小/大）、两鬓垂串长度、额前珠帘、希布阁、立檐帽、展示头模 |
 | [勒勒车](packages/assets/vehicles/lele-cart/culture.md) | 交通 | 车型（敞车/篷车/水车）、载物、车轮直径、辐条数 |

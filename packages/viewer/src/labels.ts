@@ -174,6 +174,10 @@ const labels: Record<string, Localized> = {
     zh: '最细密的花藏在帽沿底下。黑黄两色的菱形排成圈，戴帽的人一抬头，旁人才看得见。',
     en: 'The finest weaving hides beneath the brim. Rings of black and yellow diamonds appear only when the wearer looks up.',
   },
+  'mongolian-knife': {
+    zh: '细长的鞘里并排插着一把刀和一双筷子。旁边的皮夹装火石和火绒，底边那条弧形钢用来打火。',
+    en: 'A knife and a pair of chopsticks share one slim sheath. The pouch beside them holds flint and tinder; its bowed steel edge strikes the spark.',
+  },
   'baoan-knife': {
     zh: '铜、牛角、骨片和彩料叠成刀柄，磨平以后，每一层都成了一道色环。',
     en: 'Copper, horn, bone and coloured layers form the grip. Ground flush, each one becomes a bright ring.',
@@ -419,6 +423,13 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'mongolian-knife': p => p.hanging === 'cord' ? {
+    zh: '丝绳穿过挂牌，' + (p.flintSteel === false ? '垂下刀鞘。' : '分别垂下刀鞘和火镰。') + '绳上打了结，穿着绿珠，一对长流苏落在鞘边。',
+    en: 'Silk cord runs from the silver ' + (p.flintSteel === false ? 'mount to the sheath.' : 'mounts to the sheath and the fire steel.') + ' Below a knot and green beads, two long tassels fall beside the knife.',
+  } : p.flintSteel === false ? {
+    zh: '出门在外，刀总挂在腰间。吃肉时抽出来割，用完再插回鞘里。',
+    en: 'On the road, the knife and its sheath travel at the waist. The blade comes out to carve meat, then slides back into place.',
+  } : undefined,
   'roe-deer-hat': p => p.flaps === 'down' ? {
     zh: '帽耳放下来，护住耳朵、两腮和后颈，只露出脸。' + (p.embroidery ? '额前那块黑皮上绣着一对云卷。' : ''),
     en: 'With the flaps down, only the face is left open to the cold.' + (p.embroidery ? ' A pair of cloud scrolls is stitched to the black hide above the brow.' : ''),

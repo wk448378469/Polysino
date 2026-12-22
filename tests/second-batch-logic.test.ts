@@ -241,3 +241,23 @@ describe('roe-deer head hat', () => {
     expect(hits(g, [1, y, 0], [-1, 0, 0]).filter(h => h.point.x > 0).length).toBeGreaterThan(0);
   });
 });
+
+describe('Mongolian knife set', () => {
+  it.each([{}, { hanging: 'cord' }, { fittings: 'plain' }, { knife: 'halfDrawn', hanging: 'cord' }])('hangs the sheath and the fire steel from two separate mounts on %j', input => {
+    const g = make('mongolian-knife', input);
+    // The two groups meet only on the sash, so one hangs clear of the other.
+    expect(floatingParts(g, .0012).filter(n => !/^(pouch_|khet)/.test(n))).toEqual([]);
+    const line = input.hanging === 'cord' ? 'cord' : 'chain';
+    expect(touches(part(g, 'knife_' + line), part(g, 'sheath_ring'))).toBe(true);
+    expect(touches(part(g, 'pouch_' + line), part(g, 'khet_top_ring'))).toBe(true);
+    expect(touches(part(g, 'khet_top_ring'), part(g, 'khet'))).toBe(true);
+  });
+
+  it('keeps the sheath slim, straight and hollow', () => {
+    const g = only(make('mongolian-knife'), 'sheath'), box = new Box3().setFromObject(g), size = box.getSize(new Vector3());
+    expect(size.y / size.x).toBeGreaterThan(8);
+    const wide = (y: number) => hits(g, [-1, y, .0001], [1, 0, 0])[0]!.point.x;
+    expect(wide(.02)).toBeCloseTo(wide(.19), 4);
+    expect(hits(g, [.0004, 1, .0003], [0, -1, 0])[0]!.point.y).toBeLessThan(.02);
+  });
+});

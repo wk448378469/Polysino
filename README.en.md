@@ -30,7 +30,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Ger](packages/assets/dwellings/ger/culture.md) | Dwellings | wall sections (4–12), wall felt (down / rolled up for summer / doubled for winter), roof flap, stove pipe, ornament bands |
 | [Hearth stand](packages/assets/household/tulga/culture.md) | Household | rings, legs, cauldron of milk tea, fire (dung/wood/none) |
 | [Copper milk-tea pot](packages/assets/vessels/milk-tea-pot/culture.md) | Vessels | shape (tall jug / round kettle), mouth, size, bands, spout |
-| [Mongolian knife set](packages/assets/tools/mongolian-knife/culture.md) | Tools / adornment | knife and chopsticks in one sheath, fire steel, silver/plain, sheathed/half drawn, length |
+| [Mongolian knife set](packages/assets/tools/mongolian-knife/culture.md) | Tools / adornment | knife and chopsticks in one sheath, fire steel, silver/plain, sheathed/half drawn, silver chain/tasseled cord, length |
 | [Lasso pole](packages/assets/tools/urga/culture.md) | Tools | length (3.5–8 m), two/three pieces, held/leaning, butt knob, horsehair braid |
 | [Ordos headdress](packages/assets/adornment/ordos-headdress/culture.md) | Adornment | back panel (none/small/large), side pendant length, forehead fringe, braid sheaths, cap, display head |
 | [Lele cart](packages/assets/vehicles/lele-cart/culture.md) | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |

@@ -43,6 +43,8 @@ describe('collection', () => {
     ['ovoo', { center: 'pole' }, '一根木杆', 'single pole'],
     ['ovoo', { tiers: 3 }, '一层层', 'tiers'],
     ['xianrenzhu', { cover: 'frame' }, '迁走', 'moved on'],
+    ['mongolian-knife', { hanging: 'cord' }, '流苏', 'tassels'],
+    ['mongolian-knife', { flintSteel: false }, '挂在腰间', 'at the waist'],
     ['roe-deer-hat', { flaps: 'down' }, '帽耳放下来', 'flaps down'],
     ['xianrenzhu', { cover: 'roeHide' }, '狍皮', 'roe-deer hides'],
     ['blang-ding', { body: 'peach' }, '桃形琴箱上端收窄', 'The peach-shaped body narrows toward the neck and swells below'],

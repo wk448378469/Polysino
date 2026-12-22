@@ -4,18 +4,18 @@
 - 民族：蒙古族
 - 类别：工具 · 佩饰
 
-> 状态：v0.2，已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
+> 状态：v0.3，2026-12-23 按三套馆藏实物的照片和尺寸重做：刀鞘改为细长直筒、平底，刀柄与鞘等宽，挂牌和火镰也重做。资料另经过一轮联网复核（见文末「复核来源」）。仍标「待核实」「待补」的条目还没有可靠结论。
 
 ## 为什么做成「整套」
 
 只看刀身，很多民族的刀都差不多；刀筷同鞘的刀套，在满族、汉族、藏族里也有。蒙古刀最有辨识度的是**刀筷鞘和火镰配成的整套佩饰**：
 
 1. 刀和一双筷子插在**同一个刀鞘**里；
-2. 配一个**火镰**（皮夹子底边镶钢条，用来打火石取火）；刀鞘和火镰**各用一条链子**挂在腰带的挂牌上，不是火镰挂在刀鞘上；
+2. 配一个**火镰**（皮夹子底边镶钢条，用来打火石取火）；刀鞘和火镰**各有一块腰带挂牌，各用一条长链**垂下来，不是火镰挂在刀鞘上；
 3. 鞘口、鞘箍、鞘尖等处用银饰装点；
 4. 佩挂位置各地不同：内蒙古多见同挂在腰带右侧，或左刀右火镰；蒙古国常见骑马时别在腰带里或背后，进屋后挂在身侧。
 
-所以模型以佩挂状态（刀尖朝下）建模：顶上一块腰带挂牌，下面两条链子分别挂刀鞘和火镰。
+所以模型以佩挂状态（刀尖朝下）建模：顶上两块挂牌，皮襻套在腰带上，下面两条长链（或丝绳）分别垂着刀鞘和火镰。
 
 ## 与其他民族刀具的区分
 
@@ -34,12 +34,17 @@
 
 | 部位 | 模型里的处理 |
 |---|---|
-| 刀鞘（木或皮，扁椭圆截面，宽到能并排放下刀和筷子） | `sheath` |
-| 银饰件：鞘口、鞘箍、鞘尖、正面饰牌 | `fittings`：`silver` / `plain` |
-| 刀柄（木、角、骨）与银护手、柄头；筷子常用驼骨 | `handle`、`bolster`、`pommel` |
-| 刀身（单刃，背直，近刀尖处收） | 仅在 `knife: halfDrawn` 时显示 |
-| 筷子（骨、木、象牙，顶端包银） | `chopsticks` |
-| 火镰：皮夹子、钢条、银饰片、挂链 | `flintSteel` |
+| 尺寸：大都会一套连鞘全长 29.8 厘米，刀不连鞘 25.7 厘米，筷子 26 厘米；蒙古国历史博物馆一套连挂件高 52.3 厘米 | `length` 默认 0.30 米；连挂牌高约 0.53 米 |
+| 刀鞘：细长直筒，从口到底几乎一样宽，鞘底是平的，不是尖的；鞘口敞开，刀和筷子并排插进去 | `sheath`（真正中空） |
+| 银饰件：鞘的下部近一半包錾花银皮，鞘口一截银箍，中间两道细箍，侧面有挂环 | `sheath_chape`、`sheath_mouth`、`sheath_bands`、`sheath_ring`；`fittings`：`silver` / `plain` |
+| 刀柄：直而细，和鞘差不多齐平，下端插进鞘口；木、角、骨质，柄头包银 | `handle`、`ferrule`、`pommel` |
+| 刀身：窄长，单刃，背直，近刀尖处收 | 仅在 `knife: halfDrawn` 时显示 |
+| 筷子：骨、木或象牙，比刀柄略低 | `chopsticks` |
+| 腰带挂牌：皮襻、心形小牌、合页、带长孔的椭圆牌，嵌珊瑚 | `knife_hanger_*`、`pouch_hanger_*` |
+| 挂法：长银链；或丝绳，打结、穿绿珠、坠一对长流苏 | `hanging`：`chain` / `cord` |
+| 火镰：扁皮夹，底边镶一条弧形钢，正面嵌珊瑚和绿松石；里面装火石和火绒 | `flintSteel` |
+
+以下是估计：鞘的厚度、挂牌厚度、链环大小、火镰尺寸（按冬宫照片里和刀的比例推算，约宽 7 厘米），以及錾花的具体纹样。冬宫那件弧边是白色的，材质没有说明，模型统一按钢条处理。
 
 刀身长度、鞘的装饰纹样各地差异很大：蒙古国苏赫巴托省的「达里冈嘎」银工以镂空卷草、游龙著称；内蒙古巴彦淖尔的乌拉特铜银器工艺讲究錾花点蓝；阿拉善有驼骨彩绘、浮雕刀鞘。（原稿举的「阿巴嘎旗」没有找到独立成派的文献，已删去。）
 
@@ -53,7 +58,8 @@
 ## 来源
 
 - [中国民族博物馆 · 鄂尔多斯部蒙古族服饰考析](https://www.cnmuseum.com/cn/category/2509/0258-1.htm)，文中记述鄂尔多斯男子腰带右挂刀、左挂火镰的佩法。模型采用另一种并挂构图。
-- [大都会艺术博物馆 · 刀、鞘、筷子与腰带挂环](https://www.metmuseum.org/art/collection/search/31578)，馆方将藏品 36.25.988a–d 的文化归属列为中国满洲地区或蒙古。此处只据图观察刀筷同鞘的结构。
+- [大都会艺术博物馆 · 刀、鞘、筷子与腰带挂环](https://www.metmuseum.org/art/collection/search/31578)，馆方将藏品 36.25.988a–d 的文化归属列为中国满洲地区或蒙古，年代约 1750–1900 年，材质有钢、木、乌木、象牙、银、铜、皮革和珊瑚。尺寸取自馆方开放数据。
+- [蒙古国历史博物馆展品 · 蒙古展网上图录](https://www.asianart.com/mongolia/3.html)，说明两块挂牌各垂一条长银链；餐具不用时插在腰带褶里，火镰戴在背后；鞘口有一道银环锁住刀筷，骑马时不会掉出来（模型没有做这道锁环）。
 
 
 ## 参考图片
@@ -92,4 +98,4 @@
 
 ## English summary
 
-Knife-and-chopstick sheaths also exist among the Manchu, Han and Tibetans. What makes the Mongolian set distinctive is the ensemble: the knife-and-chopstick sheath together with a fire steel (a leather pouch with a steel striker), each hanging on its own silver chain from a plaque on the belt. The asset models that ensemble, hanging tip down. Other groups' knives (Tibetan, Yengisar, Bao'an and more) will each be their own asset sharing only the `bladeOutline()` helper, never one knife with an "ethnic group" dropdown. Hand a knife over handle first, never point the blade at anyone, and never poke the fire with it.
+Knife-and-chopstick sheaths also exist among the Manchu, Han and Tibetans. What makes the Mongolian set distinctive is the ensemble: the knife-and-chopstick sheath together with a fire steel (a leather pouch with a steel striker), each hanging from its own silver mount on the sash by a long chain or a silk cord. The asset models that ensemble, hanging tip down. Proportions follow museum sets: a slim, straight, flat-footed sheath and a knife 29.8 cm long when sheathed. Other groups' knives (Tibetan, Yengisar, Bao'an and more) will each be their own asset sharing only the `bladeOutline()` helper, never one knife with an "ethnic group" dropdown. Hand a knife over handle first, never point the blade at anyone, and never poke the fire with it.
