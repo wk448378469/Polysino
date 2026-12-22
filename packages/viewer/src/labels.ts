@@ -486,6 +486,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return undefined;
   },
+  ger: p => {
+    if (p.felt === 'rolledUp') return {
+      zh: '夏天把围毡下沿卷起来，风从哈那的格子里穿过去，包里就凉快了。',
+      en: 'In summer the lower felt is rolled up, and air flows in through the wooden lattice to keep the ger cool.',
+    };
+    if (p.flap === 'closed') return {
+      zh: '夜里或下雨时，拉过方形盖毡盖住天窗，四角顺着屋顶垂下，包里就暖和了。',
+      en: 'At night or in rain, a square felt is drawn over the crown, its corners lying on the roof to keep the warmth in.',
+    };
+    return undefined;
+  },
   rawap: p => {
     if (p.pegbox === 'straight') return {
       zh: '弦槽顺着琴杆平直伸出，T 形弦轴分在左右。琴杆根部的一对月牙弯角，弯向蒙皮的小音箱。',

@@ -5,12 +5,14 @@
  * Exterior model. Meters, Y up, origin at bottom-center, door faces +Z
  * (in a scene, +Z should point south or south-east).
  */
-import { LatheGeometry, Vector2, type Vector3Tuple } from 'three';
+import { BufferAttribute, BufferGeometry, LatheGeometry, Vector2, type Vector3Tuple } from 'three';
 import {
   AssetBuilder,
   box,
+  combine,
   defineParams,
   lathe,
+  loft,
   resolveParams,
   ring,
   rod,
@@ -21,7 +23,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'ger',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'dwellings',
   ethnicGroups: ['mongol'],
   name: { zh: '蒙古包', en: 'Ger (Mongolian yurt)' },
@@ -31,7 +33,7 @@ export const meta: AssetMeta = {
     en: 'Portable felt dwelling: lattice walls, roof poles and a crown ring under felt and canvas.',
   },
   tags: ['dwelling', 'nomad', 'felt', 'steppe', 'yurt', 'unesco-ich'],
-  dimensions: [6.3, 3.3, 6.4],
+  dimensions: [5.559, 3.121, 5.68],
   triangleBudget: 5000,
   etiquette: {
     zh: '门朝南或东南；进门不踩门槛；包内西侧为男、东侧为女，正对门的北侧是尊位。',
@@ -50,8 +52,8 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '哈那数', en: 'Wall sections' },
     describe: {
-      zh: '哈那（网格墙架）片数决定蒙古包大小：4 片约 5 米直径，5 片约 6 米，8 片以上多为大型包。',
-      en: 'Number of lattice wall sections; sets the size: 4 is about 5 m across, 5 about 6 m, 8 or more is a large ger.',
+      zh: '哈那（网格墙架）片数决定蒙古包大小：4 片直径约 4.5 米，5 片约 5.5 米，8 片以上多为大型包。',
+      en: 'Number of lattice wall sections; sets the size: 4 is about 4.5 m across, 5 about 5.5 m, 8 or more is a large ger.',
     },
   },
   felt: {
@@ -164,17 +166,21 @@ export function createAsset(input: Partial<GerParams> = {}) {
   const walls = Math.round(p.walls);
   const S = Math.min(40, Math.max(16, walls * 4)); // facets around
   const phi = Math.PI / S; // center a flat facet on +Z for the door
-  const R = (2.4 + 0.72 * walls) / 2; // lattice radius
-  const H = 1.6; // wall height
+  // Fifteen lattice heads per section, six more over the door, 21.2 cm apart.
+  const R = (0.2121 * (15 * walls + 6)) / (2 * Math.PI); // lattice radius
+  const H = 1.55; // wall height
   const winter = p.felt === 'doubled';
   const summer = p.felt === 'rolledUp';
   const Rc = R + (winter ? 0.09 : 0.04); // outer cover radius
-  const rt = 0.45 + 0.05 * walls; // crown (toono) radius
-  // Measured 5-wall gers: ~5.8 m across, 1.5 m walls, ~2.35 m at the centre.
-  const rise = (R - rt) * 0.36;
+  const rt = R / 4; // crown (toono) radius
+  // Roof poles are 1.6 crown diameters long and span the gap between wall and crown.
+  const rise = Math.sqrt((3.2 * rt) ** 2 - (R - rt) ** 2);
   const Ht = H + rise; // crown height
-  const slope = rise / (R - rt);
-  const roofY = (r: number) => Ht - (r - rt) * slope;
+  // The roof felt runs over the shoulder and hangs down the wall; there is no brim.
+  const Rs = Rc + 0.022;
+  const hem = H - 0.14;
+  const shoulder = Rs - 0.12;
+  const roofY = (r: number) => Ht - ((r - rt - 0.04) * (Ht - H - 0.05)) / (shoulder - rt - 0.04);
   const apothem = Rc * Math.cos(phi);
   const y0 = summer ? 0.45 : 0; // bottom of the wall felt
 
@@ -182,87 +188,115 @@ export function createAsset(input: Partial<GerParams> = {}) {
   b.add('wall_cover', lathe([[Rc, y0], [Rc, H]], S, phi), 'cover', { shade: 0.96 });
   if (summer) {
     b.add('felt_roll', ring(Rc - 0.02, Rc + 0.07, y0 - 0.09, y0 + 0.01, S, phi), 'cover', { shade: 0.88 });
+    // Lattice bars lie against the flat facets, as close together as the budget allows.
+    const per = Math.max(1, Math.floor(60 / S));
     const at = (i: number, y: number): Vector3Tuple => {
-      const a = (i / S) * Math.PI * 2 + phi;
-      return [R * Math.sin(a), y, R * Math.cos(a)];
+      const k = Math.floor(i / per), q = i / per - k;
+      const a = (k / S) * Math.PI * 2 + phi, c = ((k + 1) / S) * Math.PI * 2 + phi;
+      return [R * (Math.sin(a) * (1 - q) + Math.sin(c) * q), y, R * (Math.cos(a) * (1 - q) + Math.cos(c) * q)];
     };
-    for (let i = 0; i < S; i++) {
+    for (let i = 0; i < S * per; i++) {
       b.add(`khana_${i}_a`, rod(at(i, 0.015), at(i + 1, y0), 0.014, 3), 'wood');
       b.add(`khana_${i}_b`, rod(at(i + 1, 0.015), at(i, y0), 0.014, 3), 'wood');
     }
     b.add('khana_inner', lathe([[R - 0.01, 0], [R - 0.01, y0]], S, phi), 'shadow');
   }
 
-  // Ropes around the wall
-  const ropeYs = summer ? [0.6, 0.88] : [0.35, 0.62, 0.88];
-  ropeYs.forEach((t, i) =>
-    b.add(`belt_${i}`, ring(Rc - 0.005, Rc + 0.02, H * t - 0.025, H * t + 0.025, S, phi), 'rope'),
-  );
+  // Horsehair ropes round the wall, the top one over the hem of the roof felt
+  const ropeYs = summer ? [0.62, 0.98] : [0.36, 0.76];
+  ropeYs.forEach((y, i) => b.add(`belt_${i}`, ring(Rc - 0.005, Rc + 0.02, y - 0.025, y + 0.025, S, phi), 'rope'));
+  b.add('belt_top', ring(Rs - 0.005, Rs + 0.018, hem + 0.04, hem + 0.085, S, phi), 'rope');
 
-  // Roof: one closed lathe loop (top surface, crown edge, underside, eave edge)
-  const eave = Rc + 0.15;
-  b.add(
-    'roof',
-    lathe(
-      [
-        [eave, H - 0.14],
-        [eave, H - 0.08],
-        [rt + 0.04, Ht],
-        [rt + 0.04, Ht - 0.06],
-        [eave, H - 0.14],
-      ],
-      S,
-      phi,
-    ),
-    'cover',
-  );
+  b.add('roof', lathe([
+    [Rc - 0.006, hem], [Rs, hem], [Rs, H - 0.01], [shoulder, H + 0.05], [rt + 0.04, Ht],
+    [rt + 0.04, Ht - 0.06], [Rc - 0.006, H - 0.03], [Rc - 0.006, hem],
+  ], S, phi), 'cover');
+  // Ropes that press the roof felt down, laid along the ridges of the facets
+  b.add('roof_ropes', combine(Array.from({ length: 8 }, (_, k) => {
+    const a = Math.round(((k + 0.5) * S) / 8) * ((2 * Math.PI) / S) + phi;
+    const at = (q: number, y: number): Vector3Tuple => [q * Math.sin(a), y, q * Math.cos(a)];
+    return loft([at(rt + 0.05, roofY(rt + 0.05)), at(shoulder, H + 0.05), at(Rs, H - 0.01), at(Rs, hem + 0.05)].map((q) => ({ at: q, rx: 0.014, ry: 0.012 })), { sides: 4, side: [Math.cos(a), 0, -Math.sin(a)] });
+  })), 'rope');
 
   if (p.pattern) {
-    b.add('wall_band', ring(Rc, Rc + 0.012, H - 0.36, H - 0.18, S, phi), 'pattern');
-    const r0 = eave - 0.42;
-    const r1 = eave - 0.18;
+    b.add('wall_band', ring(Rc, Rc + 0.012, hem - 0.2, hem - 0.03, S, phi), 'pattern');
+    const r0 = shoulder - 0.27;
+    const r1 = shoulder - 0.04;
     b.add('roof_band', lathe([[r1, roofY(r1) + 0.012], [r0, roofY(r0) + 0.012]], S, phi), 'pattern');
   }
 
-  // Crown ring and its arched cross bars
-  b.add('toono', ring(rt - 0.07, rt + 0.06, Ht - 0.04, Ht + 0.1, S, phi), 'wood');
-  const arch = Ht + 0.3;
-  for (const axis of ['x', 'z'] as const) {
-    const pts: Vector3Tuple[] = [-1, -0.55, 0, 0.55, 1].map((t) => {
-      const y = Ht + 0.06 + (arch - Ht - 0.06) * (1 - t * t);
-      return axis === 'x' ? [t * rt, y, 0] : [0, y, t * rt];
-    });
-    pts.slice(0, -1).forEach((a, i) => b.add(`toono_bar_${axis}${i}`, rod(a, pts[i + 1]!, 0.025, 4), 'wood'));
+  // Crown: outer ring, a small ring at the top of the dome, and eight bent spokes
+  b.add('toono', ring(rt - 0.07, rt + 0.06, Ht - 0.07, Ht + 0.09, S, phi), 'wood');
+  const domeY = (t: number) => Ht + 0.05 + 0.26 * (1 - t * t);
+  const arch = domeY(0);
+  b.add('toono_inner', ring(rt * 0.27, rt * 0.36, domeY(0.32) - 0.03, domeY(0.32) + 0.035, 12), 'wood', { shade: 0.95 });
+  for (let k = 0; k < 8; k++) {
+    const a = ((k + 0.5) * Math.PI) / 4;
+    b.add(`toono_spoke_${k}`, loft([0.32, 0.66, 0.98].map((t) => ({
+      at: [t * rt * Math.sin(a), domeY(t), t * rt * Math.cos(a)] as Vector3Tuple, rx: 0.028, ry: 0.024,
+    })), { rect: true, side: [Math.cos(a), 0, -Math.sin(a)] }), 'wood');
   }
+
+  // What the open crown and the raised wall felt let you see: floor, lining, posts, stove
+  b.add('floor', lathe([[0, 0], [R - 0.02, 0], [R - 0.02, 0.02], [0, 0.02]], S, phi), 'rope', { shade: 1.15 });
+  b.add('lining', lathe([[R - 0.02, H + 0.02], [R - 0.02, 0.01]], S, phi), 'cover', { shade: 0.72 });
+  for (const side of [-1, 1] as const) {
+    b.add(`post_${side < 0 ? 'l' : 'r'}`, rod([side * (rt - 0.02), 0.01, 0], [side * (rt - 0.02), Ht - 0.05, 0], 0.045, 6), 'wood', { shade: 0.9 });
+  }
+  const zPipe = rt * 0.62;
+  b.add('stove', box([0.4, 0.36, 0.52], [0, 0.29, zPipe - 0.16]), 'metal');
+  b.add('stove_legs', combine([-0.15, 0.15].flatMap((x) => [-0.36, 0.04].map((z) => box([0.05, 0.12, 0.05], [x, 0.07, zPipe + z])))), 'metal', { shade: 0.8 });
 
   // Roof flap (örkh)
   const half = rt + 0.32;
   if (p.flap === 'closed') {
-    b.add('roof_flap', lathe([[half * Math.SQRT2, Ht + 0.02], [0.001, arch + 0.06]], 4, Math.PI / 4), 'cover', {
-      shade: 0.93,
-    });
+    // A square felt draped over the dome, its corners lying on the roof
+    const N = 24;
+    const pos: number[] = [];
+    const tri: number[] = [];
+    const rows = 6;
+    for (let k = 0; k < N; k++) {
+      const a = (k / N) * 2 * Math.PI;
+      const out = half / Math.max(Math.abs(Math.sin(a)), Math.abs(Math.cos(a)));
+      const line: [number, number][] = [[0, arch + 0.07], [rt * 0.38, domeY(0.32) + 0.06], [rt * 0.7, domeY(0.7) + 0.06], [rt + 0.1, Ht + 0.12], [out, roofY(out) + 0.03], [out, roofY(out) - 0.012]];
+      for (const [q, y] of line) pos.push(q * Math.sin(a), y, q * Math.cos(a));
+      for (let m = 0; m < rows - 1; m++) {
+        const u = k * rows + m, v = ((k + 1) % N) * rows + m;
+        if (m > 0) tri.push(u, v + 1, v);
+        tri.push(u, u + 1, v + 1);
+      }
+    }
+    const felt = new BufferGeometry();
+    felt.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
+    felt.setIndex(tri);
+    b.add('roof_flap', felt, 'cover', { shade: 0.9 });
   } else {
-    // Pulled back onto the north (-Z) slope: a sector that follows the cone
-    const r0 = rt + 0.08;
-    const r1 = Math.min(eave - 0.1, r0 + 2 * half * 0.8);
-    const width = (2 * half) / ((r0 + r1) / 2);
-    const flap = new LatheGeometry(
-      [new Vector2(r1, roofY(r1) + 0.03), new Vector2(r0, roofY(r0) + 0.03)],
-      4,
-      Math.PI - width / 2,
-      width,
-    );
-    b.add('roof_flap', flap, 'cover', { shade: 0.93 });
+    // Pulled back onto the north (-Z) slope, following the facets of the roof
+    const r0 = rt + 0.07;
+    const r1 = Math.min(shoulder - 0.05, r0 + 1.5 * half);
+    const step = (2 * Math.PI) / S;
+    const n = 2 * Math.max(1, Math.round((2 * half) / ((r0 + r1) / 2) / step / 2)) + 1;
+    const sheet = (lift: number, flip: boolean) => {
+      const line = [new Vector2(r1, roofY(r1) + lift), new Vector2(r0, roofY(r0) + lift)];
+      return new LatheGeometry(flip ? line.reverse() : line, n, Math.PI - (n * step) / 2, n * step);
+    };
+    const rim = [-1, 1].map((e) => {
+      const a = Math.PI + (e * n * step) / 2;
+      const at = (q: number): Vector3Tuple => [q * Math.sin(a), roofY(q) + 0.008, q * Math.cos(a)];
+      return loft([r0, r1].map((q) => ({ at: at(q), rx: 0.012, ry: 0.012 })), { rect: true, side: [Math.cos(a), 0, -Math.sin(a)] });
+    });
+    const edge = new LatheGeometry([new Vector2(r1, roofY(r1) - 0.004), new Vector2(r1, roofY(r1) + 0.02)], n, Math.PI - (n * step) / 2, n * step);
+    b.add('roof_flap', combine([sheet(0.02, false), sheet(-0.004, true), edge, ...rim]), 'cover', { shade: 0.9 });
   }
 
   if (p.chimney) {
-    b.add('chimney', rod([0, Ht - 0.4, rt * 0.45], [0, Ht + 0.95, rt * 0.45], 0.06, 6), 'metal');
-    b.add('chimney_cap', rod([0, Ht + 0.95, rt * 0.45], [0, Ht + 1.02, rt * 0.45], 0.1, 6, 0.04), 'metal');
+    b.add('chimney', rod([0, 0.46, zPipe], [0, Ht + 0.75, zPipe], 0.055, 6), 'metal');
+    b.add('chimney_cap', rod([0, Ht + 0.74, zPipe], [0, Ht + 0.81, zPipe], 0.095, 6, 0.035), 'metal');
   }
 
   // Door (+Z): frame, two leaves, threshold
   const dz = apothem;
-  const doorH = 1.35;
+  const doorH = hem - 0.12; // the frame reaches the hem of the roof felt
   const doorW = 0.86;
   b.add('door_frame', box([doorW + 0.16, doorH + 0.1, 0.12], [0, (doorH + 0.1) / 2, dz + 0.02]), 'wood');
   b.add('door_left', box([doorW / 2 - 0.01, doorH - 0.1, 0.05], [-doorW / 4, doorH / 2, dz + 0.09]), 'door');
@@ -275,7 +309,7 @@ export function createAsset(input: Partial<GerParams> = {}) {
         b.add(`door_panel_${side < 0 ? 'l' : 'r'}${i}`, panel, 'pattern');
       }
     }
-    b.add('door_lintel', box([doorW + 0.24, 0.12, 0.03], [0, doorH + 0.04, dz + 0.09]), 'pattern');
+    b.add('door_lintel', box([doorW + 0.2, 0.1, 0.03], [0, doorH + 0.05, dz + 0.09]), 'pattern');
   }
 
   // Origin is already the center of the floor circle, at ground level.

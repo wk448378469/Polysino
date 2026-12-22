@@ -4,7 +4,7 @@
 - 民族：蒙古族；哈萨克、柯尔克孜等民族也有相近的毡房，但形制不同（例如哈萨克毡房的椽子是弯的），本模型不代表这些毡房
 - 类别：居所
 
-> 状态：v0.2，已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
+> 状态：模型 v0.2，2026-12-23 按规格计量研究的比例和三张外观照片重做屋顶、陶脑和内部；文字已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
 
 ## 形制要点（建模依据）
 
@@ -12,15 +12,22 @@
 |---|---|---|---|
 | 墙架 | 哈那 | 可伸缩的菱形木格栅，按片计数；片数决定包的大小 | `walls` 4–12；夏季露出的格栅 `khana_*` |
 | 椽子 | 乌尼 | 从墙顶斜伸到天窗的直木杆（喀尔喀蒙古包的乌尼是直的） | 外观模型只体现屋顶坡度，不建乌尼 |
-| 天窗 | 陶脑 | 圆形木圈，上面有拱起的十字形横梁 | `toono`、`toono_bar_*` |
-| 支柱 | 巴嘎那 | 两根支撑陶脑的立柱 | 在包内，外观模型未建 |
+| 天窗 | 陶脑 | 圆形木圈，上面有拱起的弯梁。喀尔喀常见的是轮形：中间一个小圈，八根弯梁连到外圈；也有十字形横梁的 | `toono`、`toono_inner`、`toono_spoke_*`（轮形） |
+| 支柱 | 巴嘎那 | 两根支撑陶脑的立柱 | `post_l`、`post_r`，从天窗能看到 |
+| 炉子 | | 铁炉在正中，烟囱从陶脑伸出 | `stove`、`chimney`，简化 |
 | 门 | 哈拉嘎 | 木门，常漆成橙红色，饰有彩绘 | `door_*`、`door_frame` |
 | 门槛 | 博苏嘎 | | `threshold` |
 | 围毡 | 陶日嘎 | 围在哈那外面的毛毡 | `wall_cover` |
-| 顶毡 | 德布日 | 盖在乌尼上的毛毡 | `roof` |
+| 顶毡 | 德布日 | 盖在乌尼上的毛毡，边沿顺着墙肩垂下来，不挑檐 | `roof`；压住顶毡的绳子 `roof_ropes` |
 | 外罩 | | 最外层防水的白色帆布罩 | `wall_cover`、`roof` 的白色 |
 | 盖毡 | 乌日何 | 方形毡，盖在陶脑上，用绳子拉开或盖上 | `flap` |
 | 绳带 | （汉语译名待补，蒙古语意为「腰带」） | 围在墙外、捆住毡层的绳带 | `belt_*` |
+
+比例依据（乌恩宝力格的研究，转述蒙古国学者的统计和实测）：
+
+- 一片哈那以十五个哈那头最常见，门头另加六根乌尼。实测皮钉间距 15 厘米时，每格宽 21.21 厘米，五片包周长 21.21 × 81 = 1718 厘米，直径约 5.47 米（原文写作 574.13 厘米，但 1718 ÷ 3.14 = 547，应是笔误）。模型的直径按这个算法随片数变化。
+- 包的直径约为陶脑直径的 4 倍；乌尼长约为陶脑直径的 1.6 倍；柱高约为门高的 1.6 倍；门高约等于陶脑直径。模型的陶脑和屋顶坡度按前两条算，五片包中心高约 2.3 米。
+- 哈那高：该研究写约 1.3 米，青海河南县的项目写 1.3–1.6 米，模型取 1.55 米。
 
 尺寸参考：标准 5 片哈那的蒙古包直径约 5.8–6 米，墙高约 1.5 米，中心高约 2.3–2.35 米，陶脑直径约 1.5 米。6–8 片哈那的大包或加高墙的改良包，中心可到 2.5–3 米。百度百科列出的常见规格是四、六、八、十片哈那（偶数），蒙古国则以五片哈那为标准包，两地习惯不同。
 
@@ -49,6 +56,7 @@
 
 ## 来源
 
+- 乌恩宝力格：关于蒙古包规格的计量方法 — <http://www.artanthropology.com/show.aspx?id=895&cid=39>
 - UNESCO ICH: Traditional craftsmanship of the Mongol Ger and its associated customs — <https://ich.unesco.org/en/RL/traditional-craftsmanship-of-the-mongol-ger-and-its-associated-customs-00872>
 - Wikipedia: Yurt — <https://en.wikipedia.org/wiki/Yurt>
 - 维基百科：蒙古包 — <https://zh.wikipedia.org/wiki/蒙古包>
@@ -92,4 +100,4 @@
 
 ## English summary
 
-The ger is the portable felt dwelling of Mongolian herders: expanding lattice walls, straight roof poles, a crown ring and two posts, covered with felt layers and white canvas and tied with ropes. Its size is counted in lattice wall sections. The `felt` param shows the lower felt rolled up for summer airflow or doubled for winter. The door traditionally faces south or south-east. Do not step on the threshold. The north side opposite the door is the place of honor.
+The ger is the portable felt dwelling of Mongolian herders: expanding lattice walls, straight roof poles, a wheel-shaped crown and two posts, covered with felt layers and white canvas and tied with ropes. Its size is counted in lattice wall sections. The `felt` param shows the lower felt rolled up for summer airflow or doubled for winter. The door traditionally faces south or south-east. Do not step on the threshold. The north side opposite the door is the place of honor.

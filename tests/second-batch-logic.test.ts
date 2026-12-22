@@ -583,3 +583,43 @@ describe('Lele cart', () => {
     }
   });
 });
+
+describe('Ger', () => {
+  const size = (g: ReturnType<typeof make>, n: string) => new Box3().setFromObject(part(g, n)).getSize(new Vector3());
+
+  it.each([{}, { felt: 'rolledUp' }, { felt: 'doubled', flap: 'closed' }, { walls: 12, flap: 'closed' }, { walls: 4, pattern: false }])('joins every part on %j', input => {
+    expect(floatingParts(make('ger', input), .002)).toEqual([]);
+  });
+
+  it('keeps the traditional proportions', () => {
+    const five = make('ger');
+    // 81 lattice cells of 21.21 cm make a wall 5.47 m across.
+    expect(size(five, 'floor').x).toBeGreaterThan(5.3);
+    expect(size(five, 'floor').x).toBeLessThan(5.5);
+    for (const walls of [4, 5, 8, 12]) {
+      const g = make('ger', { walls });
+      const ratio = size(g, 'floor').x / size(g, 'toono').x;
+      expect(ratio).toBeGreaterThan(3.4);
+      expect(ratio).toBeLessThan(4.1);
+    }
+  });
+
+  it('brings the roof felt down the wall without a brim', () => {
+    for (const felt of ['down', 'doubled']) {
+      const g = make('ger', { felt });
+      expect(size(g, 'roof').x - size(g, 'wall_cover').x).toBeLessThan(.06);
+      expect(new Box3().setFromObject(part(g, 'roof')).min.y).toBeLessThan(new Box3().setFromObject(part(g, 'wall_cover')).max.y - .1);
+    }
+  });
+
+  it('covers the whole crown when the flap is closed', () => {
+    for (const walls of [4, 5, 12]) {
+      const g = make('ger', { walls, flap: 'closed' });
+      for (const n of ['toono_inner', 'toono_spoke_0', 'toono_spoke_3', 'toono']) expect(touches(part(g, 'roof_flap'), part(g, n))).toBe(false);
+    }
+  });
+
+  it('stands the stove pipe on the stove', () => {
+    expect(touches(part(make('ger'), 'chimney'), part(make('ger'), 'stove'))).toBe(true);
+  });
+});
