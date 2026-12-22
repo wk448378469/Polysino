@@ -34,7 +34,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Lasso pole](packages/assets/tools/urga/culture.md) | Tools | length (3.5–8 m), two/three pieces, held/leaning, butt knob, horsehair braid |
 | [Ordos headdress](packages/assets/adornment/ordos-headdress/culture.md) | Adornment | back panel (none/small/large), side pendant length, forehead fringe, braid sheaths, cap, display head |
 | [Lele cart](packages/assets/vehicles/lele-cart/culture.md) | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
-| [Ovoo](packages/assets/ritual/ovoo/culture.md) | Ritual (sacred) | tiers, branches/pole, khadags, prayer flag lines |
+| [Ovoo](packages/assets/ritual/ovoo/culture.md) | Ritual (sacred) | tiers, pole and branches/single pole, khadags, prayer flag lines |
 | [Sülde](packages/assets/ritual/sulde/culture.md) | Ritual (sacred) | height, trident/single blade, stone base, khadag; black/white presets |
 | [Mongolian deel](packages/assets/clothing/mongolian-deel/culture.md) | Clothing | robe length, hem width, trim style, side vents, sash |
 

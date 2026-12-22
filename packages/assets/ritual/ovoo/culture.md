@@ -4,13 +4,14 @@
 - 民族：蒙古族；达斡尔族、鄂温克族本身也建敖包、祭敖包；藏族的「拉则」（插箭祭山神的石堆）与敖包最接近，但它和刻经文的「玛尼堆」是两回事；布里亚特、图瓦、裕固族、土族也有相近的传统，形制、名称和祭法各有不同
 - 类别：宗教礼俗 · **神圣之物**
 
-> 状态：v0.2，已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
+> 状态：v0.3（2026-12-22 对照照片和下面两篇原文重做石堆与顶部），已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
 
 ## 形制要点（建模依据）
 
-- 用石块堆成，常见圆锥形；有一层的，也有三层的（`tiers`）。
-- 顶部插树枝（常用柳枝）或木杆（`center`），上面系满哈达（`khadags`）。
-- 从顶部向四周拉出经幡绳，挂五色小旗（蓝、白、红、绿、黄）（`flags`）。
+- 用大小石块堆成，形状多为圆锥形的实心堆，高低不等。最常见的是一层，也有在石台基上再垒两三层的（`tiers`，默认一层）。
+- 顶端立旗杆，周围插满树枝（常用柳枝），树枝上挂满布条和哈达；也有只立一根木杆、从头缠到脚的（`center`、`khadags`）。
+- 从旗杆向四周拉出经幡绳，挂五色小旗（蓝、白、红、绿、黄）（`flags`）。
+- **尺寸**：没有找到实测数据。模型石堆直径约 4.4 米、高约 1.5 米，高宽比照 `refs/01`、`refs/02` 两张照片取约 1 比 3；石块大小为估计。
 - 多建在山顶、山口、湖边、路旁等地势高、显眼的地方。
 - 有的地方会成组修建，例如一座主敖包两侧各排列六座小敖包，共「十三敖包」；也有七座一组的。以后可作为一组资产或一个变体参数。
 
@@ -57,8 +58,8 @@
 - 祭敖包（达斡尔族沃其贝） - 中国非物质文化遗产网 — <https://www.ihchina.cn/project_details/14998.html>
 - 民风民俗（鄂温克族敖包会） - 黑河市人民政府 — <https://www.heihe.gov.cn/hhs/c102672/tt.shtml>
 - Sacred Cairns (Ovoo, Oboo) in the Mongolian Cultural World - Oxford Re — <https://hal.science/hal-04795368v1/file/acrefore-9780190277727-e-829.pdf>
-- 祭敖包 - 中国非物质文化遗产网 — <https://www.ihchina.cn/Article/Index/detail?id=14997>
-- 不朽的丰碑——敖包 - 杭锦旗人民政府门户网站 — <http://hjq.gov.cn/zjhj/ly_153137/xl_153140/202309/t20230907_1851946.html>
+- 祭敖包 - 中国非物质文化遗产网（2026-12-22 读过原文） — <https://www.ihchina.cn/Article/Index/detail?id=14997>
+- 不朽的丰碑——敖包 - 杭锦旗人民政府门户网站（2026-12-22 读过原文；层数和顶部做法据此） — <http://hjq.gov.cn/zjhj/ly_153137/xl_153140/202309/t20230907_1851946.html>
 - 祭敖包 - 中国民族文化资源库（引《国家级少数民族非物质文化遗产集解》） — <http://www.minwang.com.cn/mzwhzyk/674771/682705/682707/717096/646966/index.html>
 - Ovoo - Wikipedia — <https://en.wikipedia.org/wiki/Ovoo>
 - mn.wikipedia.org — <https://mn.wikipedia.org/wiki/%D0%9E%D0%B2%D0%BE%D0%BE>
@@ -70,6 +71,6 @@
 
 ## English summary
 
-An ovoo is a sacred cairn of stones, often in one or three tiers, crowned with branches (often willow) or a pole hung with ceremonial silk scarves, with lines of five-colored flags strung to the ground. Ovoos stand on hilltops, passes and lakeshores. Passers-by walk around it clockwise three times and may add a stone; stones must never be taken away. Annual summer ceremonies offer scarves and dairy foods.
+An ovoo is a sacred cairn of stones, usually a single cone and sometimes two or three tiers on a stone base, crowned with a pole and branches (often willow) hung with ceremonial silk scarves, with lines of five-colored flags strung to the ground. Ovoos stand on hilltops, passes and lakeshores. Passers-by walk around it clockwise three times and may add a stone; stones must never be taken away. Annual summer ceremonies offer scarves and dairy foods.
 
 **For games and scenes:** never make an ovoo destructible, climbable, a loot spot, combat cover or a source of pickable stones. Place it on high ground, away from dwellings.

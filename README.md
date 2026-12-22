@@ -34,7 +34,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [套马杆](packages/assets/tools/urga/culture.md) | 工具 | 全长（3.5–8 米）、两节/三节、平持/斜立、杆尾疙瘩、梢头马尾 |
 | [鄂尔多斯头饰](packages/assets/adornment/ordos-headdress/culture.md) | 饰品 | 后帘（无/小/大）、两鬓垂串长度、额前珠帘、希布阁、立檐帽、展示头模 |
 | [勒勒车](packages/assets/vehicles/lele-cart/culture.md) | 交通 | 车型（敞车/篷车/水车）、载物、车轮直径、辐条数 |
-| [敖包](packages/assets/ritual/ovoo/culture.md) | 宗教礼俗（神圣） | 层数、树枝束/木杆、哈达数、经幡绳 |
+| [敖包](packages/assets/ritual/ovoo/culture.md) | 宗教礼俗（神圣） | 层数、旗杆和树枝/单根木杆、哈达数、经幡绳 |
 | [苏力德](packages/assets/ritual/sulde/culture.md) | 宗教礼俗（神圣） | 高度、三叉/单矛、石座、哈达；黑/白苏力德预设 |
 | [蒙古袍](packages/assets/clothing/mongolian-deel/culture.md) | 服饰 | 袍长、下摆宽度、滚边样式、两侧开裾、腰带 |
 

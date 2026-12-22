@@ -40,6 +40,8 @@ describe('collection', () => {
     ['milk-tea-pot', { shape: 'kettle' }, '提梁', 'low, round kettle'],
     ['milk-tea-pot', { mouth: 'lid' }, '上细下粗', 'flat round lid'],
     ['milk-tea-pot', { spout: 'none' }, '没有嘴', 'no spout'],
+    ['ovoo', { center: 'pole' }, '一根木杆', 'single pole'],
+    ['ovoo', { tiers: 3 }, '一层层', 'tiers'],
     ['blang-ding', { body: 'peach' }, '桃形琴箱上端收窄', 'The peach-shaped body narrows toward the neck and swells below'],
     ['blang-ding', { body: 'melon' }, '冬瓜形琴箱又长又圆', 'The long'],
     ['pumi-goat-lute', { head: 'flat' }, '旧式琴头是平的', 'The older head is flat and uncarved'],

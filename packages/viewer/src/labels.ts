@@ -42,6 +42,10 @@ export const UI: Record<string, Localized> = {
 // Brief exhibition labels, drawn from each object's culture notes. The complete
 // descriptions, native scripts and etiquette stay together in the reading view.
 const labels: Record<string, Localized> = {
+  ovoo: {
+    zh: '石头是路过的人一块块添上去的。顶上立着旗杆，柳枝间系满蓝色哈达，经幡绳拉向四周。请顺时针绕行，不要攀爬或取走石头。',
+    en: 'Passers-by have added these stones one at a time. Blue silk scarves crowd the branches on top. Walk around it clockwise, and never climb it or take a stone.',
+  },
   'milk-tea-pot': {
     zh: '壶口朝前高高翘起，像一顶僧帽。一道道铜箍勒住细长的壶身，弯嘴从半腰伸出，倒的是热奶茶。',
     en: 'The collar sweeps up at the front like a monk’s cap. Copper hoops grip the slender body, and a curved spout rises from halfway up to pour hot milk tea.',
@@ -415,6 +419,16 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  ovoo: p => {
+    if (p.center === 'pole') return {
+      zh: '石堆顶上只立一根木杆，哈达一条条缠上去，几乎看不见木头。请顺时针绕行，不要取走石头。',
+      en: 'Silk scarves wind up a single pole until the wood almost disappears. Walk around the cairn clockwise, and never take a stone.',
+    };
+    if (Number(p.tiers) > 1) return {
+      zh: '石头一层层往上收，最上面才是圆锥形的石堆，旗杆和树枝就插在那里。请顺时针绕行，不要攀爬。',
+      en: 'Stone tiers step inward to a small cone, where the pole and branches stand. Walk around it clockwise, and never climb it.',
+    };
+  },
   'milk-tea-pot': p => {
     if (p.shape === 'kettle') return {
       zh: '矮矮的圆壶身，顶上弯着一道提梁，拎起来就能倒茶。它和高身的东布壶不是同一种器物。',

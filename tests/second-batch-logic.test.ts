@@ -140,3 +140,15 @@ describe('Ordos headdress', () => {
     }
   });
 });
+
+describe('Ovoo', () => {
+  it.each([{}, { tiers: 3 }, { center: 'pole' }, { tiers: 2, seed: 42 }])('keeps every stone on the heap and every scarf tied on %j', input => {
+    expect(floatingParts(make('ovoo', input), .012)).toEqual([]);
+  });
+
+  it('is a single low cone by default', () => {
+    const size = new Box3().setFromObject(part(make('ovoo'), 'heap')).getSize(new Vector3());
+    expect(size.y / size.x).toBeGreaterThan(.28);
+    expect(size.y / size.x).toBeLessThan(.4);
+  });
+});
