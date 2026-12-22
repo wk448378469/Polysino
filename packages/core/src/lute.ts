@@ -1,0 +1,117 @@
+import type { BufferGeometry, Vector3Tuple } from 'three';
+import type { AssetBuilder } from './builder.ts';
+import { box, extrudeShape, rod, shapeFrom, type Point2 } from './geometry.ts';
+import { combine, loft } from './geometry2.ts';
+
+/**
+ * A flat-bodied, four-string plucked lute that stands on its tail. The front of
+ * the soundboard lies on z = 0. Measurements are in meters.
+ */
+export interface LuteSpec {
+  /** Body outline, counter-clockwise, with its lowest point near y = 0. */
+  outline: readonly Point2[];
+  depth: number;
+  /** Round openings cut through the soundboard: x, y, radius. */
+  holes?: readonly (readonly [number, number, number])[];
+  /** Where the neck leaves the body. */
+  shoulder: number;
+  /** Height of the nut. */
+  nut: number;
+  /** Half-width of the neck at the shoulder and at the nut. */
+  neck: readonly [number, number];
+  neckDepth: number;
+  /** Head outline relative to the nut, counter-clockwise. */
+  head: readonly Point2[];
+  headDepth: number;
+  /** The string slot runs right through the head: half-width and length. */
+  slot: readonly [number, number];
+  /** Backward tilt of the head in radians. */
+  tilt?: number;
+  bridge: number;
+  tail: number;
+  frets?: readonly number[];
+  pegLength?: number;
+  /** Zone names. `face` is the soundboard or skin. */
+  zones: { wood: string; face: string; peg: string; string: string; trim: string };
+}
+
+const FRONT = 0.006;
+const NUT = 0.0048;
+const PEG = 0.0036;
+
+/**
+ * Adds the hollow body, soundboard, neck, slotted head, four pegs, tail, bridge,
+ * nut and strings. Every string runs tail, bridge, nut, peg without a break.
+ */
+export function addLute(b: AssetBuilder, s: LuteSpec) {
+  const z = s.zones;
+  const ys = s.outline.map(([, y]) => y);
+  const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const inner = s.outline.map(([x, y]) => [x * 0.88, cy + (y - cy) * 0.9] as Point2);
+  const ft = 0.004;
+  const hole = ([x, y, r]: readonly [number, number, number]) =>
+    Array.from({ length: 6 }, (_, i): Point2 => [x + r * Math.cos(i * Math.PI / 3), y + r * Math.sin(i * Math.PI / 3)]);
+  b.add('body_sides', extrudeShape(shapeFrom(s.outline, [inner]), s.depth - ft).translate(0, 0, -(s.depth + ft) / 2), z.wood);
+  b.add('body_back', extrudeShape(shapeFrom(s.outline.map(([x, y]) => [x * 0.99, cy + (y - cy) * 0.99] as Point2)), ft).translate(0, 0, -s.depth), z.wood, { shade: 0.85 });
+  b.add('soundboard', extrudeShape(shapeFrom(s.outline, (s.holes ?? []).map(hole)), ft).translate(0, 0, -ft / 2), z.face);
+
+  b.add('neck', loft([
+    { at: [0, s.shoulder - 0.02, FRONT - s.neckDepth / 2], rx: s.neck[0], ry: s.neckDepth / 2 },
+    { at: [0, s.nut + 0.004, FRONT - s.neckDepth / 2], rx: s.neck[1], ry: s.neckDepth / 2 },
+  ], { rect: true }), z.wood, { shade: 1.08 });
+  const [sw, sl] = s.slot;
+  const tilted = (g: BufferGeometry) => g.translate(0, 0, -FRONT).rotateX(-(s.tilt ?? 0)).translate(0, s.nut, FRONT);
+  const slot: Point2[] = [[-sw, 0.006], [sw, 0.006], [sw, sl], [-sw, sl]];
+  b.add('head', tilted(extrudeShape(shapeFrom(s.head, [slot]), s.headDepth).translate(0, 0, FRONT - s.headDepth / 2)), z.wood);
+
+  const pz = FRONT - s.headDepth / 2;
+  const pegs: BufferGeometry[] = [], strings: BufferGeometry[] = [];
+  const place = (y: number, dz: number): [number, number] => {
+    const t = s.tilt ?? 0;
+    return [s.nut + y * Math.cos(t) + dz * Math.sin(t), FRONT - y * Math.sin(t) + dz * Math.cos(t)];
+  };
+  const reach = Math.max(...s.head.map(([x]) => x));
+  const len = s.pegLength ?? 0.05;
+  const bridgeTop = 0.017;
+  for (let i = 0; i < 4; i++) {
+    // The outer strings go to the lower pegs so that no two strings cross.
+    const side = i < 2 ? -1 : 1;
+    const row = i === 0 ? 0 : i === 3 ? 1 : i === 1 ? 2 : 3;
+    const y = 0.006 + (sl - 0.006) * (row + 0.7) / 4.4;
+    pegs.push(tilted(combine([
+      rod([-side * (sw + 0.004), y, pz], [side * (reach + 0.006), y, pz], PEG, 6),
+      loft([
+        { at: [side * (reach + 0.004), y, pz], rx: 0.004, ry: 0.004 },
+        { at: [side * (reach + len * 0.55), y, pz], rx: 0.0095, ry: 0.0055 },
+        { at: [side * (reach + len), y, pz], rx: 0.006, ry: 0.003 },
+      ], { sides: 6, side: [0, 1, 0] }),
+    ])));
+    const k = (i - 1.5) / 1.5;
+    const [ey, ez] = place(y, pz + PEG - FRONT);
+    const path: Vector3Tuple[] = [
+      [k * 0.012, s.tail, 0.006], [k * 0.017, s.bridge, bridgeTop],
+      [k * s.neck[1] * 0.66, s.nut, FRONT + NUT], [k * sw * 0.62, ey, ez],
+    ];
+    strings.push(combine(path.slice(1).map((p, j) => rod(path[j]!, p, 0.0008, 3))));
+  }
+  b.add('pegs', combine(pegs), z.peg);
+  b.add('strings', combine(strings), z.string);
+  b.add('nut', box([s.neck[1] * 2, 0.005, NUT + 0.001], [0, s.nut, FRONT + (NUT - 0.001) / 2]), z.trim);
+  b.add('bridge', loft([
+    { at: [0, s.bridge, -0.001], rx: 0.026, ry: 0.006 }, { at: [0, s.bridge, bridgeTop], rx: 0.022, ry: 0.0016 },
+  ], { rect: true }), z.trim);
+  b.add('tailpiece', box([0.036, 0.018, 0.011], [0, s.tail - 0.006, 0.0045]), z.peg);
+  if (s.frets?.length) {
+    const half = (y: number) => s.neck[0] + (s.neck[1] - s.neck[0]) * (y - s.shoulder) / (s.nut - s.shoulder);
+    b.add('frets', combine(s.frets.map(y => box([half(y) * 2, 0.004, 0.0024], [0, y, FRONT + 0.0006]))), z.trim, { shade: 0.9 });
+  }
+}
+
+/** A woven strap from the head down the player's back to the tail. */
+export function luteStrap(top: number, bottom: number, back: number, bulge: number): BufferGeometry {
+  const pts: Vector3Tuple[] = [
+    [0.004, top, -back * 0.45], [bulge * 0.55, top - (top - bottom) * 0.12, -back - 0.012], [bulge, top - (top - bottom) * 0.42, -back - 0.02],
+    [bulge * 0.92, top - (top - bottom) * 0.72, -back - 0.02], [bulge * 0.4, bottom + 0.012, -back - 0.008], [0, bottom + 0.012, -back + 0.004],
+  ];
+  return loft(pts.map(at => ({ at, rx: 0.014, ry: 0.0016 })), { rect: true, side: [0.6, 0.6, 0.4] });
+}

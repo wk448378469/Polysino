@@ -89,6 +89,26 @@ import * as jinoSunDrum from './instruments/jino-sun-drum/index.ts';
 import * as tuWheelSwing from './games/tu-wheel-swing/index.ts';
 import * as daiBambooHouse from './dwellings/dai-bamboo-house/index.ts';
 import * as liBoatHouse from './dwellings/li-boat-house/index.ts';
+import * as blangDing from './instruments/blang-ding/index.ts';
+import * as pumiGoatLute from './instruments/pumi-goat-lute/index.ts';
+import * as nuDabiya from './instruments/nu-dabiya/index.ts';
+import * as qiangFlute from './instruments/qiang-flute/index.ts';
+import * as manchuOctagonalDrum from './instruments/manchu-octagonal-drum/index.ts';
+import * as sapayi from './instruments/sapayi/index.ts';
+import * as gelaoBambooBall from './games/gelao-bamboo-ball/index.ts';
+import * as mulaoCoalPot from './vessels/mulao-coal-pot/index.ts';
+import * as medogStonePot from './vessels/medog-stone-pot/index.ts';
+import * as paiwanLinkedCup from './vessels/paiwan-linked-cup/index.ts';
+import * as tatarEmbroideredCap from './clothing/tatar-embroidered-cap/index.ts';
+import * as naxiStarCape from './clothing/naxi-star-cape/index.ts';
+import * as shuiBabyCarrier from './household/shui-baby-carrier/index.ts';
+import * as derungBlanket from './household/derung-blanket/index.ts';
+import * as dongxiangFeltBow from './tools/dongxiang-felt-bow/index.ts';
+import * as xibeXiliMama from './ritual/xibe-xili-mama/index.ts';
+import * as buyeiSlabHouse from './dwellings/buyei-slab-house/index.ts';
+import * as salarWattleHouse from './dwellings/salar-wattle-house/index.ts';
+import * as russianLogHouse from './dwellings/russian-log-house/index.ts';
+import * as medogRattanBridge from './architecture/medog-rattan-bridge/index.ts';
 
 /** Every published asset. Add new assets here (keep ids unique). */
 export const assets: readonly AssetModule[] = [
@@ -182,6 +202,26 @@ export const assets: readonly AssetModule[] = [
   tuWheelSwing,
   daiBambooHouse,
   liBoatHouse,
+  blangDing,
+  pumiGoatLute,
+  nuDabiya,
+  qiangFlute,
+  manchuOctagonalDrum,
+  sapayi,
+  gelaoBambooBall,
+  mulaoCoalPot,
+  medogStonePot,
+  paiwanLinkedCup,
+  tatarEmbroideredCap,
+  naxiStarCape,
+  shuiBabyCarrier,
+  derungBlanket,
+  dongxiangFeltBow,
+  xibeXiliMama,
+  buyeiSlabHouse,
+  salarWattleHouse,
+  russianLogHouse,
+  medogRattanBridge,
 ] as unknown as AssetModule[];
 
 /**
@@ -227,6 +267,23 @@ export const ethnicGroups: Readonly<Record<string, Localized>> = {
   hui: { zh: '回族', en: 'Hui' },
   jino: { zh: '基诺族', en: 'Jino' },
   tu: { zh: '土族', en: 'Tu' },
+  buyei: { zh: '布依族', en: 'Buyei' },
+  shui: { zh: '水族', en: 'Shui' },
+  gelao: { zh: '仡佬族', en: 'Gelao' },
+  mulao: { zh: '仫佬族', en: 'Mulao' },
+  naxi: { zh: '纳西族', en: 'Naxi' },
+  blang: { zh: '布朗族', en: 'Blang' },
+  pumi: { zh: '普米族', en: 'Pumi' },
+  nu: { zh: '怒族', en: 'Nu' },
+  derung: { zh: '独龙族', en: 'Derung' },
+  dongxiang: { zh: '东乡族', en: 'Dongxiang' },
+  salar: { zh: '撒拉族', en: 'Salar' },
+  xibe: { zh: '锡伯族', en: 'Xibe' },
+  tatar: { zh: '塔塔尔族', en: 'Tatar' },
+  uzbek: { zh: '乌孜别克族', en: 'Uzbek' },
+  russian: { zh: '俄罗斯族', en: 'Russian' },
+  monpa: { zh: '门巴族', en: 'Monpa' },
+  lhoba: { zh: '珞巴族', en: 'Lhoba' },
 };
 
 export function getAsset(id: string): AssetModule | undefined {

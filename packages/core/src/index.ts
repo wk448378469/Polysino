@@ -9,3 +9,5 @@ export * from './geometry2.ts';
 export * from './blades.ts';
 export * from './roofs.ts';
 export * from './surfaces.ts';
+export * from './lute.ts';
+export * from './display.ts';

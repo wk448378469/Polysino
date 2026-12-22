@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 90 models across 38 ethnic groups. The viewer lists shared traditions under each relevant group.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 110 models across 55 ethnic groups. The viewer lists shared traditions under each relevant group.
 
 ## Features
 
@@ -199,6 +199,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Qiang stone watchtower](packages/assets/architecture/qiang-watchtower/culture.md) | Architecture | corners, wall height, crown, log ladder |
+| [Qiang flute](packages/assets/instruments/qiang-flute/culture.md) | Instruments | pipe length, finger holes, tassel |
 
 ### Tujia
 
@@ -217,6 +218,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Tao plank boat](packages/assets/vehicles/tao-plank-boat/culture.md) | Transport | size, painting, oars |
+| [Paiwan linked cup](packages/assets/vessels/paiwan-linked-cup/culture.md) | Vessels | cup shape, length, snake pattern or plain |
 
 ### Tajik
 
@@ -265,6 +267,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Manchu platform shoes](packages/assets/clothing/manchu-platform-shoes/culture.md) | Clothing | sole shape, platform height, embroidery |
+| [Manchu octagonal drum](packages/assets/instruments/manchu-octagonal-drum/culture.md) | Instruments | diameter, brass discs, tassels |
 
 ### Yugur
 
@@ -289,6 +292,108 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Tu wheel swing](packages/assets/games/tu-wheel-swing/culture.md) | Games | spinning or still, ladder length, flags |
+
+### Buyei
+
+| Model | Category | Main params |
+|---|---|---|
+| [Buyei stone-slab house](packages/assets/dwellings/buyei-slab-house/culture.md) | Homes | bays, roof pattern, pen doors |
+
+### Shui
+
+| Model | Category | Main params |
+|---|---|---|
+| [Shui horsetail-embroidered baby carrier](packages/assets/household/shui-baby-carrier/culture.md) | Household | motif, tail panel, silk colours |
+
+### Gelao
+
+| Model | Category | Main params |
+|---|---|---|
+| [Gelao bamboo ball](packages/assets/games/gelao-bamboo-ball/culture.md) | Games | hollow or solid, diameter, stick |
+
+### Mulao
+
+| Model | Category | Main params |
+|---|---|---|
+| [Mulao coal-grit pot](packages/assets/vessels/mulao-coal-pot/culture.md) | Vessels | tall pot or pan, lid, engraving |
+
+### Naxi
+
+| Model | Category | Main params |
+|---|---|---|
+| [Naxi seven-star cape](packages/assets/clothing/naxi-star-cape/culture.md) | Clothing | sun and moon discs, length, colours |
+
+### Blang
+
+| Model | Category | Main params |
+|---|---|---|
+| [Blang four-string lute](packages/assets/instruments/blang-ding/culture.md) | Instruments | body shape, length, strap |
+
+### Pumi
+
+| Model | Category | Main params |
+|---|---|---|
+| [Pumi goat-head lute](packages/assets/instruments/pumi-goat-lute/culture.md) | Instruments | body, plain or goat head, length |
+
+### Nu
+
+| Model | Category | Main params |
+|---|---|---|
+| [Nu fretless lute](packages/assets/instruments/nu-dabiya/culture.md) | Instruments | body, sound holes, length |
+
+### Derung
+
+| Model | Category | Main params |
+|---|---|---|
+| [Derung striped blanket](packages/assets/household/derung-blanket/culture.md) | Household | length, weaving tools, fringe, stripes |
+
+### Dongxiang
+
+| Model | Category | Main params |
+|---|---|---|
+| [Dongxiang felting bow and mat](packages/assets/tools/dongxiang-felt-bow/culture.md) | Tools | bowing or rolling, bow length, willow rods |
+
+### Salar
+
+| Model | Category | Main params |
+|---|---|---|
+| [Salar wattle house](packages/assets/dwellings/salar-wattle-house/culture.md) | Homes | bays, bare wattle or daub, carving |
+
+### Xibe
+
+| Model | Category | Main params |
+|---|---|---|
+| [Xibe family cord](packages/assets/ritual/xibe-xili-mama/culture.md) | Ritual | generations, pouch |
+
+### Tatar
+
+| Model | Category | Main params |
+|---|---|---|
+| [Tatar embroidered cap](packages/assets/clothing/tatar-embroidered-cap/culture.md) | Clothing | women’s or men’s, embroidery or beads, veil |
+
+### Uzbek
+
+| Model | Category | Main params |
+|---|---|---|
+| [Iron-ring rattle (Uzbek, Uyghur)](packages/assets/instruments/sapayi/culture.md) | Instruments | wood or horn, length, small rings |
+
+### Russian
+
+| Model | Category | Main params |
+|---|---|---|
+| [Russian log house](packages/assets/dwellings/russian-log-house/culture.md) | Homes | log courses, shutters, porch |
+
+### Monpa
+
+| Model | Category | Main params |
+|---|---|---|
+| [Medog stone pot (Monpa, Lhoba)](packages/assets/vessels/medog-stone-pot/culture.md) | Vessels | diameter, base, hearth |
+
+### Lhoba
+
+| Model | Category | Main params |
+|---|---|---|
+| [Medog rattan bridge (Lhoba, Monpa)](packages/assets/architecture/medog-rattan-bridge/culture.md) | Architecture | span, sag, floor |
 
 ## Explore the collection
 

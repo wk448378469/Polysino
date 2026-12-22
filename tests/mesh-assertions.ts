@@ -1,4 +1,4 @@
-import { Box3, Mesh, Ray, Triangle, Vector3, type Group } from 'three';
+import { Box3, BufferGeometry, Float32BufferAttribute, Mesh, Ray, Triangle, Vector3, type Group } from 'three';
 import { expect } from 'vitest';
 
 // Colour zones are separate meshes. Weld positions virtually, then require
@@ -51,4 +51,44 @@ function edgesTouch(a: Mesh, b: Mesh, tolerance: number) {
     }
   }
   return false;
+}
+
+// Weld each mesh into islands, then join islands whose triangles really meet.
+// Whatever reaches neither the ground nor the main cluster is floating. The
+// tolerance covers ornament that is lifted off its surface to avoid flicker.
+export function floatingParts(group: Group, tolerance: number) {
+  const islands: { name: string; mesh: Mesh; box: Box3 }[] = [];
+  for (const mesh of group.children) {
+    if (!(mesh instanceof Mesh)) continue;
+    const pos = mesh.geometry.getAttribute('position');
+    const parent: number[] = [], ids = new Map<string, number>(), firsts: number[] = [];
+    const find = (i: number) => { while (parent[i] !== i) i = parent[i] = parent[parent[i]!]!; return i; };
+    const vertex = (i: number) => {
+      const key = [pos.getX(i), pos.getY(i), pos.getZ(i)].map(v => Math.round(v * 1e5)).join(',');
+      let id = ids.get(key);
+      if (id === undefined) { id = parent.length; ids.set(key, id); parent.push(id); }
+      return id;
+    };
+    for (let i = 0; i < pos.count; i += 3) {
+      const a = vertex(i), b = vertex(i + 1), c = vertex(i + 2);
+      parent[find(b)] = find(a); parent[find(c)] = find(a);
+      firsts.push(a);
+    }
+    const lots = new Map<number, number[]>();
+    firsts.forEach((a, t) => {
+      const root = find(a), xyz = lots.get(root) ?? [];
+      for (let i = t * 3; i < t * 3 + 3; i++) xyz.push(pos.getX(i), pos.getY(i), pos.getZ(i));
+      lots.set(root, xyz);
+    });
+    for (const xyz of lots.values()) {
+      const piece = new Mesh(new BufferGeometry().setAttribute('position', new Float32BufferAttribute(xyz, 3)));
+      islands.push({ name: mesh.name, mesh: piece, box: new Box3().setFromObject(piece) });
+    }
+  }
+  const queue = islands.filter(i => i.box.min.y < .002), seen = new Set(queue);
+  for (const a of queue) for (const b of islands) {
+    if (seen.has(b) || !a.box.clone().expandByScalar(tolerance).intersectsBox(b.box) || !touches(a.mesh, b.mesh, tolerance)) continue;
+    seen.add(b); queue.push(b);
+  }
+  return [...new Set(islands.filter(i => !seen.has(i)).map(i => i.name))];
 }

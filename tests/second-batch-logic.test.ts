@@ -1,0 +1,110 @@
+import { Box3, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3, type Group } from 'three';
+import { describe, expect, it } from 'vitest';
+import { assets } from '@polysino/assets';
+import { checkShell, floatingParts, touches } from './mesh-assertions.ts';
+
+const ids = ['blang-ding', 'pumi-goat-lute', 'nu-dabiya', 'qiang-flute', 'manchu-octagonal-drum', 'sapayi', 'gelao-bamboo-ball',
+  'mulao-coal-pot', 'medog-stone-pot', 'paiwan-linked-cup', 'tatar-embroidered-cap', 'naxi-star-cape', 'shui-baby-carrier',
+  'derung-blanket', 'dongxiang-felt-bow', 'xibe-xili-mama', 'buyei-slab-house', 'salar-wattle-house', 'russian-log-house', 'medog-rattan-bridge'];
+const asset = (id: string) => assets.find(a => a.meta.id === id)!;
+const make = (id: string, input = {}) => asset(id).createAsset(input) as Group;
+const part = (group: Group, name: string) => {
+  const mesh = group.children.find(c => c.name === name);
+  if (!(mesh instanceof Mesh)) throw new Error('missing part ' + name);
+  return mesh;
+};
+const only = (group: Group, ...names: string[]) => {
+  for (const child of [...group.children]) if (!names.includes(child.name)) group.remove(child);
+  expect(group.children).toHaveLength(names.length);
+  return group;
+};
+const solid = new MeshBasicMaterial({ side: DoubleSide });
+const hits = (group: Group, from: [number, number, number], to: [number, number, number]) => {
+  for (const o of group.children) if (o instanceof Mesh) o.material = solid;
+  group.updateMatrixWorld(true);
+  return new Raycaster(new Vector3(...from), new Vector3(...to).normalize()).intersectObjects(group.children);
+};
+
+describe('every loose piece is held by something', () => {
+  // The default, each other choice or toggle, and both ends of each range.
+  const cases = ids.flatMap(id => [{}, ...Object.entries(asset(id).params).flatMap(([key, p]) => {
+    const values = p.type === 'choice' ? p.options! : p.type === 'toggle' ? [true, false] : p.type === 'range' ? [p.min!, p.max!] : [];
+    return values.filter(v => v !== p.default).map(v => ({ [key]: v }));
+  })].map(input => [id, input] as const));
+  it.each(cases)('%s %j', (id, input) => {
+    expect(floatingParts(make(id, input), asset(id).meta.triangleBudget > 2000 ? .012 : .0016)).toEqual([]);
+  });
+});
+
+describe('strings and sound chambers', () => {
+  it.each(['blang-ding', 'pumi-goat-lute', 'nu-dabiya'])('runs the strings of %s over tail, bridge, nut and pegs', id => {
+    const g = make(id);
+    for (const name of ['tailpiece', 'bridge', 'nut', 'pegs']) expect(touches(part(g, 'strings'), part(g, name)), name).toBe(true);
+  });
+
+  it.each(['blang-ding', 'nu-dabiya'])('opens the sound holes of %s into the body', id => {
+    const g = only(make(id), 'soundboard', 'body_back');
+    const box = new Box3().setFromObject(part(g, 'soundboard'));
+    let through = 0;
+    for (let i = 1; i < 60; i++) for (let j = 1; j < 60; j++) {
+      const x = box.min.x + (box.max.x - box.min.x) * i / 60, y = box.min.y + (box.max.y - box.min.y) * j / 60;
+      if (hits(g, [x, y, 1], [0, 0, -1])[0]?.object.name === 'body_back') through++;
+    }
+    expect(through).toBeGreaterThan(3);
+  });
+
+  it('leaves both flute pipes clear from reed to foot', () => {
+    const g = only(make('qiang-flute', { tassel: false }), 'pipes', 'reeds');
+    const box = new Box3().setFromObject(part(g, 'pipes')), y = (box.min.y + box.max.y) / 2;
+    for (const k of [-1, 1]) expect(hits(g, [-1, y, k * (box.max.z - box.min.z) / 4], [1, 0, 0])).toEqual([]);
+  });
+});
+
+describe('hollow vessels and shells', () => {
+  it.each([['tall'], ['pan']])('closes the %s pot wall around a real cavity', form => {
+    const g = only(make('mulao-coal-pot', { form, lid: false }), 'body', 'inside', 'base');
+    checkShell(g);
+    expect(hits(g, [0, 1, 0], [0, -1, 0])[0]!.object.name).toBe('inside');
+  });
+
+  it.each([['hexagon'], ['diamond']])('keeps both %s cups empty, with no bar crossing the drink', cup => {
+    const g = make('paiwan-linked-cup', { cup });
+    for (const x of [-.0925, .0925]) expect(hits(g, [x, 1, 0], [0, -1, 0])[0]!.object.name).toBe('cup_insides');
+    for (const name of ['bar', 'handles']) expect(touches(part(g, 'cups'), part(g, name)), name).toBe(true);
+    checkShell(only(g, 'cups', 'cup_rims', 'cup_insides', 'cup_feet'));
+  });
+
+  it.each([['women'], ['men']])('closes the %s cap with its lining under the crown', style => {
+    const g = only(make('tatar-embroidered-cap', { style }), 'side', 'crown', 'lining', 'hem');
+    checkShell(g);
+    expect(hits(g, [.02, 1, .01], [0, -1, 0]).map(h => h.object.name)).toEqual(['crown', 'lining']);
+  });
+
+  it('faces the outer side of each bamboo strip outward', () => {
+    const g = make('gelao-bamboo-ball'), mesh = part(g, 'strip_lines');
+    const p = mesh.geometry.getAttribute('position'), n = mesh.geometry.getAttribute('normal');
+    const c = new Box3().setFromObject(part(g, 'strips')).getCenter(new Vector3());
+    for (let i = 0; i < p.count; i++) expect(new Vector3().fromBufferAttribute(p, i).sub(c).dot(new Vector3().fromBufferAttribute(n, i))).toBeGreaterThan(0);
+  });
+});
+
+describe('records and routes', () => {
+  it('separates the generations of the Xibe cord with one more knucklebone than there are generations', () => {
+    const count = (generations: number) => part(make('xibe-xili-mama', { generations }), 'knucklebones').geometry.getAttribute('position').count;
+    expect(count(5) / 6).toBe(count(3) / 4);
+  });
+
+  it('leaves a walking space through the rattan bridge', () => {
+    const g = make('medog-rattan-bridge', { sag: .8 });
+    const floor = new Box3().setFromObject(part(g, 'woven_floor'));
+    // At mid-span a walker sees no crosspiece between the floor and the hoops.
+    const seen = hits(only(g, 'hoops', 'net', 'side_cables', 'main_cables'), [-1.5, floor.min.y + .9, 0], [1, 0, 0]);
+    expect(seen.filter(h => h.distance < 3)).toEqual([]);
+  });
+
+  it('stops the Salar gallery floor where the stair comes up', () => {
+    const g = make('salar-wattle-house'), stair = new Box3().setFromObject(part(g, 'plank_stair')), mid = stair.getCenter(new Vector3());
+    expect(touches(part(g, 'plank_stair'), part(g, 'gallery_floor'), .02)).toBe(true);
+    expect(hits(only(g, 'gallery_floor'), [mid.x, mid.y, mid.z], [0, 1, 0])).toEqual([]);
+  });
+});

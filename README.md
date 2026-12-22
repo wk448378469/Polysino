@@ -9,7 +9,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 - **poly**：多民族、多传统，也是 low-poly 的 poly
 - **Sino**：中国
 
-项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 90 件模型，涉及 38 个民族。同一件器物可以有多个民族标签。
+项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 110 件模型，涉及 55 个民族。同一件器物可以有多个民族标签。
 
 ## 特点
 
@@ -199,6 +199,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [羌族碉楼](packages/assets/architecture/qiang-watchtower/culture.md) | 建筑 | 棱角数、墙高、楼顶、独木梯 |
+| [羌笛](packages/assets/instruments/qiang-flute/culture.md) | 乐器 | 管长、音孔数、线穗 |
 
 ### 土家族
 
@@ -217,6 +218,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [达悟人拼板舟](packages/assets/vehicles/tao-plank-boat/culture.md) | 交通 | 大小、彩绘、船桨 |
+| [排湾族连杯](packages/assets/vessels/paiwan-linked-cup/culture.md) | 饮食器具 | 杯形、全长、蛇纹或素面 |
 
 ### 塔吉克族
 
@@ -265,6 +267,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [满族高底鞋](packages/assets/clothing/manchu-platform-shoes/culture.md) | 服饰 | 鞋底样式、底高、绣花 |
+| [满族八角鼓](packages/assets/instruments/manchu-octagonal-drum/culture.md) | 乐器 | 鼓面、铜钹数、双穗 |
 
 ### 裕固族
 
@@ -289,6 +292,108 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [土族轮子秋](packages/assets/games/tu-wheel-swing/culture.md) | 游艺 | 转动或静止、梯长、彩旗 |
+
+### 布依族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [布依族石板房](packages/assets/dwellings/buyei-slab-house/culture.md) | 居所 | 开间、铺顶方式、畜圈门 |
+
+### 水族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [水族马尾绣背带](packages/assets/household/shui-baby-carrier/culture.md) | 生活器具 | 主纹、背带尾、绣线配色 |
+
+### 仡佬族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [仡佬族篾鸡蛋](packages/assets/games/gelao-bamboo-ball/culture.md) | 游艺 | 空心或实心、直径、赶球棍 |
+
+### 仫佬族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [仫佬族煤砂罐](packages/assets/vessels/mulao-coal-pot/culture.md) | 饮食器具 | 高罐或横柄扁罐、盖子、刻花 |
+
+### 纳西族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [纳西族七星羊皮披肩](packages/assets/clothing/naxi-star-cape/culture.md) | 服饰 | 日月盘、披肩长、配色 |
+
+### 布朗族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [布朗玎](packages/assets/instruments/blang-ding/culture.md) | 乐器 | 琴箱形状、全长、背带 |
+
+### 普米族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [普米族羊头四弦琴](packages/assets/instruments/pumi-goat-lute/culture.md) | 乐器 | 琴箱、平头或羊头、全长 |
+
+### 怒族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [怒族达比亚](packages/assets/instruments/nu-dabiya/culture.md) | 乐器 | 音箱、音孔、全长 |
+
+### 独龙族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [独龙族独龙毯](packages/assets/household/derung-blanket/culture.md) | 生活器具 | 毯长、织具、流苏、彩条 |
+
+### 东乡族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [东乡族擀毡弹弓与竹帘](packages/assets/tools/dongxiang-felt-bow/culture.md) | 工具 | 弹毛或卷帘、弓长、沙柳条 |
+
+### 撒拉族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [撒拉族篱笆楼](packages/assets/dwellings/salar-wattle-house/culture.md) | 居所 | 开间、露篱笆或抹泥、木雕 |
+
+### 锡伯族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [锡伯族喜利妈妈](packages/assets/ritual/xibe-xili-mama/culture.md) | 礼俗 | 辈数、收存袋 |
+
+### 塔塔尔族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [塔塔尔族绣花小帽](packages/assets/clothing/tatar-embroidered-cap/culture.md) | 服饰 | 男女帽式、绣花或珠饰、披巾 |
+
+### 乌孜别克族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [萨巴依（乌孜别克族、维吾尔族）](packages/assets/instruments/sapayi/culture.md) | 乐器 | 硬木或羊角、长度、小环数 |
+
+### 俄罗斯族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [俄罗斯族木刻楞](packages/assets/dwellings/russian-log-house/culture.md) | 居所 | 原木层数、窗板、门斗 |
+
+### 门巴族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [墨脱石锅（门巴族、珞巴族）](packages/assets/vessels/medog-stone-pot/culture.md) | 饮食器具 | 口径、锅底、三石灶 |
+
+### 珞巴族
+
+| 模型 | 类别 | 主要参数 |
+|---|---|---|
+| [墨脱藤网桥（珞巴族、门巴族）](packages/assets/architecture/medog-rattan-bridge/culture.md) | 建筑 | 跨度、下垂、桥底 |
 
 ## 浏览图鉴
 

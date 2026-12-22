@@ -42,6 +42,86 @@ export const UI: Record<string, Localized> = {
 // Brief exhibition labels, drawn from each object's culture notes. The complete
 // descriptions, native scripts and etiquette stay together in the reading view.
 const labels: Record<string, Localized> = {
+  'blang-ding': {
+    zh: '四根弦从琴尾越过琴马，一直绕到方琴头两侧的轴上。看面板中央那几个小孔，声音从空心琴箱里出来。',
+    en: 'Four strings run from the tail, over the bridge and up to pegs in a square head. The small holes in the board open into a hollow body.',
+  },
+  'pumi-goat-lute': {
+    zh: '琴头是一只弯角的羊，琴箱蒙的也是羊皮。细长的琴颈占了大半，领舞的人背着它边跳边弹。',
+    en: 'A horned goat tops the neck and sheepskin covers the box. Most of the length is slender neck. The lead dancer plays it on the move.',
+  },
+  'nu-dabiya': {
+    zh: '指板光溜溜的，一个品也没有。琴头向后折去，四根弦在弦枕上拐个弯，才绕上弦轴。',
+    en: 'The fingerboard is bare, without a single fret. The head tilts back, so each string bends over the nut before reaching its peg.',
+  },
+  'qiang-flute': {
+    zh: '两排音孔齐齐并列，一根手指要同时按住两个。管头那对竹簧含进嘴里，双管一起出声。',
+    en: 'The holes line up in pairs, so each finger covers two at once. Both bamboo reeds go in the mouth and the pipes sound together.',
+  },
+  'manchu-octagonal-drum': {
+    zh: '侧面的小窗里藏着成对的铜钹，手一摇就响。朝下的那边没有窗，留给两束长穗。',
+    en: 'Pairs of brass discs sit in windows around the frame and ring at a shake. The lowest side has no window. It holds the two tassels.',
+  },
+  'sapayi': {
+    zh: '大铁环穿在木棒的环扣上，小铁环又套着大环。摇一下，两层铁环一齐撞响。',
+    en: 'Large iron rings hang from the rods and smaller ones hang from those. One shake sets both layers clashing.',
+  },
+  'gelao-bamboo-ball': {
+    zh: '篾圈一条压着一条，绕出一只镂空的球。从缝里往下看，石子和铜钱就躺在球底。',
+    en: 'Bamboo bands pass over and under one another to make an open ball. Look through the gaps for the pebbles and coins inside.',
+  },
+  'mulao-coal-pot': {
+    zh: '黑亮的表面是松烟熏出来的，刻痕里还露着陶土本色。两只罐耳立在肩上，方便提起。',
+    en: 'Pine smoke gave the pot its dark shine. Bare clay shows in the engraved plants. Two ears on the shoulder make it easy to lift.',
+  },
+  'medog-stone-pot': {
+    zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
+    en: 'The lugs and pot are one stone, with no joins to find. The wall is thinner at the lip and thicker below. Three hearth stones hold it.',
+  },
+  'paiwan-linked-cup': {
+    zh: '两只杯子和三段握柄出自同一块木头。柄上的三角纹是百步蛇的背，两端各有一个蛇头。',
+    en: 'Both cups and all three lengths of handle come from one piece of wood. Dark triangles trace the snake’s back, with a head at each end.',
+  },
+  'tatar-embroidered-cap': {
+    zh: '金线从花心向两边卷开，绕着帽身重复六次。平平的帽顶上，还绣着一朵八瓣花。',
+    en: 'Gold scrolls curl out from each flower, six times round the cap. An eight-pointed bloom decorates the flat crown.',
+  },
+  'naxi-star-cape': {
+    zh: '七只小圆盘排成一行，每只垂着两根皮条。肩头那对大圆盘是日和月，下面才是整张光面羊皮。',
+    en: 'Seven small discs line up, each with two leather thongs. The large pair above stands for the sun and moon. Smooth sheepskin falls below.',
+  },
+  'shui-baby-carrier': {
+    zh: '白色的轮廓微微凸起，那是缠了丝线的马尾。大蝴蝶在中间，上头两角各有一颗石榴。',
+    en: 'The raised white outlines are horsetail wrapped in silk. A great butterfly fills the centre, with a pomegranate at each side above.',
+  },
+  'derung-blanket': {
+    zh: '彩条顺着经线从头通到尾，两幅窄布拼成一条宽毯。前面的竹箩和木刀，就是织它的家什。',
+    en: 'Stripes follow the warp from end to end. Two narrow lengths make one wide blanket. The basket and wooden beater are part of the weaver’s kit.',
+  },
+  'dongxiang-felt-bow': {
+    zh: '弓弦悬在羊毛上方，一拉一放，就把结块的毛震松。底下的竹帘待会儿要连毛一起卷起来。',
+    en: 'The string hangs over the fleece. Each twang shakes the clumps apart. The bamboo mat beneath will soon be rolled up with the wool inside.',
+  },
+  'xibe-xili-mama': {
+    zh: '顺着绳子慢慢看：小弓是男孩，布条是女孩，摇篮是娶进门的媳妇。每遇到一块羊拐骨，就换了一辈人。',
+    en: 'Read along the cord. A bow is a boy, a strip of cloth a girl and a cradle a bride. Every knucklebone begins another generation.',
+  },
+  'buyei-slab-house': {
+    zh: '屋顶的石板斜着相叠，拼成一片菱形。石阶通向中间的堂屋，两侧矮门里关着牲口。',
+    en: 'Roof slabs overlap at an angle to form diamonds. Steps lead to the central hall, while low doors on each side open to animal pens.',
+  },
+  'salar-wattle-house': {
+    zh: '走近看二楼的墙，枝条一层压着一层。板梯从廊下斜着上去，正好通到雕花栏杆后面。',
+    en: 'Look closely at the upper walls to see branches woven row over row. A plank stair rises under the gallery to the carved balustrade.',
+  },
+  'russian-log-house': {
+    zh: '墙角的原木一层横、一层竖，互相咬住。再看那几扇窗，白框、蓝板，尖顶上还刻着花。',
+    en: 'Logs cross and lock at every corner. Then look at the windows, with white frames, painted shutters and carved peaks.',
+  },
+  'medog-rattan-bridge': {
+    zh: '藤圈撑起一条敞口的长网，脚下是藤，两边也是藤。全桥没有桥墩，重量都交给两岸。',
+    en: 'Oval hoops hold open a long net of cane, underfoot and on both sides. There are no piers. The banks carry all the weight.',
+  },
   'jing-monochord': {
     zh: '整张琴只有一根弦，从琴尾斜着拉到一根细摇杆上。推动摇杆，弦忽松忽紧，音也跟着滑动。',
     en: 'One string climbs from the tail to a slender rod. Bend the rod and the pitch slides with the changing tension.',
@@ -331,6 +411,206 @@ const labels: Record<string, Localized> = {
 // Keep the exhibit label in sync with the visible parts. The longer
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
+  'blang-ding': p => {
+    if (p.body === 'peach') return {
+      zh: '桃形琴箱上端收窄，下端圆阔，像一颗倒挂的果子。四根弦仍从琴尾直通方琴头。',
+      en: 'The peach-shaped body narrows toward the neck and swells below. Four strings still run from the tail to the square head.',
+    };
+    if (p.body === 'melon') return {
+      zh: '冬瓜形琴箱又长又圆，几乎没有棱角。面板上的小孔通进挖空的木腔。',
+      en: 'The long, rounded body takes its shape from a winter melon. Small holes in the board open into the hollowed wood.',
+    };
+  },
+  'pumi-goat-lute': p => {
+    if (p.head === 'flat') return {
+      zh: '旧式琴头是平的，没有雕刻。琴箱仍蒙着羊皮，四根弦沿着细长的琴颈一路向上。',
+      en: 'The older head is flat and uncarved. Sheepskin still covers the body, with four strings along the slender neck.',
+    };
+    if (p.body === 'round') return {
+      zh: '这把琴的琴箱是圆的，蒙着羊皮。顺着长琴颈往上，琴头是一只弯角的羊。',
+      en: 'This one has a round body covered with sheepskin. Follow the long neck up to the horned goat at the top.',
+    };
+  },
+  'nu-dabiya': p => {
+    if (p.body === 'trapezoid') return {
+      zh: '音箱两侧直直地张开，像一块上窄下宽的木楔。指板上没有品，手指凭位置找音。',
+      en: 'Straight sides give the body the shape of a wedge. With no frets, the player finds each note by position.',
+    };
+    if (p.holes === 'four') return {
+      zh: '面板上只有四个小圆孔，声音从这里传出。指板没有品，琴头向后折去。',
+      en: 'Four small round holes let the sound out of this board. The fingerboard has no frets and the head tilts back.',
+    };
+  },
+  'qiang-flute': p => {
+    if (p.holes === 'five') return {
+      zh: '每支管上只有五个音孔，是较早的样子。两管的孔对得很齐，一指按住一对。',
+      en: 'Each pipe has five holes, an earlier arrangement. They match across the pair, so one finger covers two.',
+    };
+  },
+  'manchu-octagonal-drum': p => {
+    if (p.tassels === false) return {
+      zh: '去掉长穗，更容易看清拼成八边的木框。七面小窗里都串着铜钹。',
+      en: 'Without tassels, the eight joined boards are easier to see. Brass discs hang in seven small windows.',
+    };
+    if (p.jingles === 'three') return {
+      zh: '每扇小窗里串着三枚铜钹，摇起来更加细密。底边两束长穗跟着摆动。',
+      en: 'Three brass discs share each window for a denser shimmer. The two long tassels swing below.',
+    };
+  },
+  'sapayi': p => {
+    if (p.kind === 'horn') return {
+      zh: '两只羊角弯成一对，角上挂着大铁环。早先多用这种天然的弯角，木棒是后来常见的做法。',
+      en: 'A pair of curved horns carries the large iron rings. Horn was used in earlier times. Wooden rods later became common.',
+    };
+  },
+  'gelao-bamboo-ball': p => {
+    if (p.filling === 'straw') return {
+      zh: '这只球塞满稻草，滚起来没有声响。篾条紧紧箍在外面，抛接时更沉实。',
+      en: 'This ball is packed with straw and rolls without a rattle. Bamboo bands hold the filling tight.',
+    };
+    if (p.stick === true) return {
+      zh: '旁边的弯头棍用来赶球。球里装着石子和铜钱，滚到哪里，响到哪里。',
+      en: 'The crooked stick drives the ball. Pebbles and coins inside make it rattle wherever it rolls.',
+    };
+  },
+  'mulao-coal-pot': p => {
+    if (p.form === 'pan') return {
+      zh: '矮矮的罐身伸出一根空心横柄，插上木把就能端着炒菜。前沿还有个小小的倒口。',
+      en: 'A hollow handle projects from this low pan and can take a wooden grip. A small pouring lip interrupts the rim.',
+    };
+    if (p.lid === false) return {
+      zh: '揭开盖子，能一直看到罐底。内壁同样乌黑，口沿只有薄薄一圈。',
+      en: 'Lift off the lid and the dark interior is visible to the base. The rim is only a thin edge.',
+    };
+    if (p.engraving === false) return {
+      zh: '没有刻花，整只罐子乌黑光亮。釉色来自松枝的浓烟，不靠上彩。',
+      en: 'Without engraving, the pot is one glossy black form. The colour comes from pine smoke, not paint.',
+    };
+  },
+  'medog-stone-pot': p => {
+    if (p.base === 'round') return {
+      zh: '圆圆的锅底往里收，更贴近火苗。锅耳从石壁上直接凿出来，没有接缝。',
+      en: 'The base curves inward to meet the flames. The lugs were cut straight from the stone wall, without a join.',
+    };
+    if (p.hearth === false) return {
+      zh: '离开灶石，平平的锅底看得更清楚。两只锅耳和锅身本是一块石头。',
+      en: 'Away from the hearth, the flat base is easier to see. Both lugs belong to the same block as the pot.',
+    };
+  },
+  'paiwan-linked-cup': p => {
+    if (p.carving === 'plain') return {
+      zh: '没有蛇纹，木头的形状更清楚。两人各握一端，要同时倾杯才能喝到酒。',
+      en: 'Without the snake, the carved form stands out. Two people hold the ends and must tip together to drink.',
+    };
+    if (p.cup === 'diamond') return {
+      zh: '两只菱形杯口对着握柄张开，外壁刻着一圈三角。柄上蛇纹一路连到两端。',
+      en: 'Two diamond-shaped cups open between the handles. Triangles circle their walls and the snake runs out to both ends.',
+    };
+  },
+  'tatar-embroidered-cap': p => {
+    if (p.scarf === true) return {
+      zh: '白色长巾从帽后垂下，盖住后颈。帽身的花仍露在前面和两侧。',
+      en: 'A white veil falls from the back of the cap. The decorated front and sides remain in view.',
+    };
+    if (p.decoration === 'beads') return {
+      zh: '小珠子一颗颗钉在绒面上，围着菱形排开。每个菱形中间还有一朵小花。',
+      en: 'Tiny beads are stitched across the velvet around a row of diamonds. A small flower sits in each one.',
+    };
+    if (p.decoration === 'padded') return {
+      zh: '花瓣底下垫了东西，一片片从绒面鼓起来。花心钉着一颗小珠。',
+      en: 'Padding lifts each petal above the velvet. A small bead marks the centre of every flower.',
+    };
+    if (p.style === 'men') return {
+      zh: '男帽比女帽矮，直直的帽身只有约五厘米。绣花仍绕着四周排成一圈。',
+      en: 'The men’s cap is lower, with a side only about 5 cm high. Embroidery still runs all the way round.',
+    };
+  },
+  'naxi-star-cape': p => {
+    if (p.sunMoon === false) return {
+      zh: '黑呢上没有日月，只剩七星排成一行。每颗星垂下两根皮条，落在光滑的羊皮上。',
+      en: 'The sun and moon are absent, leaving seven stars in a row. Two thongs hang from each across the smooth sheepskin.',
+    };
+  },
+  'shui-baby-carrier': p => {
+    if (p.pattern === 'sun') return {
+      zh: '中间换成一朵太阳花，花瓣向四面张开。白色马尾线勾住每一道边。',
+      en: 'A sunflower opens across the central panel. White horsetail cord outlines every petal.',
+    };
+    if (p.tail === false) return {
+      zh: '没有尾片，中间的大蝴蝶更加醒目。两条长带搭过横杆，用时系在大人胸前。',
+      en: 'Without its tail, the great butterfly stands out more clearly. The long straps go over the rail and tie across the adult’s chest in use.',
+    };
+  },
+  'derung-blanket': p => {
+    if (p.tools === false) return {
+      zh: '长毯对折搭在竹竿上，前后都是一样的彩条。白天披上身，夜里铺开当被子。',
+      en: 'The long blanket folds over a bamboo pole, striped on both sides. It is worn by day and spread as bedding at night.',
+    };
+    if (p.fringe === false) return {
+      zh: '毯边收得平整，没有留下经线头。五彩条纹从前面越过竹竿，一直垂到后面。',
+      en: 'The ends are finished straight, without loose warp threads. Bright stripes pass over the pole and down the back.',
+    };
+  },
+  'dongxiang-felt-bow': p => {
+    if (p.stage === 'rolling') return {
+      zh: '羊毛已经卷进竹帘，三道绳子把它扎紧。接下来要用脚踩着来回滚，毛才会结成毡。',
+      en: 'The wool is rolled inside the mat and tied with three ropes. Working it back and forth underfoot turns the fibres into felt.',
+    };
+    if (p.rods === false) return {
+      zh: '羊毛已经抽打过，松松地铺在竹帘上。弓弦从上方把剩下的毛团震开。',
+      en: 'The fleece has been beaten and spread on the mat. The bowstring above shakes apart the remaining clumps.',
+    };
+  },
+  'xibe-xili-mama': p => {
+    if (p.pouch === false) return {
+      zh: '绳子已经请出来，收存的袋子不在架上。沿着羊拐骨往前数，就能数出几辈人。',
+      en: 'The cord has been brought out and its pouch is absent. Count along the knucklebones to follow the generations.',
+    };
+  },
+  'buyei-slab-house': p => {
+    if (p.roof === 'scale') return {
+      zh: '石板大小不一，一排压着一排，像鱼鳞盖住屋顶。窗洞上方各横着一整条石头。',
+      en: 'Slabs of different widths overlap in rows like fish scales. A single long stone spans each window.',
+    };
+    if (p.pen === false) return {
+      zh: '两侧底层没有开门，墙面更完整。石阶仍通向中间，屋顶铺成一片菱形。',
+      en: 'The lower side walls have no pen doors. Steps still lead to the centre beneath a diamond-patterned roof.',
+    };
+    if (p.bays === 'five') return {
+      zh: '五间一字排开，堂屋在正中。左右各两间，楼上有小窗，楼下关牲口。',
+      en: 'Five bays stand in a row with the hall at the centre. Each side has small windows above and pens below.',
+    };
+  },
+  'salar-wattle-house': p => {
+    if (p.daub === 'plastered') return {
+      zh: '草泥把篱笆严严实实盖住，墙面平整厚实。枝条藏在里面，像骨架一样拉住泥。',
+      en: 'Mud covers the wattle and leaves a smooth wall. Hidden inside, the branches hold the daub together.',
+    };
+    if (p.carving === false) return {
+      zh: '檐下没有雕花板，柱、梁和篱笆的搭接看得更清楚。板梯沿着外廊斜上二楼。',
+      en: 'Without carved boards, the joints between posts, beams and wattle are clear. A plank stair climbs beside the gallery.',
+    };
+    if (p.bays === 'five') return {
+      zh: '五间并排，外廊把楼上的房间连在一起。楼下石墙防潮，楼上篱笆墙轻巧。',
+      en: 'A gallery links five bays across the upper floor. Stone guards against damp below and light wattle forms the walls above.',
+    };
+  },
+  'russian-log-house': p => {
+    if (p.shutters === 'closed') return {
+      zh: '窗板合上了，木屋准备过夜。白色窗套还亮着，尖顶刻花露在板子上方。',
+      en: 'The shutters are closed for the night. White surrounds and carved peaks still frame every window.',
+    };
+    if (p.porch === false) return {
+      zh: '没有门斗，正门直接开在原木墙上。看墙角，圆木一层层交错着伸出来。',
+      en: 'Without a porch, the door opens straight through the log wall. At the corners, round ends cross course by course.',
+    };
+  },
+  'medog-rattan-bridge': p => {
+    if (p.deck === 'slats') return {
+      zh: '桥底横铺着竹片，走起来比藤条平一些。藤圈和两侧的网仍把人围在中间。',
+      en: 'Bamboo slats give a flatter footing than cane. Hoops and woven sides still enclose the walker.',
+    };
+  },
   'qiang-watchtower': p => {
     if (p.ladder === false) return {
       zh: '独木梯撤走了。沿着向上收窄的石墙找一找，入口开在二层，门槛高出地面一大截。',

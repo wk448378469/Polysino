@@ -17,6 +17,11 @@ const angles: Record<string, [number, number]> = {
   'lahu-gourd-sheng': [24, 12], 'maonan-flower-hat': [-18, 8], 'baoan-knife': [18, 6], 'lisu-crossbow': [30, 40],
   'manchu-platform-shoes': [46, 20], 'yugur-tassel-hat': [22, 14], 'hui-ewer': [18, 14], 'jino-sun-drum': [28, 14],
   'tu-wheel-swing': [28, 16], 'dai-bamboo-house': [27, 14], 'li-boat-house': [34, 18],
+  'blang-ding': [24, 10], 'pumi-goat-lute': [24, 9], 'nu-dabiya': [26, 10], 'qiang-flute': [28, 34],
+  'manchu-octagonal-drum': [28, 14], 'sapayi': [24, 16], 'gelao-bamboo-ball': [24, 20], 'mulao-coal-pot': [26, 18],
+  'medog-stone-pot': [28, 26], 'paiwan-linked-cup': [24, 34], 'tatar-embroidered-cap': [26, 22], 'naxi-star-cape': [20, 8],
+  'shui-baby-carrier': [18, 8], 'derung-blanket': [24, 12], 'dongxiang-felt-bow': [28, 24], 'xibe-xili-mama': [14, 6],
+  'buyei-slab-house': [32, 20], 'salar-wattle-house': [30, 15], 'russian-log-house': [32, 16], 'medog-rattan-bridge': [28, 20],
   tulga: [32, 32], ovoo: [34, 20], 'jingxi-ball': [22, 8], hulusi: [16, 9], 'hezhen-fish-skin-coat': [22, 12], 'uyghur-doppa': [28, 24], 'uyghur-flower-felt': [30, 48], 'uyghur-atlas-silk': [22, 14], 'uyghur-aywan-house': [34, 28], 'kazakh-syrmak-felt': [28, 48],
 };
 
