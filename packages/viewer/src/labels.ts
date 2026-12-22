@@ -497,6 +497,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return undefined;
   },
+  'daur-house': p => {
+    if (p.bays === 'two') return {
+      zh: '两间房也有七扇窗：西屋南墙三扇、西山墙两扇，门的两侧各一扇。烟囱只立在西边。',
+      en: 'Even a two-room house has seven windows: three to the south, two in the west gable and one on each side of the door. A single chimney stands to the west.',
+    };
+    return undefined;
+  },
   rawap: p => {
     if (p.pegbox === 'straight') return {
       zh: '弦槽顺着琴杆平直伸出，T 形弦轴分在左右。琴杆根部的一对月牙弯角，弯向蒙皮的小音箱。',

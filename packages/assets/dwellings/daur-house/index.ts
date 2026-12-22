@@ -12,10 +12,12 @@ import {
   box,
   combine,
   defineParams,
+  extrudeShape,
   extrudeSide,
   lathe,
   resolveParams,
   rod,
+  shapeFrom,
   type AssetMeta,
   type Localized,
   type ParamValues,
@@ -24,7 +26,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'daur-house',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'dwellings',
   ethnicGroups: ['daur'],
   name: { zh: '达斡尔族民居', en: 'Daur farmhouse' },
@@ -33,7 +35,7 @@ export const meta: AssetMeta = {
     en: 'The thatched farmhouse of the Daur: a pine or birch frame, adobe walls plastered with yellow mud inside and out, and a thick thatch held down with wooden battens. Its most striking feature is its many windows, even in the gables; the chimneys do not pierce the roof but stand outside the gables, broad at the base and narrow at the top.',
   },
   tags: ['dwelling', 'house', 'thatch', 'adobe', 'farmhouse', 'ich'],
-  dimensions: [15.8, 5.3, 9.2],
+  dimensions: [15.793, 5.296, 9.2],
   triangleBudget: 5000,
   etiquette: {
     zh: '房子坐北朝南；屋里以西屋为贵，西屋南炕由长辈居住，西炕供客人起居。',
@@ -90,16 +92,17 @@ export const params = defineParams({
   },
   lattice: {
     type: 'choice',
-    default: 'bars',
-    options: ['bars', 'grid', 'diamond'],
+    default: 'fret',
+    options: ['fret', 'bars', 'grid', 'diamond'],
     optionLabels: {
+      fret: { zh: '上直棂下回纹', en: 'Bars above, fret below' },
       bars: { zh: '直棂', en: 'Upright bars' },
       grid: { zh: '方格', en: 'Square grid' },
       diamond: { zh: '菱形', en: 'Diamond' },
     },
     affects: 'geometry',
     label: { zh: '窗棂', en: 'Window lattice' },
-    describe: { zh: '窗棂有直棂、方格、菱形几种。', en: 'Windows have upright bars, a square grid or a diamond lattice.' },
+    describe: { zh: '博物馆复原的南窗上扇是直棂、下扇是回纹；也有直棂、方格、菱形的。门两侧的窗在前两种里都是直棂。', en: 'A museum reconstruction has upright bars in the upper sash and a fret in the lower one; bars, square grids and diamonds are also known. The windows beside the door keep upright bars in the first two.' },
   },
   fence: {
     type: 'toggle',
@@ -162,11 +165,28 @@ const WALL = 2.5; // wall height
 const RISE = 2.1; // wall top to the apex under the thatch
 const EAVE = 0.55;
 const GABLE = 0.45;
+const REVEAL = 0.18; // depth of the window openings in the thick mud wall
+const HEAD = 2.25; // top of every opening
+const SILL = 0.74;
 
 /** Bars of a window lattice in a w x h field centered on the origin, facing +Z. */
 function latticeBars(kind: DaurHouseParams['lattice'], w: number, h: number): BufferGeometry {
   const t = 0.03;
   const bars: BufferGeometry[] = [];
+  if (kind === 'fret') {
+    // Upper sash: four bars and two rails. Lower sash: a rectangle tied to the frame.
+    const q = h / 4;
+    for (let i = 1; i <= 4; i++) bars.push(box([t, h / 2, t], [-w / 2 + (w * i) / 5, q, 0]));
+    for (const y of [q * 0.45, q * 1.55]) bars.push(box([w, t, t * 0.7], [0, y, 0]));
+    const a = w * 0.33, c = q * 0.5, d = 0.034;
+    const loop = (x: number, y: number): Point2[] => [[-x, -y], [x, -y], [x, y], [-x, y]];
+    bars.push(extrudeShape(shapeFrom(loop(a, c), [loop(a - d, c - d)]), t).translate(0, -q, 0));
+    for (const x of [-1, 1]) {
+      bars.push(box([w / 2 - a + 0.01, t, t], [x * (w / 2 + a - 0.01) / 2, -q, 0]));
+      for (const y of [-1, 1]) bars.push(box([t, q - c + 0.01, t], [x * a * 0.45, -q + (y * (q + c - 0.01)) / 2, 0]));
+    }
+    return combine(bars);
+  }
   if (kind === 'diamond') {
     // Two families of diagonals, clipped to the field.
     const step = 0.46;
@@ -205,12 +225,47 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
   const slope = RISE / hd;
   const len = Math.hypot(1, slope);
 
-  // Walls and gables in one solid. Points are (z, y), counter-clockwise.
-  b.add('walls', extrudeSide([[-hd, 0], [hd, 0], [hd, WALL], [0, WALL + RISE], [-hd, WALL]], W), 'wall');
+  const under = (z: number) => WALL + RISE - slope * Math.abs(z);
+
+  // Openings: banks of windows sharing one timber frame, and the door between two windows.
+  const PANE = 0.9;
+  const POST = 0.1;
+  const bankW = (n: number) => n * PANE + (n + 1) * POST;
+  type Wall = 'south' | 'west' | 'east';
+  const banks: { room: string; wall: Wall; u: number; n: number; first: number }[] = [
+    { room: 'west_room', wall: 'south', u: three ? -3.75 : -1.85, n: 3, first: 1 },
+    { room: 'west_gable', wall: 'west', u: 0.5, n: 1, first: 1 },
+    { room: 'west_gable', wall: 'west', u: 1.9, n: 1, first: 2 },
+  ];
+  if (three) banks.push({ room: 'east_room', wall: 'south', u: 3.75, n: p.eastRoom === 'south' ? 3 : 2, first: 1 });
+  if (three && p.eastRoom === 'gable') {
+    banks.push({ room: 'east_gable', wall: 'east', u: 0.5, n: 1, first: 1 }, { room: 'east_gable', wall: 'east', u: 1.9, n: 1, first: 2 });
+  }
+  const doorX = three ? 0 : 2.2;
+  const doorW = 1;
+  const doorH = 1.85;
+  const jamb = doorW / 2 + 0.12; // outer side of the door posts
+  const sideW = 0.85;
+  const setW = jamb + sideW + POST; // half width of the door and its two windows
+
+  // Thick mud walls: a solid core, and outer leaves with real openings on three sides.
+  b.add('walls', extrudeSide([[-hd, 0], [hd - REVEAL, 0], [hd - REVEAL, under(hd - REVEAL)], [0, WALL + RISE], [-hd, WALL]], W - 2 * REVEAL), 'wall');
+  const hole = (u: number, n: number): Point2[] => {
+    const w = bankW(n) / 2;
+    return [[u - w, SILL], [u - w, HEAD], [u + w, HEAD], [u + w, SILL]];
+  };
+  const holes = (wall: Wall) => banks.filter((k) => k.wall === wall).map((k) => hole(k.u, k.n));
+  const [l, m, n, o] = [doorX - setW, doorX - jamb, doorX + jamb, doorX + setW];
+  b.add('wall_south', extrudeShape(shapeFrom([
+    [-hw, 0], [m, 0], [m, SILL], [l, SILL], [l, HEAD], [o, HEAD], [o, SILL], [n, SILL], [n, 0], [hw, 0], [hw, WALL + 0.04], [-hw, WALL + 0.04],
+  ], holes('south')), REVEAL).translate(0, 0, hd - REVEAL / 2), 'wall');
+  const gable: Point2[] = [[-hd, 0], [hd - REVEAL, 0], [hd - REVEAL, under(hd - REVEAL)], [0, WALL + RISE], [-hd, WALL]];
+  for (const [name, wall, e] of [['w', 'west', -1], ['e', 'east', 1]] as const) {
+    b.add(`wall_gable_${name}`, extrudeShape(shapeFrom(gable, holes(wall)), REVEAL).rotateY(-Math.PI / 2).translate(e * (hw - REVEAL / 2), 0, 0), 'wall');
+  }
 
   // Roof: boarding under a thick thatch, both overhanging the walls.
   const ez = hd + EAVE;
-  const under = (z: number) => WALL + RISE - slope * Math.abs(z);
   const slab = (lo: number, hi: number, out: number): Point2[] => [
     [-out, under(out) + lo],
     [0, under(0) + lo],
@@ -225,11 +280,11 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
   b.add('thatch', extrudeSide(slab(board, top, ez + 0.05), W + 2 * GABLE + 0.1), 'thatch');
 
   const rafters: BufferGeometry[] = [];
-  const nr = Math.round(W / 0.95);
+  const nr = Math.round(W / 1.15);
   for (let i = 0; i <= nr; i++) {
     const x = -hw + 0.2 + ((W - 0.4) * i) / nr;
     for (const s of [-1, 1]) {
-      rafters.push(rod([x, under(hd - 0.1) - 0.07, s * (hd - 0.1)], [x, under(ez - 0.06) - 0.07, s * (ez - 0.06)], 0.06, 5));
+      rafters.push(rod([x, under(hd - 0.1) - 0.07, s * (hd - 0.1)], [x, under(ez - 0.06) - 0.07, s * (ez - 0.06)], 0.065, 4));
     }
   }
   b.add('rafters', combine(rafters), 'wood', { shade: 0.85 });
@@ -261,7 +316,6 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
   }
 
   // --- openings. `put` places a part built facing +Z onto a wall. ------------
-  type Wall = 'south' | 'west' | 'east';
   const put = (g: BufferGeometry, wall: Wall, u: number, y: number, out = 0) => {
     if (wall === 'west') {
       g.rotateY(-Math.PI / 2);
@@ -272,25 +326,35 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
     } else g.translate(u, y, hd + out);
     return g;
   };
-  const window = (name: string, wall: Wall, u: number, w = 0.95, h = 1.35, y = 1.42) => {
-    const f = 0.08;
-    b.add(`${name}_paper`, put(box([w - f, h - f, 0.04]), wall, u, y), 'paper');
-    const frame = combine([
-      box([w, f, 0.14], [0, h / 2 - f / 2, 0]),
-      box([w, f, 0.14], [0, -h / 2 + f / 2, 0]),
-      box([f, h, 0.14], [-w / 2 + f / 2, 0, 0]),
-      box([f, h, 0.14], [w / 2 - f / 2, 0, 0]),
-      box([w - 2 * f, 0.06, 0.11], [0, 0, 0]), // upper and lower sash
-    ]);
-    b.add(`${name}_frame`, put(frame, wall, u, y), 'wood');
-    b.add(`${name}_lattice`, put(latticeBars(p.lattice, w - 2 * f, h - 2 * f), wall, u, y, 0.03), 'wood', { shade: 1.12 });
-  };
+  const mid = -REVEAL / 2 - 0.01; // frames stand inside the opening
+  const midY = (SILL + HEAD) / 2;
+  const paper = (name: string, wall: Wall, u: number, w: number) =>
+    b.add(`${name}_paper`, put(box([w + 0.04, HEAD - SILL - 0.06, 0.03]), wall, u, midY, -REVEAL + 0.01), 'paper');
+  const lattice = (name: string, wall: Wall, u: number, w: number, kind: DaurHouseParams['lattice']) =>
+    b.add(`${name}_lattice`, put(latticeBars(kind, w + 0.01, HEAD - SILL - 0.15), wall, u, midY, -0.09), 'wood', { shade: 1.12 });
+  for (const k of banks) {
+    const w = bankW(k.n);
+    const bars = [box([w, 0.08, 0.15], [0, HEAD - midY - 0.04, 0]), box([w, 0.08, 0.15], [0, SILL - midY + 0.04, 0]), box([w, 0.09, 0.09], [0, 0, 0])];
+    for (let i = 0; i <= k.n; i++) bars.push(box([POST, HEAD - SILL, 0.155], [-w / 2 + POST / 2 + i * (PANE + POST), 0, 0]));
+    b.add(`window_${k.room}_${k.first}_frame`, put(combine(bars), k.wall, k.u, midY, mid), 'wood');
+    for (let i = 0; i < k.n; i++) {
+      const name = `window_${k.room}_${k.first + i}`;
+      const u = k.u + (-w / 2 + POST + PANE / 2 + i * (PANE + POST));
+      paper(name, k.wall, u, PANE);
+      lattice(name, k.wall, u, PANE, p.lattice);
+    }
+  }
+  for (const [e, q] of [['w', -1], ['e', 1]] as const) {
+    const u = doorX + q * (jamb + sideW / 2);
+    b.add(`window_door_${e}_frame`, put(combine([
+      box([sideW, 0.08, 0.15], [0, HEAD - midY - 0.04, 0]), box([sideW, 0.08, 0.15], [0, SILL - midY + 0.04, 0]), box([sideW, 0.09, 0.09], [0, 0, 0]),
+      box([POST, HEAD - SILL, 0.155], [q * (sideW + POST) / 2, 0, 0]),
+    ]), 'south', u, midY, mid), 'wood');
+    paper(`window_door_${e}`, 'south', u, sideW);
+    lattice(`window_door_${e}`, 'south', u, sideW, p.lattice === 'fret' ? 'bars' : p.lattice);
+  }
 
-  // Kitchen: a door with a window on each side; living rooms: three windows.
-  const doorX = three ? 0 : 2.2;
-  const doorW = 1;
-  const doorH = 1.85;
-  b.add('door', put(box([doorW, doorH, 0.08], [0, doorH / 2, 0]), 'south', doorX, 0), 'wood', { shade: 0.9 });
+  b.add('door', put(box([doorW, doorH, 0.08], [0, doorH / 2, 0]), 'south', doorX, 0, mid), 'wood', { shade: 0.9 });
   b.add(
     'door_rails',
     put(
@@ -301,6 +365,7 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
       'south',
       doorX,
       0,
+      mid,
     ),
     'wood',
   );
@@ -308,40 +373,30 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
     'door_frame',
     put(
       combine([
-        box([0.12, 2.25, 0.18], [-doorW / 2 - 0.06, 1.125, 0]),
-        box([0.12, 2.25, 0.18], [doorW / 2 + 0.06, 1.125, 0]),
-        box([doorW, 0.08, 0.18], [0, 1.89, 0]),
-        box([doorW, 0.06, 0.18], [0, 2.22, 0]),
+        box([0.12, 2.25, 0.155], [-doorW / 2 - 0.06, 1.125, 0]),
+        box([0.12, 2.25, 0.155], [doorW / 2 + 0.06, 1.125, 0]),
+        box([doorW, 0.08, 0.155], [0, 1.89, 0]),
+        box([doorW, 0.06, 0.155], [0, 2.22, 0]),
       ]),
       'south',
       doorX,
       0,
+      mid,
     ),
     'wood',
     { shade: 0.8 },
   );
-  b.add('transom_paper', put(box([doorW, 0.28, 0.04]), 'south', doorX, 2.06), 'paper');
-  b.add('transom_bars', put(combine([-0.22, 0.22].map((x) => box([0.04, 0.28, 0.06], [x, 0, 0]))), 'south', doorX, 2.06), 'wood');
-  const side = doorW / 2 + 0.12 + 0.425;
-  window('window_door_w', 'south', doorX - side, 0.85);
-  window('window_door_e', 'south', doorX + side, 0.85);
-  const westRoom = three ? -3.75 : -1.85;
-  for (const k of [-1, 0, 1]) window(`window_west_room_${k + 2}`, 'south', westRoom + k);
-  if (three && p.eastRoom === 'south') for (const k of [-1, 0, 1]) window(`window_east_room_${k + 2}`, 'south', 3.75 + k);
-  if (three && p.eastRoom === 'gable') {
-    for (const k of [0, 1]) window(`window_east_room_${k + 1}`, 'south', 3.25 + k);
-    for (const k of [0, 1]) window(`window_east_gable_${k + 1}`, 'east', k ? 1.9 : 0.5);
-  }
-  for (const k of [0, 1]) window(`window_west_gable_${k + 1}`, 'west', k ? 1.9 : 0.5);
+  b.add('transom_paper', put(box([doorW, 0.28, 0.04]), 'south', doorX, 2.06, mid), 'paper');
+  b.add('transom_bars', put(combine([-0.22, 0.22].map((x) => box([0.04, 0.28, 0.06], [x, 0, 0]))), 'south', doorX, 2.06, mid), 'wood');
 
   // Chimneys outside the gables, joined to the heated beds by a low flue.
   for (const [name, s] of (three ? [['w', -1], ['e', 1]] : [['w', -1]]) as [string, 1 | -1][]) {
     const cx = s * (hw + 1.5);
     const cz = -1.4;
-    const body = lathe([[0, 0], [0.7, 0], [0.62, 0.7], [0.34, 3.7], [0.38, 3.8], [0.2, 3.8], [0.2, 3.65], [0, 3.65]], 8, Math.PI / 8);
+    const body = lathe([[0, 0], [0.7, 0], [0.62, 0.7], [0.34, 3.7], [0.38, 3.8], [0.2, 3.8], [0.2, 3.62], [0, 3.62]], 8, Math.PI / 8);
     body.translate(cx, 0, cz);
     b.add(`chimney_${name}`, body, 'wall', { shade: 0.9 });
-    b.add(`chimney_mouth_${name}`, lathe([[0, 3.67], [0.19, 3.67], [0, 3.69]], 8, Math.PI / 8).translate(cx, 0, cz), 'shadow');
+    b.add(`chimney_mouth_${name}`, lathe([[0.2, 3.655], [0, 3.655]], 8, Math.PI / 8).translate(cx, 0, cz), 'shadow');
     b.add(`flue_${name}`, box([1.2, 0.55, 0.7], [s * (hw + 0.55), 0.275, cz]), 'wall', { shade: 0.82 });
   }
 
@@ -356,8 +411,8 @@ export function createAsset(input: Partial<DaurHouseParams> = {}) {
     for (const s of [-1, 1]) {
       const span = x1 - gate;
       const n = Math.round(span / 1.6);
-      for (let i = 0; i <= n; i++) posts.push(rod([s * (gate + (span * i) / n), 0, z], [s * (gate + (span * i) / n), i === 0 ? 2 : H + 0.15, z], i === 0 ? 0.09 : 0.05, 5));
-      const pitch = 0.25;
+      for (let i = 0; i <= n; i++) posts.push(rod([s * (gate + (span * i) / n), 0, z], [s * (gate + (span * i) / n), i === 0 ? 2 : H + 0.15, z], i === 0 ? 0.09 : 0.05, 4));
+      const pitch = 0.345;
       const lean = 0.42;
       for (let x = gate + 0.05; x + lean < x1; x += pitch) {
         // Lower row leans one way, upper row the other: a chevron.

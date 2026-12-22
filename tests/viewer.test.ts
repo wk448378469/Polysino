@@ -54,6 +54,7 @@ describe('collection', () => {
     ['lele-cart', { type: 'water' }, '木桶', 'barrel'],
     ['ger', { felt: 'rolledUp' }, '夏天', 'summer'],
     ['ger', { flap: 'closed' }, '盖毡', 'felt is drawn'],
+    ['daur-house', { bays: 'two' }, '七扇窗', 'seven windows'],
     ['rawap', { pegbox: 'straight' }, '平直伸出', 'runs straight on'],
     ['sihu', { size: 'bass' }, '说书艺人', 'storyteller'],
     ['sihu', { bow: false }, '一圈线绳', 'loop of cord'],

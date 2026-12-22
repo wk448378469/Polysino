@@ -623,3 +623,32 @@ describe('Ger', () => {
     expect(touches(part(make('ger'), 'chimney'), part(make('ger'), 'stove'))).toBe(true);
   });
 });
+
+describe('Daur farmhouse', () => {
+  const papers = (input: Record<string, unknown>) => {
+    const names: string[] = [];
+    make('daur-house', input).traverse(o => { if (/^window_.*_paper$/.test(o.name)) names.push(o.name); });
+    return names.length;
+  };
+
+  it('has the recorded number of windows', () => {
+    expect(papers({})).toBe(11);
+    expect(papers({ eastRoom: 'south' })).toBe(10);
+    expect(papers({ bays: 'two' })).toBe(7);
+  });
+
+  it.each(['fret', 'bars', 'grid', 'diamond'])('fixes every %s window into its frame', lattice => {
+    for (const bays of ['two', 'three']) expect(floatingParts(make('daur-house', { lattice, bays }), .002)).toEqual([]);
+  });
+
+  it('sets the windows and door back inside the wall', () => {
+    for (const bays of ['two', 'three']) {
+      const g = make('daur-house', { bays });
+      const face = new Box3().setFromObject(part(g, 'wall_south')).max.z;
+      for (const n of ['window_west_room_1_frame', 'window_west_room_1_lattice', 'window_door_w_frame', 'door', 'door_frame'])
+        expect(new Box3().setFromObject(part(g, n)).max.z).toBeLessThan(face - .01);
+      const gable = new Box3().setFromObject(part(g, 'wall_gable_w')).min.x;
+      expect(new Box3().setFromObject(part(g, 'window_west_gable_1_frame')).min.x).toBeGreaterThan(gable + .01);
+    }
+  });
+});

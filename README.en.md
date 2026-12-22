@@ -52,7 +52,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Daur farmhouse](packages/assets/dwellings/daur-house/culture.md) | Dwellings | two/three rooms, east room windows, thatch thickness, roof battens, window lattice (bars/grid/diamond), willow fence |
+| [Daur farmhouse](packages/assets/dwellings/daur-house/culture.md) | Dwellings | two/three rooms, east room windows, thatch thickness, roof battens, window lattice (bars and fret/bars/grid/diamond), willow fence |
 | [Daur hockey sticks and balls](packages/assets/games/daur-hockey/culture.md) | Games | one/two sticks, length, bend, ball (wood/hair/fire), fire ball lit |
 | [Daur jaw harp](packages/assets/instruments/mukulian/culture.md) | Instruments | length, bow width, tongue gap, tip bend |
 

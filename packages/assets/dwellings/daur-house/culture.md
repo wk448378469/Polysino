@@ -4,7 +4,7 @@
 - 民族：达斡尔族
 - 类别：居所
 
-> 状态：v0.2，已经过一轮联网复核（见文末「复核来源」）。标「推定值」的条目没有文献依据。
+> 状态：模型 v0.2，2026-12-23 按内蒙古博物院的两张照片重做门窗；文字已经过一轮联网复核（见文末「复核来源」）。标「推定值」的条目没有文献依据。
 
 ## 形制要点（建模依据）
 
@@ -12,12 +12,12 @@
 |---|---|---|
 | 间数 | 两间、三间、五间不等。两间房西屋住人、东屋做厨房；三间、五间的中间是厨房，两边住人 | `bays`：两间 / 三间（五间暂未做） |
 | 尺寸 | 北京中华民族园按原样复原的三间正房：高 5 米，建筑面积 92 平方米 | 三间 11.5 × 8 m，脊高约 5 m；长宽的分配和两间房的尺寸是推定值 |
-| 墙 | 松木或桦木房架，土坯或土垡砌墙，里外抹几道黄泥 | `walls` |
+| 墙 | 松木或桦木房架，土坯或土垡砌墙，里外抹几道黄泥 | `walls`、`wall_*`；门窗洞是真的开口，框嵌在墙厚里（深 18 厘米，推定值） |
 | 屋顶 | 起脊，侧面像「介」字；柳条编的房笆抹黄泥，上面苫羊草等房草。草厚说法不一：20 厘米上下（中国民族文化资源库）到半米（民族园介绍） | `thatch` 0.2–0.5 m；檐下露出圆椽头 `rafters` |
 | 屋脊与压草 | 屋脊用草把罩盖，再用马鞍形木架压住，两侧以长木条覆压；民族园的正房在整个草顶上用木条分块打格压实 | `ridge_roll`、`ridge_saddles`；`battens` |
 | 窗 | 窗多是最鲜明的特点：两间房共七扇（西屋南墙三扇、西墙两扇、门两侧各一扇）；三间房通常十一扇，讲究的有十三扇。三间房东屋的窗有两种记载：南墙、东山墙各两扇（新华网内蒙古频道，合计 11 扇）；只在南墙开三扇（中国民族文化资源库，合计 10 扇）。北窗也有分歧：一说不设，一说南、北、西三面都可能开 | 两间房 7 扇；三间房由 `eastRoom` 选 11 扇（默认）或 10 扇；不做北窗 |
-| 窗棂窗纸 | 方格、菱形、直棂；窗扇多分上下两扇，上扇可撑起，下扇可取下；窗框外面糊高丽纸，刷豆油、喷盐水豆油或酥油 | `lattice`；`*_paper` |
-| 门 | 木门，门上开窗；内蒙古博物院的复原陈列里，门两侧紧挨着上下两扇的直棂窗 | `door`、`transom_*`、`window_door_*` |
+| 窗棂窗纸 | 方格、菱形、直棂；窗扇多分上下两扇，上扇可撑起，下扇可取下；博物院复原的南窗三扇并在一个大木框里，上扇直棂、下扇回纹；窗框外面糊高丽纸，刷豆油、喷盐水豆油或酥油 | `lattice`（默认 `fret`：上直棂下回纹，回纹有简化；门两侧仍是直棂）；`window_*_frame` 几扇共用一框；`*_paper` |
+| 门 | 木门，门上开窗；内蒙古博物院的复原陈列里，门两侧紧挨着上下两扇的直棂窗，门和窗共用一道过梁 | `door`、`transom_*`、`window_door_*` |
 | 烟囱 | 立在山墙外约 1.5 米处，下宽上窄的锥形，用草垡子垒砌，也有用木板的，以水平烟道与室内的炕连通，抽力大，也能避免引燃草顶。高度说法不一：民族园的高 3.8 米（低于 5 米的屋脊），《嫩水达斡尔》的文章说高过屋顶。近几十年新建的多改成贴着西山墙砌的砖烟囱 | `chimney_*`（高 3.8 m，中心距山墙 1.5 m），以矮烟道 `flue_*` 相连；前后位置、两间房只在西侧立一个是按炕的位置推定的 |
 | 篱笆 | 红柳条编的篱笆，带各种花纹，如人字纹 | `fence`（默认不显示） |
 
@@ -77,4 +77,4 @@
 
 ## English summary
 
-The traditional farmhouse of the Daur faces south, with a pine or birch frame, adobe or sod walls plastered with yellow mud, and a ridged roof thatched 20–50 cm thick and held down by saddle-shaped wooden pieces along the ridge and wooden strips. In a two-room house the west room is for living and the east one is the kitchen; with three rooms the kitchen is in the middle. Its best-known feature is its many windows: seven in a two-room house, including two in the west gable, and usually eleven in a three-room one, with bar, grid or diamond lattices and oiled paper. Tapering sod chimneys stand about 1.5 m beyond the gables, joined to the heated beds by a low flue. The west room is the honored one; heated beds line three of its sides, the south one for elders and the west one for guests. Yards are fenced with woven red willow. The building craft has been on the Inner Mongolia heritage list since 2007.
+The traditional farmhouse of the Daur faces south, with a pine or birch frame, adobe or sod walls plastered with yellow mud, and a ridged roof thatched 20–50 cm thick and held down by saddle-shaped wooden pieces along the ridge and wooden strips. In a two-room house the west room is for living and the east one is the kitchen; with three rooms the kitchen is in the middle. Its best-known feature is its many windows: seven in a two-room house, including two in the west gable, and usually eleven in a three-room one, set side by side in shared timber frames within the thick walls, with bar, fret, grid or diamond lattices and oiled paper. Tapering sod chimneys stand about 1.5 m beyond the gables, joined to the heated beds by a low flue. The west room is the honored one; heated beds line three of its sides, the south one for elders and the west one for guests. Yards are fenced with woven red willow. The building craft has been on the Inner Mongolia heritage list since 2007.
