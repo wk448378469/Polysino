@@ -90,6 +90,10 @@ const labels: Record<string, Localized> = {
     zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
     en: 'The lugs and pot are one stone, with no joins to find. The wall is thinner at the lip and thicker below. Three hearth stones hold it.',
   },
+  'lisu-waist-fiddle': {
+    zh: '两根弦系在尾柱根部，越过琴码和面板上的九个小孔，各绕上一只弦轴。弯竹弓的马尾搭在两根弦上。',
+    en: 'Two strings are tied to the tail post, cross the bridge and a diamond of nine small holes, and each runs to its own peg. The horsehair of the bent bamboo bow lies across both.',
+  },
   'bai-coin-drum': {
     zh: '每条边的长孔里，铁钉穿着两枚铜钱。羊皮只绷一面，翻过鼓边，用一排小钉钉牢。',
     en: 'An iron nail threads two coins in the slot on every side. The goatskin covers one face only and folds over the edge, held by a row of tacks.',
@@ -708,6 +712,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '离开灶石，平平的锅底看得更清楚。两只锅耳和锅身本是一块石头。',
       en: 'Away from the hearth, the flat base is easier to see. Both lugs belong to the same block as the pot.',
     };
+  },
+  'lisu-waist-fiddle': p => {
+    if (p.holes === 'triangle') return {
+      zh: '面板上钻了七个小孔，排成三角。底下的尾柱在站着拉琴时插进腰带。',
+      en: 'Seven small holes form a triangle in the board. Standing players tuck the post below into the belt.',
+    };
+    if (p.bow === false) return {
+      zh: '拿开琴弓，正面看得更清楚：琴码、九个小孔，还有琴头里绕着弦的两只弦轴。',
+      en: 'With the bow set aside, the front is clear to see: the bridge, nine small holes and the two pegs that take the strings inside the head.',
+    };
+    return undefined;
   },
   'bai-coin-drum': p => {
     if (p.shape === 'octagon') return {

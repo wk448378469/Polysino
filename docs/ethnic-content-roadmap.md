@@ -36,7 +36,7 @@
 - [x] 拉祜族 · `lahu-gourd-sheng`
 - [x] 毛南族 · `maonan-flower-hat`
 - [x] 保安族 · `baoan-knife`
-- [x] 傈僳族 · `lisu-crossbow`
+- [x] 傈僳族 · `lisu-crossbow`、`lisu-waist-fiddle`
 - [x] 满族 · `manchu-platform-shoes`、`manchu-octagonal-drum`
 - [x] 裕固族 · `yugur-tassel-hat`
 - [x] 回族 · `hui-ewer`

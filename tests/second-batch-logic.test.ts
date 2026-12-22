@@ -703,3 +703,31 @@ describe('Bai coin drum', () => {
     expect(back.point.z).toBeGreaterThan(.01);
   });
 });
+
+describe('Lisu waist fiddle', () => {
+  it.each([{}, { length: .3 }, { length: .6, holes: 'triangle' }])('runs both strings from the tail post to the pegs on %j', input => {
+    const g = make('lisu-waist-fiddle', input);
+    for (const n of ['tail_loop', 'bridge', 'nut', 'pegs', 'bow_hair']) expect(touches(part(g, 'strings'), part(g, n)), n).toBe(true);
+    for (const n of ['head', 'neck', 'bow_stick']) expect(touches(part(g, 'strings'), part(g, n)), n).toBe(false);
+    expect(floatingParts(g, .001)).toEqual([]);
+  });
+
+  it('is hollow behind the sound holes', () => {
+    const g = only(make('lisu-waist-fiddle'), 'soundboard', 'body_hollow');
+    const y = .455 * .45, step = .0135 * .45;
+    expect(hits(g, [step, y + step, 1], [0, 0, -1])[0]!.object.name).toBe('body_hollow');
+  });
+
+  it.each([['body', -1], ['neck', -1], ['body_hollow', 1]])('turns both ends of the %s the right way', (n, foot) => {
+    const mesh = part(make('lisu-waist-fiddle'), n as string), box = new Box3().setFromObject(mesh);
+    const pos = mesh.geometry.getAttribute('position'), normal = mesh.geometry.getAttribute('normal');
+    let ends = 0;
+    for (let i = 0; i < pos.count; i++) {
+      if (Math.abs(normal.getY(i)) < .99) continue;
+      const low = pos.getY(i) - box.min.y < box.max.y - pos.getY(i);
+      expect(Math.sign(normal.getY(i))).toBe(low ? foot : -(foot as number));
+      ends++;
+    }
+    expect(ends).toBeGreaterThan(20);
+  });
+});
