@@ -30,8 +30,9 @@ function checkEachContact(copies: Mesh, count: number, support: Mesh) {
 
 describe('continuous hats', () => {
   it.each([
-    ['yugur-tassel-hat', {}, /^(lining|brim|braid|crown)/],
-    ['yugur-tassel-hat', { braid: false }, /^(lining|brim|crown)/],
+    ['yugur-tassel-hat', {}, /^(lining_|brim_(?!zigzag|flowers)|braid|crown_)/],
+    ['yugur-tassel-hat', { braid: false }, /^(lining_|brim_(?!zigzag|flowers)|crown_)/],
+    ['yugur-tassel-hat', { crown: 'flat' }, /^(lining_|brim_|braid|crown_(?!rim))/],
     ['maonan-flower-hat', { display: 'worn' }, /./],
     ['kyrgyz-felt-hat', { brim: 'up', embroidery: false, tassel: false }, /./],
     ['kyrgyz-felt-hat', { brim: 'down', embroidery: false, tassel: false }, /./],

@@ -223,8 +223,8 @@ const labels: Record<string, Localized> = {
     en: 'Only the block beneath the arch touches the ground. It draws in at the middle, then spreads wider than the shoe itself, like a horse’s hoof.',
   },
   'yugur-tassel-hat': {
-    zh: '红缨从帽尖披下来，盖住白毡的尖顶。戴上这顶帽子，说明她已经出嫁。',
-    en: 'Red threads spill from the peak over white felt. The hat shows that its wearer is married.',
+    zh: '红缨从帽顶四周垂下来，线缝里露出白色的帽身。帽檐前面平伸，后面翘起。戴上这顶帽子，说明她已经出嫁。',
+    en: 'Red threads hang all round the crown and part to show the white beneath. The brim is level in front and turns up behind. The hat shows that its wearer is married.',
   },
   'hui-ewer': {
     zh: '壶嘴又细又弯，像鹅的脖子。水从这里缓缓流出，冲洗时用的始终是干净的活水。',
@@ -1080,6 +1080,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     zh: '鼓身两端各刻了两圈三角纹，尖角对着尖角。中间仍是那道长槽，两头宽、中间窄。',
     en: 'Two rows of triangles ring each end of the log, point to point. Between them runs the long slot, wide at its ends and narrow in the middle.',
   } : undefined,
+  'yugur-tassel-hat': p => {
+    if (p.crown === 'flat') return {
+      zh: '这是东部的样式，帽顶宽平，镶一圈黑边，像一顶礼帽。红缨从黑边下面齐齐垂落。',
+      en: 'This is the eastern form, broad and flat like a top hat. The red threads fall from beneath a black rim.',
+    };
+  },
   'uyghur-qalun': p => p.courses === 'eighteen'
     ? (p.carving === false ? { zh: '十八组弦，素面', en: 'Eighteen pairs, plain' } : { zh: '十八组弦，花纹前板', en: 'Eighteen pairs, decorated' })
     : (p.carving === false ? { zh: '十六组弦，素面', en: 'Sixteen pairs, plain' } : { zh: '十六组弦，花纹前板', en: 'Sixteen pairs, decorated' }),

@@ -277,7 +277,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Yugur red-tasselled hat](packages/assets/clothing/yugur-tassel-hat/culture.md) | Clothing | brim diameter, thread length, braid |
+| [Yugur red-tasselled hat](packages/assets/clothing/yugur-tassel-hat/culture.md) | Clothing | brim diameter, crown, band |
 
 ### Hui
 

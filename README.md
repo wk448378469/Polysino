@@ -277,7 +277,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [裕固族红缨帽](packages/assets/clothing/yugur-tassel-hat/culture.md) | 服饰 | 帽檐直径、红缨长短、彩绦 |
+| [裕固族红缨帽](packages/assets/clothing/yugur-tassel-hat/culture.md) | 服饰 | 帽檐直径、帽顶、花带 |
 
 ### 回族
 

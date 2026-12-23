@@ -1717,3 +1717,25 @@ describe('Yengisar knife', () => {
     expect(box('pommel').max.x).toBeGreaterThan(box('plates').max.x + .006);
   });
 });
+
+describe('Yugur tasselled hat', () => {
+  it.each(['pointed', 'flat'] as const)('hangs thirty threads round the %s crown', crown => {
+    const hat = make('yugur-tassel-hat', { crown }), top = part(hat, 'crown_top');
+    for (const name of ['threads', 'threads_alternate']) for (const thread of copiesOf(part(hat, name), 15)) {
+      const box = new Box3().setFromObject(thread);
+      expect(touches(thread, top) || touches(thread, part(hat, 'crown_upper'))).toBe(true);
+      expect(box.max.y - box.min.y).toBeGreaterThan(.1);
+      expect(touches(thread, part(hat, 'brim_slope'))).toBe(false);
+    }
+  });
+  it('turns the brim up behind, further on the western hat', () => {
+    const rise = (crown: string) => {
+      const p = part(make('yugur-tassel-hat', { crown }), 'brim_binding').geometry.getAttribute('position');
+      let front = 1, back = 0;
+      for (let i = 0; i < p.count; i++) if (p.getZ(i) > .16) front = Math.min(front, p.getY(i)); else if (p.getZ(i) < -.16) back = Math.max(back, p.getY(i));
+      return back - front;
+    };
+    expect(rise('pointed')).toBeGreaterThan(rise('flat') + .01);
+    expect(rise('flat')).toBeGreaterThan(.008);
+  });
+});
