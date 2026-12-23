@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'wa-wooden-drum', version: '0.1.0', category: 'instruments', ethnicGroups: ['wa'],
+  id: 'wa-wooden-drum', version: '0.2.0', category: 'instruments', ethnicGroups: ['wa'],
   name: { zh: '佤族木鼓', en: 'Wa log drums' },
   summary: {
     zh: '云南沧源、西盟的佤族村寨把木鼓看作通天的神器。人们进山砍下大树，全寨一同把树段拉回来，在中间开一道长槽，再从槽口向里掏空。木鼓成对供放，大的称母鼓，小的称公鼓。敲鼓的人手握两头粗、中间细的木槌，向鼓身两侧杵击。',
@@ -31,6 +31,12 @@ export const params = defineParams({
     label: { zh: '母鼓长', en: 'Mother drum length' },
     describe: { zh: '按母鼓的长度缩放整组木鼓。', en: 'Scale the whole set by the length of the mother drum.' },
   },
+  carving: {
+    type: 'choice', options: ['plain', 'triangles'], default: 'plain', affects: 'geometry',
+    label: { zh: '鼓身刻纹', en: 'Carving' },
+    optionLabels: { plain: { zh: '光素', en: 'Plain' }, triangles: { zh: '三角纹', en: 'Triangles' } },
+    describe: { zh: '多数木鼓光滑无纹，也有刻三角纹的。', en: 'Most drums are left smooth. Some are carved with triangles.' },
+  },
   mallets: {
     type: 'toggle', default: true, affects: 'geometry',
     label: { zh: '鼓槌', en: 'Mallets' },
@@ -43,45 +49,65 @@ export const params = defineParams({
 
 export type WaDrumParams = ParamValues<typeof params>;
 export const presets = {
-  pair: {}, mother: { set: 'mother' }, weathered: { barkColor: '#5b5044', cutColor: '#94806a', standColor: '#6d6457' },
+  pair: {}, mother: { set: 'mother' }, carved: { carving: 'triangles' }, weathered: { barkColor: '#5b5044', cutColor: '#94806a', standColor: '#6d6457' },
 } satisfies Record<string, Partial<WaDrumParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  pair: { zh: '一对木鼓', en: 'Pair of drums' }, mother: { zh: '母鼓', en: 'Mother drum' }, weathered: { zh: '旧木色', en: 'Weathered' },
+  pair: { zh: '一对木鼓', en: 'Pair of drums' }, mother: { zh: '母鼓', en: 'Mother drum' }, carved: { zh: '三角刻纹', en: 'Carved triangles' }, weathered: { zh: '旧木色', en: 'Weathered' },
 };
 
 const FACES = 14;
 
 /** A hollow log along Z: outer skin, slot lips and the carved chamber are one closed shell. */
-function log(b: AssetBuilder, name: string, x: number, y: number, R: number, L: number) {
-  const S = L * .3;
-  const slot: [number, number][] = [[S, 0], [S - .03, .075], [S - .14, .075], [S - .2, .04]];
+function log(b: AssetBuilder, name: string, x: number, y: number, R: number, L: number, carved: boolean) {
+  // The slot stops 20 cm short of each end: 11 cm wide there, 6 cm in the middle.
+  const S = L / 2 - .2;
+  const slot: [number, number][] = [[S, 0], [S - .03, .055], [S - .16, .055], [S - .27, .03]];
   const stations = [...slot.map(([z, w]) => [-z, w]), ...slot.reverse()] as [number, number][];
-  const ringAt = (z: number, r: number, w: number): Vector3Tuple[] => {
+  const ringAt = (z: number, r: number, w: number, lift = 0): Vector3Tuple[] => {
     const a0 = Math.asin(w / r);
     return Array.from({ length: FACES + 1 }, (_, k) => {
       const a = a0 + (2 * Math.PI - 2 * a0) * k / FACES;
-      return [x + r * Math.sin(a), y + r * Math.cos(a), z];
+      return [x + r * Math.sin(a), y + lift + r * Math.cos(a), z];
     });
   };
-  const outer = [ringAt(-L / 2, R * .93, 0), ringAt(-L / 2 + .05, R, 0),
-    ...stations.map(([z, w]) => ringAt(z, R, w)), ringAt(L / 2 - .05, R, 0), ringAt(L / 2, R * .93, 0)];
-  const inner = stations.map(([z, w], i) => ringAt(z, R * (i === 0 || i === stations.length - 1 ? .5 : .78), w));
-  const skin: Vector3Tuple[][] = [], chamber: Vector3Tuple[][] = [], lips: Vector3Tuple[][] = [];
+  const bands = carved ? [.105, .16] : [];
+  const lead = 2 + bands.length;
+  const outer = [ringAt(-L / 2, R * .93, 0), ringAt(-L / 2 + .05, R, 0), ...bands.map(d => ringAt(-L / 2 + d, R, 0)),
+    ...stations.map(([z, w]) => ringAt(z, R, w)), ...[...bands].reverse().map(d => ringAt(L / 2 - d, R, 0)), ringAt(L / 2 - .05, R, 0), ringAt(L / 2, R * .93, 0)];
+  // The chamber is shallow at both ends of the slot and deepest in the middle.
+  const hollow = [[.42, .38], [.5, .3], [.66, .14], [.8, 0]] as const;
+  const inner = stations.map(([z, w], i) => {
+    const [r, lift] = hollow[Math.min(i, stations.length - 1 - i)]!;
+    return ringAt(z, R * r, w, R * lift);
+  });
+  const skin: Vector3Tuple[][] = [], chamber: Vector3Tuple[][] = [], lips: Vector3Tuple[][] = [], grooves: Vector3Tuple[][] = [], rest: Vector3Tuple[][] = [];
   for (let i = 0; i < outer.length - 1; i++) for (let k = 0; k < FACES; k++) {
-    skin.push([outer[i]![k]!, outer[i + 1]![k]!, outer[i + 1]![k + 1]!, outer[i]![k + 1]!]);
+    const [A, B, C, D] = [outer[i]![k]!, outer[i + 1]![k]!, outer[i + 1]![k + 1]!, outer[i]![k + 1]!];
+    // Two rows of triangles meet point to point, cut out of the skin itself.
+    const row = carved ? Math.min(i, outer.length - 2 - i) : 0;
+    const mid = (p: Vector3Tuple, q: Vector3Tuple): Vector3Tuple => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, p[2]];
+    if (row !== 1 && row !== 2) skin.push([A, B, C, D]);
+    else if ((row === 1) === (i < outer.length / 2)) {
+      const M = mid(B, C);
+      grooves.push([A, M, D]); rest.push([A, B, M], [M, C, D]);
+    } else {
+      const M = mid(A, D);
+      grooves.push([M, B, C]); rest.push([A, B, M], [M, C, D]);
+    }
   }
   for (let i = 0; i < inner.length - 1; i++) {
-    const [i0, i1, o0, o1] = [inner[i]!, inner[i + 1]!, outer[i + 2]!, outer[i + 3]!];
+    const [i0, i1, o0, o1] = [inner[i]!, inner[i + 1]!, outer[i + lead]!, outer[i + lead + 1]!];
     for (let k = 0; k < FACES; k++) chamber.push([i0[k + 1]!, i1[k + 1]!, i1[k]!, i0[k]!]);
     lips.push([o0[0]!, i0[0]!, i1[0]!, o1[0]!], [o1[FACES]!, i1[FACES]!, i0[FACES]!, o0[FACES]!]);
   }
-  const fan = (ring: Vector3Tuple[], towardZ: boolean) => Array.from({ length: FACES }, (_, k): Vector3Tuple[] => {
-    const c: Vector3Tuple = [x, y, ring[0]![2]];
+  const fan = (ring: Vector3Tuple[], towardZ: boolean, lift = 0) => Array.from({ length: FACES }, (_, k): Vector3Tuple[] => {
+    const c: Vector3Tuple = [x, y + lift, ring[0]![2]];
     return towardZ ? [c, ring[k + 1]!, ring[k]!] : [c, ring[k]!, ring[k + 1]!];
   });
-  b.add(name + '_log', quadMesh(skin), 'bark');
+  b.add(name + '_log', carved ? combine([quadMesh(skin), triMesh(rest)]) : quadMesh(skin), 'bark');
+  if (carved) b.add(name + '_triangles', triMesh(grooves), 'cut', { shade: .8 });
   b.add(name + '_slot_lips', quadMesh(lips), 'cut');
-  b.add(name + '_chamber', combine([quadMesh(chamber), triMesh([...fan(inner[0]!, true), ...fan(inner[inner.length - 1]!, false)])]), 'cut', { shade: .35 });
+  b.add(name + '_chamber', combine([quadMesh(chamber), triMesh([...fan(inner[0]!, true, R * .38), ...fan(inner[inner.length - 1]!, false, R * .38)])]), 'cut', { shade: .35 });
   b.add(name + '_cut_ends', triMesh([...fan(outer[0]!, false), ...fan(outer[outer.length - 1]!, true)]), 'cut');
 }
 
@@ -92,7 +118,7 @@ export function createAsset(input: Partial<WaDrumParams> = {}) {
   if (p.set !== 'father') drums.push(['mother', p.set === 'pair' ? -.43 : 0, .33, 1.8]);
   if (p.set !== 'mother') drums.push(['father', p.set === 'pair' ? .43 : 0, .31, 1.5]);
   for (const [name, x, R, L] of drums) {
-    log(b, name, x, .1 + R, R, L);
+    log(b, name, x, .1 + R, R, L, p.carving === 'triangles');
     // Wedges reach up under the curve of the log on both sides.
     const wedge = (z: number, k: number) => {
       const dx = R * .62, top = .1 + R - Math.sqrt(R * R - dx * dx);

@@ -167,8 +167,8 @@ const labels: Record<string, Localized> = {
     en: 'One string climbs from the tail to a slender rod. Bend the rod and the pitch slides with the changing tension.',
   },
   'wa-wooden-drum': {
-    zh: '从上方往下看，鼓身开着一道窄槽。木匠就从这道槽伸进工具，把整段树干掏空。',
-    en: 'Look down to find the narrow slot in each drum. Carvers worked through it to hollow the entire log.',
+    zh: '从上方往下看，鼓身开着一道长槽，两头宽、中间窄。木匠就从这道槽伸进工具，把整段树干掏空。',
+    en: 'Look down to find the long slot in each drum, wide at the ends and narrow in the middle. Carvers worked through it to hollow the entire log.',
   },
   'qiang-watchtower': {
     zh: '墙面往上慢慢收窄，窗缝小得只容一瞥。底层没有门，真正的入口在独木梯上头。',
@@ -1068,6 +1068,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     : p.style === 'scattered'
       ? { zh: '小花撒满四片帽坯', en: 'Small flowers scattered over all four panels' }
       : { zh: '巴旦木花帽，黑底白纹', en: 'Badam cap in black and white' },
+  'wa-wooden-drum': p => p.carving === 'triangles' ? {
+    zh: '鼓身两端各刻了两圈三角纹，尖角对着尖角。中间仍是那道长槽，两头宽、中间窄。',
+    en: 'Two rows of triangles ring each end of the log, point to point. Between them runs the long slot, wide at its ends and narrow in the middle.',
+  } : undefined,
   'uyghur-qalun': p => p.courses === 'eighteen'
     ? (p.carving === false ? { zh: '十八组弦，素面', en: 'Eighteen pairs, plain' } : { zh: '十八组弦，花纹前板', en: 'Eighteen pairs, decorated' })
     : (p.carving === false ? { zh: '十六组弦，素面', en: 'Sixteen pairs, plain' } : { zh: '十六组弦，花纹前板', en: 'Sixteen pairs, decorated' }),

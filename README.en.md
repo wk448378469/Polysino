@@ -194,7 +194,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Wa log drum](packages/assets/instruments/wa-wooden-drum/culture.md) | Instruments | pair or single drum, length, mallets |
+| [Wa log drum](packages/assets/instruments/wa-wooden-drum/culture.md) | Instruments | pair or single drum, length, triangle carving, mallets |
 
 ### Qiang
 

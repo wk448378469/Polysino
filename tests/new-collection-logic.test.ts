@@ -252,3 +252,22 @@ describe('visible surfaces and supports', () => {
     expect(touches(part(knife, 'bolster'), part(knife, 'sheath_mouth'))).toBe(true);
   });
 });
+
+describe('Wa log drum slot', () => {
+  it.each(['plain', 'triangles'] as const)('follows the recorded slot and a chamber deepest in the middle (%s)', carving => {
+    const drum = make('wa-wooden-drum', { set: 'father', mallets: false, carving });
+    checkShell(only(make('wa-wooden-drum', { set: 'father', mallets: false, carving }), /^father_(log|triangles|slot_lips|chamber|cut_ends)$/));
+    const lips = box(drum, 'father_slot_lips'), log = box(drum, 'father_log'), c = log.getCenter(new Vector3());
+    expect(lips.max.z - lips.min.z).toBeCloseTo(1.1, 4);
+    expect(log.max.z - log.min.z).toBeCloseTo(1.5, 4);
+    expect(lips.max.x - lips.min.x).toBeCloseTo(.11, 3);
+    const depth = (z: number) => log.max.y - firstHit(drum, new Vector3(c.x + .003, 2, c.z + z), new Vector3(0, -1, 0))!.point.y;
+    expect(depth(0)).toBeGreaterThan(depth(.45) + .1);
+    expect(depth(.45)).toBeGreaterThan(depth(.53));
+    expect(depth(0)).toBeLessThan(log.max.y - log.min.y - .04);
+    // 6 cm across the middle: open at 2.5 cm off centre, solid at 3.5 cm.
+    const top = (x: number) => log.max.y - firstHit(drum, new Vector3(c.x + x, 2, c.z), new Vector3(0, -1, 0))!.point.y;
+    expect(top(.025)).toBeGreaterThan(.2);
+    expect(top(.035)).toBeLessThan(.02);
+  });
+});
