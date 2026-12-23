@@ -128,7 +128,6 @@ const tailParts: Record<string, [string, string, 'y' | 'x']> = {
 const bowParts: Record<string, [string, string, 'threaded' | 'separate']> = {
   sihu: ['strings', 'bow_hair_a', 'threaded'],
   'kazakh-kobyz': ['strings', 'bow_hair', 'separate'],
-  'uyghur-satar': ['main_string', 'bow_hair', 'separate'],
 };
 
 describe('instrument structural logic', () => {
@@ -310,32 +309,6 @@ describe('instrument structural logic', () => {
       }
     }
   });
-
-
-  it('keeps satar sympathetic strings on their dedicated supports', () => {
-    const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-satar')!;
-    for (const input of [{ sympatheticStrings: 'twelve' }, { sympatheticStrings: 'nine' }] as const) {
-      const root = asset.createAsset(input);
-      const parts = meshes(root);
-      const sympathy = mergedBox(parts, (name) => name === 'sympathetic_strings');
-      const guide = mergedBox(parts, (name) => name === 'sympathetic_bridge');
-      const nut = mergedBox(parts, (name) => name === 'nut');
-      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
-      const tail = mergedBox(parts, (name) => name === 'tail_anchor' || name.startsWith('tail_anchor_'));
-      expect(sympathy, 'satar sympathetic strings').toBeDefined();
-      expect(guide, 'satar sympathetic guide bridge').toBeDefined();
-      expect(nut, 'satar nut').toBeDefined();
-      expect(pegs, 'satar sympathetic tuning pegs').toBeDefined();
-      expect(tail, 'satar sympathetic tail anchors').toBeDefined();
-      expect(gap(sympathy!, guide!, 'z'), 'satar sympathetic strings float above guide bridge').toBeLessThan(0.025);
-      expect(overlap(sympathy!, guide!, 'x'), 'satar sympathetic strings miss guide bridge').toBeGreaterThan(0);
-      expect(gap(sympathy!, nut!, 'y'), 'satar sympathetic strings stop before nut').toBeLessThan(0.025);
-      expect(overlap(sympathy!, nut!, 'x'), 'satar sympathetic strings miss nut').toBeGreaterThan(0);
-      expect(gap(sympathy!, pegs!, 'y'), 'satar sympathetic strings stop before tuning pegs').toBeLessThan(0.03);
-      expect(gap(sympathy!, tail!, 'y'), 'satar sympathetic strings miss tail anchors').toBeLessThan(0.03);
-    }
-  });
-
 
 
   it('keeps morin khuur thick and thin strings on their full route', () => {

@@ -1,221 +1,140 @@
 /**
- * Uyghur satar (维吾尔族萨塔尔): a long-necked bowed lute with one
- * melodic string, a bank of sympathetic strings, a pear-shaped resonator,
- * two sound holes, a main bridge, a sympathetic-string guide bridge and a
- * violin-style bow.
- * Cultural notes and sources: ./culture.md
+ * Uyghur satar (萨塔尔): a tall bowed long-necked lute. One string is bowed and
+ * twelve more ring beneath it. Size and layout follow a satar of about 1920 in
+ * the Oriental Musical Instruments Museum, Shanghai. Sources: ./culture.md
  *
- * Meters, Y up, origin at bottom-center, soundboard faces +Z.
+ * Meters, Y up, strings face +Z. Inside createAsset y = 0 is the foot of the bowl.
  */
 import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
-  AssetBuilder,
-  box,
-  combine,
-  defineParams,
-  extrudeFront,
-  lerp,
-  resolveParams,
-  rod,
-  type AssetMeta,
-  type Localized,
-  type ParamValues,
-  type Point2,
+  AssetBuilder, bowlShell, box, combine, defineParams, extrudeShape, loft, resolveParams, rod, shapeFrom, tPeg,
+  type AssetMeta, type BowlRing, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-satar',
-  version: '0.1.0',
-  category: 'instruments',
-  ethnicGroups: ['uyghur'],
+  id: 'uyghur-satar', version: '0.2.0', category: 'instruments', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族萨塔尔', en: 'Uyghur satar' },
   summary: {
-    zh: '维吾尔族木卡姆传统中的长颈拉弦乐器，梨形琴体配薄面板、双月牙音孔和十八个琴杆品位。模型明确区分一根主奏弦与九至十二根共鸣弦，分别经过主琴桥和共鸣弦导向琴桥，在琴枕处分列后连接琴头上的弦轴，尾部共同固定于尾板。',
-    en: 'The Uyghur satar is a long-necked bowed instrument associated with muqam. It has a pear-shaped body, thin soundboard, paired crescent sound holes and eighteen frets. The model separates one melodic string from nine to twelve sympathetic strings, routing them over a main bridge and a dedicated sympathetic guide bridge, through the nut to the pegbox, and into a shared tailpiece.',
+    zh: '唱十二木卡姆的人，往往自己拉着它。琴有一米四高，弓只拉最边上那根铜弦，旁边十二根钢弦跟着嗡嗡作响。琴码是斜的，一头翘起来，正好把那根主弦托高。',
+    en: 'Singers of the Twelve Muqam often play it for themselves. It stands 1.4 metres tall. The bow touches only the brass string at the edge, and twelve steel strings hum along beside it. The bridge sits at a slant, one end raised to lift that string clear.',
   },
-  tags: ['instrument', 'bowed', 'lute', 'one-melodic-string', 'sympathetic-strings', 'satar', 'sada', 'seltar', 'uyghur', 'xinjiang', 'muqam'],
-  dimensions: [0.28, 1.45, 0.18],
-  triangleBudget: 3400,
-  license: 'CC-BY-4.0',
+  tags: ['新疆', '喀什', '拉弦', '十二木卡姆', '共鸣弦', 'Xinjiang', 'Kashgar', 'bowed', 'Twelve Muqam', 'long-necked lute', 'sympathetic strings'],
+  dimensions: [0.66, 1.404, 0.19], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
-  sympatheticStrings: {
-    type: 'choice', default: 'twelve', options: ['twelve', 'nine'],
-    optionLabels: { twelve: { zh: '十二根共鸣弦', en: 'Twelve sympathetic strings' }, nine: { zh: '九根共鸣弦', en: 'Nine sympathetic strings' } },
-    affects: 'geometry', label: { zh: '共鸣弦数量', en: 'Sympathetic strings' },
-    describe: { zh: '资料中可见九至十三根共鸣弦，默认采用一根主奏弦加十二根共鸣弦。', en: 'Sources describe nine to thirteen sympathetic strings. The default is one melodic string plus twelve sympathetic strings.' },
+  inlay: {
+    type: 'toggle', default: true, affects: 'geometry', label: { zh: '骨饰', en: 'Bone inlay' },
+    describe: { zh: '琴杆正面镶的长尖叶和菱形。', en: 'Long leaf points and a diamond set into the front of the neck.' },
   },
-  body: {
-    type: 'choice', default: 'pear', options: ['pear', 'gourd'],
-    optionLabels: { pear: { zh: '梨形', en: 'Pear' }, gourd: { zh: '长瓢形', en: 'Long gourd' } },
-    affects: 'geometry', label: { zh: '共鸣箱', en: 'Resonator' },
-    describe: { zh: '萨塔尔琴体常呈长颈梨形或葫芦形轮廓，不同制作者的肩部和底部比例会变化。', en: 'Satar bodies use long-necked pear or gourd-like outlines with regional variation in the shoulders and base.' },
+  bow: {
+    type: 'toggle', default: true, affects: 'geometry', label: { zh: '琴弓', en: 'Bow' },
+    describe: { zh: '只拉右边那根主弦。', en: 'It plays only the main string at the right.' },
   },
-  woodColor: {
-    type: 'color', default: '#63361f', label: { zh: '木色', en: 'Wood' },
-    describe: { zh: '共鸣箱、琴杆、琴头和弦轴的木色。', en: 'Wood color for the resonator, neck, pegbox and pegs.' },
-  },
-  faceColor: {
-    type: 'color', default: '#c58a4a', label: { zh: '面板与琴桥', en: 'Soundboard and bridges' },
-    describe: { zh: '薄木面板、主琴桥和共鸣弦导向琴桥的颜色。', en: 'Color of the thin soundboard, main bridge and sympathetic guide bridge.' },
-  },
-  stringColor: {
-    type: 'color', default: '#e5d8ba', label: { zh: '琴弦与弓毛', en: 'Strings and bow hair' },
-    describe: { zh: '主弦、共鸣弦、品位和弓毛的颜色。', en: 'Color of the melodic string, sympathetic strings, frets and bow hair.' },
-  },
-  accentColor: {
-    type: 'color', default: '#d3b078', label: { zh: '骨木饰件', en: 'Bone and trim' },
-    describe: { zh: '弦枕、尾部固定件和琴体边缘饰件的颜色。', en: 'Color of the nut, tail anchors and body trim.' },
-  },
+  woodColor: { type: 'color', default: '#6d3320', label: { zh: '琴杆与琴箱', en: 'Neck and bowl' }, describe: { zh: '深色桑木。', en: 'Dark mulberry wood.' } },
+  faceColor: { type: 'color', default: '#d9a55c', label: { zh: '面板', en: 'Soundboard' }, describe: { zh: '浅色薄木面板。', en: 'Pale thin wooden board.' } },
+  boneColor: { type: 'color', default: '#e6d9b8', label: { zh: '镶边与品', en: 'Edging and frets' }, describe: { zh: '骨质镶边、嵌饰和琴品。', en: 'Bone edging, inlay and frets.' } },
 });
 
 export type UyghurSatarParams = ParamValues<typeof params>;
-
 export const presets = {
-  twelve: {},
-  nine: { sympatheticStrings: 'nine' },
-  pear: {},
-  gourd: { body: 'gourd', woodColor: '#7a4828' },
+  mulberry: {},
+  dark: { woodColor: '#3b2620', faceColor: '#a8713c' },
+  plain: { inlay: false, woodColor: '#8a5530' },
 } satisfies Record<string, Partial<UyghurSatarParams>>;
-
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  twelve: { zh: '十二根共鸣弦', en: 'Twelve resonant strings' },
-  nine: { zh: '九根共鸣弦', en: 'Nine resonant strings' },
-  pear: { zh: '梨形琴体', en: 'Pear body' },
-  gourd: { zh: '长瓢形琴体', en: 'Long gourd body' },
+  mulberry: { zh: '桑木红褐', en: 'Red-brown mulberry' }, dark: { zh: '深褐', en: 'Dark brown' }, plain: { zh: '素面', en: 'Plain' },
 };
 
-function outline(kind: UyghurSatarParams['body']): Point2[] {
-  if (kind === 'gourd') return [
-    [0, 0], [0.085, 0.025], [0.125, 0.09], [0.12, 0.17], [0.085, 0.23],
-    [0.065, 0.29], [0.075, 0.38], [0.115, 0.46], [0.12, 0.53], [0.09, 0.59],
-    [0.04, 0.63], [-0.04, 0.63], [-0.09, 0.59], [-0.12, 0.53], [-0.115, 0.46],
-    [-0.075, 0.38], [-0.065, 0.29], [-0.085, 0.23], [-0.12, 0.17], [-0.125, 0.09], [-0.085, 0.025],
-  ];
-  return [
-    [0, 0], [0.095, 0.03], [0.135, 0.11], [0.14, 0.22], [0.125, 0.34],
-    [0.09, 0.46], [0.045, 0.52], [-0.045, 0.52], [-0.09, 0.46],
-    [-0.125, 0.34], [-0.14, 0.22], [-0.135, 0.11], [-0.095, 0.03],
-  ];
-}
-
-function crescent(cx: number, cy: number, sx: number, sy: number): Point2[] {
-  const points: Point2[] = [];
-  for (let i = 0; i <= 8; i++) {
-    const a = -Math.PI * 0.75 + (i / 8) * Math.PI * 1.5;
-    points.push([cx + Math.cos(a) * sx, cy + Math.sin(a) * sy]);
-  }
-  for (let i = 8; i >= 0; i--) {
-    const a = -Math.PI * 0.62 + (i / 8) * Math.PI * 1.24;
-    points.push([cx + Math.cos(a) * sx * 0.54, cy + Math.sin(a) * sy * 0.54]);
-  }
-  return points;
-}
+const BOWL: readonly BowlRing[] = [
+  [0, .026, .034], [.014, .052, .072], [.042, .078, .112], [.08, .094, .138], [.12, .1, .147], [.18, .096, .14],
+  [.25, .079, .115], [.32, .056, .086], [.38, .037, .061], [.43, .026, .045], [.47, .02, .034],
+];
+const JOIN = .47, NUT = 1.3, TOP = 1.4;
+/** Half-width of the bowl's front, and of the neck. */
+const edge = (y: number) => {
+  const i = Math.max(1, BOWL.findIndex(r => r[0] >= y)), [a, b] = [BOWL[i - 1]!, BOWL[i]!];
+  return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]);
+};
+const half = (y: number) => .02 - .009 * (y - JOIN) / (TOP - JOIN);
 
 export function createAsset(input: Partial<UyghurSatarParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id)
-    .zone('wood', p.woodColor).zone('face', p.faceColor).zone('strings', p.stringColor)
-    .zone('accent', p.accentColor).zone('shadow', '#21140e');
-  const body = outline(p.body);
-  const bodyTop = p.body === 'gourd' ? 0.63 : 0.52;
-  const neckBottom = bodyTop - 0.02;
-  const neckTop = 1.18;
-  const headBottom = neckTop;
-  const front = 0.058;
+  const b = new AssetBuilder(meta.id).zone('wood', p.woodColor).zone('face', p.faceColor).zone('bone', p.boneColor)
+    .zone('peg', '#40241b').zone('string', '#cfc9b8').zone('brass', '#c9a14a').zone('hair', '#ece5d4');
+  const BOARD = .003, F = .003; // the soundboard is 3 mm thick; its front is z = 0 and the neck stands 3 mm proud
+  const plate = (q: Point2[], from: number, thick: number) => extrudeShape(shapeFrom(q), thick).translate(0, 0, from + thick / 2);
+  const mirror = (q: Point2[]) => [...q, ...q.filter(([x]) => x > 0).map(([x, y]): Point2 => [-x, y]).reverse()];
 
-  const resonator = extrudeFront(body, 0.11, { bevel: 0.006 });
-  resonator.translate(0, 0, -0.004);
-  b.add('resonator', resonator, 'wood');
-  const face = extrudeFront(body.map(([x, y]) => [x * 0.95, 0.27 + (y - 0.27) * 0.95] as Point2), 0.006);
-  face.translate(0, 0, front);
-  b.add('soundboard', face, 'face');
+  b.add('resonator', bowlShell(BOWL).translate(0, 0, -BOARD), 'wood');
+  b.add('soundboard', plate(mirror(BOWL.map(([y, w]): Point2 => [w, y])), -BOARD, BOARD), 'face');
+  // Dark shoulder plate with a carved point, edged in bone.
+  b.add('shoulder', plate(mirror([[0, .288], [.012, .304], [.024, .31], [.034, .322], [edge(.326) - .003, .326], [edge(.38) - .003, .38], [edge(.43) - .003, .43], [.017, JOIN]]), -.0004, .0016), 'wood');
+  const rim = [.326, .38, .43, JOIN];
+  b.add('shoulder_edge', combine([-1, 1].flatMap(k => rim.slice(1).map((y, i) => {
+    const lo = rim[i]!, q: Point2[] = [[edge(lo) - .003, lo], [edge(lo), lo], [edge(y), y], [edge(y) - .003, y]];
+    return plate(k > 0 ? q : q.map(([x, v]): Point2 => [-x, v]).reverse(), -.0004, .0016);
+  }))), 'bone');
 
-  const holes = combine([crescent(-0.048, bodyTop - 0.12, 0.024, 0.055), crescent(0.048, bodyTop - 0.12, 0.024, 0.055)].map((shape) => extrudeFront(shape, 0.001)));
-  holes.translate(0, 0, front + 0.003);
-  b.add('sound_holes', holes, 'shadow', { shade: 0.72 });
+  b.add('neck', bowlShell([[JOIN - .012, half(JOIN), .036], [JOIN + .05, half(JOIN + .05), .029], [NUT, half(NUT), .023], [TOP, half(TOP), .022]], 6).translate(0, 0, F), 'wood');
+  b.add('neck_edge', combine([-1, 1].map(k => {
+    const [lo, hi] = [JOIN - .012, TOP], q: Point2[] = [[half(lo) - .0025, lo], [half(lo) + .0003, lo], [half(hi) + .0003, hi], [half(hi) - .0025, hi]];
+    return plate(k > 0 ? q : q.map(([x, v]): Point2 => [-x, v]).reverse(), F - .0004, .0008);
+  })), 'bone');
 
-  const mainBridgeY = 0.17;
-  const sympatheticBridgeY = 0.115;
-  b.add('bridge', box([0.14, 0.016, 0.018], [0, mainBridgeY, front + 0.009]), 'face', { shade: 1.1 });
-  b.add('sympathetic_bridge', box([0.18, 0.012, 0.014], [0, sympatheticBridgeY, front + 0.007]), 'face', { shade: 0.95 });
-  b.add('tailpiece', box([0.17, 0.045, 0.018], [0, 0.035, front + 0.006]), 'wood', { shade: 0.72 });
-
-  b.add('neck', box([0.07, neckTop - neckBottom, 0.044], [0, (neckBottom + neckTop) / 2, 0.008]), 'wood', { shade: 1.05 });
-  const frets: BufferGeometry[] = [];
-  for (let i = 0; i < 18; i++) {
-    const y = lerp(neckBottom + 0.04, neckTop - 0.055, i / 17);
-    frets.push(rod([-0.043, y, 0.045], [0.043, y, 0.045], 0.0016, 4));
+  // Nineteen tied frets on the neck, a semitone apart, and seven short ones under the main string on the shoulder.
+  const BR = .134, scale = NUT - BR;
+  const frets = Array.from({ length: 19 }, (_, i) => BR + scale * 2 ** (-(i + 1) / 12));
+  b.add('frets', combine(frets.map(y => box([half(y) * 2 + .0006, .0022, .0012], [0, y, F + .0003]))), 'bone');
+  b.add('shoulder_frets', combine(Array.from({ length: 7 }, (_, i) => box([.024, .0024, .0022], [.0085, .364 + i * .0152, .0019]))), 'bone');
+  if (p.inlay) {
+    const leaf = (y: number, w: number, up: number, down: number): Point2[] => [[0, y - down], [w, y], [w * .35, y + up * .35], [0, y + up], [-w * .35, y + up * .35], [-w, y]];
+    b.add('inlay', combine([leaf(.56, .0085, .1, .03), leaf(.76, .008, .055, .018), leaf(.9, .0075, .05, .016), leaf(1.05, .007, .045, .015), leaf(1.21, .0065, .05, .016)].map(q => plate(q, F - .0003, .0007))), 'bone');
+    b.add('joint_block', plate([[-.0165, .474], [.0165, .474], [.0162, .508], [-.0162, .508]], F - .0003, .0006), 'bone');
+    b.add('joint_diamond', plate([[0, .478], [.0115, .491], [0, .504], [-.0115, .491]], F, .0007), 'wood');
   }
-  b.add('frets', combine(frets), 'strings', { shade: 0.84 });
+  b.add('nut', box([half(NUT) * 2, .004, .0036], [0, NUT, F + .0014]), 'bone');
 
-  const head = extrudeFront([[-0.052, 0], [0.052, 0], [0.061, 0.055], [0.057, 0.13], [0.045, 0.24], [-0.045, 0.24], [-0.057, 0.13], [-0.061, 0.055]], 0.055);
-  head.translate(0, headBottom, 0.006);
-  b.add('pegbox', head, 'wood', { shade: 0.92 });
+  // Nine pegs down one side and four through the front of the head.
+  const side = Array.from({ length: 9 }, (_, i) => 1.188 + i * .0225);
+  const front: Point2[] = [[-.002, 1.384], [.0015, 1.366], [.005, 1.346], [.0075, 1.326]];
+  b.add('tuning_pegs', combine([
+    ...side.map((y, i) => tPeg(.021 + (i % 2) * .004, .0024, .017).rotateZ(Math.PI).translate(-half(y) + .006, y, F - .008)),
+    ...front.map(([x, y]) => tPeg(.026, .0018, .014).rotateX(Math.PI / 2).rotateY(-Math.PI / 2).translate(x, y, F - .006)),
+  ]), 'peg');
 
-  const sympatheticCount = p.sympatheticStrings === 'twelve' ? 12 : 9;
-  const pegPoints: Vector3Tuple[] = [];
-  const pegParts: BufferGeometry[] = [];
-  const pegStart = headBottom + 0.027;
-  const pegStep = sympatheticCount === 12 ? 0.0142 : 0.019;
-  for (let i = 0; i < sympatheticCount + 1; i++) {
-    const side = i % 2 === 0 ? -1 : 1;
-    const y = pegStart + i * pegStep;
-    const base: Vector3Tuple = [side * 0.044, y, 0.061];
-    const tip: Vector3Tuple = [side * 0.105, y, 0.061];
-    pegParts.push(rod(base, tip, 0.0038, 5, 0.0055));
-    pegParts.push(box([0.022, 0.019, 0.012], [side * 0.113, y, 0.061]));
-    pegPoints.push(base);
-  }
-  b.add('tuning_pegs', combine(pegParts), 'wood', { shade: 0.8 });
-  b.add('nut', box([0.17, 0.012, 0.014], [0, neckTop - 0.005, 0.052]), 'accent', { shade: 1.08 });
+  // The slanted bridge: its right end rises to lift the main string.
+  const LOW = .0115, HIGH = .0168, slope = .46, by = (x: number) => BR + (x - .0195) * slope;
+  const foot = (x: number, h: number) => ({ at: [x, by(x), h / 2 - .0003] as Vector3Tuple, rx: .0016, ry: h / 2 });
+  b.add('bridge', loft([foot(-.029, LOW), foot(.012, LOW), foot(.0165, HIGH), foot(.022, HIGH)], { rect: true, side: [-slope, 1, 0] }), 'peg', { shade: 1.5 });
+  b.add('tailpiece', box([.05, .006, .016], [0, -.0012, -.0078]), 'bone');
 
-  const mainPeg = pegPoints[0]!;
-  const mainString: BufferGeometry[] = [
-    rod([0, 0.04, front + 0.027], [0, mainBridgeY, front + 0.034], 0.0019, 4),
-    rod([0, mainBridgeY, front + 0.034], [0, neckTop - 0.005, 0.062], 0.0019, 4),
-    rod([0, neckTop - 0.005, 0.062], mainPeg, 0.0019, 4),
-  ];
-  b.add('main_string', combine(mainString), 'strings');
-
-  const sympatheticLines: BufferGeometry[] = [];
-  const tailAnchors: BufferGeometry[] = [];
-  const spacing = sympatheticCount === 12 ? 0.0105 : 0.013;
-  for (let i = 0; i < sympatheticCount; i++) {
-    const centered = i - (sympatheticCount - 1) / 2;
-    const x = centered * spacing;
-    const nutX = centered * 0.0108;
-    const peg = pegPoints[i + 1]!;
-    const tail: Vector3Tuple = [x, 0.043, front + 0.022];
-    const guide: Vector3Tuple = [x, sympatheticBridgeY, front + 0.026];
-    const nut: Vector3Tuple = [nutX, neckTop - 0.005, 0.061];
-    sympatheticLines.push(rod(tail, guide, 0.00125, 4), rod(guide, nut, 0.00125, 4), rod(nut, peg, 0.00125, 4));
-    tailAnchors.push(rod([x, 0.036, front + 0.017], [x, 0.036, front + 0.029], 0.0027, 4));
-  }
-  b.add('sympathetic_strings', combine(sympatheticLines), 'strings');
-  b.add('tail_anchor', combine(tailAnchors), 'accent', { shade: 0.9 });
-
-  // A violin-style bow sits in front of the instrument and remains visually
-  // separate from the strings, while spanning their playable y range.
-  const bowA: Vector3Tuple = [-0.19, 0.08, 0.19];
-  const bowB: Vector3Tuple = [0.18, 0.94, 0.19];
-  const bowMid: Vector3Tuple = [-0.025, 0.52, 0.215];
-  b.add('bow_stick', combine([rod(bowA, bowMid, 0.0037, 5), rod(bowMid, bowB, 0.0037, 5)]), 'wood', { shade: 0.78 });
-  b.add('bow_hair', rod([-0.17, 0.1, 0.17], [0.16, 0.91, 0.17], 0.0013, 4), 'strings');
-
-  b.centerOnGround({ x: false, z: false });
-  return b.finish({
-    assetId: meta.id,
-    params: p,
-    courseLayout: {
-      courses: sympatheticCount + 1,
-      stringsPerCourse: 1,
-      totalStrings: sympatheticCount + 1,
-      melodyStrings: 1,
-      sympatheticStrings: sympatheticCount,
-    },
+  // Bass side to treble side: six strings dive through the neck to the lower pegs, seven cross the nut.
+  const r = .0005, z0 = F + .0011;
+  const lines = Array.from({ length: 12 }, (_, i): Vector3Tuple[] => {
+    const x = -.0265 + i * .0032, start: Vector3Tuple[] = [[x * .85, .0004, .0005], [x, by(x), LOW]];
+    if (i < 6) { const y = side[i]!, e = -half(y) + .0042; return [...start, [e, y, z0 + r], [e, y, F - .0065]]; }
+    const nx = -.008 + (i - 6) * .0026, N: Vector3Tuple = [nx, NUT, F + .0032 + r * .5];
+    if (i < 9) { const y = side[i]!, e = -half(y) + .0042; return [...start, N, [e, y, F + .0004], [e, y, F - .0065]]; }
+    const [fx, fy] = front[i - 9]!;
+    return [...start, N, [fx, fy, F + .002]];
   });
+  b.add('sympathetic_strings', combine(lines.flatMap(q => q.slice(1).map((v, i) => rod(q[i]!, v, r, 3)))), 'string');
+  const [mx, my] = front[3]!;
+  const main: Vector3Tuple[] = [[.0168, .0004, .0006], [.0195, BR, HIGH], [.0082, NUT, F + .0032 + r * .5], [mx, my, F + .002]];
+  b.add('main_string', combine(main.slice(1).map((v, i) => rod(main[i]!, v, .0007, 4))), 'brass');
+
+  if (p.bow) {
+    // Only the raised main string touches the hair.
+    const y = .215, f = (y - BR) / (NUT - BR), h = .33;
+    const at: Vector3Tuple = [.0195 + (.0082 - .0195) * f, y, HIGH + (F + .0032 - HIGH) * f + .0007];
+    const place = (g: BufferGeometry) => g.rotateZ(.3).translate(...at);
+    b.add('bow_hair', place(box([h * 2, .009, .0008], [0, 0, .0004])), 'hair');
+    b.add('bow_stick', place(loft(([[-h - .025, .02], [-h * .4, .0155], [h * .4, .0155], [h, .02]] as Point2[]).map(([x, q]) => ({ at: [x, 0, q] as Vector3Tuple, rx: .0035, ry: .0035 })), { sides: 6, side: [0, 1, 0] })), 'wood', { shade: 1.2 });
+    b.add('bow_ends', place(combine([box([.045, .011, .0185], [-h + .012, 0, .0095]), box([.014, .01, .0205], [h - .004, 0, .0105])])), 'peg');
+  }
+  b.centerOnGround();
+  return b.finish({ assetId: meta.id, params: p, courseLayout: { courses: 13, stringsPerCourse: 1, totalStrings: 13, melodyStrings: 1, sympatheticStrings: 12 } });
 }
 
 export default createAsset;

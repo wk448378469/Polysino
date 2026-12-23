@@ -1,38 +1,47 @@
 # 维吾尔族萨塔尔 · Uyghur satar
 
 - 民族：维吾尔族
-- 地区：新疆维吾尔自治区，尤其与木卡姆传统相关的地区
+- 地区：新疆喀什一带最多，北疆、东疆也有
 - 类别：乐器 · 拉弦乐器
+- 又写作：萨它尔、沙塔尔、塞他尔
 
-> 状态：v0.1，模型采用一根主奏弦加十二根共鸣弦的常见博物馆与演奏资料形制，同时保留九根共鸣弦变体。不同地区、年代和资料会记录九至十三根共鸣弦，主弦数量也有二至三根的历史或地方记述，因此本模型表达结构逻辑，不复刻某一件馆藏。
+## 形制要点
 
-## 形制要点（建模依据）
-
-| 部位 | 传统形制 | 模型里的处理 |
+| 部位 | 资料记载 | 模型里的处理 |
 |---|---|---|
-| 共鸣箱 | 长颈、梨形或长瓢形木制琴体，背部可用桑木，面板较薄 | `resonator`、`soundboard`、`body` 参数 |
-| 音孔 | 面板上部常见两个弯月形音孔 | `sound_holes` |
-| 主奏弦 | 一根主弦，使用提琴式弓演奏 | `main_string`、`bow_stick`、`bow_hair` |
-| 共鸣弦 | 常见九至十三根，与主弦平行并在琴桥附近得到支撑 | `sympathetic_strings`、`sympathetic_bridge` |
-| 琴桥 | 主弦使用主琴桥，共鸣弦使用较低的导向琴桥 | `bridge`、`sympathetic_bridge` |
-| 琴枕 | 琴杆与琴头交界处横向承托所有弦线 | `nut` |
-| 弦轴 | 琴头正面或侧面可见十至十四个弦轴 | `tuning_pegs`，默认十三个 |
-| 尾部固定 | 主弦和共鸣弦在琴尾共同进入尾板，并由独立的小固定点分隔 | `tailpiece`、`tail_anchor` |
-| 品位 | 资料中常见十八个琴杆品位，主弦沿琴杆发音 | `frets` |
+| 尺寸 | 上海音乐学院东方乐器博物馆藏一件约 1920 年的琴，长 140、宽 20、厚 15 厘米；喀什地区行政公署写长 138 至 140 厘米 | 照这件的尺寸做 |
+| 琴箱 | 长瓢形，整块桑木挖成，蒙薄木面板 | 背面圆，正面平；肩部贴深色木板，下缘带尖角，两边镶骨 |
+| 弦 | 馆藏这件张 13 根钢丝弦。各种资料写九至十七根；正面看右边的一根是铜弦，叫主奏弦，其余是共鸣弦 | 一根铜色主弦，十二根共鸣弦 |
+| 琴码 | 长条形，一端斜着向上伸出约两厘米，把主弦托高 | 斜放，右端翘起 |
+| 品 | 馆藏这件设 26 品；另有资料写琴杆 18 个丝弦品，面板上再设五至七个高音品 | 琴杆 19 个，肩板 7 个，共 26 个 |
+| 弦轴 | T 形，装在正面和左侧；琴头平顶，没有装饰 | 左侧九个，正面四个 |
+| 琴弓 | 在主弦外拉奏 | 弓毛只碰到主弦 |
 
-## 用途与文化语境
+## 容易做错的地方
 
-萨塔尔是维吾尔族木卡姆传统的重要拉弦乐器，常由演奏者用弓拉奏主弦，同时让共鸣弦产生持续的音响色彩。模型把共鸣弦导向琴桥、琴枕、弦轴和尾部固定点单独做成可检查的结构件，避免只把多根线条悬空放在琴体上。
+- 弓只拉一根弦，不是所有弦一起拉。琴码做成斜的，就是为了让这根弦高出来。
+- 弦轴不是左右对称的，都在正面和同一侧。
+- 有六根共鸣弦不到琴头，从琴杆正面穿进去，系在下面的弦轴上。
 
-模型依据通用形制，不复刻任何一件馆藏或任何一位制作者的作品。
+## 推测和简化
+
+- 每根弦接哪个弦轴，照片上看不清，是按不互相交叉排的。
+- 琴杆上的骨饰只取「长尖叶加菱形」的意思重新画，没有照搬馆藏那件。
+- 资料提到有的萨塔尔面板上有四个小音孔，馆藏照片上看不到，模型没有做。
 
 ## 来源
 
-- [上海音乐学院东方乐器博物馆 · 萨塔尔](https://bowuguan.shcmusic.edu.cn/2026/0930/c551a62275/page.htm)
-- [喀什市人民政府 · 中国维吾尔族十二木卡姆乐器](https://www.kashi.gov.cn/ksdqxzgs/c106706/202011/5acebe1c503b44cf9518e0bf1a2e23b7.shtml)
-- [Wende Museum · Traditional Central Asian Musical Instruments](https://wendemuseum.org/traditional-central-asian-musical-instruments-from-the-collection-of-ian-price/)
-- [Smithsonian Folkways · Central Asian Music](https://folkways-media.si.edu/docs/folkways/artwork/SFW40529.pdf#page=43)
+- 上海音乐学院东方乐器博物馆：2026 年新疆乐器捐赠报道，含尺寸、弦数、品数和照片（已读原文，已看图）
+  <https://bowuguan.shcmusic.edu.cn/2026/0930/c551a62275/page.htm>
+- 喀什地区行政公署《中国维吾尔十二木卡姆乐器简介》：长度、琴箱做法（已读原文）
+  <https://www.kashi.gov.cn/ksdqxzgs/c106706/202011/5acebe1c503b44cf9518e0bf1a2e23b7.shtml>
+- 洪啸音乐教育工作站《萨它尔》：斜琴码、品位、主弦位置、拉奏方法（已读原文）
+  <https://old.hongxiao.com/DY/Article/musicnatural/chianUSA/minyuelaxian/banmian/200509/511.html>
+- 百度百科《中音萨它尔》：T 形弦钮的位置和弦数范围（只读到搜索摘要）
+  <https://baike.baidu.com/item/%E4%B8%AD%E9%9F%B3%E8%90%A8%E5%AE%83%E5%B0%94/15595360>
+
+照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
 
 ## English summary
 
-The Uyghur satar is a long-necked bowed lute associated with Uyghur muqam. This model uses one melodic string and twelve sympathetic strings by default, with a nine-string variant. The main and sympathetic strings have separate bridge supports, then pass over a shared nut to thirteen tuning pegs and terminate at a shared tailpiece with individual tail anchors. The geometry is a structural interpretation of common references and does not reproduce one museum object.
+The satar is the bowed long-necked lute of the Twelve Muqam, often played by the singer. The model follows the size of a satar made around 1920 and now in the Oriental Musical Instruments Museum in Shanghai: 140 cm long, 20 cm wide and 15 cm deep, with 13 metal strings and 26 frets. Only the string at the right is bowed. A slanted bridge rises at one end to lift it clear of the twelve sympathetic strings. T-shaped pegs stand on the front and along one side of a plain flat-topped head. Which string goes to which peg is an estimate, and the bone inlay is a new drawing in the same spirit.

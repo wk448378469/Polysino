@@ -1201,3 +1201,26 @@ describe('aijieke', () => {
     expect(open).toBeGreaterThan(8);
   });
 });
+
+describe('satar', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it('matches the museum piece: 140 by 20 by 15 cm, 13 strings and 26 frets', () => {
+    const g = make('uyghur-satar', { bow: false }), all = new Box3().setFromObject(g);
+    expect(all.max.y - all.min.y).toBeCloseTo(1.4, 2);
+    expect(size(g, 'resonator').max.x - size(g, 'resonator').min.x).toBeCloseTo(0.2, 2);
+    expect(size(g, 'soundboard').max.z - size(g, 'resonator').min.z).toBeCloseTo(0.15, 2);
+    expect(g.userData.courseLayout.totalStrings).toBe(13);
+    copiesOf(part(g, 'frets'), 19);
+    copiesOf(part(g, 'shoulder_frets'), 7);
+  });
+  it('holds every piece, and every string meets the bridge and a peg', () => {
+    for (const bow of [true, false]) for (const inlay of [true, false]) expect(floatingParts(make('uyghur-satar', { bow, inlay }), 0.0016)).toEqual([]);
+    const g = make('uyghur-satar');
+    for (const s of ['main_string', 'sympathetic_strings']) for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) expect(touches(part(g, s), part(g, name), 0.001), s + ' ' + name).toBe(true);
+  });
+  it('bows the raised main string and nothing else', () => {
+    const g = make('uyghur-satar');
+    expect(touches(part(g, 'bow_hair'), part(g, 'main_string'), 0.0005)).toBe(true);
+    for (const name of ['sympathetic_strings', 'soundboard', 'bridge']) expect(touches(part(g, 'bow_hair'), part(g, name), 0.002), name).toBe(false);
+  });
+});

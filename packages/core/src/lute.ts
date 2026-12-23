@@ -2,6 +2,8 @@ import type { BufferGeometry, Vector3Tuple } from 'three';
 import type { AssetBuilder } from './builder.ts';
 import { box, extrudeShape, lathe, rod, shapeFrom, type Point2 } from './geometry.ts';
 import { combine, loft } from './geometry2.ts';
+import { quadMesh } from './roofs.ts';
+import { triMesh } from './surfaces.ts';
 
 /**
  * A flat-bodied, four-string plucked lute that stands on its tail. The front of
@@ -125,3 +127,26 @@ export const eggPeg = (shaft: number, length: number, r: number, sides: number):
 
 /** A small peg for a sympathetic string, with fewer faces. */
 export const smallPeg = (): BufferGeometry => lathe([[0, 0], [.0018, 0], [.0024, .015], [.0068, .0235], [.0045, .031], [0, .036]], 4).rotateZ(-Math.PI / 2);
+
+/** Cross-section of a lute bowl or neck: height, half-width, depth behind the flat front at z = 0. */
+export type BowlRing = readonly [y: number, half: number, depth: number];
+
+/** A closed half-round shell with a flat front, built from rings listed bottom to top. */
+export function bowlShell(rings: readonly BowlRing[], staves = 8): BufferGeometry {
+  const loops = rings.map(([y, w, d]) => Array.from({ length: staves + 1 }, (_, i): Vector3Tuple => {
+    const a = i / staves * Math.PI;
+    return [Math.cos(a) * w, y, -Math.sin(a) * d];
+  }));
+  const cap = (q: Vector3Tuple[], up: boolean) => q.slice(2).map((_, i) => up ? [q[0]!, q[i + 1]!, q[i + 2]!] : [q[0]!, q[i + 2]!, q[i + 1]!]);
+  return combine([
+    quadMesh(loops.slice(1).flatMap((hi, r) => {
+      const lo = loops[r]!;
+      return [...hi.slice(1).map((_, i) => [lo[i]!, lo[i + 1]!, hi[i + 1]!, hi[i]!]), [lo[staves]!, lo[0]!, hi[0]!, hi[staves]!]];
+    })),
+    triMesh([...cap(loops[0]!, false), ...cap(loops[loops.length - 1]!, true)]),
+  ]);
+}
+
+/** A T-shaped peg along +x, starting at x = 0 inside the wood. `bar` is the length of the crosspiece along y. */
+export const tPeg = (shaft: number, r: number, bar: number): BufferGeometry =>
+  combine([rod([0, 0, 0], [shaft, 0, 0], r * 0.8, 4, r), box([r * 2.6, bar, r * 2.2], [shaft + r, 0, 0])]);

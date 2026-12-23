@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
+  'uyghur-satar': {
+    zh: '十三根弦里，弓只碰最右边的铜弦。看琴码：它斜着放，右端翘起来，把这根弦托得最高。左侧六根细弦走不到琴头，半路就钻进琴杆，系在下面的小弦轴上。',
+    en: 'Of thirteen strings, the bow touches only the brass one at the right. Look at the bridge: it lies at a slant, and its raised end lifts that string highest. Six thin strings on the left never reach the head. They dive into the neck partway up and tie to the lower pegs.',
+  },
   'uyghur-aijieke': {
     zh: '圆箱上深浅木条相间，深色的开着小圆孔，往里看能见到绷着的皮膜。切到「哈密艾捷克」，琴箱变成细长的筒，弓毛从两根弦中间穿过，底下还藏着十根共鸣弦。',
     en: 'Light and dark staves alternate round the body. Look through the small holes in the dark ones to find the skin stretched inside. Switch to the Hami form for a narrow tube, a bow threaded between two strings, and ten more strings hidden beneath.',
@@ -1016,6 +1020,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return names[String(p.pattern ?? 'almond')]!;
   },
+  'uyghur-satar': p => p.inlay === false
+    ? { zh: '素面琴杆', en: 'Plain neck' }
+    : { zh: '骨饰琴杆', en: 'Bone-inlaid neck' },
   'uyghur-aijieke': p => p.form === 'hami'
     ? { zh: '哈密艾捷克，十根共鸣弦', en: 'Hami form, ten sympathetic strings' }
     : { zh: '四弦艾捷克', en: 'Four-string form' },
