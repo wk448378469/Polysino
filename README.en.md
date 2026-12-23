@@ -132,7 +132,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Gourd flute](packages/assets/instruments/hulusi/culture.md) (shared) | Instruments | traditional or stage style, one to three pipes, tassel, bamboo color |
-| [Long elephant-foot drum](packages/assets/instruments/dai-elephant-drum/culture.md) (Dai) | Instruments | length, body, waist and ring colors |
+| [Elephant-foot drum](packages/assets/instruments/dai-elephant-drum/culture.md) (Dai) | Instruments | long or middle drum, length, lacquer colors |
 | [Stilt house](packages/assets/dwellings/dai-bamboo-house/culture.md) (Dai) | Homes | thatch or tile roof, floor height, drying deck |
 | [Husa knife](packages/assets/tools/achang-husa-knife/culture.md) (Achang) | Tools | silver or wooden sheath, sheathed or drawn, length |
 

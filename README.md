@@ -132,7 +132,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [葫芦丝](packages/assets/instruments/hulusi/culture.md)（三族共有） | 乐器 | 传统或舞台做法、一至三管、穗子、竹色 |
-| [长象脚鼓](packages/assets/instruments/dai-elephant-drum/culture.md)（傣族） | 乐器 | 鼓长、鼓身、鼓腰、彩环漆色 |
+| [象脚鼓](packages/assets/instruments/dai-elephant-drum/culture.md)（傣族） | 乐器 | 长鼓或中鼓、鼓长、漆色 |
 | [傣族竹楼](packages/assets/dwellings/dai-bamboo-house/culture.md)（傣族） | 居所 | 茅草顶或缅瓦顶、架空高度、晒台 |
 | [户撒刀](packages/assets/tools/achang-husa-knife/culture.md)（阿昌族） | 工具 | 银鞘或木鞘、入鞘或分开、全长 |
 

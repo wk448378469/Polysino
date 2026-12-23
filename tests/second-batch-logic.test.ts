@@ -968,3 +968,23 @@ describe('gourd flute', () => {
     expect(touches(part(make('hulusi'), 'tassel_cord'), part(make('hulusi'), 'melody'))).toBe(true);
   });
 });
+
+describe('Dai elephant-foot drum', () => {
+  const size = (g: Group, n: string) => new Box3().setFromObject(part(g, n)).getSize(new Vector3());
+  it('matches the measured long drum from Ruili', () => {
+    const g = make('dai-elephant-drum', { length: 1.8 });
+    expect(size(g, 'drumhead').x).toBeCloseTo(.345, 2);
+    expect(size(g, 'foot').x).toBeCloseTo(.4, 2);
+    expect(size(g, 'waist').x).toBeLessThan(.12);
+  });
+
+  it.each(['long', 'goblet'])('laces the %s head from rim to base and leaves the foot open', form => {
+    for (const length of [1.6, 1.8, 2]) {
+      const g = make('dai-elephant-drum', { form, length });
+      for (const n of ['rim_cord', 'tension_rings', 'shell']) expect(touches(part(g, 'lacing'), part(g, n)), `${n} at ${length}`).toBe(true);
+      expect(floatingParts(g, .001)).toEqual([]);
+      const c = new Box3().setFromObject(part(g, 'drumhead')).getCenter(new Vector3());
+      expect(hits(g, [c.x + .003, -1, c.z + .002], [0, 1, 0])[0]!.object.name).toBe('drumhead');
+    }
+  });
+});

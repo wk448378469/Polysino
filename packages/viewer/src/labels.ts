@@ -407,8 +407,8 @@ const labels: Record<string, Localized> = {
     en: 'The strands twist around each other at the front and disappear into closely wrapped wire on each side. Turn the collar to see where the two ends fasten.',
   },
   'dai-elephant-drum': {
-    zh: '鼓腰细长，鼓尾张开如喇叭。舞者肩挎长鼓，膝盖随着鼓点一起一伏，模仿大象缓步行走。',
-    en: 'A narrow waist opens into a flared foot. With the drum slung from one shoulder, dancers move to its beat in the measured steps of an elephant.',
+    zh: '鼓腰细长，车出一圈圈棱，鼓尾像一只扁盘。舞者肩挎长鼓，膝盖随着鼓点一起一伏，模仿大象缓步行走。',
+    en: 'Ridges circle the narrow waist above a flat, round foot. With the drum slung from one shoulder, dancers move to its beat in the measured steps of an elephant.',
   },
   'hani-mushroom-house': {
     zh: '厚土墙和四坡屋顶把哈尼族民居压成一朵蘑菇。进门先看火塘，再向上找储粮层和屋檐下的木梁。',
@@ -1012,6 +1012,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '这双的底子又厚又弯，鞋头高高翘起，像一只小船。着地的地方更长，走起路来也更稳当。',
       en: 'This thick sole curves up under a raised toe like the bow of a boat. More of it meets the ground, which makes for a steadier step.',
     };
+  },
+  'dai-elephant-drum': p => {
+    if (p.form === 'goblet') return {
+      zh: '中鼓像一只高脚杯，鼓腹圆鼓，腰上一道彩环。鼓手多用拳打，比一比谁的鼓音拖得更长。',
+      en: 'The middle drum is shaped like a goblet, with a round bowl and a painted band at the waist. Players mostly strike it with the fist and compare whose note lasts longest.',
+    };
+    return undefined;
   },
   hulusi: p => {
     if (p.pipes === 'one') return {

@@ -56,6 +56,7 @@ describe('collection', () => {
     ['ger', { felt: 'rolledUp' }, '夏天', 'summer'],
     ['ger', { flap: 'closed' }, '盖毡', 'felt is drawn'],
     ['daur-house', { bays: 'two' }, '七扇窗', 'seven windows'],
+    ['dai-elephant-drum', { form: 'goblet' }, '高脚杯', 'like a goblet'],
     ['hulusi', { style: 'stage' }, '另装了一只吹嘴', 'separate mouthpiece'],
     ['hulusi', { pipes: 'one' }, '只留一根主管', 'Only the melody pipe'],
     ['hulusi', { pipes: 'two' }, '一支长副管', 'single long drone'],
