@@ -4,7 +4,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'blang-ding', version: '0.1.0', category: 'instruments', ethnicGroups: ['blang'],
+  id: 'blang-ding', version: '0.2.0', category: 'instruments', ethnicGroups: ['blang'],
   name: { zh: '布朗玎', en: 'Blang four-string lute' },
   summary: {
     zh: '云南勐海的布朗族小伙子串门对歌时，肩上常挂着一把玎。琴身多用整块木料挖成，盖上薄板，四根弦分两组定音。布朗族弹唱里，男子边弹边唱，女子接着应答。布朗语称它“得玎”。',
@@ -18,8 +18,8 @@ export const params = defineParams({
   body: {
     type: 'choice', options: ['round', 'peach', 'melon'], default: 'round', affects: 'geometry',
     label: { zh: '琴箱', en: 'Body' },
-    optionLabels: { round: { zh: '圆形', en: 'Round' }, peach: { zh: '桃形', en: 'Peach' }, melon: { zh: '冬瓜形', en: 'Waisted' } },
-    describe: { zh: '各寨做法不同，有圆形、桃形和冬瓜形。', en: 'Shapes differ from village to village.' },
+    optionLabels: { round: { zh: '圆形', en: 'Round' }, peach: { zh: '桃形', en: 'Peach' }, melon: { zh: '束腰形', en: 'Waisted' } },
+    describe: { zh: '各寨做法不同，有圆的、桃形的，也有中腰收进的。', en: 'Shapes differ from village to village.' },
   },
   length: {
     type: 'range', default: 0.92, min: 0.7, max: 0.92, step: 0.01, unit: 'm', affects: 'geometry',
@@ -41,7 +41,7 @@ export const presets = {
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   xiding: { zh: '西定圆箱', en: 'Xiding round' },
   peach: { zh: '桃形琴', en: 'Peach' },
-  waisted: { zh: '冬瓜形琴', en: 'Waisted' },
+  waisted: { zh: '束腰琴', en: 'Waisted' },
 };
 
 export function createAsset(input: Partial<BlangDingParams> = {}) {
@@ -49,14 +49,16 @@ export function createAsset(input: Partial<BlangDingParams> = {}) {
   const b = new AssetBuilder(meta.id).zone('wood', p.woodColor).zone('face', p.faceColor).zone('strap', p.strapColor)
     .zone('trim', '#e2d3b0').zone('string', '#d6d4cc').zone('peg', '#4a2a1a');
   const L = p.length, r = .115, bh = p.body === 'round' ? .23 : .27;
-  const outline = Array.from({ length: 20 }, (_, i): Point2 => {
+  // Two lobes of nearly equal width with a waist between them.
+  const half: Point2[] = [[.058, .003], [.096, .028], [.108, .068], [.102, .106], [.083, .132], [.093, .158], [.098, .2], [.087, .242], [.054, .267]];
+  const outline = p.body === 'melon' ? [[0, 0] as Point2, ...half, [0, .27] as Point2, ...half.map(([x, y]): Point2 => [-x, y]).reverse()] : Array.from({ length: 20 }, (_, i): Point2 => {
     const a = i / 20 * Math.PI * 2 - Math.PI / 2, c = Math.cos(a), s = Math.sin(a), t = (s + 1) / 2;
-    const w = p.body === 'round' ? r : p.body === 'peach' ? .122 * (1 - .42 * t * t) : (.125 - .035 * t) * (1 - .24 * Math.exp(-(((t - .56) / .17) ** 2)));
+    const w = p.body === 'round' ? r : .122 * (1 - .42 * t * t);
     return [c * w, bh * t];
   });
-  const nut = L - .19, y = bh * .62;
+  const nut = L - .19, y = bh * (p.body === 'melon' ? .5 : .62);
   addLute(b, {
-    outline, depth: .062, shoulder: bh, nut, neck: [.021, .017], neckDepth: .03,
+    outline, depth: .062, shoulder: bh, nut, neck: [.021, .017], neckDepth: .03, roundNeck: true,
     holes: [[0, y, .0055], ...[0, 1, 2, 3, 4].map((i): [number, number, number] => [.017 * Math.sin(i * 1.2566), y + .017 * Math.cos(i * 1.2566), .0045])],
     head: [[-.017, 0], [.017, 0], [.019, .12], [.027, .19], [-.027, .19], [-.019, .12]], headDepth: .034, slot: [.0085, .118],
     bridge: bh * .3, tail: bh * .1, frets: [.3, .48, .62, .75].map(t => nut - (nut - bh) * (1 - t) - .02), pegLength: .055,

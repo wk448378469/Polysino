@@ -1590,3 +1590,29 @@ describe('Hezhen fish spear head', () => {
     expect(held).toEqual(input.barbs === 'fewer' ? [1, 2, 1] : [3, 4, 3]);
   });
 });
+
+describe('Blang lute shape', () => {
+  it.each(['round', 'peach', 'melon'] as const)('rounds the back of the neck and seats it in the %s body', body => {
+    const model = make('blang-ding', { body });
+    checkShell(only(make('blang-ding', { body }), 'neck'));
+    const neck = part(model, 'neck'), p = neck.geometry.getAttribute('position');
+    const b = new Box3().setFromObject(neck);
+    const cx = b.getCenter(new Vector3()).x;
+    let backWidth = 0;
+    for (let i = 0; i < p.count; i++) if (p.getZ(i) < b.min.z + .003) backWidth = Math.max(backWidth, Math.abs(p.getX(i) - cx));
+    expect(backWidth).toBeLessThan((b.max.x - cx) * .6);
+    expect(touches(neck, part(model, 'soundboard'))).toBe(true);
+    expect(touches(neck, part(model, 'head'))).toBe(true);
+  });
+  it('draws in the waisted body between two lobes', () => {
+    const sides = part(make('blang-ding', { body: 'melon' }), 'body_sides');
+    const p = sides.geometry.getAttribute('position'), cx = new Box3().setFromObject(sides).getCenter(new Vector3()).x;
+    const width = (lo: number, hi: number) => {
+      let w = 0;
+      for (let i = 0; i < p.count; i++) if (p.getY(i) > lo && p.getY(i) < hi) w = Math.max(w, p.getX(i) - cx);
+      return w;
+    };
+    expect(width(.125, .14)).toBeLessThan(width(.06, .08) * .8);
+    expect(width(.125, .14)).toBeLessThan(width(.19, .21) * .9);
+  });
+});

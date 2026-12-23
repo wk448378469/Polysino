@@ -22,6 +22,8 @@ export interface LuteSpec {
   /** Half-width of the neck at the shoulder and at the nut. */
   neck: readonly [number, number];
   neckDepth: number;
+  /** Half-round behind instead of square. */
+  roundNeck?: boolean;
   /** Head outline relative to the nut, counter-clockwise. */
   head: readonly Point2[];
   headDepth: number;
@@ -57,7 +59,9 @@ export function addLute(b: AssetBuilder, s: LuteSpec) {
   b.add('body_back', extrudeShape(shapeFrom(s.outline.map(([x, y]) => [x * 0.99, cy + (y - cy) * 0.99] as Point2)), ft).translate(0, 0, -s.depth), z.wood, { shade: 0.85 });
   b.add('soundboard', extrudeShape(shapeFrom(s.outline, (s.holes ?? []).map(hole)), ft).translate(0, 0, -ft / 2), z.face);
 
-  b.add('neck', loft([
+  b.add('neck', s.roundNeck ? bowlShell([
+    [s.shoulder - 0.02, s.neck[0], s.neckDepth], [s.nut + 0.001, s.neck[1], s.neckDepth],
+  ], 6).translate(0, 0, FRONT) : loft([
     { at: [0, s.shoulder - 0.02, FRONT - s.neckDepth / 2], rx: s.neck[0], ry: s.neckDepth / 2 },
     { at: [0, s.nut + 0.001, FRONT - s.neckDepth / 2], rx: s.neck[1], ry: s.neckDepth / 2 },
   ], { rect: true }), z.wood, { shade: 1.08 });

@@ -699,8 +699,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'The peach-shaped body narrows toward the neck and swells below. Four strings still run from the tail to the square head.',
     };
     if (p.body === 'melon') return {
-      zh: '冬瓜形琴箱又长又圆，几乎没有棱角。面板上的小孔通进挖空的木腔。',
-      en: 'The long, rounded body takes its shape from a winter melon. Small holes in the board open into the hollowed wood.',
+      zh: '琴箱上下两瓣差不多宽，中腰收进去。一簇小音孔正好开在腰上，通进挖空的木腔。',
+      en: 'Two lobes of nearly equal width meet at a narrow waist. A cluster of small holes at the waist opens into the hollowed wood.',
     };
   },
   'pumi-goat-lute': p => {
