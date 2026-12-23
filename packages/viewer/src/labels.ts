@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
+  'uyghur-khushtar': {
+    zh: '先看琴头，一只百灵鸟正仰着头。再看琴颈左边，七个小弦轴拉着七根细弦，它们从主弦底下穿过，不用弓碰也会响。琴腰两侧的凹窝，是给弓让路的。',
+    en: 'Start at the top, where a skylark lifts its head. Seven small pegs on one side of the neck hold thin strings that pass beneath the main four and ring without being touched. The scoops at the waist make room for the bow.',
+  },
   'uyghur-atlas-silk': {
     zh: '花纹在织之前就染好了：把经线扎紧，一遍遍下染缸，再上机织。颜色顺着丝线洇开，边缘便参差像羽毛。凑近看，每种颜色都只沿着经线走。',
     en: 'The pattern exists before the cloth does. Warp threads are tied, dyed again and again, then woven. Colour creeps along the silk and leaves feathery edges. Look closely: every colour follows the warp.',
@@ -1008,6 +1012,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return names[String(p.pattern ?? 'almond')]!;
   },
+  'uyghur-khushtar': p => p.sympathetic === false
+    ? { zh: '四根主弦', en: 'Four strings' }
+    : { zh: '四根主弦，七根共鸣弦', en: 'Four strings and seven sympathetic' },
   'jing-monochord': p => {
     if (p.body === 'bamboo') return {
       zh: '粗竹剖去三分之一，剩下的扣过来就是琴身，竹节还留在上面。从两头能看见底下是敞开的。',

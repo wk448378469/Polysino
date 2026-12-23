@@ -1127,3 +1127,34 @@ describe('atlas silk', () => {
     }
   });
 });
+
+describe('khushtar', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it('has the published sizes', () => {
+    const g = make('uyghur-khushtar', { bow: false });
+    const all = new Box3().setFromObject(g), bowl = size(g, 'resonator');
+    expect(all.max.y - all.min.y).toBeCloseTo(0.68, 2);
+    expect(bowl.max.y - bowl.min.y).toBeCloseTo(0.345, 3);
+    expect(bowl.max.x - bowl.min.x).toBeCloseTo(0.175, 2);
+  });
+  it.each([true, false])('holds every piece and carries the strings from tail to peg (sympathetic %s)', sympathetic => {
+    for (const bow of [true, false]) expect(floatingParts(make('uyghur-khushtar', { sympathetic, bow }), 0.0016)).toEqual([]);
+    const g = make('uyghur-khushtar', { sympathetic });
+    expect(g.userData.courseLayout.totalStrings).toBe(sympathetic ? 11 : 4);
+    for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs', 'bow_hair']) expect(touches(part(g, 'main_strings'), part(g, name), 0.0008), name).toBe(true);
+    if (sympathetic) for (const name of ['bridge', 'fingerboard', 'sympathetic_pegs']) expect(touches(part(g, 'sympathetic_strings'), part(g, name), 0.0008), name).toBe(true);
+  });
+  it('puts all sympathetic pegs on one side', () => {
+    const g = make('uyghur-khushtar', { bow: false }), neck = size(g, 'neck');
+    expect(size(g, 'sympathetic_pegs').max.x).toBeLessThan((neck.min.x + neck.max.x) / 2);
+  });
+  it('opens the sound holes into a hollow bowl', () => {
+    const g = make('uyghur-khushtar', { bow: false }), foot = size(g, 'resonator').min.y;
+    const front = size(g, 'soundboard').max.z;
+    for (const x of [-0.05, 0.05]) {
+      const hit = hits(g, [x, foot + 0.149, 1], [0, 0, -1])[0]!;
+      expect(hit.object.name).toBe('resonator_hollow');
+      expect(front - hit.point.z).toBeGreaterThan(0.03);
+    }
+  });
+});

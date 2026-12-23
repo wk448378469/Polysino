@@ -103,7 +103,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [维吾尔族弹布尔](packages/assets/instruments/uyghur-tanbur/culture.md) | 乐器 | 品位数量、共鸣箱 |
 | [维吾尔族艾捷克](packages/assets/instruments/uyghur-aijieke/culture.md) | 乐器 | 主奏弦、共鸣弦、共鸣箱 |
 | [维吾尔族卡龙琴](packages/assets/instruments/uyghur-qalun/culture.md) | 乐器 | 弦组数量、琴箱轮廓 |
-| [维吾尔族胡西塔尔](packages/assets/instruments/uyghur-khushtar/culture.md) | 乐器 | 主奏弦、共鸣弦、共鸣箱 |
+| [维吾尔族胡西塔尔](packages/assets/instruments/uyghur-khushtar/culture.md) | 乐器 | 共鸣弦、琴弓 |
 | [维吾尔族花帽](packages/assets/clothing/uyghur-doppa/culture.md) | 服饰 | 帽面纹样、帽高、刺绣纹样、边缘串珠 |
 | [维吾尔族花毡](packages/assets/household/uyghur-flower-felt/culture.md) | 生活器具 | 中心纹样、深色边框、穗边 |
 | [维吾尔族艾德莱斯绸](packages/assets/household/uyghur-atlas-silk/culture.md) | 生活器具 | 纹样、垂下的长度、褶皱、经线头 |
