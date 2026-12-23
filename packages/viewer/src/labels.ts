@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
+  'uyghur-dutar': {
+    zh: '转到侧面看，琴箱几乎和正面一样宽，像半个瓜。全琴只有两根弦、两个弦轴，一个朝前，一个朝左。把长度拉短，就是民间常见的小都塔尔。',
+    en: 'Turn it sideways: the bowl is almost as deep as it is wide, like half a melon. There are only two strings and two pegs, one facing forward and one pointing left. Shorten it to get the small dutar more common at home.',
+  },
   'uyghur-satar': {
     zh: '十三根弦里，弓只碰最右边的铜弦。看琴码：它斜着放，右端翘起来，把这根弦托得最高。左侧六根细弦走不到琴头，半路就钻进琴杆，系在下面的小弦轴上。',
     en: 'Of thirteen strings, the bow touches only the brass one at the right. Look at the bridge: it lies at a slant, and its raised end lifts that string highest. Six thin strings on the left never reach the head. They dive into the neck partway up and tie to the lower pegs.',
@@ -1019,6 +1023,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       almond: { zh: '巴旦木纹', en: 'Almond pattern' }, comb: { zh: '木梳纹', en: 'Comb pattern' }, lute: { zh: '热瓦普琴纹', en: 'Lute pattern' },
     };
     return names[String(p.pattern ?? 'almond')]!;
+  },
+  'uyghur-dutar': p => {
+    const small = Number(p.length ?? 1.4) < 1.1;
+    return p.inlay === false
+      ? (small ? { zh: '素面小琴', en: 'Small, plain' } : { zh: '素面大琴', en: 'Large, plain' })
+      : (small ? { zh: '骨饰小琴', en: 'Small, inlaid' } : { zh: '骨饰大琴', en: 'Large, inlaid' });
   },
   'uyghur-satar': p => p.inlay === false
     ? { zh: '素面琴杆', en: 'Plain neck' }

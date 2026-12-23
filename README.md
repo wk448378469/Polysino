@@ -98,7 +98,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [达甫（手鼓）](packages/assets/instruments/dap/culture.md) | 乐器 | 直径、铁环数、羊皮/蟒皮、摆放、鼓框镶嵌 |
 | [英吉沙小刀](packages/assets/tools/yengisar-knife/culture.md) | 工具 | 刃长、刀身式样、刀柄式样、入鞘/出鞘、彩石镶嵌 |
 | [英吉沙土陶盖罐](packages/assets/vessels/yengisar-pottery-jar/culture.md) | 饮食器具 | 腹径、尖钮盖、施釉、纹带与陶胎配色 |
-| [维吾尔族都塔尔](packages/assets/instruments/uyghur-dutar/culture.md) | 乐器 | 共鸣箱、丝弦品 |
+| [维吾尔族都塔尔](packages/assets/instruments/uyghur-dutar/culture.md) | 乐器 | 全长、骨饰 |
 | [维吾尔族萨塔尔](packages/assets/instruments/uyghur-satar/culture.md) | 乐器 | 骨饰、琴弓 |
 | [维吾尔族弹布尔](packages/assets/instruments/uyghur-tanbur/culture.md) | 乐器 | 品位数量、共鸣箱 |
 | [维吾尔族艾捷克](packages/assets/instruments/uyghur-aijieke/culture.md) | 乐器 | 形制、琴弓 |

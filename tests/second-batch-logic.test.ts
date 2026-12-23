@@ -1224,3 +1224,26 @@ describe('satar', () => {
     for (const name of ['sympathetic_strings', 'soundboard', 'bridge']) expect(touches(part(g, 'bow_hair'), part(g, name), 0.002), name).toBe(false);
   });
 });
+
+describe('dutar', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it('matches the museum piece: 140 by 27 by 24 cm with 16 frets', () => {
+    const g = make('uyghur-dutar'), all = new Box3().setFromObject(g), bowl = size(g, 'resonator');
+    expect(all.max.y - all.min.y).toBeCloseTo(1.4, 2);
+    expect(bowl.max.x - bowl.min.x).toBeCloseTo(0.27, 2);
+    expect(size(g, 'soundboard').max.z - bowl.min.z).toBeCloseTo(0.24, 2);
+    copiesOf(part(g, 'frets'), 16);
+  });
+  it('holds every piece at each size, and each string meets bridge, nut and peg', () => {
+    for (const length of [0.8, 1.4, 1.45]) for (const inlay of [true, false]) {
+      const g = make('uyghur-dutar', { length, inlay });
+      expect(floatingParts(g, 0.0016)).toEqual([]);
+      for (const s of ['string_low', 'string_high']) for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) expect(touches(part(g, s), part(g, name), 0.001), s + ' ' + name).toBe(true);
+    }
+  });
+  it('faces one peg forward and one to the left', () => {
+    const g = make('uyghur-dutar'), pegs = size(g, 'tuning_pegs'), neck = size(g, 'neck');
+    expect(neck.min.x - pegs.min.x).toBeGreaterThan(0.015);
+    expect(pegs.max.z - neck.max.z).toBeGreaterThan(0.015);
+  });
+});

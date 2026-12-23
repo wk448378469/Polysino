@@ -1,46 +1,46 @@
 # 维吾尔族都塔尔 · Uyghur dutar
 
 - 民族：维吾尔族
-- 地区：新疆南疆喀什等地，也流传于新疆各地的维吾尔族社区
+- 地区：新疆各地，南疆最普遍
 - 类别：乐器 · 弹拨乐器
+- 名称：来自波斯语，意思是「两根弦」；又写作都它尔、独它尔
 
-> 状态：v0.1，模型取新疆维吾尔族两弦都塔尔的通用结构。不同地区和年代可见音箱比例、品数、材料与装饰差异，本模型用参数表达梨形或瓢形琴箱以及十六或十八品的常见变体。
+## 形制要点
 
-## 形制要点（建模依据）
-
-| 部位 | 传统形制 | 模型里的处理 |
+| 部位 | 资料记载 | 模型里的处理 |
 |---|---|---|
-| 共鸣箱 | 桑木或杏木制成，瓢形或梨形，常由木板条拼粘 | `resonator`、`body` 参数 |
-| 面板 | 桐木面板，上部开五个小音孔，常组成花朵状 | `soundboard`、`sound_holes` |
-| 琴弦 | 两根肠衣弦、丝弦或现代尼龙弦 | `strings`，从尾部经过琴桥、琴枕连接至弦轴 |
-| 品位 | 琴杆缠十五至十八个丝弦品 | `frets`，支持十六和十八品 |
-| 琴桥 | 面板下部的活动或小型琴码 | `bridge` |
-| 琴头 | 正面和侧面设角状弦轴 | `pegbox`、`tuning_pegs` |
-| 装饰 | 琴身周围常见骨片、贝壳或黑白相间嵌饰 | `body_inlay` |
+| 尺寸 | 上海音乐学院东方乐器博物馆藏一件约 1965 年的琴，长 140、宽 27、厚 24 厘米；喀什地区行政公署写有大有小，一般长 82 厘米左右 | 默认照馆藏这件，`length` 可以调小 |
+| 琴箱 | 很大的半瓢形，用桑木薄板条拼粘 | 背面十条木板，厚度接近宽度 |
+| 面板 | 薄桑木板；百度百科说没有出音孔 | 不开孔 |
+| 弦 | 两根，原来用丝弦，馆藏这件是尼龙弦 | 从琴底经琴码、弦枕到弦轴 |
+| 品 | 丝弦缠成，馆藏这件 16 品 | 16 个，绕琴颈一圈 |
+| 弦轴 | 琴头正面、左侧面各一个 | 照此，做成弯角形 |
+| 装饰 | 琴箱后壁、琴杆正反面都有骨质花纹 | 面板边黑白相间，琴颈有菱形和长尖叶；背面没有做 |
 
-## 用途与文化语境
+## 容易做错的地方
 
-都塔尔是维吾尔族民间普及的指弹弦乐器，可独奏，也常与手鼓、弹布尔等乐器为歌舞和木卡姆伴奏。它的长颈、两弦和瓢形共鸣箱构成了新疆弹拨乐器中很鲜明的视觉识别。
+- 琴箱很深，从侧面看是个大半圆，不是扁的。
+- 只有两根弦、两个弦轴，而且不对称：一个朝前，一个朝左。
+- 用手指弹，不用弓，也不用拨片。
 
-模型依据通用形制，不复刻任何一件馆藏或任何一位制作者的作品。
+## 推测和简化
+
+- 调短时整把琴按比例缩小。资料只给了小琴的长度，宽和厚没有查到。
+- 品的间距按半音排列，是估计。
+- 馆藏照片上，面板靠近琴颈处有几个小点，看不清是孔还是嵌饰，模型没有做。
+- 骨饰按同样的题材重新画，没有照搬馆藏那件。
 
 ## 来源
 
-- [喀什市人民政府 · 维吾尔民族乐器](https://www.kashi.gov.cn/ksdqxzgs/c106706/202101/e139eacaa03143d48eae5847e0e1e839.shtml)
-- [上海音乐学院东方乐器博物馆 · 新疆传统乐器捐赠](https://bowuguan.shcmusic.edu.cn/2026/0930/c551a62275/page.htm)
-- [Geidai Global Art Catalog · Dutar](https://www.geidai.ac.jp/labs/koizumi/english/gcato/html-text/259.html)
-- [新疆地区行政公署 · 多彩的新疆民族乐器](https://www.kashi.gov.cn/ksdqxzgs/c106706/202101/2589fab34117458a9d3f675cffea7a82.shtml)
+- 上海音乐学院东方乐器博物馆：2026 年新疆乐器捐赠报道，含尺寸、弦、品、弦轴和照片（已读原文，已看图）
+  <https://bowuguan.shcmusic.edu.cn/2026/0930/c551a62275/page.htm>
+- 喀什地区行政公署《中国维吾尔十二木卡姆乐器简介》：琴箱做法、弦轴位置、骨饰、一般长度（已读原文）
+  <https://www.kashi.gov.cn/ksdqxzgs/c106706/202011/5acebe1c503b44cf9518e0bf1a2e23b7.shtml>
+- 百度百科《都塔尔》：用途，面板无出音孔（只读到摘要）
+  <https://baike.baidu.com/item/%E9%83%BD%E5%A1%94%E5%B0%94/9371399>
 
-## 复核来源
-
-2026-12-19 编写时读过上列网页和以下资料：
-
-- [Caltech · Uyghur culture presentation](https://tecto.caltech.edu/outreach/trips/GPS_TienShan2006/Presentations/uyghur_culture.ppt)
-- [Wende Museum · Traditional Central Asian Musical Instruments](https://wendemuseum.org/traditional-central-asian-musical-instruments-from-the-collection-of-ian-price/)
-- [UNESCO · Dutar structure reference](https://ich.unesco.org/doc/src/46297.pdf?v=1574432263)
-
----
+照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
 
 ## English summary
 
-The Uyghur dutar is a two-stringed long-necked lute from Xinjiang. It has a pear-shaped or gourd-like wooden resonator, a paulownia soundboard with flower-like sound holes, tied frets, a small bridge and paired side tuning pegs. It is used for solo playing and to accompany Uyghur songs, dances and muqam. This model presents common structural features and regional options without copying one museum object.
+The dutar's name comes from Persian and means "two strings". The model follows a dutar of about 1965 in the Oriental Musical Instruments Museum in Shanghai: 140 cm long, 27 cm wide and 24 cm deep, with two strings, 16 frets and two pegs. The bowl is nearly as deep as it is wide and is built from thin staves. One peg faces forward and the other points to the left. Everyday dutars are often much shorter, around 82 cm, so the length can be changed; the other sizes then shrink in proportion, which is an estimate. The bone inlay is a new drawing on the same themes.

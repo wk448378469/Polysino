@@ -495,7 +495,7 @@ describe('instrument structural logic', () => {
 
   it('keeps dutar low and high strings on bridge, nut, pegs and tailpiece', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-dutar')!;
-    for (const input of [{}, { body: 'gourd', frets: 'eighteen' }] as const) {
+    for (const input of [{}, { length: 0.8, inlay: false }] as const) {
       const root = asset.createAsset(input);
       const parts = meshes(root);
       const bridge = mergedBox(parts, (name) => name === 'bridge');

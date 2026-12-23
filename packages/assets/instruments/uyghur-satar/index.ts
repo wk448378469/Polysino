@@ -7,7 +7,7 @@
  */
 import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
-  AssetBuilder, bowlShell, box, combine, defineParams, extrudeShape, loft, resolveParams, rod, shapeFrom, tPeg,
+  AssetBuilder, bowlShell, box, combine, defineParams, loft, plate, resolveParams, rod, tPeg,
   type AssetMeta, type BowlRing, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
@@ -63,7 +63,6 @@ export function createAsset(input: Partial<UyghurSatarParams> = {}) {
   const b = new AssetBuilder(meta.id).zone('wood', p.woodColor).zone('face', p.faceColor).zone('bone', p.boneColor)
     .zone('peg', '#40241b').zone('string', '#cfc9b8').zone('brass', '#c9a14a').zone('hair', '#ece5d4');
   const BOARD = .003, F = .003; // the soundboard is 3 mm thick; its front is z = 0 and the neck stands 3 mm proud
-  const plate = (q: Point2[], from: number, thick: number) => extrudeShape(shapeFrom(q), thick).translate(0, 0, from + thick / 2);
   const mirror = (q: Point2[]) => [...q, ...q.filter(([x]) => x > 0).map(([x, y]): Point2 => [-x, y]).reverse()];
 
   b.add('resonator', bowlShell(BOWL).translate(0, 0, -BOARD), 'wood');
