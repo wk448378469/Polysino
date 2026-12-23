@@ -1108,3 +1108,22 @@ describe('Hani mushroom house', () => {
     }
   });
 });
+
+describe('atlas silk', () => {
+  const dyed = ['silk_ground', 'dyed_main', 'dyed_second', 'dyed_core'];
+  it.each(['almond', 'comb', 'lute'])('covers the whole 40 cm width on both faces with the %s pattern', pattern => {
+    const g = make('uyghur-atlas-silk', { pattern });
+    const box = new Box3();
+    for (const n of dyed) box.expandByObject(part(g, n));
+    expect(box.max.x - box.min.x).toBeCloseTo(0.4, 3);
+    const meshes = dyed.map(n => part(g, n));
+    for (let x = -0.19; x < 0.195; x += 0.019) for (let k = 0.03; k < 0.75; k += 0.057) {
+      const y = box.min.y + (box.max.y - box.min.y) * k;
+      for (const z of [1, -1]) {
+        const ray = new Raycaster(new Vector3(x + 0.0007, y, z), new Vector3(0, 0, -z));
+        const hit = ray.intersectObjects(meshes);
+        expect(hit.length, `${x} ${y} ${z}`).toBeGreaterThan(0);
+      }
+    }
+  });
+});

@@ -1,37 +1,45 @@
 # 维吾尔族艾德莱斯绸 · Uyghur atlas silk
 
 - 民族：维吾尔族
-- 维吾尔语名称：艾德莱斯常见转写为 `ätläs`，不同资料的拉丁转写可能不同
+- 维吾尔文名称：ئەتلەس
 - 类别：生活器具 · 丝绸织物
+- 主要产地：新疆和田、洛浦、喀什、莎车
 
 ## 形制要点
 
-| 部位 | 资料中的工艺与材料 | 模型里的处理 |
+| 部位 | 资料记载 | 模型里的处理 |
 |---|---|---|
-| 原料 | 以蚕丝为主要原料，经过缫丝、纺丝、并丝等准备工序 | `silk_panel` 使用柔软的网格布面表达丝绸展示卷 |
-| 染织 | 先捆扎、染色、拼图，再人工织造，形成有晕染边缘的彩色图案 | `pattern` 提供火焰色带、巴旦木纹和流动波纹三种抽象方案 |
-| 色彩 | 常见红、绿、蓝、黄等鲜艳色彩，也有当代新色系 | `colorA`、`colorB`、`colorC` 和 `silkColor` 可调 |
-| 图案 | 可取样于植物、巴旦木、胡杨、乐器、羊角、木梳和宝石等 | 模型使用抽象色带和几何巴旦木形，不复刻某一匹布 |
-| 展示 | 艾德莱斯可用于衣裙、头巾、围巾和披肩 | 这里用木杆悬挂一幅布面，强调丝绸的垂坠与纹样 |
+| 幅宽 | 一般只有 40 厘米；传统织机织一匹，长约 6 米 | 布面宽 40 厘米，只展示其中垂下的 1 至 1.7 米 |
+| 染法 | 先把经线扎结、分层染色，再上机织；染液渗润，花纹边缘自然形成参差的色晕 | 布面分成 22 条经线带，颜色只顺着经线走，每条的断口高低不一 |
+| 排列 | 图案呈长条形，有的两个一排，有的三个一排交错排列 | 做成两个一排，上下重复三次 |
+| 题材 | 巴旦木、木梳、流苏、耳坠、锯子、镰刀、热瓦普琴等，抽象变形而来 | 可选巴旦木、木梳、热瓦普琴三种 |
+| 颜色 | 常分黑、红、黄和多色几类；和田、洛浦多用黑白，喀什、莎车色彩更艳 | 预设有黄、黑、红和蓝底 |
 
 ## 容易做错的地方
 
-- 艾德莱斯绸是织染工艺和材料名称，不等于一种固定服装。模型展示的是布匹，不把它直接塑造成特定款式的裙子或头巾。
-- 艾德莱斯的图案和配色有地方、时代和作坊差异。预设是观察用的色带家族，不代表唯一传统配色。
-- 扎染、拼图和织造是连续工艺，模型只表现完成后的布面层次，不把色带当成后贴的塑料装饰。
-- 低多边形版本夸大了色带边缘和褶皱，便于在 3D 视图中阅读。真实丝绸的光泽和纤维细节远比模型细腻。
+- 花纹是织之前就染在经线上的，不是印上去、也不是绣上去的，所以两面都能看到，边缘不会是整齐的横线。
+- 艾德莱斯绸是衣料，不是一种固定的衣服。它常做成连衣裙，也做头巾和披肩。
+- 黑艾德莱斯历史最久，多给中老年妇女做衣服；红色的受年轻女子喜爱。
+
+## 推测和简化
+
+- 没有找到注明尺寸的馆藏单件。花纹是按资料里的题材和排列重新画的，没有照搬某一匹绸；每个花纹的长短是估计。
+- 真正的色晕细如羽毛，这里简化成锯齿。
+- 搭到横杆背后的一小截只做了底色。木架是陈列用的，不是传统器具。
 
 ## 来源
 
-- 中国非物质文化遗产网：《新疆维吾尔族艾德莱斯绸织染技艺》
+- 祁舂英（中央民族大学博物馆）《维吾尔族“艾德莱斯绸”之工艺》：幅宽、匹长、染法、排列、题材、分类（已读全文）
+  <https://tsjyb.jsbc.edu.cn/_upload/article/files/75/69/7346c62b453cbd4126bdc45fd5a0/0e35cdee-91a1-4682-8c0c-50c0081ad344.pdf>
+- 天山网-新疆日报《“老三样”咋闯新市场》：幅宽 40 厘米、四大类（已读）
+  <https://china.gansudaily.com.cn/system/2024/02/26/030960329.shtml>
+- 新华网《艳丽艾德莱斯绸炫亮新疆洛浦》：幅宽、题材，以及织机、经线和成品照片（已读转载页）
+  <https://www.163.com/dy/article/FIJLSJ4E054578U3.html>
+- 中国非物质文化遗产网：新疆维吾尔族艾德莱斯绸织染技艺
   <https://www.ihchina.cn/project_details/14499.html>
-- 新疆维吾尔自治区文化和旅游厅：《新疆艾德莱斯绸为何能换发新魅力？》
-  <https://wlt.xinjiang.gov.cn/wlt/hydt/202306/d211df358336470aba6c4d62e2dfea49.shtml>
-- 《融中国传统手工艺材料更新版》中的艾德莱斯绸条目
-  <https://prohelvetia.ch/app/uploads/2024/11/Rong-Library-Chinese-Traditional-Crafts.pdf#page=110>
 
-模型依据公开资料中反复出现的蚕丝、捆扎染色、拼图、手工织造和彩色条带制作。色带形状、布幅尺寸和褶皱是低多边形展示用近似，不复刻某一匹实物。
+照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
 
 ## English summary
 
-Uyghur atlas silk is a handwoven silk associated with southern Xinjiang. Preparatory work includes reeling and twisting silk, tying and dyeing sections, joining the pattern, and weaving the cloth. Bright red, green, blue, and yellow are common, while motifs may draw from plants, almonds, instruments, horns, combs, or gems. This model presents a hanging textile panel with soft folds and three abstract pattern families. It is a material study rather than a reconstruction of one garment or one bolt of cloth.
+Atlas silk is woven in Hotan, Lop, Kashgar and Yarkand in southern Xinjiang. The warp is tied and dyed in several baths before weaving, so colour runs along the threads and every motif ends in feathery edges. A bolt is only about 40 cm wide and about 6 m long. Motifs are drawn from almonds, combs, tassels, tools and lutes, usually set two or three across. Black, red, yellow and many-coloured cloths are the usual groups. The model shows a 40 cm wide length over a display stand. Its motifs are new drawings on traditional subjects, not a copy of one cloth.

@@ -451,8 +451,8 @@ const labels: Record<string, Localized> = {
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
   'uyghur-atlas-silk': {
-    zh: '蚕丝经过捆扎、染色、拼图和手工织造，形成艾德莱斯绸的彩色条带。转到侧面，可以看见丝绸柔软的纵向波折和下摆流苏。',
-    en: 'Silk is tied, dyed, joined, and handwoven into atlas bands. Turn to the side to see the soft vertical drape and the optional fringe along the finished edge.',
+    zh: '花纹在织之前就染好了：把经线扎紧，一遍遍下染缸，再上机织。颜色顺着丝线洇开，边缘便参差像羽毛。凑近看，每种颜色都只沿着经线走。',
+    en: 'The pattern exists before the cloth does. Warp threads are tied, dyed again and again, then woven. Colour creeps along the silk and leaves feathery edges. Look closely: every colour follows the warp.',
   },
   'uyghur-aywan-house': {
     zh: '屋顶正中高出一截，四面都是花格窗，底下就是中厅。揭开屋顶，能看见厅里的四根柱子和角上的土炕。',
@@ -1001,6 +1001,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '没有草顶，正房也是平平的泥顶，这样的房子叫土掌房。',
       en: 'Without the thatch, the main house has a flat earthen roof as well.',
     };
+  },
+  'uyghur-atlas-silk': p => {
+    const names: Record<string, Localized> = {
+      almond: { zh: '巴旦木纹', en: 'Almond pattern' }, comb: { zh: '木梳纹', en: 'Comb pattern' }, lute: { zh: '热瓦普琴纹', en: 'Lute pattern' },
+    };
+    return names[String(p.pattern ?? 'almond')]!;
   },
   'jing-monochord': p => {
     if (p.body === 'bamboo') return {
