@@ -307,7 +307,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [水族马尾绣背带](packages/assets/household/shui-baby-carrier/culture.md) | 生活器具 | 主纹、背带尾、绣线配色 |
+| [水族马尾绣背带](packages/assets/household/shui-baby-carrier/culture.md) | 生活器具 | 背带尾、小铜片、织锦和绣线配色 |
 
 ### 仡佬族
 

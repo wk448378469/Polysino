@@ -7,13 +7,22 @@
 ## 看点与建模
 
 - 丝线缠裹白马尾，再盘钉成凸起的轮廓，轮廓内用彩线填绣。
-- 背带呈 T 形，由上部宽幅、中间主片、尾片和长带组成。蝴蝶、石榴、葵花等是常见纹样。
-- 国际民间艺术博物馆的一件平铺为 102.9 × 169.5 厘米。
+- 做线时取两到四根马尾合股，外面反向缠上白丝线，又硬又有弹性，盘出的轮廓圆润不走形。
+- 整体依照民族文化宫所藏的一件，20 世纪 80 年代征集于三都。背带呈 T 形，红色为底，上宽 57 厘米，长 106 厘米，顶端两侧各接一条长 60、宽 5 厘米的背带手。
+- 自上而下是一排五个方绣片、一条横片、中间的大蝴蝶和两侧竖条，下半截是一整片。中间一轮太阳，里头是生命树，树上一颗石榴花；上下各一只蝴蝶，左右各一只鹰，四角是葫芦，边上的弯线代表雷电。
+- 背带手和绣片边上是连续的螺蛳纹，取多子之意。绣面上钉小铜片，叫「金钱」。
+- 整件由 22 块小绣片拼成，做完要 52 道工序。
+
+## 传说与礼俗
+
+相传一位母亲把孩子放在田埂上，孩子被烈日晒晕，一只大蝴蝶飞来张开翅膀遮住太阳，救了他。蝴蝶从此绣在背带上。女儿生头一个孩子时，外婆或舅母送来马尾绣背带。
 
 ## 模型取舍
 
-- 主片和尾片的宽高按比例估计，长带缩短后搭在架子上。
-- 图案是通用设计，没有照抄传承人的绣稿。针脚简化成一层凸起线条。
+- 分区和尺寸依照馆藏，纹样另画，没有照抄。方绣片里的「寿」字没有写，用花形代替。
+- 馆方图片的宽高比和文中尺寸不一致，这里以文中尺寸为准。
+- 国际民间艺术博物馆的一件平铺为 102.9 × 169.5 厘米，可见大小差别不小。
+- 不带尾片的一种没有对照实物，只为看清上半截。架子为陈列用。
 
 ## 来源
 
@@ -23,6 +32,8 @@
 - [Museum of International Folk Art · Baby carrier](https://collection.moifa.org/objects/88287/baby-carrier)，只读到搜索摘录，平铺尺寸。
 - [百度百科 · 水族马尾绣](https://baike.baidu.com/item/%E6%B0%B4%E6%97%8F%E9%A9%AC%E5%B0%BE%E7%BB%A3)，只读到搜索摘录，制作与纹样。
 
+- [民族文化宫 · 水族马尾绣背儿带](https://www.cpon.cn/cms/a/7099.html)，2026-12-23 读过原文并看过图片，尺寸、分区、纹样含义与工序。
+
 ## English summary
 
-A baby carrier by Shui women of Sandu, Guizhou. Silk-wrapped horsetail is stitched down in raised outlines and filled with coloured silk. A museum example measures about 103 by 170 cm when laid flat. Panel proportions are estimates. The motifs are generic and the long straps are shortened over the rail.
+A baby carrier by Shui women of Sandu, Guizhou. Silk-wrapped horsetail is stitched down in raised outlines and filled with coloured silk. The layout and size follow a carrier from Sandu in the Cultural Palace of Nationalities: a T-shaped cloth 57 cm wide at the top and 106 cm long, with straps 60 cm long. Five squares and a long strip sit above a great butterfly. On the tail a sun holds the tree of life, with butterflies, eagles, gourds and thunder scrolls around it. The motifs are drawn afresh, and the character for long life is left out. The version without a tail is only for viewing the upper part.

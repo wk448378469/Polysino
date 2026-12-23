@@ -307,7 +307,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Shui horsetail-embroidered baby carrier](packages/assets/household/shui-baby-carrier/culture.md) | Household | motif, tail panel, silk colours |
+| [Shui horsetail-embroidered baby carrier](packages/assets/household/shui-baby-carrier/culture.md) | Household | tail panel, copper discs, brocade and silk colours |
 
 ### Gelao
 

@@ -131,8 +131,8 @@ const labels: Record<string, Localized> = {
     en: 'Seven discs line up, ringed with silk thread, and two leather thongs hang from the middle of each. The large pair above stands for the sun and moon.',
   },
   'shui-baby-carrier': {
-    zh: '白色的轮廓微微凸起，那是缠了丝线的马尾。大蝴蝶在中间，上头两角各有一颗石榴。',
-    en: 'The raised white outlines are horsetail wrapped in silk. A great butterfly fills the centre, with a pomegranate at each side above.',
+    zh: '白色的轮廓微微凸起，那是缠了丝线的马尾。大蝴蝶在上，一轮太阳在下，都盼着孩子平安长大。',
+    en: 'The raised white outlines are horsetail wrapped in silk. A great butterfly above and a sun below both wish the child a safe life.',
   },
   'derung-blanket': {
     zh: '彩条顺着经线从头通到尾，两幅窄布拼成一条宽毯。前面的竹箩和木刀，就是织它的家什。',
@@ -866,14 +866,15 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'shui-baby-carrier': p => {
-    if (p.pattern === 'sun') return {
-      zh: '中间换成一朵太阳花，花瓣向四面张开。白色马尾线勾住每一道边。',
-      en: 'A sunflower opens across the central panel. White horsetail cord outlines every petal.',
-    };
     if (p.tail === false) return {
-      zh: '没有尾片，中间的大蝴蝶更加醒目。两条长带搭过横杆，用时系在大人胸前。',
-      en: 'Without its tail, the great butterfly stands out more clearly. The long straps go over the rail and tie across the adult’s chest in use.',
+      zh: '收起尾片，只看上半截。五个方绣片排在顶上，底下的大蝴蝶张开翅膀。',
+      en: 'Without the tail, the upper part stands alone. Five embroidered squares run along the top, and the great butterfly spreads its wings below.',
     };
+    if (p.coins === false) return {
+      zh: '绣面上没有钉小铜片，螺蛳纹和蝴蝶的白线看得更清楚。',
+      en: 'With no copper discs on the panels, the white lines of the snail scrolls and the butterfly are easier to follow.',
+    };
+    return undefined;
   },
   'derung-blanket': p => {
     if (p.tools === false) return {

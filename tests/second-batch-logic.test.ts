@@ -1013,3 +1013,24 @@ describe('Jino great drum', () => {
     expect(touches(part(g, 'sun_pegs'), part(g, 'stand_cradles'))).toBe(false);
   });
 });
+
+describe('Shui baby carrier', () => {
+  const size = (g: Group, n: string) => new Box3().setFromObject(part(g, n)).getSize(new Vector3());
+  it('matches the measured museum carrier', () => {
+    const cloth = size(make('shui-baby-carrier'), 'panels');
+    expect(cloth.x).toBeCloseTo(.57, 2);
+    expect(cloth.y).toBeCloseTo(1.06, 2);
+  });
+
+  it.each([{}, { tail: false }, { coins: false }])('keeps the embroidery on the cloth and the straps over the rail on %j', input => {
+    const g = make('shui-baby-carrier', input), cloth = new Box3().setFromObject(part(g, 'panels'));
+    for (const n of ['panel_grounds', 'silk_fill', 'gold_braid']) {
+      const b = new Box3().setFromObject(part(g, n));
+      expect(b.min.x, n).toBeGreaterThan(cloth.min.x); expect(b.max.x, n).toBeLessThan(cloth.max.x);
+      expect(b.min.y, n).toBeGreaterThan(cloth.min.y); expect(b.max.y, n).toBeLessThan(cloth.max.y);
+      expect(b.max.z - cloth.max.z, n).toBeLessThan(.006);
+    }
+    expect(touches(part(g, 'straps'), part(g, 'panels'))).toBe(true);
+    expect(new Box3().setFromObject(part(g, 'straps')).max.y).toBeGreaterThan(cloth.max.y);
+  });
+});

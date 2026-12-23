@@ -1,6 +1,11 @@
+/**
+ * Horsetail-embroidered baby carrier of the Shui (水族马尾绣背儿带): a T-shaped
+ * cloth edged in red brocade, a butterfly on the upper part and a sun on the
+ * tail, with two shoulder straps. Sources: ./culture.md
+ */
 import { ShapeGeometry, type BufferGeometry, type Vector3Tuple } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, loft, quadMesh, rack, resolveParams, shapeFrom,
+  AssetBuilder, box, combine, defineParams, extrudeFront, loft, quadMesh, rack, resolveParams, shapeFrom,
   type AssetMeta, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
@@ -8,37 +13,32 @@ export const meta: AssetMeta = {
   id: 'shui-baby-carrier', version: '0.1.0', category: 'household', ethnicGroups: ['shui'],
   name: { zh: '水族马尾绣背带', en: 'Shui horsetail-embroidered baby carrier' },
   summary: {
-    zh: '贵州三都的水族妇女挑出白马尾，缠上白丝线，做成又硬又亮的绣线。她们用它盘出蝴蝶、石榴的轮廓，再拿彩线把里头填满。外婆送来的背带要绣上一年半载，娃娃就在这只大蝴蝶后头长大。',
-    en: 'Shui women in Sandu, Guizhou, wrap strands of white horsetail in silk to make a cord that is stiff and bright. They couch it down to outline butterflies and pomegranates, then fill the shapes with coloured thread. A carrier can take many months to sew, and a child grows up behind its great butterfly.',
+    zh: '贵州三都的水族妇女挑出白马尾，缠上白丝线，做成又硬又亮的绣线。她们用它盘出蝴蝶、石榴的轮廓，再拿彩线把里头填满。相传有只大蝴蝶展翅替田埂上的娃娃挡过毒日头，所以背带中央总绣着它。头一个孩子出生，外婆便送来这样一条。',
+    en: 'Shui women in Sandu, Guizhou, wrap strands of white horsetail in silk to make a cord that is stiff and bright. They couch it down in outlines and fill the shapes with coloured thread. In a local story a great butterfly once spread its wings to shade a baby from the fierce sun, so it is sewn at the heart of the carrier. A grandmother gives one when the first child is born.',
   },
   tags: ['贵州', '三都', '马尾绣', '蝴蝶', '石榴', '背儿带', '育婴', 'Guizhou', 'Sandu', 'embroidery', 'horsehair', 'butterfly', 'baby carrier'],
-  dimensions: [1.1, 1.167, 0.34], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.96, 1.212, 0.34], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
-  pattern: {
-    type: 'choice', options: ['butterfly', 'sun'], default: 'butterfly', affects: 'geometry',
-    label: { zh: '主纹', en: 'Main motif' },
-    optionLabels: { butterfly: { zh: '蝴蝶', en: 'Butterfly' }, sun: { zh: '太阳花', en: 'Sunflower' } },
-    describe: { zh: '蝴蝶或太阳花。', en: 'A butterfly or a sunflower.' },
-  },
-  tail: { type: 'toggle', default: true, affects: 'geometry', label: { zh: '背带尾', en: 'Tail panel' }, describe: { zh: '下半截的绣片，垫住孩子的腿。', en: 'The lower embroidered panel that supports the child’s legs.' } },
-  clothColor: { type: 'color', default: '#1e2130', label: { zh: '底布', en: 'Ground cloth' }, describe: { zh: '深青或黑色土布。', en: 'Dark indigo or black cloth.' } },
+  tail: { type: 'toggle', default: true, affects: 'geometry', label: { zh: '背带尾', en: 'Tail panel' }, describe: { zh: '下半截的太阳纹绣片，兜住孩子。', en: 'The lower panel with its sun, which holds the child.' } },
+  coins: { type: 'toggle', default: true, affects: 'geometry', label: { zh: '小铜片', en: 'Copper discs' }, describe: { zh: '钉在绣面上的「金钱」，寓意富贵，也说能辟邪。', en: 'Tiny discs called “money”, sewn on for wealth and to ward off harm.' } },
+  clothColor: { type: 'color', default: '#86253f', label: { zh: '织锦边', en: 'Brocade' }, describe: { zh: '滚边和底布的红色织锦。', en: 'Red brocade of the backing and borders.' } },
+  groundColor: { type: 'color', default: '#1d2b2b', label: { zh: '绣片底', en: 'Panel ground' }, describe: { zh: '绣片的深色底子。', en: 'Dark ground of the embroidered panels.' } },
   cordColor: { type: 'color', default: '#efe9da', label: { zh: '马尾线', en: 'Horsetail cord' }, describe: { zh: '缠了白丝的马尾。', en: 'Horsetail wrapped in white silk.' } },
-  mainColor: { type: 'color', default: '#c13a45', label: { zh: '红绣', en: 'Red silk' }, describe: { zh: '主要的彩线。', en: 'The main coloured silk.' } },
-  secondColor: { type: 'color', default: '#3c8a78', label: { zh: '绿绣', en: 'Green silk' }, describe: { zh: '衬托的彩线。', en: 'The supporting colour.' } },
+  mainColor: { type: 'color', default: '#cf5636', label: { zh: '彩绣', en: 'Silk' }, describe: { zh: '填在轮廓里的橙红丝线。', en: 'Orange-red silk that fills the outlines.' } },
 });
 
 export type ShuiBabyCarrierParams = ParamValues<typeof params>;
 export const presets = {
-  butterfly: {},
-  sun: { pattern: 'sun', mainColor: '#d4662f', secondColor: '#4a6fb0' },
-  short: { tail: false, clothColor: '#2a2024', mainColor: '#b8457e', secondColor: '#6a9a4a' },
+  red: {},
+  indigo: { clothColor: '#2b3350', groundColor: '#15181f', mainColor: '#b8457e' },
+  upper: { tail: false },
 } satisfies Record<string, Partial<ShuiBabyCarrierParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  butterfly: { zh: '蝴蝶背带', en: 'Butterfly' },
-  sun: { zh: '太阳花背带', en: 'Sunflower' },
-  short: { zh: '无尾背带', en: 'Without a tail' },
+  red: { zh: '红锦背带', en: 'Red brocade' },
+  indigo: { zh: '青布背带', en: 'Indigo' },
+  upper: { zh: '无尾背带', en: 'Without a tail' },
 };
 
 /** A flat patch facing +Z. */
@@ -48,54 +48,109 @@ function shapeMesh(points: readonly Point2[], z: number): BufferGeometry {
 
 export function createAsset(input: Partial<ShuiBabyCarrierParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id).zone('cloth', p.clothColor).zone('cord', p.cordColor).zone('main', p.mainColor)
-    .zone('second', p.secondColor).zone('gold', '#e0b04a').zone('wood', '#80603f');
-  const low = p.tail ? .08 : .1, tailH = p.tail ? .32 : 0, bodyH = .42, yokeH = .27, y1 = low + tailH, y2 = y1 + bodyH, y3 = y2 + yokeH, bar = y3 + .045, F = .008;
-  const panels = [box([.66, yokeH, F * 2], [0, y2 + yokeH / 2, 0]), box([.5, bodyH, F * 2], [0, y1 + bodyH / 2, 0])];
-  if (p.tail) panels.push(box([.42, tailH, F * 2], [0, low + tailH / 2, 0]));
+  const b = new AssetBuilder(meta.id).zone('cloth', p.clothColor).zone('ground', p.groundColor).zone('cord', p.cordColor)
+    .zone('main', p.mainColor).zone('gold', '#d9a441').zone('copper', '#c98a4b').zone('wood', '#80603f');
+  const top = p.tail ? 1.14 : .56, bar = top + .045, F = .006;
+  // Drawn in centimetres: x from the middle, y down from the top edge.
+  const cm = (pts: readonly Point2[]): Point2[] => pts.map(([x, y]) => [x / 100, top - y / 100]);
+  const side: Point2[] = [[28.5, 0], [28.3, 19], [24.5, 26], [22.8, 32], [21.5, 45.5]];
+  const outline = (pts: readonly Point2[]) => cm([...pts, ...[...pts].reverse().map(([x, y]): Point2 => [-x, y])]);
+  const panels = [extrudeFront(outline(side), F * 2)];
+  if (p.tail) panels.push(extrudeFront(outline([[21.5, 45], [20.2, 106]]), F * 2 - .001));
   b.add('panels', combine(panels), 'cloth');
-  const fill: Record<'main' | 'second' | 'gold', BufferGeometry[]> = { main: [], second: [], gold: [] }, cords: BufferGeometry[] = [];
-  // Filled silk shape, edged with raised horsetail cord.
-  const motif = (pts: Point2[], zone: keyof typeof fill, level = 0, w = .0042) => {
-    fill[zone].push(shapeMesh(pts, F + .0012 + level * .0014));
-    const c: Vector3Tuple[][] = [], z = F + .0026 + level * .0014;
-    pts.forEach((q, i) => { const r = pts[(i + 1) % pts.length]!, d = Math.hypot(r[0] - q[0], r[1] - q[1]) || 1, nx = (r[1] - q[1]) / d * w / 2, ny = -(r[0] - q[0]) / d * w / 2;
-      c.push([[q[0] - nx, q[1] - ny, z], [q[0] + nx, q[1] + ny, z], [r[0] + nx, r[1] + ny, z], [r[0] - nx, r[1] - ny, z]]); });
-    cords.push(quadMesh(c));
-  };
-  const poly = (x: number, y: number, r: number, n: number, star = 1, a0 = 0): Point2[] => Array.from({ length: n }, (_, i) => { const a = a0 + i / n * Math.PI * 2, q = i % 2 ? r * star : r; return [x + Math.cos(a) * q, y + Math.sin(a) * q]; });
-  const rect = (x: number, y: number, w: number, h: number): Point2[] => [[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]];
-  const cy = y1 + bodyH * .5;
-  const mirror = (pts: Point2[], k: number): Point2[] => k > 0 ? pts : [...pts].reverse().map(([x, y]) => [-x, y]);
-  motif(rect(0, cy, .46, .38), 'second');
-  fill.gold.push(shapeMesh(rect(0, cy, .4, .32), F + .0024)); fill.main.push(shapeMesh(rect(0, cy, .385, .305), F + .0032));
-  if (p.pattern === 'butterfly') {
-    for (const k of [-1, 1]) {
-      motif(mirror([[.012, cy - .01], [.09, cy + .015], [.165, cy + .06], [.172, cy + .11], [.12, cy + .13], [.05, cy + .085], [.012, cy + .035]], k), 'second', 2);
-      motif(mirror([[.012, cy - .02], [.045, cy - .11], [.095, cy - .13], [.14, cy - .09], [.12, cy - .035], [.06, cy - .008]], k), 'gold', 2);
-      motif(poly(k * .115, cy + .08, .024, 8), 'main', 3, .003); motif(poly(k * .09, cy - .075, .018, 8), 'second', 3, .003);
+
+  type Zone = 'ground' | 'main' | 'gold' | 'cloth';
+  const fill: Record<Zone, BufferGeometry[]> = { ground: [], main: [], gold: [], cloth: [] };
+  const cords: Vector3Tuple[][] = [], braid: Vector3Tuple[][] = [], coins: Vector3Tuple[][] = [];
+  const at = (level: number) => F + .0008 + level * .0009;
+  const patch = (pts: readonly Point2[], zone: Zone, level: number) => { fill[zone].push(shapeMesh(cm(pts), at(level))); };
+  /** Couched line; each stretch is one flat strip. Width in centimetres. */
+  const line = (pts: readonly Point2[], level: number, w = .4, closed = false, into = cords) => {
+    const q = cm(pts), z = at(level) + .0005;
+    for (let i = 0; i < q.length - (closed ? 0 : 1); i++) {
+      const a = q[i]!, c = q[(i + 1) % q.length]!, d = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1;
+      const nx = (c[1] - a[1]) / d * w / 200, ny = -(c[0] - a[0]) / d * w / 200;
+      into.push([[a[0] - nx, a[1] - ny, z], [a[0] + nx, a[1] + ny, z], [c[0] + nx, c[1] + ny, z], [c[0] - nx, c[1] - ny, z]]);
     }
-    motif([[0, cy - .12], [.014, cy - .04], [.013, cy + .05], [0, cy + .075], [-.013, cy + .05], [-.014, cy - .04]], 'gold', 3, .003);
-  } else {
-    motif(poly(0, cy, .135, 20, .74), 'gold', 2); motif(poly(0, cy, .08, 12), 'second', 3); motif(poly(0, cy, .048, 12, .6), 'main', 4, .003);
+  };
+  const both = (pts: readonly Point2[], draw: (pts: Point2[]) => void) => { draw([...pts]); draw(pts.map(([x, y]) => [-x, y])); };
+  const rect = (x: number, y: number, w: number, h: number): Point2[] => [[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]];
+  const poly = (x: number, y: number, r: number, n: number, star = 1, a0 = 0): Point2[] => Array.from({ length: n }, (_, i) => { const a = a0 + i / n * Math.PI * 2, q = i % 2 ? r * star : r; return [x + Math.cos(a) * q, y + Math.sin(a) * q]; });
+  /** Running snail-shell scroll from one point to another. */
+  const snails = (a: Point2, c: Point2, n: number, h: number): Point2[] => {
+    const d = Math.hypot(c[0] - a[0], c[1] - a[1]), ux = (c[0] - a[0]) / d, uy = (c[1] - a[1]) / d, s = d / n;
+    return Array.from({ length: n }, (_, i) => ([[.02, 1], [.5, -1], [.95, -.35], [.62, .3]] as const).map(([u, v]): Point2 => [a[0] + ux * (i + u) * s - uy * v * h, a[1] + uy * (i + u) * s + ux * v * h])).flat();
+  };
+
+  // A row of five squares, each edged with white, above one long strip.
+  for (const i of [-2, -1, 0, 1, 2]) {
+    const x = i * 11.3;
+    patch(rect(x, 6.6, 8, 8.4), 'ground', 0); line(rect(x, 6.6, 7.2, 7.6), 0, .7, true);
+    patch(rect(x, 6.6, 5.4, 5.8), 'main', 1); patch(poly(x, 6.6, 2.7, 8, i % 2 ? .5 : .78, Math.PI / 4), 'ground', 2);
+    line(poly(x, 6.6, 1.5, 6), 2, .35, true);
   }
-  // Pomegranates in the corners of the yoke, flowers between them.
-  const yy = y2 + yokeH / 2;
-  motif(rect(0, yy, .2, .19), 'main'); motif(poly(0, yy, .07, 16, .62), 'gold', 1); motif(poly(0, yy, .028, 8), 'second', 2, .003);
+  patch(rect(0, 14.6, 52, 4.6), 'ground', 0); line(rect(0, 14.6, 52, 4.6), 0, .3, true);
+  both([[2, 14.6], [25, 14.6]], ([a, c]) => line(snails(a!, c!, 5, 1.4), 0)); patch(poly(0, 14.6, 1.6, 8, .6), 'main', 1);
+  // Side strips and corner gussets follow the narrowing waist.
+  both([[16.2, 19.6], [19.4, 19.6], [18.6, 44], [15.4, 44]], (q) => { patch(q, 'ground', 0); line(q, 0, .3, true); line(snails([(q[0]![0] + q[1]![0]) / 2, 20.5], [(q[2]![0] + q[3]![0]) / 2, 43.4], 5, .95), 0); });
+  both([[22, 20.2], [26, 20.2], [22, 28.5]], (q) => { patch(q, 'main', 0); line(q, 0, .35, true); });
+  patch(rect(0, 42.4, 23, 3), 'ground', 0); line(snails([-11, 42.4], [11, 42.4], 6, .9), 0);
+
+  // The great butterfly: scalloped wings and a pointed body, edged in gold braid.
+  const heart: Point2[] = [[-14, 19.6], [14, 19.6], [12.4, 39.4], [-12.4, 39.4]];
+  patch(heart, 'main', 0); line(heart, 0, .4, true);
+  const edged = (pts: readonly Point2[], level: number) => { patch(pts, 'ground', level); line(pts, level, .6, true, braid); };
+  both([[3, 25.6], [5.2, 21.6], [8.5, 20.4], [13.2, 20.6], [12.6, 23.6], [9.4, 24.4], [7.4, 27], [4, 27.6]], (q) => edged(q, 1));
+  both([[3.8, 28.4], [8, 27.4], [12.6, 26.4], [11.8, 29.6], [9.6, 30.2], [8.4, 32.6], [5.6, 32.4], [3.4, 31.4]], (q) => edged(q, 1));
+  edged([[0, 38.8], [-2.6, 37.8], [-5.2, 35.6], [-4.6, 33], [0, 33.6], [4.6, 33], [5.2, 35.6], [2.6, 37.8]], 1);
+  edged([[0, 33.8], [-2.2, 30.8], [-3.6, 27.6], [-2.2, 24.6], [0, 23.4], [2.2, 24.6], [3.6, 27.6], [2.2, 30.8]], 2);
+  both([[5, 26], [6.6, 23.6], [10.6, 21.8], [11.4, 22.8], [9.4, 23.2]], (q) => line(q, 1));
+  both([[5, 30.8], [7.6, 31], [8.2, 29.2], [10.8, 27.8], [9.6, 28.8]], (q) => line(q, 1));
+  both([[.3, 32], [.5, 28], [2.2, 26.6], [1.6, 25.4], [.5, 26.4]], (q) => line(q, 2));
+  both([[.6, 37.4], [2.8, 36.4], [3.6, 34.8], [2.2, 35]], (q) => line(q, 1));
+  both([[9.4, 36], [0, 0]], ([c]) => { patch(poly(c![0], c![1], 2.5, 10), 'ground', 1); line(poly(c![0], c![1], 2.1, 8), 1, .35, true); line(poly(c![0], c![1], 1, 6), 1, .35, true); });
+
+  if (p.tail) {
+    // On the tail a sun shelters the tree of life, among butterflies, gourds and thunder scrolls.
+    const Y = 74.5, field: Point2[] = [[-16.2, 47], [16.2, 47], [15.4, 100.6], [-15.4, 100.6]];
+    patch(field, 'ground', 0); line(field, 0, .35, true);
+    patch(poly(0, Y, 8.4, 24, .74), 'main', 1); line(poly(0, Y, 8.4, 24, .74), 1, .35, true);
+    patch(poly(0, Y, 5.7, 14), 'cloth', 2); patch(poly(0, Y, 4.7, 12), 'main', 3); line(poly(0, Y, 4.7, 12), 3, .35, true);
+    line([[0, Y + 3.6], [0, Y - 2.6]], 3); both([[0, Y + 1.6], [1.8, Y + .4], [2.6, Y - 1.8], [1.4, Y - 1.2]], (q) => line(q, 3)); patch(poly(0, Y - 2.6, .9, 6), 'gold', 4);
+    for (const s of [-1, 1]) {
+      const v = (d: number) => Y + s * d;
+      both([[.8, v(15)], [5.6, v(18)], [4.6, v(14.4)], [6.4, v(11.8)], [2.6, v(12)]], (q) => { patch(q, 'main', 1); line(q, 1, .35, true); });
+      patch([[0, v(17)], [1.1, v(14.4)], [0, v(10.8)], [-1.1, v(14.4)]], 'gold', 2);
+      both([[13.6, v(24)], [12, v(24.6)], [10.4, v(23.4)], [11, v(21.6)], [12.2, v(20.8)], [12.6, v(19)], [14, v(20.6)], [14.4, v(22.4)]], (q) => { patch(q, 'main', 1); line(q, 1, .35, true); });
+      both([[13.6, v(17.4)], [11.6, v(16.4)], [13.8, v(14.8)], [11.6, v(13.2)], [13.6, v(11.6)]], (q) => line(q, 1, .5));
+      both([[1.6, v(24.4)], [3, v(22.2)], [4.8, v(24.4)], [6.4, v(22.2)], [8.4, v(24.4)]], (q) => line(q, 1, .5));
+    }
+    // An eagle on either side faces the sun.
+    both([[9.6, Y - 1], [11, Y - 3.4], [14.4, Y - 5.6], [13.6, Y - 1], [14.4, Y + 5], [11.4, Y + 2.6]], (q) => { patch(q, 'main', 1); line(q, 1, .35, true); });
+  }
+  if (p.coins) {
+    // Each disc lies on the layer of silk beneath it.
+    const spots: [number, number, number][] = [-2, -1, 0, 1, 2].map((i) => [i * 11.3, 6.6, 2]);
+    for (const k of [-1, 1]) spots.push([k * 7.4, 22.6, 1], [k * 9.8, 25.4, 0], [k * 7, 29, 1], [k * 10.4, 28.6, 1], [k * 9.4, 36, 1], [k * 2, 36, 1]);
+    if (p.tail) for (const k of [-1, 1]) for (const [x, y] of [[2.6, 49], [8.6, 52.6], [8.2, 58.6], [9.4, 64.6], [3.6, 65], [8.8, 84.4], [3.6, 84], [8.2, 90.4], [8.6, 96.4], [2.6, 99.4]]) spots.push([k * x!, y!, 0]);
+    for (const [x, y, level] of spots) coins.push(cm(poly(x, y, .55, 4)).reverse().map(([u, v]): Vector3Tuple => [u, v, at(level) + .0008]));
+    b.add('copper_discs', quadMesh(coins), 'copper');
+  }
+  b.add('panel_grounds', combine(fill.ground), 'ground');
+  b.add('silk_fill', combine(fill.main), 'main');
+  if (p.tail) { b.add('silk_gold', combine(fill.gold), 'gold'); b.add('sun_ring', combine(fill.cloth), 'cloth', { shade: .8 }); }
+  b.add('gold_braid', quadMesh(braid), 'gold');
+
+  // Straps 60 cm long leave the top corners, pass over the rail and hang in front.
+  const x0 = .325, drop = bar - .46;
+  b.add('straps', combine([-1, 1].map(k => loft(([[k * .272, top - .04, -.0075], [k * .31, top + .012, -.0165], [k * x0, bar + .008, -.0125], [k * x0, bar + .0155, 0], [k * x0, bar + .006, .0145], [k * x0, bar - .06, .017], [k * x0, drop, .017]] as Vector3Tuple[]).map(q => ({ at: q, rx: .025, ry: .0025 })), { rect: true, side: [1, 0, 0] }))), 'cloth', { shade: 1.12 });
   for (const k of [-1, 1]) {
-    motif(rect(k * .21, yy, .17, .19), 'second');
-    motif(mirror([[.21, yy - .07], [.253, yy - .048], [.265, yy], [.24, yy + .035], [.235, yy + .07], [.21, yy + .052], [.185, yy + .07], [.18, yy + .035], [.155, yy], [.167, yy - .048]], k), 'main', 1);
-    motif(poly(k * .21, yy - .012, .02, 6), 'gold', 2, .003);
+    const scroll: Vector3Tuple[][] = []; line(snails([k * x0 * 100, (top - bar + .08) * 100], [k * x0 * 100, (top - drop) * 100 - 3], 8, .9), 0, .4, false, scroll);
+    cords.push(...scroll.map(q => q.map(([x, y]): Vector3Tuple => [x, y, .0202])));
   }
-  if (p.tail) for (const [r, y] of [low + tailH * .73, low + tailH * .29].entries()) for (const i of [-1, 0, 1]) {
-    const odd = (i + r) % 2 !== 0; motif(rect(i * .13, y, .115, .12), odd ? 'main' : 'second'); motif(poly(i * .13, y, .042, 8, .5, Math.PI / 4), 'gold', 1, .003);
-  }
-  b.add('silk_red', combine(fill.main), 'main'); b.add('silk_green', combine(fill.second), 'second'); b.add('silk_gold', combine(fill.gold), 'gold');
-  b.add('horsetail_cords', combine(cords), 'cord');
-  // Long shoulder straps leave the yoke, pass over the rail and fall in front.
-  b.add('straps', combine([-1, 1].map(k => loft(([[k * .3, y3 - .06, -.006], [k * .36, y3 - .01, -.017], [k * .4, bar + .008, -.0125], [k * .405, bar + .0155, 0], [k * .41, bar + .006, .0145], [k * .41, bar - .1, .017], [k * .41, bar - .56, .017]] as Vector3Tuple[]).map(at => ({ at, rx: .045, ry: .003 })), { rect: true, side: [1, 0, 0] }))), 'cloth', { shade: 1.35 });
-  b.add('hanging_loops', combine([-1, 1].map(k => box([.03, .09, .002], [k * .17, bar - .018, .0135])).concat([-1, 1].map(k => box([.03, .06, .002], [k * .17, bar - .02, -.0135])), [-1, 1].map(k => box([.03, .003, .029], [k * .17, bar + .0135, 0])), [-1, 1].map(k => box([.03, .012, .029], [k * .17, y3 - .004, 0])))), 'cloth', { shade: 1.35 });
-  b.add('stand', rack(1, bar, .34), 'wood');
+  b.add('horsetail_cords', quadMesh(cords), 'cord');
+  b.add('hanging_loops', combine([-1, 1].map(k => box([.03, .09, .002], [k * .17, bar - .018, .0135])).concat([-1, 1].map(k => box([.03, .06, .002], [k * .17, bar - .02, -.0135])), [-1, 1].map(k => box([.03, .003, .029], [k * .17, bar + .0135, 0])), [-1, 1].map(k => box([.03, .012, .029], [k * .17, top - .004, 0])))), 'cloth', { shade: 1.35 });
+  b.add('stand', rack(.86, bar, .34), 'wood');
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }
