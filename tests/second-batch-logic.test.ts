@@ -1372,3 +1372,35 @@ describe('Yi four-string lute', () => {
     }
   });
 });
+
+describe('qalun', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it('has the published box: 72 cm in front, 42 behind, 50 deep and 13 high, straight only at the right', () => {
+    const g = make('uyghur-qalun'), q = size(g, 'resonator'), front = q.max.z, back = q.min.z;
+    expect(q.max.x - q.min.x).toBeCloseTo(0.72, 2);
+    expect(front - back).toBeCloseTo(0.5, 1);
+    expect(size(g, 'soundboard').max.y - q.min.y).toBeCloseTo(0.13, 3);
+    const covered = (x: number, z: number) => hits(g, [x, -1, z], [0, 1, 0])[0]?.object.name === 'resonator';
+    for (const z of [front - 0.01, back + 0.01]) expect(covered(q.max.x - 0.005, z)).toBe(true);
+    expect(covered(q.min.x + 0.01, front - 0.01)).toBe(true);
+    expect(covered(q.max.x - 0.415, back + 0.005)).toBe(true);
+    expect(covered(q.max.x - 0.45, back + 0.005)).toBe(false);
+  });
+  it('gives every string its own peg and carries it across both bridges', () => {
+    for (const [courses, n] of [['sixteen', 16], ['eighteen', 18]] as const) for (const carving of [true, false]) {
+      const g = make('uyghur-qalun', { courses, carving });
+      expect(floatingParts(g, 0.0016)).toEqual([]);
+      copiesOf(part(g, 'strings'), n * 2);
+      copiesOf(part(g, 'tuning_pegs'), n * 2);
+      copiesOf(part(g, 'movable_bridges'), n);
+      for (const name of ['tuning_pegs', 'curved_rail', 'movable_bridges', 'bridge', 'right_rail']) expect(touches(part(g, 'strings'), part(g, name), 0.001), name).toBe(true);
+    }
+  });
+  it('shortens the strings from front to back and opens the flower in the board', () => {
+    const g = make('uyghur-qalun'), pegs = size(g, 'tuning_pegs'), top = size(g, 'soundboard').max.y;
+    expect(pegs.max.x - pegs.min.x).toBeGreaterThan(0.28);
+    expect(pegs.max.x).toBeLessThan(size(g, 'movable_bridges').max.x);
+    const board = size(g, 'soundboard'), hit = hits(g, [board.max.x - 0.2325, 1, board.max.z - 0.21], [0, -1, 0]).find(h => h.object.name !== 'strings')!;
+    expect(top - hit.point.y).toBeGreaterThan(0.1);
+  });
+});

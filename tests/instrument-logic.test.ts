@@ -518,34 +518,6 @@ describe('instrument structural logic', () => {
   });
 
 
-  it('keeps qalun paired strings on the horizontal nut, bridge and tail posts', () => {
-    const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-qalun')!;
-    for (const input of [{ courses: 'sixteen' }, { courses: 'eighteen' }] as const) {
-      const root = asset.createAsset(input);
-      const parts = meshes(root);
-      const strings = mergedBox(parts, (name) => name === 'strings');
-      const nut = mergedBox(parts, (name) => name === 'nut');
-      const bridge = mergedBox(parts, (name) => name === 'bridge');
-      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
-      const tail = mergedBox(parts, (name) => name === 'tail_anchors' || name === 'tail_posts');
-      const courses = input.courses === 'eighteen' ? 18 : 16;
-      expect(root.userData.courseLayout).toEqual({ courses, stringsPerCourse: 2, totalStrings: courses * 2 });
-      expect(strings, 'qalun strings').toBeDefined();
-      expect(nut, 'qalun nut').toBeDefined();
-      expect(bridge, 'qalun bridge').toBeDefined();
-      expect(pegs, 'qalun tuning pegs').toBeDefined();
-      expect(tail, 'qalun tail posts').toBeDefined();
-      expect(gap(strings!, nut!, 'y'), 'qalun strings float above nut').toBeLessThan(0.03);
-      expect(gap(strings!, bridge!, 'y'), 'qalun strings float above bridge').toBeLessThan(0.03);
-      expect(gap(strings!, pegs!, 'y'), 'qalun strings miss left tuning pegs').toBeLessThan(0.03);
-      expect(gap(strings!, tail!, 'y'), 'qalun strings miss right tail posts').toBeLessThan(0.03);
-      expect(overlap(strings!, nut!, 'z'), 'qalun strings miss nut width').toBeGreaterThan(0);
-      expect(overlap(strings!, bridge!, 'z'), 'qalun strings miss bridge width').toBeGreaterThan(0);
-      expect(overlap(strings!, tail!, 'z'), 'qalun strings miss tail posts').toBeGreaterThan(0);
-      expect(overlap(strings!, pegs!, 'z'), 'qalun strings miss tuning peg bank').toBeGreaterThan(0);
-    }
-  });
-
   it('puts each bridge on its playing surface', () => {
     for (const [id, [surfaceName, bridgeName]] of Object.entries(bridgePairs)) {
       const asset = assets.find((candidate) => candidate.meta.id === id)!;

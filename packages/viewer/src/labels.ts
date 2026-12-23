@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
+  'uyghur-qalun': {
+    zh: '从上往下看，左边是一道弯弯的曲边，弦就从前到后越来越短。绕到左侧，能看到上下两排弦轴，一根弦一个。数一数，默认是 32 根弦，两根一组。',
+    en: 'Look from above: the left side curves, so the strings grow shorter from front to back. Go round to the left and you will find two rows of pegs, one for every string. There are 32 by default, in pairs.',
+  },
   dombra: {
     zh: '换一换琴身：江布尔式是梨形，背面圆鼓；阿拜式圆肩平底，背面是平的。转到琴头背后，能看到两个弦轴的把手，弦绕在从正面露出来的那一头。',
     en: 'Switch the body: the Jambyl is a pear with a rounded back, the Abai has round shoulders, a straight foot and a flat back. Behind the head you will find the grips of the two pegs. The strings wind on the ends that come out in front.',
@@ -1036,6 +1040,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return names[String(p.pattern ?? 'almond')]!;
   },
+  'uyghur-qalun': p => p.courses === 'eighteen'
+    ? (p.carving === false ? { zh: '十八组弦，素面', en: 'Eighteen pairs, plain' } : { zh: '十八组弦，花纹前板', en: 'Eighteen pairs, decorated' })
+    : (p.carving === false ? { zh: '十六组弦，素面', en: 'Sixteen pairs, plain' } : { zh: '十六组弦，花纹前板', en: 'Sixteen pairs, decorated' }),
   'yi-four-string': p => p.head === 'plain'
     ? (p.body === 'octagonal' ? { zh: '小平头，八角琴箱', en: 'Plain head, octagonal body' } : { zh: '小平头，圆琴箱', en: 'Plain head, round body' })
     : (p.body === 'octagonal' ? { zh: '龙头，八角琴箱', en: 'Dragon head, octagonal body' } : { zh: '龙头，圆琴箱', en: 'Dragon head, round body' }),
