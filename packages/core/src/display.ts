@@ -55,3 +55,27 @@ export function wattle(width: number, height: number, stakes: number, rows: numb
   }
   return lots.map(q => quadMesh(q)) as [BufferGeometry, BufferGeometry];
 }
+
+/** Opening in a wall: centre along the wall, width, bottom and top. A blind one is a niche. */
+export type WallOpening = readonly [at: number, width: number, y0: number, y1: number, blind?: boolean];
+
+/**
+ * A straight wall with real openings, built from boxes. It runs along `axis`
+ * from `from` to `to` at the fixed coordinate `c`, and stands on y = `y`.
+ * Openings must be sorted and must not overlap; their heights count from `y`.
+ */
+export function openWall(axis: 'x' | 'z', c: number, from: number, to: number, y: number, height: number, thick: number, openings: readonly WallOpening[] = []): BufferGeometry[] {
+  const out: BufferGeometry[] = [];
+  const put = (u0: number, u1: number, y0: number, y1: number, th = thick, off = 0) => {
+    if (u1 - u0 < .01 || y1 - y0 < .01) return;
+    const m = (u0 + u1) / 2, my = y + (y0 + y1) / 2;
+    out.push(axis === 'x' ? box([u1 - u0, y1 - y0, th], [m, my, c + off]) : box([th, y1 - y0, u1 - u0], [c + off, my, m]));
+  };
+  for (const [m, w, y0, y1, blind] of openings) {
+    put(from, m - w / 2, 0, height); put(m - w / 2, m + w / 2, 0, y0); put(m - w / 2, m + w / 2, y1, height);
+    if (blind) put(m - w / 2, m + w / 2, y0, y1, .08, -(thick - .08) / 2);
+    from = m + w / 2;
+  }
+  put(from, to, 0, height);
+  return out;
+}

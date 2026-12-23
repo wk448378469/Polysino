@@ -147,7 +147,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [哈尼族蘑菇房](packages/assets/dwellings/hani-mushroom-house/culture.md) | 居所 | 楼层、屋顶、火塘、粮仓 |
+| [哈尼族蘑菇房](packages/assets/dwellings/hani-mushroom-house/culture.md) | 居所 | 屋顶（四面草顶、两面草顶、平土顶）、揭开屋顶、晒谷 |
 
 ### 白族
 

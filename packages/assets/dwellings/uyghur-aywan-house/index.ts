@@ -8,8 +8,8 @@
  */
 import { CylinderGeometry, type BufferGeometry } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, extrudeFront, lathe, resolveParams,
-  type AssetMeta, type Localized, type ParamValues,
+  AssetBuilder, box, combine, defineParams, extrudeFront, lathe, openWall, resolveParams,
+  type AssetMeta, type Localized, type ParamValues, type WallOpening,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
@@ -60,9 +60,6 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   house: { zh: '整座民居', en: 'Whole house' }, inside: { zh: '看看屋里', en: 'Look inside' }, deepShade: { zh: '深廊', en: 'Deep veranda' },
 };
 
-/** Opening in a wall: centre along the wall, width, bottom and top. A blind one is a niche. */
-type Opening = readonly [at: number, width: number, y0: number, y1: number, blind?: boolean];
-
 export function createAsset(input: Partial<UyghurAywanHouseParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('wall', p.wallColor).zone('wood', p.woodColor).zone('felt', p.supaColor).zone('vine', p.shadeColor);
@@ -70,22 +67,7 @@ export function createAsset(input: Partial<UyghurAywanHouseParams> = {}) {
   // The hall spans x ±2.8 and z -1.4 to 3.8, with its four posts on a 3 m square.
   const HX = 2.8, HZ = 1.2, S = 1.5, edge = D + p.veranda;
 
-  const wall = (axis: 'x' | 'z', c: number, a: number, e: number, thick: number, openings: readonly Opening[] = []): BufferGeometry[] => {
-    const out: BufferGeometry[] = [];
-    const put = (u0: number, u1: number, y0: number, y1: number, th = thick, off = 0) => {
-      if (u1 - u0 < .01 || y1 - y0 < .01) return;
-      const m = (u0 + u1) / 2, y = Y + (y0 + y1) / 2;
-      out.push(axis === 'x' ? box([u1 - u0, y1 - y0, th], [m, y, c + off]) : box([th, y1 - y0, u1 - u0], [c + off, y, m]));
-    };
-    let from = a;
-    for (const [m, w, y0, y1, blind] of openings) {
-      put(from, m - w / 2, 0, H); put(m - w / 2, m + w / 2, 0, y0); put(m - w / 2, m + w / 2, y1, H);
-      if (blind) put(m - w / 2, m + w / 2, y0, y1, .08, -(thick - .08) / 2);
-      from = m + w / 2;
-    }
-    put(from, e, 0, H);
-    return out;
-  };
+  const wall = (axis: 'x' | 'z', c: number, a: number, e: number, thick: number, openings: readonly WallOpening[] = []) => openWall(axis, c, a, e, Y, H, thick, openings);
   b.add('terrace', combine([box([W * 2 + .3, Y, D + edge + .3], [0, Y / 2, (edge - D) / 2]),
     ...[0, 1].map(i => box([2, .2 - i * .1, .32], [0, (.2 - i * .1) / 2, edge + .15 + .16 + i * .32]))]), 'wall', { shade: .86 });
   b.add('outer_walls', combine([

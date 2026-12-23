@@ -1083,3 +1083,28 @@ describe('Uyghur aywan house', () => {
     }
   });
 });
+
+describe('Hani mushroom house', () => {
+  it('stands the thatch clear above the earthen loft and covers its corners', () => {
+    const g = make('hani-mushroom-house', { grain: false }), loft = part(g, 'earth_loft'), thatch = part(g, 'thatch');
+    const l = new Box3().setFromObject(loft), c = l.getCenter(new Vector3());
+    // From outside, thatch hides every corner of the loft.
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      const corner = new Vector3(sx < 0 ? l.min.x : l.max.x, l.max.y, sz < 0 ? l.min.z : l.max.z);
+      const down = new Raycaster(corner.clone().add(new Vector3(0, 5, 0)), new Vector3(0, -1, 0));
+      expect(down.intersectObjects([thatch, loft])[0]!.object.name).toBe('thatch');
+    }
+    const up = new Raycaster(new Vector3(c.x + .4, l.max.y + .01, c.z + .4), new Vector3(0, 1, 0)).intersectObject(thatch)[0]!;
+    expect(up.point.y - l.max.y).toBeGreaterThan(2);
+    expect(touches(part(g, 'loft_poles'), thatch)).toBe(true);
+  });
+
+  it('uncovers the hearth only when the roof is lifted', () => {
+    for (const openRoof of [false, true]) {
+      const g = make('hani-mushroom-house', { openRoof }), hearth = part(g, 'hearth');
+      const c = new Box3().setFromObject(hearth).getCenter(new Vector3());
+      const hit = new Raycaster(new Vector3(c.x + .45, 20, c.z + .45), new Vector3(0, -1, 0)).intersectObject(g, true)[0]!;
+      expect(hit.object.name === 'hearth').toBe(openRoof);
+    }
+  });
+});

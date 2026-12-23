@@ -147,7 +147,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Hani mushroom house](packages/assets/dwellings/hani-mushroom-house/culture.md) | Homes | storeys, roof, hearth, grain store |
+| [Hani mushroom house](packages/assets/dwellings/hani-mushroom-house/culture.md) | Homes | roof (four slopes, two slopes, flat earth), lift the roof, drying grain |
 
 ### Bai
 

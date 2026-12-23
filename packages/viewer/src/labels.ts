@@ -411,8 +411,8 @@ const labels: Record<string, Localized> = {
     en: 'Ridges circle the narrow waist above a flat, round foot. With the drum slung from one shoulder, dancers move to its beat in the measured steps of an elephant.',
   },
   'hani-mushroom-house': {
-    zh: '厚土墙和四坡屋顶把哈尼族民居压成一朵蘑菇。进门先看火塘，再向上找储粮层和屋檐下的木梁。',
-    en: 'Thick earthen walls and a broad four-slope roof press the Hani home into a mushroom silhouette. Find the hearth first, then look up to the grain loft and timber eaves.',
+    zh: '厚厚的草顶像蘑菇伞，架在封了泥的屋顶上。前廊和耳房顶上是平的，谷子就摊在那里晒。',
+    en: 'The thick thatch sits like a mushroom cap above a roof sealed with earth. The porch and side wing are flat on top, and grain is spread there to dry.',
   },
   'bai-tie-dye-cloth': {
     zh: '靛蓝布面上露出一格格留白。把视线移到下摆，能看到扎染布在晾晒时留下的褶皱和线头。',
@@ -986,6 +986,20 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.openRoof) return {
       zh: '屋顶揭开了。四根柱子托着中间的花格窗，居室围在三面，厅的四角都砌着土炕。',
       en: 'With the roof off, four posts hold up the lattice windows in the middle. Rooms lie on three sides, and an earthen platform fills each corner of the hall.',
+    };
+  },
+  'hani-mushroom-house': p => {
+    if (p.openRoof) return {
+      zh: '屋顶揭开了。中层用木板隔成三间，正中一间砌着火塘，三块石头围着火。',
+      en: 'With the roof off, board walls divide the living floor into three rooms. Three stones ring the fire on the hearth in the middle one.',
+    };
+    if (p.roof === 'two') return {
+      zh: '这座只在前后两面铺草。从山墙一头望进去，能看见草顶和泥顶之间的空当。',
+      en: 'This one is thatched only at front and back. Look in from the gable end to see the space between the thatch and the earthen roof.',
+    };
+    if (p.roof === 'flat') return {
+      zh: '没有草顶，正房也是平平的泥顶，这样的房子叫土掌房。',
+      en: 'Without the thatch, the main house has a flat earthen roof as well.',
     };
   },
   'jing-monochord': p => {
