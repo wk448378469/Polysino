@@ -443,8 +443,8 @@ const labels: Record<string, Localized> = {
     en: 'Follow the buttons from the collar to the wearer’s right. Turn the robe around to see how the sash gathers the fabric.',
   },
   'uyghur-doppa': {
-    zh: '四片帽坯在深色绒面上合成方帽，帽底和接缝用彩色滚边收住。转到顶部，可以看到巴旦木、花卉或十字对称纹样。',
-    en: 'Four cap panels join into a squared skullcap on dark velvet, finished with coloured piping. Turn upward to see almond, floral, or cross-symmetric embroidery families.',
+    zh: '四道棱从四角升到帽顶，不戴时就沿着它们折平。从上往下看，每片帽坯上绣着一颗弯尾的巴旦木，一共四颗。换成串珠花帽，花叶都是一粒粒米珠钉出来的。',
+    en: 'Four ridges climb from the corners to the crown, and the cap folds flat along them. From above you can count four curved almonds, one to a panel. Switch to the pearl cap and the leaves and blossoms are sewn bead by bead.',
   },
   'uyghur-flower-felt': {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
@@ -1063,6 +1063,11 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     : p.pattern === 'spiders'
       ? { zh: '蜘蛛花满地排开，四边是毛虫花', en: 'Spider flowers all over, edged with caterpillar ties' }
       : { zh: '团花方巾', en: 'Medallion cover' },
+  'uyghur-doppa': p => p.style === 'pearl'
+    ? { zh: '串珠花帽，帽口宽、帽身圆', en: 'Pearl-beaded cap, wide at the mouth and rounded above' }
+    : p.style === 'scattered'
+      ? { zh: '小花撒满四片帽坯', en: 'Small flowers scattered over all four panels' }
+      : { zh: '巴旦木花帽，黑底白纹', en: 'Badam cap in black and white' },
   'uyghur-qalun': p => p.courses === 'eighteen'
     ? (p.carving === false ? { zh: '十八组弦，素面', en: 'Eighteen pairs, plain' } : { zh: '十八组弦，花纹前板', en: 'Eighteen pairs, decorated' })
     : (p.carving === false ? { zh: '十六组弦，素面', en: 'Sixteen pairs, plain' } : { zh: '十六组弦，花纹前板', en: 'Sixteen pairs, decorated' }),

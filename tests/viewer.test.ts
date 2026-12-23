@@ -279,18 +279,18 @@ describe('initial camera', () => {
 });
 
 describe('garments and dwellings', () => {
-  it('keeps doppa panels and optional details semantic', () => {
+  it('names the doppa panels and the beads of the pearl cap', () => {
     const asset = getAsset('uyghur-doppa')!;
-    const plain = asset.createAsset({ embroidery: false, beads: false });
-    const detailed = asset.createAsset({ embroidery: true, beads: true, pattern: 'flower' });
+    const badam = asset.createAsset();
+    const pearl = asset.createAsset({ style: 'pearl' });
     const names = (root: Mesh['parent']) => {
       const out: string[] = [];
       root?.traverse(object => { if (object instanceof Mesh) out.push(object.name); });
       return out;
     };
-    expect(names(plain)).toEqual(expect.arrayContaining(['panel_front', 'panel_back', 'panel_left', 'panel_right', 'crown_top']));
-    expect(names(plain)).not.toContain('embroidery_front');
-    expect(names(detailed)).toEqual(expect.arrayContaining(['embroidery_front', 'embroidery_back', 'embroidery_crown', 'edge_beads']));
+    expect(names(badam)).toEqual(expect.arrayContaining(['panel_front', 'panel_back', 'panel_left', 'panel_right', 'embroidery_front', 'seam_ridges', 'lining']));
+    expect(names(badam)).not.toContain('bead_flowers');
+    expect(names(pearl)).toEqual(expect.arrayContaining(['bead_flowers', 'accent_thread', 'mouth_band']));
   });
 
   it('keeps the aywan house spatial parts separate', () => {

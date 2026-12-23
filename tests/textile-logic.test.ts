@@ -95,24 +95,19 @@ function distanceTo(root: Object3D, name: string) {
 }
 
 describe('doppa construction', () => {
-  it.each([.07, .082, .1])('keeps the four embroidered panels on the cloth at height %s', height => {
-    for (const pattern of ['almond', 'flower', 'cross']) {
-      const root = getAsset('uyghur-doppa')!.createAsset({ height, pattern, beads: true });
-      for (const side of ['front', 'back', 'left', 'right', 'crown']) {
-        const cloth = distanceTo(root, side === 'crown' ? 'crown_top' : 'panel_' + side);
-        const distances = vertices(root, 'embroidery_' + side).map(cloth);
-        expect(Math.max(...distances), side).toBeLessThan(.0016);
-        expect(Math.min(...distances), side).toBeLessThan(.0002);
-        if (side === 'crown') continue;
-        expect(Math.max(...vertices(root, 'edge_' + side).map(cloth)), side).toBeLessThan(.003);
+  it.each([.084, .1, .112])('keeps the pattern on four panels round a head-sized mouth at height %s', height => {
+    for (const style of ['badam', 'pearl', 'scattered']) {
+      const root = getAsset('uyghur-doppa')!.createAsset({ height, style });
+      for (const side of ['front', 'back', 'left', 'right']) {
+        const cloth = distanceTo(root, 'panel_' + side), d = vertices(root, 'embroidery_' + side).map(cloth);
+        expect(Math.max(...d), style + side).toBeLessThan(.0025);
       }
-      const front = bounds(root, 'panel_front'), back = bounds(root, 'panel_back');
-      expect(front.min.z).toBeGreaterThan(.07);
-      expect(back.max.z).toBeLessThan(-.07);
-      expect(bounds(root, 'panel_left').max.x).toBeLessThan(-.07);
-      expect(bounds(root, 'panel_right').min.x).toBeGreaterThan(.07);
-      const up = new Raycaster(new Vector3(0, -.1, 0), new Vector3(0, 1, 0));
-      expect(up.intersectObjects(root.children)[0]?.point.y).toBeGreaterThanOrEqual(height - .001);
+      const mouth = bounds(root, 'mouth_band');
+      expect(mouth.max.x - mouth.min.x).toBeCloseTo(.155, 2);
+      // Hollow, and closed at the crown.
+      const up = new Raycaster(new Vector3(.0002, -.1, .0001), new Vector3(0, 1, 0)).intersectObjects(root.children);
+      expect(up[0]?.object.name).toBe('lining');
+      expect(up[0]!.point.y).toBeGreaterThan(height * .75);
     }
   });
 });

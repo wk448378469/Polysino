@@ -104,7 +104,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Uyghur aijieke (gijak)](packages/assets/instruments/uyghur-aijieke/culture.md) | Instruments | form, bow |
 | [Uyghur qalun](packages/assets/instruments/uyghur-qalun/culture.md) | Instruments | string pairs, front ornament |
 | [Uyghur khushtar](packages/assets/instruments/uyghur-khushtar/culture.md) | Instruments | sympathetic strings, bow |
-| [Uyghur doppa cap](packages/assets/clothing/uyghur-doppa/culture.md) | Clothing | crown pattern, cap height, embroidery, beaded edge |
+| [Uyghur doppa cap](packages/assets/clothing/uyghur-doppa/culture.md) | Clothing | style (badam/pearl/scattered flowers), height |
 | [Uyghur flower felt](packages/assets/household/uyghur-flower-felt/culture.md) | Household | main pattern, dark border, fringe |
 | [Uyghur atlas silk](packages/assets/household/uyghur-atlas-silk/culture.md) | Household | pattern, hanging length, folds, warp ends |
 | [Uyghur aywan house](packages/assets/dwellings/uyghur-aywan-house/culture.md) | Homes | lift the roof, skylight height, veranda depth, grape trellis |
