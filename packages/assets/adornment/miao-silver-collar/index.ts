@@ -1,17 +1,17 @@
 /** Miao silver collar, modeled as interlaced wire hoops with a hinged clasp. */
-import { Mesh } from 'three';
+import { Mesh, type Vector3Tuple } from 'three';
 import { band, section } from '../silverwork.ts';
 import { AssetBuilder, combine, defineParams, lathe, resolveParams, ring, rod, type AssetMeta, type Localized, type ParamValues } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'miao-silver-collar', version: '0.2.0', category: 'adornment', ethnicGroups: ['miao'],
+  id: 'miao-silver-collar', version: '0.3.0', category: 'adornment', ethnicGroups: ['miao'],
   name: { zh: '苗族银项圈', en: 'Miao silver collar' },
   summary: {
     zh: '苗族盛装中的颈饰。前半圈的银线交错旋扭，两侧逐渐收束成缠丝，在颈后用活扣相接。有的项圈还会和压领、银链、银锁一起佩戴。这里专门表现项圈本身，不把它做成一套服装。',
     en: 'A neck ornament worn with Miao full dress. Twisted silver strands meet wrapped wire on either side and a clasp at the back. Collars may be worn with chest pieces, chains and locks, while this model keeps the collar itself in view.',
   },
   tags: ['adornment', 'silver', '银饰', 'neck', 'full dress', 'guizhou', 'yunnan'],
-  dimensions: [.25, .24, .02], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.278, 0.266, 0.031], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -23,7 +23,7 @@ export const params = defineParams({
   coils: {
     type: 'range', default: 3, min: 1, max: 5, step: 1, affects: 'geometry',
     label: { zh: '银线股数', en: 'Wire strands' },
-    describe: { zh: '前半部交错的银线股数；更多股数会形成更密的圈。', en: 'Interlaced wire strands in the front half; more strands make a denser collar.' },
+    describe: { zh: '前半部交错的银线股数。只用一股时，是一根方银条自己绞成螺旋。', en: 'Interlaced wire strands in the front half. A single strand is one square bar twisted on itself.' },
   },
   pendant: {
     type: 'choice', default: 'plain', options: ['plain', 'bell'], affects: 'geometry',
@@ -49,12 +49,14 @@ export type MiaoSilverCollarParams = ParamValues<typeof params>;
 
 export const presets = {
   three: {},
+  rope: { coils: 1, innerCircumference: 0.58 },
   five: { coils: 5, innerCircumference: 0.74 },
   bell: { pendant: 'bell', silverColor: '#c4ccd0' },
 } satisfies Record<string, Partial<MiaoSilverCollarParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   three: { zh: '三股', en: 'Three strands' },
+  rope: { zh: '绳项圈', en: 'Twisted bar' },
   five: { zh: '五股', en: 'Five strands' },
   bell: { zh: '小铃', en: 'Bell pendant' },
 };
@@ -64,16 +66,22 @@ export function createAsset(input: Partial<MiaoSilverCollarParams> = {}) {
   const b = new AssetBuilder(meta.id).zone('polished_silver', p.silverColor).zone('shadow', p.shadowColor).zone('bell', p.bellColor);
   // Work in the XZ plane, then stand the whole assembly up together.
   const strands = Math.round(p.coils);
-  const core = strands === 1 ? 0 : 5.6;
-  const wire = strands === 1 ? 7 : core * Math.sin(Math.PI / strands) * 1.06;
+  // Inner and outer circumferences of 68 and 87 cm leave a band 30 mm thick.
+  const spread = strands === 1 ? 0 : Math.sin(Math.PI / strands) * 1.06;
+  const core = strands === 1 ? 0 : 15.1 / (1 + spread);
+  const wire = strands === 1 ? 8 : core * spread;
   const outer = core + wire;
   const radius = p.innerCircumference * 1000 / (2 * Math.PI) + outer;
   const join = Math.PI / 2;
-  const steps = strands === 5 ? 18 : strands === 4 ? 22 : 30;
+  const steps = strands === 5 ? 18 : strands === 4 ? 22 : strands === 1 ? 72 : 30;
   const wires = Array.from({ length: strands }, (_, k) => {
     // Keep an inward-facing vertex at the centre, where the loop bears
     // on the wire. Both end caps sit inside the binding sleeves.
     const strand = (a: number, r: number) => {
+      if (strands === 1) return Array.from({ length: 4 }, (_, j): Vector3Tuple => {
+        const turn = Math.PI - 10 * a - j * Math.PI / 2, d = radius + r * Math.cos(turn);
+        return [d * Math.sin(a), r * Math.sin(turn), d * Math.cos(a)];
+      });
       const phase = Math.PI + 6 * a + 2 * Math.PI * k / strands;
       const row = section(radius + core * Math.cos(phase), a, r, 6);
       for (const point of row) point[1] += core * Math.sin(phase);
@@ -83,15 +91,15 @@ export function createAsset(input: Partial<MiaoSilverCollarParams> = {}) {
     return band(strand(-join, 0), ...rows, strand(join, 0));
   });
   b.add('interlaced_hoops', combine(wires), 'polished_silver');
-  const row = (a: number, r: number) => section(radius, a, r, 8);
+  const row = (a: number, r: number) => section(radius, a, r, 7);
   const gap = Math.asin(12 / radius);
   for (const sign of [-1, 1]) {
     const part = sign === 1 ? 'right' : 'left';
     const rows = [
       row(join - .055, 0), row(join - .055, outer + .8), row(join + .04, outer + .8),
-      ...Array.from({ length: 15 }, (_, i) => {
-        const a = join + .065 + (join - gap - .065) * i / 14;
-        return row(a, 8 - 3.5 * i / 14 + (i % 2) * 1.6);
+      ...Array.from({ length: 19 }, (_, i) => {
+        const a = join + .065 + (join - gap - .065) * i / 18;
+        return row(a, outer * .72 + (5 - outer * .72) * i / 18 + (i % 2) * 2);
       }),
       row(Math.PI - gap, 0),
     ];

@@ -75,6 +75,22 @@ describe('Miao silver collar', () => {
     }
   });
 
+  it.each([2, 3, 4, 5])('keeps the recorded inner and outer circumference on %i strands', coils => {
+    const model = collar({ coils });
+    const p = (model.getObjectByName('interlaced_hoops') as Mesh).geometry.getAttribute('position');
+    // The ends of the front half lie level with the middle of the ring.
+    const wire = box(model, 'interlaced_hoops');
+    const r = Array.from({ length: p.count }, (_, i) => Math.hypot(p.getX(i), p.getY(i) - wire.max.y));
+    expect(2 * Math.PI * Math.min(...r)).toBeGreaterThan(.675);
+    expect(2 * Math.PI * Math.min(...r)).toBeLessThan(.70);
+    expect(2 * Math.PI * Math.max(...r)).toBeGreaterThan(.85);
+    expect(2 * Math.PI * Math.max(...r)).toBeLessThan(.875);
+  });
+
+  it('twists one square bar for the single strand', () => {
+    for (const child of collar({ coils: 1 }).children) if (child.name === 'interlaced_hoops') checkShell(child.parent!.clone().clear().add(child) as Group);
+  });
+
   it('removes the suspension loop together with the bell', () => {
     const model = collar({ pendant: 'plain' });
     expect(model.getObjectByName('bell')).toBeUndefined();

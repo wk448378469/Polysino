@@ -1257,8 +1257,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'A small bell hangs at the lowest point. Turn the collar sideways to see the loop around the band and the top of the bell.',
     };
     if (p.coils === 1) return {
-      zh: '一根银线弯成前半圈，两端收入缠丝。顺着两侧往上看，活扣把两端接在颈后。',
-      en: 'A single silver wire curves across the front and slips into the bindings. Follow the two sides up to the clasp at the back.',
+      zh: '一根方银条绞成螺旋，弯成前半圈，两端收入缠丝。顺着两侧往上看，活扣把两端接在颈后。',
+      en: 'A single square bar, twisted along its length, curves across the front and slips into the bindings. Follow the two sides up to the clasp at the back.',
     };
   },
   'yi-lacquer-dish': p => {
