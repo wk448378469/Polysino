@@ -1641,3 +1641,25 @@ describe('Pumi ram-head lute', () => {
     expect(touches(part(model, 'ram_ears'), part(model, 'ram_horns'))).toBe(false);
   });
 });
+
+describe('Nu fretless lute', () => {
+  it.each(['pear', 'oval', 'trapezoid'] as const)('stands on a flat base with a 27 by 13.5 cm face (%s)', body => {
+    const face = part(make('nu-dabiya', { body }), 'soundboard'), size = new Box3().setFromObject(face).getSize(new Vector3());
+    expect(size.y).toBeCloseTo(.27, 3);
+    expect(size.x).toBeCloseTo(.135, 3);
+    const p = face.geometry.getAttribute('position'), c = new Box3().setFromObject(face).getCenter(new Vector3()).x;
+    const base = Array.from({ length: p.count }, (_, i) => i).filter(i => p.getY(i) < .001).map(i => Math.abs(p.getX(i) - c));
+    expect(Math.max(...base)).toBeGreaterThan(.049);
+  });
+  it('gives the oval lute a square head wider than its neck', () => {
+    const width = (body: string, name: string) => new Box3().setFromObject(part(make('nu-dabiya', { body }), name)).getSize(new Vector3()).x;
+    expect(width('oval', 'head')).toBeGreaterThan(width('oval', 'neck') + .006);
+    expect(width('pear', 'head')).toBeLessThan(width('pear', 'neck'));
+  });
+  it.each(['pear', 'oval'] as const)('shows a dark hollow through the holes (%s)', body => {
+    const g = make('nu-dabiya', { body }), c = new Box3().setFromObject(part(g, 'soundboard')).getCenter(new Vector3());
+    const y = body === 'pear' ? .186 : .204;
+    expect(hits(only(g, 'soundboard', 'cavity', 'body_back'), [c.x, y, 1], [0, 0, -1])[0]!.object.name).toBe('cavity');
+    expect(touches(part(g, 'cavity'), part(g, 'body_back'))).toBe(true);
+  });
+});

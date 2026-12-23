@@ -63,8 +63,8 @@ const labels: Record<string, Localized> = {
     en: 'A carved ram tops the neck, its horns curling round beside the cheeks. Sheepskin is nailed over the box with a row of studs. The lead dancer plays it on the move.',
   },
   'nu-dabiya': {
-    zh: '指板光溜溜的，一个品也没有。琴头向后折去，四根弦在弦枕上拐个弯，才绕上弦轴。',
-    en: 'The fingerboard is bare, without a single fret. The head tilts back, so each string bends over the nut before reaching its peg.',
+    zh: '指板光溜溜的，一个品也没有。琴头向后折去，四根弦在弦枕上拐个弯，才绕上弦轴。面板上的小孔排成一个菱形。',
+    en: 'The fingerboard is bare, without a single fret. The head tilts back, so each string bends over the nut before reaching its peg. Small holes form a diamond on the soundboard.',
   },
   'qiang-flute': {
     zh: '两排音孔齐齐并列，一根手指要同时按住两个。管头那对竹簧含进嘴里，双管一起出声。',
@@ -714,6 +714,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'nu-dabiya': p => {
+    if (p.body === 'oval') return {
+      zh: '琴身是椭圆的，底边切平。方方的琴头比琴杆宽出一截，四根弦轴从两边插进去。',
+      en: 'This body is an oval cut flat at the base. The square head is wider than the neck, with two pegs entering from each side.',
+    };
     if (p.body === 'trapezoid') return {
       zh: '音箱两侧直直地张开，像一块上窄下宽的木楔。指板上没有品，手指凭位置找音。',
       en: 'Straight sides give the body the shape of a wedge. With no frets, the player finds each note by position.',
