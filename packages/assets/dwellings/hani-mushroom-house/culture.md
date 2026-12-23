@@ -21,13 +21,13 @@
 
 ## 来源
 
-2026-12-23 读过下列原文，并看过其中的照片。
+2026-12-23 读过前四条的原文。红河县、元阳县的照片也看过。
 
 - [红河县民宗局 · 走进哈尼蘑菇房](https://news.qq.com/rain/a/20210410A08YI800)，尺寸、正房耳房、封火楼和草顶做法。
 - [元阳县人民政府 · 哈尼族蘑菇房](https://www.hhyy.gov.cn/info/1151/198231.htm)，层数、用途、晒台和史诗。
 - [元阳县人民政府 · 哈尼梯田深处最后的蘑菇房](https://www.hhyy.gov.cn/info/1141/197471.htm)，阿者科的老房，45 度四坡顶。
 - [民族网 · 哈尼族建筑介绍](https://www.minzu56.net/hnz/wh/10656.html)，石脚、前廊、耳房和封火楼。
-- [国家民委 · 哈尼族风俗习惯](https://www.neac.gov.cn/seac/ztzl/hnz/fsxg.shtml)，民居与储粮。
+- [国家民委 · 哈尼族风俗习惯](https://www.neac.gov.cn/seac/ztzl/hnz/fsxg.shtml)，民居与储粮。早先引用，这次没能打开原文。
 
 ## English summary
 
