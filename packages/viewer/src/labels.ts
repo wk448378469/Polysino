@@ -978,8 +978,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   },
   'jing-monochord': p => {
     if (p.body === 'bamboo') return {
-      zh: '琴身就是一段粗竹筒，竹节还留在上面。摇杆立在琴头，杆上套着一只小葫芦。',
-      en: 'The body is a length of thick bamboo with its joints still showing. A small gourd sits on the rod at the head.',
+      zh: '粗竹剖去三分之一，剩下的扣过来就是琴身，竹节还留在上面。从两头能看见底下是敞开的。',
+      en: 'Thick bamboo with a third split away is turned over to make the body, its joints still showing. From either end you can see that it is open underneath.',
     };
   },
   'kyrgyz-felt-hat': p => {

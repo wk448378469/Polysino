@@ -773,6 +773,28 @@ describe('instrument structural logic', () => {
 });
 
 describe('Jing monochord string path', () => {
+  const build = (input: Record<string, string | number | boolean> = {}) => {
+    const root = assets.find(a => a.meta.id === 'jing-monochord')!.createAsset(input);
+    return (name: string) => root.getObjectByName(name) as Mesh;
+  };
+
+  it('matches the measured box and stands on its two ends', () => {
+    const box = build()('soundbox'), size = new Box3().setFromObject(box).getSize(new Vector3());
+    expect(size.x).toBeCloseTo(1.01, 2);
+    expect(size.z).toBeCloseTo(.125, 2);
+    const bounds = new Box3().setFromObject(box), mid = bounds.getCenter(new Vector3());
+    const under = (x: number) => new Raycaster(new Vector3(x, -.05, mid.z + .01), new Vector3(0, 1, 0)).intersectObject(box)[0]!.point.y;
+    expect(under(mid.x)).toBeGreaterThan(.01);
+    for (const x of [bounds.min.x + .06, bounds.max.x - .1]) expect(under(x)).toBeCloseTo(0, 5);
+  });
+
+  it('leaves the split bamboo open underneath', () => {
+    const tube = build({ body: 'bamboo' })('soundbox');
+    const mid = new Box3().setFromObject(tube).getCenter(new Vector3());
+    const hit = new Raycaster(new Vector3(mid.x, -.05, mid.z + .005), new Vector3(0, 1, 0)).intersectObject(tube)[0]!;
+    expect(hit.point.y).toBeGreaterThan(.055);
+  });
+
   it.each(['wood', 'bamboo'])('ties both ends and seats the bridge on the %s body', body => {
     for (const length of [.8, 1.05, 1.2]) {
       const root = assets.find(a => a.meta.id === 'jing-monochord')!.createAsset({ body, length });
@@ -790,7 +812,7 @@ describe('Jing monochord string path', () => {
       expect(top.y).toBeLessThan(tie.y);
       expect(top.y).toBeGreaterThan(eye.y + .01);
       const down = new Raycaster(eye.clone().add(new Vector3(0, .01, 0)), new Vector3(0, -1, 0), 0, .025);
-      const deck = body === 'wood' ? [part('top_board'), part('soundbox')] : [part('soundbox')];
+      const deck = body === 'wood' ? [part('top_board'), part('tail_cap'), part('soundbox')] : [part('soundbox')];
       expect(down.intersectObjects(deck)).toHaveLength(0);
       expect(down.intersectObject(string).length).toBeGreaterThan(0);
     }
