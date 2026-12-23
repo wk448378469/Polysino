@@ -88,7 +88,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Hand prayer wheel (sacred)](packages/assets/ritual/tibetan-prayer-wheel/culture.md) | Ritual | length, drum diameter, turning/at rest, inlay, stand |
 | [Butter-tea churn](packages/assets/household/tibetan-tea-churn/culture.md) | Household | height, diameter, staves/bamboo, plunger position, hoops, strap |
 | [Tibetan six-string lute](packages/assets/instruments/tibetan-lute/culture.md) | Instruments | length, body length, goatskin/python, dragon/plain head, trim |
-| [Tibetan burl bowl](packages/assets/vessels/tibetan-wooden-bowl/culture.md) | Food and drink | rim diameter, silver edging, burl figure, wood tones |
+| [Tibetan burl bowl](packages/assets/vessels/tibetan-wooden-bowl/culture.md) | Food and drink | rim diameter, silver (edging/lining), burl figure, wood tones |
 
 ### Uyghur
 

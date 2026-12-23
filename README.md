@@ -88,7 +88,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [手持转经筒（神圣）](packages/assets/ritual/tibetan-prayer-wheel/culture.md) | 礼俗 | 全长、经筒直径、转动/静止、镶嵌、木座 |
 | [酥油茶桶](packages/assets/household/tibetan-tea-churn/culture.md) | 生活用具 | 桶高、桶径、木板/竹筒、搅拌器位置、箍数、皮带 |
 | [扎木聂（扎念琴）](packages/assets/instruments/tibetan-lute/culture.md) | 乐器 | 全长、音箱长、羊皮/蟒皮、龙头/无饰、饰边 |
-| [藏族瘿木碗](packages/assets/vessels/tibetan-wooden-bowl/culture.md) | 饮食器具 | 口径、镶银边、瘿木纹理、木色 |
+| [藏族瘿木碗](packages/assets/vessels/tibetan-wooden-bowl/culture.md) | 饮食器具 | 口径、包银（镶边/银里）、瘿木纹理、木色 |
 
 ### 维吾尔族
 

@@ -51,11 +51,11 @@ function wallThickness(model: Group, y: number, angle: number) {
 }
 
 describe('Tibetan burl bowl', () => {
-  it.each([true, false])('keeps the recorded dimensions across rim treatments (silver=%s)', silverRim => {
+  it.each(['rim', 'none'] as const)('keeps the recorded dimensions across rim treatments (silver=%s)', silver => {
     for (const grain of [true, false]) {
-      const model = bowl({ silverRim, grain });
+      const model = bowl({ silver, grain });
       checkShell(model);
-      const lip = bounds(model, silverRim ? 'silver_rim' : 'wood_rim');
+      const lip = bounds(model, silver === 'rim' ? 'silver_rim' : 'wood_rim');
       expect(lip.max.y).toBeCloseTo(.043, 6);
       expect(lip.max.x - lip.min.x).toBeCloseTo(.144, 6);
       expect(bounds(model, 'foot_ring').max.x).toBeCloseTo(.051, 6);
@@ -67,6 +67,22 @@ describe('Tibetan burl bowl', () => {
         }
       }
     }
+  });
+});
+
+describe('Tibetan silver-lined tea bowl', () => {
+  it.each([true, false])('lines the deeper bowl and seats the boss in its well (grain=%s)', grain => {
+    const model = bowl({ silver: 'lined', diameter: .14, grain });
+    checkShell(model);
+    const lip = bounds(model, 'silver_rim');
+    expect(lip.max.y).toBeCloseTo(.055, 5);
+    expect(lip.max.x - lip.min.x).toBeCloseTo(.14, 6);
+    const down = (x: number) => new Raycaster(new Vector3(x, 1, .0007), new Vector3(0, -1, 0)).intersectObjects(model.children)[0]!.object.name;
+    expect(down(.002)).toBe('gilt_boss');
+    expect(down(.03)).toBe('silver_lining');
+    expect(bounds(model, 'gilt_boss').min.y).toBeLessThan(bounds(model, 'well').min.y);
+    expect(bounds(model, 'gilt_boss').min.y).toBeGreaterThan(bounds(model, 'recessed_base').max.y);
+    for (const y of [.014, .025, .035, .045, .053]) for (let i = 0; i < 28; i++) expect(wallThickness(model, y, (i + .37) * Math.PI / 14)).toBeGreaterThan(.001);
   });
 });
 

@@ -427,8 +427,8 @@ const labels: Record<string, Localized> = {
     en: 'Body and sleeves are pieced from upright strips of fish skin. The robe is plain in front and saves its ornament for the back, so turn it around for the paired cloud scrolls. It has no waist seam and no belt. Switch to the jacket for a standing collar and knotted cords.',
   },
   'tibetan-wooden-bowl': {
-    zh: '木纹绕过低低的碗腹，一直收进碗心。翻过碗来，足底微微拱起，只有一圈窄边落在桌面上。',
-    en: 'Bands of walnut curl across the shallow bowl. Turn it over to see how the base arches away from the table, leaving only a narrow ring in contact.',
+    zh: '细细的木纹绕过低低的碗腹，一直收进碗心。翻过碗来，足底微微拱起，只有一圈窄边落在桌面上。',
+    en: 'Fine burl grain curls across the shallow bowl. Turn it over to see how the base arches away from the table, leaving only a narrow ring in contact.',
   },
   'yengisar-pottery-jar': {
     zh: '一圈细长的菱格围住罐腹。顺着罐肩往上，细颈托起圆盖，盖顶收成一枚小小的尖钮。',
@@ -1228,7 +1228,11 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'tibetan-wooden-bowl': p => {
-    if (p.silverRim) return {
+    if (p.silver === 'lined') return {
+      zh: '这只茶碗深一些，里子和碗足都包了银，碗心嵌着一枚鎏金小钮。木胎只在外壁露出来。',
+      en: 'This tea bowl is deeper, with silver over its inside and foot and a small gilt boss in the well. Bare wood shows only on the outer wall.',
+    };
+    if (p.silver === 'rim') return {
       zh: '一圈薄银包过碗沿，内外都向下折了一小段。侧过碗身，可以看见银边与木胎交接的细线。',
       en: 'A thin strip of silver folds over the lip. Tilt the bowl to see where the edging meets the wood on both sides.',
     };
