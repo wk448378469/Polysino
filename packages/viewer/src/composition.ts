@@ -17,7 +17,7 @@ const angles: Record<string, [number, number]> = {
   'lahu-gourd-sheng': [24, 12], 'maonan-flower-hat': [-18, 8], 'baoan-knife': [18, 6], 'lisu-crossbow': [30, 40],
   'manchu-platform-shoes': [46, 20], 'yugur-tassel-hat': [22, 14], 'hui-ewer': [18, 14], 'jino-sun-drum': [28, 14],
   'tu-wheel-swing': [28, 16], 'dai-bamboo-house': [27, 14], 'li-boat-house': [34, 18],
-  'blang-ding': [24, 10], 'pumi-goat-lute': [24, 9], 'nu-dabiya': [26, 10], 'nu-bamboo-cup': [24, 28], 'bai-coin-drum': [131, 23], 'lisu-waist-fiddle': [26, 14], 'naxi-hand-drum': [28, 42], 'jingpo-horn-oboe': [32, 26], 'achang-husa-knife': [34, 15], 'derung-bamboo-bag': [26, 26], 'qiang-flute': [28, 34],
+  'blang-ding': [24, 10], 'pumi-goat-lute': [24, 9], 'kyrgyz-komuz': [-24, 10], 'nu-dabiya': [26, 10], 'nu-bamboo-cup': [24, 28], 'bai-coin-drum': [131, 23], 'lisu-waist-fiddle': [26, 14], 'naxi-hand-drum': [28, 42], 'jingpo-horn-oboe': [32, 26], 'achang-husa-knife': [34, 15], 'derung-bamboo-bag': [26, 26], 'qiang-flute': [28, 34],
   'manchu-octagonal-drum': [44, 19], 'sapayi': [24, 16], 'gelao-bamboo-ball': [24, 20], 'mulao-coal-pot': [26, 18],
   'medog-stone-pot': [28, 26], 'paiwan-linked-cup': [24, 34], 'tatar-embroidered-cap': [26, 22], 'naxi-star-cape': [18, 7],
   'shui-baby-carrier': [18, 8], 'derung-blanket': [24, 12], 'dongxiang-felt-bow': [28, 24], 'xibe-xili-mama': [14, 6],

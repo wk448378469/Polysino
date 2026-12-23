@@ -53,6 +53,7 @@ import * as haniMushroomHouse from './dwellings/hani-mushroom-house/index.ts';
 import * as baiCoinDrum from './instruments/bai-coin-drum/index.ts';
 import * as baiTieDyeCloth from './household/bai-tie-dye-cloth/index.ts';
 import * as yiFourString from './instruments/yi-four-string/index.ts';
+import * as kyrgyzKomuz from './instruments/kyrgyz-komuz/index.ts';
 import * as dombra from './instruments/dombra/index.ts';
 import * as kazakhKobyz from './instruments/kazakh-kobyz/index.ts';
 import * as uyghurDutar from './instruments/uyghur-dutar/index.ts';
@@ -219,6 +220,7 @@ export const assets: readonly AssetModule[] = [
   jingpoHornOboe,
   achangHusaKnife,
   derungBambooBag,
+  kyrgyzKomuz,
   qiangFlute,
   manchuOctagonalDrum,
   sapayi,

@@ -1404,3 +1404,28 @@ describe('qalun', () => {
     expect(top - hit.point.y).toBeGreaterThan(0.1);
   });
 });
+
+describe('komuz', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it('matches the museum piece: 86 by 22 by 3 cm, without frets', () => {
+    const g = make('kyrgyz-komuz'), all = new Box3().setFromObject(g), body = size(g, 'body');
+    expect(all.max.y - all.min.y).toBeCloseTo(0.86, 2);
+    expect(body.max.x - body.min.x).toBeCloseTo(0.22, 2);
+    expect(size(g, 'soundboard').max.z - body.min.z).toBeCloseTo(0.03, 3);
+    expect(g.children.some(c => c.name.includes('fret'))).toBe(false);
+  });
+  it('puts all three pegs on the left and opens the hollow body', () => {
+    const g = make('kyrgyz-komuz'), pegs = size(g, 'tuning_pegs'), foot = size(g, 'body').min.y, front = size(g, 'soundboard').max.z;
+    expect(-pegs.min.x).toBeGreaterThan(pegs.max.x + 0.015);
+    const hit = hits(g, [0.0025, foot + 0.284, 1], [0, 0, -1])[0]!;
+    expect(hit.object.name).toBe('body');
+    expect(front - hit.point.z).toBeGreaterThan(0.02);
+  });
+  it('holds every piece and carries three strings from foot to peg', () => {
+    for (const length of [0.8, 0.86, 1]) for (const neck of ['red', 'natural']) {
+      const g = make('kyrgyz-komuz', { length, neck });
+      expect(floatingParts(g, 0.0016)).toEqual([]);
+      for (let i = 1; i <= 3; i++) for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) expect(touches(part(g, `string_${i}`), part(g, name), 0.001), `${neck} ${i} ${name}`).toBe(true);
+    }
+  });
+});

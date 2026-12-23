@@ -31,7 +31,7 @@
 - [x] 瑶族 · `yao-long-drum`
 - [x] 高山族 · `tao-plank-boat`、`paiwan-linked-cup`
 - [x] 塔吉克族 · `tajik-eagle-flute`
-- [x] 柯尔克孜族 · `kyrgyz-felt-hat`
+- [x] 柯尔克孜族 · `kyrgyz-felt-hat`、`kyrgyz-komuz`
 - [x] 景颇族 · `jingpo-festival-pillars`、`jingpo-horn-oboe`
 - [x] 拉祜族 · `lahu-gourd-sheng`
 - [x] 毛南族 · `maonan-flower-hat`

@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
+  'kyrgyz-komuz': {
+    zh: '看琴杆：一个品也没有，音高全凭手指找。三个弦轴都插在琴头同一侧。再转到侧面，整把琴只有三厘米厚。',
+    en: 'Look at the neck: not a single fret, so the fingers must find every note. All three pegs are on one side of the head. Turn it edge-on and the whole instrument is only three centimetres thick.',
+  },
   'uyghur-qalun': {
     zh: '从上往下看，左边是一道弯弯的曲边，弦就从前到后越来越短。绕到左侧，能看到上下两排弦轴，一根弦一个。数一数，默认是 32 根弦，两根一组。',
     en: 'Look from above: the left side curves, so the strings grow shorter from front to back. Go round to the left and you will find two rows of pegs, one for every string. There are 32 by default, in pairs.',
@@ -1040,6 +1044,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return names[String(p.pattern ?? 'almond')]!;
   },
+  'kyrgyz-komuz': p => p.neck === 'natural'
+    ? { zh: '原木琴杆', en: 'Bare wood neck' }
+    : { zh: '漆色指板', en: 'Painted fingerboard' },
   'uyghur-qalun': p => p.courses === 'eighteen'
     ? (p.carving === false ? { zh: '十八组弦，素面', en: 'Eighteen pairs, plain' } : { zh: '十八组弦，花纹前板', en: 'Eighteen pairs, decorated' })
     : (p.carving === false ? { zh: '十六组弦，素面', en: 'Sixteen pairs, plain' } : { zh: '十六组弦，花纹前板', en: 'Sixteen pairs, decorated' }),
