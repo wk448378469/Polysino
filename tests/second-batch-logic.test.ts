@@ -1339,3 +1339,36 @@ describe('dombra', () => {
     }
   });
 });
+
+describe('Yi four-string lute', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it('matches the museum piece with a dragon head and is shorter without', () => {
+    const height = (head: string) => { const q = new Box3().setFromObject(make('yi-four-string', { head })); return q.max.y - q.min.y; };
+    expect(height('dragon')).toBeCloseTo(0.81, 2);
+    expect(height('plain')).toBeCloseTo(0.69, 2);
+    const board = size(make('yi-four-string'), 'soundboard');
+    expect(board.max.x - board.min.x).toBeCloseTo(0.36, 2);
+  });
+  it('cuts all sixteen petals through the board', () => {
+    for (const body of ['round', 'octagonal']) {
+      const g = make('yi-four-string', { body }), foot = size(g, 'body').min.y;
+      for (const u of [-1, 1]) for (const v of [-1, 1]) for (const a of [-1, 1]) for (const c of [-1, 1]) {
+        const hit = hits(g, [u * 0.086 + a * 0.0155, foot + 0.18 + v * 0.086 + c * 0.0155, 1], [0, 0, -1])[0]!;
+        expect(hit.object.name).toBe('box_inside');
+      }
+    }
+  });
+  it('turns the dragon forward and holds every piece', () => {
+    const d = size(make('yi-four-string'), 'dragon_head'), box = size(make('yi-four-string'), 'pegbox');
+    expect(d.max.z - box.max.z).toBeGreaterThan(0.05);
+    for (const body of ['round', 'octagonal']) for (const head of ['dragon', 'plain']) expect(floatingParts(make('yi-four-string', { body, head }), 0.0016)).toEqual([]);
+  });
+  it('ties each string to the bridge and winds it on its own peg clear of the frets', () => {
+    const g = make('yi-four-string');
+    for (let i = 1; i <= 4; i++) {
+      const s = part(g, `string_${i}`);
+      for (const name of ['bridge', 'nut', 'tuning_pegs']) expect(touches(s, part(g, name), 0.001), `${i} ${name}`).toBe(true);
+      for (const name of ['frets', 'pegbox']) expect(touches(s, part(g, name)), `${i} ${name}`).toBe(false);
+    }
+  });
+});

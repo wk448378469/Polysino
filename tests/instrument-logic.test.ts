@@ -115,7 +115,6 @@ const tailParts: Record<string, [string, string, 'y' | 'x']> = {
   rawap: ['main_string', 'string_holder', 'y'],
   'tibetan-lute': ['strings', 'tailpiece', 'y'],
   'gayageum': ['strings', 'string_knots', 'x'],
-  'yi-four-string': ['strings', 'tail_pins', 'y'],
   dombra: ['strings', 'tailpiece', 'y'],
   'kazakh-kobyz': ['strings', 'tailpiece', 'y'],
   'uyghur-dutar': ['strings', 'tailpiece', 'y'],
@@ -340,34 +339,6 @@ describe('instrument structural logic', () => {
         expect(bow, 'morin khuur bow hair').toBeDefined();
         expect(soundbox, 'morin khuur soundbox').toBeDefined();
         expect(gap(bow!, soundbox!, 'z'), 'morin khuur bow intersects soundbox').toBeGreaterThan(0.08);
-      }
-    }
-  });
-
-  it('keeps Yi dragon-head four-string routes on bridge, nut, pegs and tail pins', () => {
-    const asset = assets.find((candidate) => candidate.meta.id === 'yi-four-string')!;
-    for (const input of [{}, { strings: 'two', head: 'plain' }, { strings: 'four', body: 'octagonal' }] as const) {
-      const root = asset.createAsset(input);
-      const parts = meshes(root);
-      const bridge = mergedBox(parts, (name) => name === 'bridge');
-      const nut = mergedBox(parts, (name) => name === 'nut');
-      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
-      const tail = mergedBox(parts, (name) => name === 'tail_pins');
-      const expectedStrings = input.strings === 'two' ? 2 : 4;
-      expect(root.userData.courseLayout).toEqual({ courses: expectedStrings, stringsPerCourse: 1, totalStrings: expectedStrings });
-      expect(bridge, 'Yi bridge').toBeDefined();
-      expect(nut, 'Yi nut').toBeDefined();
-      expect(pegs, 'Yi tuning pegs').toBeDefined();
-      expect(tail, 'Yi tail pins').toBeDefined();
-      for (let i = 1; i <= expectedStrings; i++) {
-        const string = mergedBox(parts, (name) => name === `string_${i}_tail` || name === `string_${i}_neck` || name === `string_${i}_peg`);
-        expect(string, `Yi string ${i}`).toBeDefined();
-        expect(gap(string!, bridge!, 'z'), `Yi string ${i} floats above bridge`).toBeLessThan(0.025);
-        expect(overlap(string!, bridge!, 'x'), `Yi string ${i} misses bridge`).toBeGreaterThan(0);
-        expect(gap(string!, nut!, 'y'), `Yi string ${i} stops before nut`).toBeLessThan(0.025);
-        expect(overlap(string!, nut!, 'x'), `Yi string ${i} misses nut`).toBeGreaterThan(0);
-        expect(gap(string!, pegs!, 'y'), `Yi string ${i} stops before tuning pegs`).toBeLessThan(0.03);
-        expect(gap(string!, tail!, 'y'), `Yi string ${i} misses tail pins`).toBeLessThan(0.03);
       }
     }
   });

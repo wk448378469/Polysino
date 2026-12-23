@@ -419,8 +419,8 @@ const labels: Record<string, Localized> = {
     en: 'Resist-white shapes break up the indigo field. Along the hem, folds and loose threads show the cloth hanging to dry.',
   },
   'yi-four-string': {
-    zh: '圆琴箱、四根弦和向上探出的龙头，是滇南部分四弦琴的醒目组合。琴箱也可以做成八角形。',
-    en: 'A round box, four strings and a dragon head make a striking southern-Yunnan form. The body can also be built as an octagon.',
+    zh: '转到侧面看龙头：张着嘴朝前，两只角往后翘。一排高高的品从短琴颈一直排到面板上，面板上还镂了四朵小花，那是音孔。换成小平头，琴就短了一截。',
+    en: 'Look at the dragon from the side: mouth open, facing forward, horns swept back. The tall frets run from the short neck right on to the board, and the four small flowers cut through it are the sound holes. With a plain head the lute is noticeably shorter.',
   },
   'hezhen-fish-skin-coat': {
     zh: '鱼皮先晒干、刮鳞、夯熟，再拼成下摆展开的长衣。转到衣襟和袖口，能看见鱼皮线收出的边和剪贴的卷草纹。',
@@ -1036,6 +1036,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return names[String(p.pattern ?? 'almond')]!;
   },
+  'yi-four-string': p => p.head === 'plain'
+    ? (p.body === 'octagonal' ? { zh: '小平头，八角琴箱', en: 'Plain head, octagonal body' } : { zh: '小平头，圆琴箱', en: 'Plain head, round body' })
+    : (p.body === 'octagonal' ? { zh: '龙头，八角琴箱', en: 'Dragon head, octagonal body' } : { zh: '龙头，圆琴箱', en: 'Dragon head, round body' }),
   dombra: p => p.body === 'abai'
     ? (p.frets === 'nine' ? { zh: '阿拜式，九品', en: 'Abai, nine frets' } : { zh: '阿拜式，十三品', en: 'Abai, thirteen frets' })
     : (p.frets === 'nine' ? { zh: '江布尔式，九品', en: 'Jambyl, nine frets' } : { zh: '江布尔式，十三品', en: 'Jambyl, thirteen frets' }),
