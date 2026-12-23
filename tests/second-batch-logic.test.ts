@@ -1616,3 +1616,28 @@ describe('Blang lute shape', () => {
     expect(width(.125, .14)).toBeLessThan(width(.19, .21) * .9);
   });
 });
+
+describe('Pumi ram-head lute', () => {
+  it.each(['hexagon', 'round'] as const)('matches the museum box and nails the skin to it (%s)', body => {
+    const model = make('pumi-goat-lute', { body, strap: false });
+    const all = new Box3().setFromObject(model), sides = new Box3().setFromObject(part(model, 'body_sides'));
+    expect(all.max.y - all.min.y).toBeGreaterThan(.9);
+    expect(all.max.y - all.min.y).toBeLessThan(.92);
+    const front = new Box3().setFromObject(part(model, 'soundboard')).max.z, back = new Box3().setFromObject(part(model, 'body_back')).min.z;
+    expect(front - back).toBeGreaterThan(.088);
+    expect(front - back).toBeLessThan(.094);
+    if (body === 'hexagon') expect(sides.max.x - sides.min.x).toBeCloseTo(.224, 3);
+    for (const stud of copiesOf(part(model, 'skin_studs'), 36)) expect(touches(stud, part(model, 'soundboard'))).toBe(true);
+    // The back is open into the hollow box.
+    const c = sides.getCenter(new Vector3());
+    expect(hits(only(model, 'body_back', 'body_sides', 'soundboard'), [c.x, c.y, -1], [0, 0, 1])[0]!.object.name).toBe('soundboard');
+  });
+  it('roots both horns, ears and eyes in the head', () => {
+    const model = make('pumi-goat-lute');
+    const head = part(model, 'ram_head');
+    for (const name of ['ram_horns', 'ram_ears', 'ram_eyes']) for (const one of copiesOf(part(model, name), 2)) expect(touches(one, head), name).toBe(true);
+    expect(touches(head, part(model, 'ram_neck'))).toBe(true);
+    expect(touches(part(model, 'ram_neck'), part(model, 'head'))).toBe(true);
+    expect(touches(part(model, 'ram_ears'), part(model, 'ram_horns'))).toBe(false);
+  });
+});

@@ -59,8 +59,8 @@ const labels: Record<string, Localized> = {
     en: 'Four strings run from the tail, over the bridge and up to pegs in a square head. The small holes in the board open into a hollow body.',
   },
   'pumi-goat-lute': {
-    zh: '琴头是一只弯角的羊，琴箱蒙的也是羊皮。细长的琴颈占了大半，领舞的人背着它边跳边弹。',
-    en: 'A horned goat tops the neck and sheepskin covers the box. Most of the length is slender neck. The lead dancer plays it on the move.',
+    zh: '琴头是一只绵羊，大角在脸侧卷成一圈。琴箱蒙的也是羊皮，四周钉着泡钉。领舞的人背着它边跳边弹。',
+    en: 'A carved ram tops the neck, its horns curling round beside the cheeks. Sheepskin is nailed over the box with a row of studs. The lead dancer plays it on the move.',
   },
   'nu-dabiya': {
     zh: '指板光溜溜的，一个品也没有。琴头向后折去，四根弦在弦枕上拐个弯，才绕上弦轴。',
@@ -709,8 +709,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'The older head is flat and uncarved. Sheepskin still covers the body, with four strings along the slender neck.',
     };
     if (p.body === 'round') return {
-      zh: '这把琴的琴箱是圆的，蒙着羊皮。顺着长琴颈往上，琴头是一只弯角的羊。',
-      en: 'This one has a round body covered with sheepskin. Follow the long neck up to the horned goat at the top.',
+      zh: '这把琴的琴箱是圆的，蒙着羊皮。顺着长琴颈往上，琴头是一只卷角的绵羊。',
+      en: 'This one has a round body covered with sheepskin. Follow the long neck up to the ram at the top.',
     };
   },
   'nu-dabiya': p => {

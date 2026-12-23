@@ -15,6 +15,8 @@ export interface LuteSpec {
   depth: number;
   /** Round openings cut through the soundboard: x, y, radius. */
   holes?: readonly (readonly [number, number, number])[];
+  /** Round openings cut through the back. */
+  backHoles?: readonly (readonly [number, number, number])[];
   /** Where the neck leaves the body. */
   shoulder: number;
   /** Height of the nut. */
@@ -35,6 +37,8 @@ export interface LuteSpec {
   tail: number;
   frets?: readonly number[];
   pegLength?: number;
+  /** Full, egg-shaped pegs instead of flat ones. */
+  plumpPegs?: boolean;
   /** Zone names. `face` is the soundboard or skin. */
   zones: { wood: string; face: string; peg: string; string: string; trim: string };
 }
@@ -56,7 +60,7 @@ export function addLute(b: AssetBuilder, s: LuteSpec) {
   const hole = ([x, y, r]: readonly [number, number, number]) =>
     Array.from({ length: 6 }, (_, i): Point2 => [x + r * Math.cos(i * Math.PI / 3), y + r * Math.sin(i * Math.PI / 3)]);
   b.add('body_sides', extrudeShape(shapeFrom(s.outline, [inner]), s.depth - ft).translate(0, 0, -(s.depth + ft) / 2), z.wood);
-  b.add('body_back', extrudeShape(shapeFrom(s.outline.map(([x, y]) => [x * 0.99, cy + (y - cy) * 0.99] as Point2)), ft).translate(0, 0, -s.depth), z.wood, { shade: 0.85 });
+  b.add('body_back', extrudeShape(shapeFrom(s.outline.map(([x, y]) => [x * 0.99, cy + (y - cy) * 0.99] as Point2), (s.backHoles ?? []).map(hole)), ft).translate(0, 0, -s.depth), z.wood, { shade: 0.85 });
   b.add('soundboard', extrudeShape(shapeFrom(s.outline, (s.holes ?? []).map(hole)), ft).translate(0, 0, -ft / 2), z.face);
 
   b.add('neck', s.roundNeck ? bowlShell([
@@ -89,8 +93,8 @@ export function addLute(b: AssetBuilder, s: LuteSpec) {
       rod([-side * (sw + 0.004), y, pz], [side * (reach + 0.006), y, pz], PEG, 6),
       loft([
         { at: [side * (reach + 0.004), y, pz], rx: 0.004, ry: 0.004 },
-        { at: [side * (reach + len * 0.55), y, pz], rx: 0.0095, ry: 0.0055 },
-        { at: [side * (reach + len), y, pz], rx: 0.006, ry: 0.003 },
+        { at: [side * (reach + len * (s.plumpPegs ? 0.7 : 0.55)), y, pz], rx: s.plumpPegs ? 0.0105 : 0.0095, ry: s.plumpPegs ? 0.0105 : 0.0055 },
+        { at: [side * (reach + len), y, pz], rx: 0.006, ry: s.plumpPegs ? 0.006 : 0.003 },
       ], { sides: 6, side: [0, 1, 0] }),
     ])));
     const k = (i - 1.5) / 1.5;

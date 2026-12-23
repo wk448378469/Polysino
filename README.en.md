@@ -338,7 +338,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Pumi goat-head lute](packages/assets/instruments/pumi-goat-lute/culture.md) | Instruments | body, plain or goat head, length |
+| [Pumi ram-head lute](packages/assets/instruments/pumi-goat-lute/culture.md) | Instruments | body, plain or ram head, length |
 
 ### Nu
 
