@@ -1576,3 +1576,17 @@ describe('Manchu octagonal drum cymbals', () => {
     expect(hits(model, [c.x + .01, c.y + .01, -1], [0, 0, 1])[0]!.object.name).toBe('skin');
   });
 });
+
+describe('Hezhen fish spear head', () => {
+  const inputs = ([.22, .3, .7] as const).flatMap(headLength => (['fewer', 'more'] as const).map(barbs => ({ headLength, barbs })));
+  it.each(inputs)('stands tallest in the middle and carries the recorded barbs %o', input => {
+    const model = make('hezhen-fish-spear', input);
+    const [left, middle, right] = copiesOf(part(model, 'tines'), 3).map(m => new Box3().setFromObject(m));
+    expect(middle!.max.y - left!.max.y).toBeGreaterThan(input.headLength * .2);
+    expect(left!.max.y).toBeCloseTo(right!.max.y, 6);
+    const tines = copiesOf(part(model, 'tines'), 3);
+    const barbs = copiesOf(part(model, 'barbs'), input.barbs === 'fewer' ? 4 : 10);
+    const held = tines.map(t => barbs.filter(q => touches(q, t)).length);
+    expect(held).toEqual(input.barbs === 'fewer' ? [1, 2, 1] : [3, 4, 3]);
+  });
+});

@@ -69,7 +69,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Hezhen dog sled](packages/assets/vehicles/hezhen-sled/culture.md) | Vehicles | length, width, deck height, deck (willow/boards), braking poles (stowed/crossed), dog traces |
-| [Hezhen fish spear](packages/assets/tools/hezhen-fish-spear/culture.md) | Tools | detachable/fixed head, head released, shaft length, head length, tines |
+| [Hezhen fish spear](packages/assets/tools/hezhen-fish-spear/culture.md) | Tools | detachable/fixed head, head released, shaft length, head length, tines, barbs |
 | [Hezhen fish storehouse](packages/assets/architecture/hezhen-storehouse/culture.md) | Architecture | posts (four/six), floor height, walls (logs/wattle), ladder, drying rack, fish per pole |
 | [Hezhen fish-skin coat](packages/assets/clothing/hezhen-fish-skin-coat/culture.md) | Clothing | garment (woman’s robe/man’s jacket), appliqué |
 

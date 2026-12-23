@@ -23,16 +23,16 @@ import {
 
 export const meta: AssetMeta = {
   id: 'hezhen-fish-spear',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'tools',
   ethnicGroups: ['hezhen'],
   name: { zh: '赫哲鱼叉', en: 'Hezhen fish spear' },
   summary: {
-    zh: '赫哲人叉鱼的用具，铁叉头有三根带倒须的叉刺。叉大鱼的「活柄叉」，叉头只是活插在木柄上，另用绳子拴住：叉中后鱼一挣，叉头留在鱼身上，木柄脱开浮在水面，指出大鱼逃走的方向。叉小鱼用连柄叉，叉头固定不脱落。',
-    en: 'The fishing spear of the Hezhen, with a three-tined, barbed iron head. On the kind used for big fish the head sits loosely in the shaft and is tied to it by a line: when a struck fish struggles, the head stays in it while the shaft comes free and floats, showing which way the fish has fled. Small fish are taken with a fixed head.',
+    zh: '赫哲人叉鱼的用具，铁叉头像个“山”字，中间一根长，两边短，都带倒须。叉大鱼的「活柄叉」，叉头只是活插在木柄上，另用绳子拴住：叉中后鱼一挣，叉头留在鱼身上，木柄脱开浮在水面，指出大鱼逃走的方向。叉小鱼用连柄叉，叉头固定不脱落。',
+    en: 'The fishing spear of the Hezhen, with a barbed iron head whose middle tine stands above the two beside it. On the kind used for big fish the head sits loosely in the shaft and is tied to it by a line: when a struck fish struggles, the head stays in it while the shaft comes free and floats, showing which way the fish has fled. Small fish are taken with a fixed head.',
   },
   tags: ['fishing', 'spear', 'iron', 'wood', 'handheld'],
-  dimensions: [0.137, 1.616, 0.056],
+  dimensions: [0.137, 1.604, 0.056],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -58,23 +58,23 @@ export const params = defineParams({
     type: 'range',
     default: 1.3,
     min: 1.2,
-    max: 2.4,
+    max: 4,
     step: 0.05,
     unit: 'm',
     affects: 'geometry',
     label: { zh: '柄长', en: 'Shaft length' },
-    describe: { zh: '木柄长度；地方志记为四尺，约 1.3 米。', en: 'Length of the wooden shaft; a county record gives four Chinese feet, about 1.3 m.' },
+    describe: { zh: '木柄长度；地方志记为四尺，约 1.3 米；叉大鱼的可长到 4 米。', en: 'Length of the wooden shaft; a county record gives four Chinese feet, about 1.3 m. Those for the largest fish may reach 4 m.' },
   },
   headLength: {
     type: 'range',
     default: 0.3,
     min: 0.22,
-    max: 0.4,
+    max: 0.7,
     step: 0.01,
     unit: 'm',
     affects: 'geometry',
     label: { zh: '叉头长', en: 'Head length' },
-    describe: { zh: '叉刺连根部的长度；没有查到记载，是推定值。', en: 'Length of the tines with their root; no record was found, so this is an estimate.' },
+    describe: { zh: '叉刺连根部的长度。默认值是推定的，大活柄叉约 70 厘米。', en: 'Length of the tines with their root; the default is an estimate, and large detachable heads run to about 70 cm.' },
   },
   tines: {
     type: 'choice',
@@ -84,6 +84,15 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '叉齿', en: 'Tines' },
     describe: { zh: '叉刺数量；以三齿最常见。', en: 'Number of tines; three is usual.' },
+  },
+  barbs: {
+    type: 'choice',
+    default: 'more',
+    options: ['fewer', 'more'],
+    optionLabels: { fewer: { zh: '少', en: 'Fewer' }, more: { zh: '多', en: 'More' } },
+    affects: 'geometry',
+    label: { zh: '倒须', en: 'Barbs' },
+    describe: { zh: '中齿二至四个，边齿一至三个。', en: 'Two to four on the middle tine, one to three on each outer one.' },
   },
   ironColor: {
     type: 'color',
@@ -110,13 +119,15 @@ export type HezhenFishSpearParams = ParamValues<typeof params>;
 export const presets = {
   detachable: {},
   released: { released: true },
-  fixed: { type: 'fixed', headLength: 0.24, shaftLength: 1.8 },
+  fixed: { type: 'fixed', headLength: 0.24, shaftLength: 1.8, barbs: 'fewer' },
+  large: { shaftLength: 4, headLength: 0.7 },
 } satisfies Record<string, Partial<HezhenFishSpearParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   detachable: { zh: '活柄叉', en: 'Detachable' },
   released: { zh: '叉头脱开', en: 'Head released' },
   fixed: { zh: '连柄叉', en: 'Fixed head' },
+  large: { zh: '大活柄叉', en: 'Large detachable' },
 };
 
 export function createAsset(input: Partial<HezhenFishSpearParams> = {}) {
@@ -127,7 +138,8 @@ export function createAsset(input: Partial<HezhenFishSpearParams> = {}) {
 
   const S = p.shaftLength;
   const H = p.headLength;
-  const r = 0.016;
+  // About 3 cm thick at the usual length, 4 cm on a four-metre shaft.
+  const r = 0.016 + Math.max(0, S - 1.3) * 0.0015;
   b.add(
     'shaft',
     loft([[0, 0.8], [0.02, 1], [S * 0.5, 1], [S - 0.1, 0.95], [S, 0.8]].map(([y, k]) => ({ at: [0, y!, 0], rx: r * k!, ry: r * k! })), { sides: 7 }),
@@ -150,16 +162,19 @@ export function createAsset(input: Partial<HezhenFishSpearParams> = {}) {
   const iron: BufferGeometry[] = [];
   const barbs: BufferGeometry[] = [];
   for (const s of xs) {
-    const tip = s === 0 ? H * 1.04 : H;
+    // The head is shaped like the character 山: long in the middle.
+    const tip = s === 0 || xs.length === 2 ? H : H * 0.76;
+    const thick = 0.0065 * Math.sqrt(H / 0.3), point = H * 0.13;
     const pts: Vector3Tuple[] = s === 0
-      ? [[0, 0.02, 0], [0, root, 0], [0, tip - 0.05, 0], [0, tip, 0]]
-      : [[0, 0.02, 0], [s * spread * 0.62, root * 0.62, 0], [s * spread, root * 1.15, 0], [s * spread * 1.04, tip - 0.05, 0], [s * spread * 1.04, tip, 0]];
-    iron.push(place(loft(pts.map((at, i) => ({ at, rx: i === pts.length - 1 ? 0.0008 : 0.0065, ry: i === pts.length - 1 ? 0.0008 : 0.0065 })), { sides: 5, side: [0, 0, 1] })));
+      ? [[0, 0.02, 0], [0, root * 0.62, 0], [0, root * 1.15, 0], [0, tip - point, 0], [0, tip, 0]]
+      : [[0, 0.02, 0], [s * spread * 0.62, root * 0.62, 0], [s * spread, root * 1.15, 0], [s * spread * 1.04, tip - point, 0], [s * spread * 1.04, tip, 0]];
+    iron.push(place(loft(pts.map((at, i) => ({ at, rx: i === pts.length - 1 ? 0.0008 : thick, ry: i === pts.length - 1 ? 0.0008 : thick })), { sides: 5, side: [0, 0, 1] })));
     // Barbs turn inward on the outer tines, to both sides on the middle one.
-    for (const d of s === 0 ? [-1, 1] : [-s]) {
-      const x = s * spread * 1.04;
-      const pts2: [number, number][] = [[x, tip - 0.028], [x + d * 0.021, tip - 0.075], [x + d * 0.009, tip - 0.066], [x, tip - 0.066]];
-      barbs.push(place(extrudeFront(d > 0 ? [...pts2].reverse() : pts2, 0.006)));
+    const each = p.barbs === 'fewer' ? 1 : s === 0 ? 2 : 3;
+    for (const d of s === 0 ? [-1, 1] : [-s]) for (let i = 0; i < each; i++) {
+      const x = s * spread * 1.04, y = tip - H * (0.075 + 0.135 * i);
+      const pts2: [number, number][] = [[x, y], [x + d * H * 0.066, y - H * 0.13], [x + d * H * 0.03, y - H * 0.105], [x, y - H * 0.105]];
+      barbs.push(place(extrudeFront(d > 0 ? [...pts2].reverse() : pts2, thick * 0.95)));
     }
   }
   b.add('tines', combine(iron), 'iron');
