@@ -1034,3 +1034,25 @@ describe('Shui baby carrier', () => {
     expect(new Box3().setFromObject(part(g, 'straps')).max.y).toBeGreaterThan(cloth.max.y);
   });
 });
+
+describe('Bronze drum', () => {
+  it.each([['frog', .77, .535], ['low', .55, .28]] as const)('matches the measured %s drum', (form, diameter, height) => {
+    const body = part(make('zhuang-bronze-drum', { form, diameter }), 'body');
+    expect(new Box3().setFromObject(body).getSize(new Vector3()).y).toBeCloseTo(height, 2);
+    const c = new Box3().setFromObject(body).getCenter(new Vector3());
+    // Open underneath: the first metal above the ground is the inside of the face.
+    const up = new Raycaster(new Vector3(c.x + .02, -.1, c.z + .01), new Vector3(0, 1, 0)).intersectObject(body)[0]!;
+    expect(up.point.y).toBeGreaterThan(height * .9);
+  });
+
+  it('stands the frogs on the face only on the tall drum', () => {
+    const g = make('zhuang-bronze-drum'), frogs = new Box3().setFromObject(part(g, 'frogs')), body = new Box3().setFromObject(part(g, 'body'));
+    expect(frogs.min.y).toBeLessThan(body.max.y); expect(frogs.min.y).toBeGreaterThan(body.max.y - .005);
+    expect(make('zhuang-bronze-drum', { form: 'low' }).getObjectByName('frogs')).toBeUndefined();
+  });
+
+  it.each(['frog', 'low'])('joins the handles to the %s drum', form => {
+    const g = make('zhuang-bronze-drum', { form });
+    expect(touches(part(g, 'handles'), part(g, 'body'))).toBe(true);
+  });
+});

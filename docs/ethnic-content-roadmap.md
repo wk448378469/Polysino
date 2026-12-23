@@ -43,7 +43,7 @@
 - [x] 基诺族 · `jino-sun-drum`
 - [x] 土族 · `tu-wheel-swing`
 - [x] 布依族 · `buyei-slab-house`
-- [x] 水族 · `shui-baby-carrier`
+- [x] 水族 · `shui-baby-carrier`、`zhuang-bronze-drum`
 - [x] 仡佬族 · `gelao-bamboo-ball`
 - [x] 仫佬族 · `mulao-coal-pot`
 - [x] 纳西族 · `naxi-star-cape`、`naxi-hand-drum`

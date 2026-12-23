@@ -395,8 +395,8 @@ const labels: Record<string, Localized> = {
     en: 'Twelve panels carry good wishes for the twelve months. Embroiderers in Jingxi fill each leaf of cloth and stitch the tips together.',
   },
   'zhuang-bronze-drum': {
-    zh: '铜鼓的鼓面宽大，中央太阳芒纹向外放射。四只蛙饰蹲在鼓沿，鼓身的曲腰和四只鼓耳从侧面看得最清楚。',
-    en: 'The bronze drum opens into a broad face with a radiating sun. Four frogs crouch around the rim. From the side, its waist and four handles come into view.',
+    zh: '四只青蛙蹲在鼓沿，都朝着同一个方向。转到底下看，鼓里是空的。',
+    en: 'Four frogs crouch around the rim, all facing the same way round. Look from below and the drum is hollow.',
   },
   'miao-silver-bracelet': {
     zh: '从宽处的编纹顺着镯身看，两边的银丝逐渐收紧，一圈圈缠住背面那截光亮的银弧。',
@@ -974,6 +974,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.handle === 'horn') return {
       zh: '刀柄中段是一整块牛角，握处微微鼓起。两端包铜，金属的光泽衬出牛角的深色。',
       en: 'A single piece of horn swells gently at the grip. Copper caps at either end frame the dark horn.',
+    };
+  },
+  'zhuang-bronze-drum': p => {
+    if (p.form === 'low') return {
+      zh: '这种鼓身子矮，鼓沿没有青蛙。鼓胸圆圆鼓出，腰间铸着一道棱。',
+      en: 'This kind sits low and has no frogs on its rim. The chest swells out, and a cast ridge runs round the waist.',
     };
   },
   'jing-monochord': p => {

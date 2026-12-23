@@ -123,6 +123,7 @@ describe('collection', () => {
     ['naxi-star-cape', { sunMoon: false }, '黑呢上没有日月', 'The sun and moon are absent'],
     ['shui-baby-carrier', { coins: false }, '没有钉小铜片', 'no copper discs'],
     ['shui-baby-carrier', { tail: false }, '收起尾片', 'Without the tail'],
+    ['zhuang-bronze-drum', { form: 'low' }, '鼓沿没有青蛙', 'no frogs on its rim'],
     ['derung-blanket', { tools: false }, '长毯对折搭在竹竿上', 'The long blanket folds over a bamboo pole'],
     ['derung-blanket', { fringe: false }, '毯边收得平整', 'The ends are finished straight'],
     ['dongxiang-felt-bow', { stage: 'rolling' }, '羊毛已经卷进竹帘', 'The wool is rolled inside the mat and tied with six ropes'],
