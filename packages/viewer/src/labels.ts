@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
+  'uyghur-tanbur': {
+    zh: '北疆式的琴杆上缠着 18 个品，再往下还有一排短品，直接粘在面板上。换成南疆式，这排短品没有了，面板上多了两个水滴形音孔。五根弦分成「二、一、二」三组。',
+    en: 'The northern form has 18 frets tied round the neck and then a row of short ones glued to the board itself. Switch to the southern form and that row disappears, while two teardrop sound holes open in the board. The five strings are grouped two, one, two.',
+  },
   'kazakh-kobyz': {
     zh: '往上半截里看，整块木头挖成了一个空碗，没有盖。皮只蒙在下半截，中间伸出一个尖角。转到背后，能看见两股马尾弦穿过琴头，绕在弦轴上。',
     en: 'Look into the upper half: the block is hollowed into a bowl and left uncovered. Skin covers only the lower half and rises to a point in the middle. From behind you can see the two horsehair strands pass through the head and reach the pegs.',
@@ -1028,6 +1032,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return names[String(p.pattern ?? 'almond')]!;
   },
+  'uyghur-tanbur': p => p.form === 'southern'
+    ? (p.inlay === false ? { zh: '南疆式，素面', en: 'Southern, plain' } : { zh: '南疆式，骨饰', en: 'Southern, inlaid' })
+    : (p.inlay === false ? { zh: '北疆式，素面', en: 'Northern, plain' } : { zh: '北疆式，骨饰', en: 'Northern, inlaid' }),
   'kazakh-kobyz': p => p.inlay === false
     ? { zh: '素面琴头', en: 'Plain head' }
     : { zh: '贝饰琴头', en: 'Shell-inlaid head' },

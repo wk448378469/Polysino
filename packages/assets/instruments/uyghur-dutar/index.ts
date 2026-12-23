@@ -7,7 +7,7 @@
  */
 import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
-  AssetBuilder, bowlShell, box, combine, defineParams, loft, plate, resolveParams, rod,
+  AssetBuilder, bowlShell, box, chipBorder, combine, defineParams, loft, plate, resolveParams, rod,
   type AssetMeta, type BowlRing, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
@@ -73,24 +73,9 @@ export function createAsset(input: Partial<UyghurDutarParams> = {}) {
 
   if (p.inlay) {
     // Bone chips set into a dark border along the edge of the board.
-    const E = .0065, steps: Point2[] = [], N = 41;
-    const len = right.slice(1).map(([x, y], i) => Math.hypot(x - right[i]![0], y - right[i]![1])), total = len.reduce((u, v) => u + v, 0);
-    const walk = (s: number): Point2 => {
-      let i = 0;
-      while (i < len.length - 1 && s > len[i]!) s -= len[i++]!;
-      const [u, v] = [right[i]!, right[i + 1]!], f = s / len[i]!;
-      return [u[0] + (v[0] - u[0]) * f, u[1] + (v[1] - u[1]) * f];
-    };
-    for (let i = 0; i <= N; i++) steps.push(walk(total * i / N * .985));
-    const inward = (path: Point2[]) => path.map(([x, y], i): Point2 => {
-      const [u, v] = [path[Math.max(0, i - 1)]!, path[Math.min(path.length - 1, i + 1)]!], l = Math.hypot(v[0] - u[0], v[1] - u[1]);
-      return [x - (v[1] - u[1]) / l * E, y + (v[0] - u[0]) / l * E];
-    });
-    const inset = inward(steps);
-    const flip = (q: Point2[]) => q.map(([x, y]): Point2 => [-x, y]).reverse();
-    const both = (q: Point2[], from: number, t: number) => [plate(q, from, t), plate(flip(q), from, t)];
-    b.add('border', combine(both([...right, ...inward(right).reverse()], -.0004, .0009)), 'dark');
-    b.add('border_chips', combine(steps.flatMap((s, i) => i % 2 || i === N ? [] : both([s, steps[i + 1]!, inset[i + 1]!, inset[i]!], -.0002, .0012))), 'bone');
+    const { band, chips } = chipBorder(right, .0065, 41);
+    b.add('border', band, 'dark');
+    b.add('border_chips', chips, 'bone');
     const leaf = (y: number, w: number, up: number, down: number): Point2[] => [[0, y - down], [w, y], [w * .3, y + up * .35], [0, y + up], [-w * .3, y + up * .35], [-w, y]];
     b.add('inlay', combine([leaf(.565, .0085, .1, .03), leaf(.77, .008, .06, .02), leaf(.93, .0075, .055, .018), leaf(1.09, .007, .05, .016), leaf(1.295, .006, .03, .012)].map(q => plate(q, F - .0003, .0007))), 'bone');
     b.add('joint_block', plate([[-.0165, .474], [.0165, .474], [.016, .522], [-.016, .522]], F - .0003, .0006), 'bone');

@@ -575,29 +575,6 @@ describe('instrument structural logic', () => {
     }
   });
 
-  it('keeps tanbur five-string courses on bridge, nut, pegs and tail pins', () => {
-    const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-tanbur')!;
-    for (const input of [{ frets: 'twentySix' }, {}, { frets: 'thirty' }] as const) {
-      const parts = meshes(asset.createAsset(input));
-      const strings = mergedBox(parts, (name) => name === 'strings');
-      const bridge = mergedBox(parts, (name) => name === 'bridge');
-      const nut = mergedBox(parts, (name) => name === 'nut');
-      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
-      const tail = mergedBox(parts, (name) => name === 'tail_pins');
-      expect(strings, 'tanbur strings').toBeDefined();
-      expect(bridge, 'tanbur bridge').toBeDefined();
-      expect(nut, 'tanbur nut').toBeDefined();
-      expect(pegs, 'tanbur tuning pegs').toBeDefined();
-      expect(tail, 'tanbur tail pins').toBeDefined();
-      expect(gap(strings!, bridge!, 'z'), 'tanbur strings float above bridge').toBeLessThan(0.025);
-      expect(overlap(strings!, bridge!, 'x'), 'tanbur strings miss bridge').toBeGreaterThan(0);
-      expect(gap(strings!, nut!, 'y'), 'tanbur strings stop before nut').toBeLessThan(0.025);
-      expect(overlap(strings!, nut!, 'x'), 'tanbur strings miss nut').toBeGreaterThan(0);
-      expect(gap(strings!, pegs!, 'y'), 'tanbur strings stop before pegs').toBeLessThan(0.03);
-      expect(gap(strings!, tail!, 'y'), 'tanbur strings miss tail pins').toBeLessThan(0.03);
-    }
-  });
-
   it('puts each bridge on its playing surface', () => {
     for (const [id, [surfaceName, bridgeName]] of Object.entries(bridgePairs)) {
       const asset = assets.find((candidate) => candidate.meta.id === id)!;

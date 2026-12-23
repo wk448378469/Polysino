@@ -1,38 +1,53 @@
 # 维吾尔族弹布尔 · Uyghur tanbur
 
 - 民族：维吾尔族
-- 地区：新疆维吾尔自治区，与木卡姆、民歌和器乐合奏传统相关
+- 地区：新疆各地，南疆和北疆形制不同
 - 类别：乐器 · 弹拨乐器
+- 又写作弹拨尔、弹波尔
 
-> 状态：v0.1，模型取维吾尔族弹布尔的五弦三组常见结构。资料中可见二十六至三十个品位，也有馆藏目录记录二十品，因此模型将品位数量做成二十六、二十八和三十品预设，不把单一馆藏写成唯一标准。
+## 形制要点
 
-## 形制要点（建模依据）
-
-| 部位 | 传统形制 | 模型里的处理 |
+| 部位 | 资料记载 | 模型里的处理 |
 |---|---|---|
-| 共鸣箱 | 半梨形或长瓢形，常由整块桑木挖制，外部可见骨木嵌饰 | `resonator`、`body`、`body_inlay` |
-| 面板与音孔 | 薄木面板，常见两个水滴形或小型音孔 | `soundboard`、`sound_holes` |
-| 琴弦 | 五根金属弦分三组，外侧两组为复弦，中间一根为单弦 | `strings`，按三组横向排布 |
-| 琴桥 | 面板下部承托五根弦，弦线从尾板经琴桥进入琴杆 | `bridge` |
-| 琴枕 | 琴杆上端横向承托全部弦线，决定弦路进入琴头的高度 | `nut` |
-| 弦轴 | 琴头正面或侧面分列五个弦轴 | `tuning_pegs` |
-| 尾部固定 | 五根弦分别在尾板上的固定点起弦，再共同经过琴桥 | `tailpiece`、`tail_pins` |
-| 品位 | 琴杆上缠系二十六至三十个品位，形成长音域 | `frets`，支持二十六、二十八和三十品 |
+| 北疆式 | 长 147 厘米左右，琴箱较大；琴杆上缠 18 个丝弦品，面板上再粘 8 至 10 个竹品 | 147 厘米，18 个品加 9 个竹品 |
+| 南疆式 | 长 130 厘米左右，16 个品，面板上部开两个水滴形小音孔 | 130 厘米，16 个品，两个孔真正挖通 |
+| 琴箱 | 像安了长柄的葫芦水瓢，用整块桑木或核桃木挖成，蒙桐木板 | 圆背，窄长，慢慢收进琴颈 |
+| 琴头 | 平顶方柱，不挖弦槽，五个 T 形弦轴 | 左侧两个，正面三个 |
+| 弦 | 五根钢丝弦，分三组：两边各一对，中间一根 | 每根弦单独连到自己的弦轴 |
+| 骨饰 | 北疆式在琴杆周围和琴箱背部用贝壳或驼骨镶花 | 镶边、菱形和长尖叶；背部没有做 |
 
-## 用途与文化语境
+喀什地区行政公署的介绍写全长 100 至 140 厘米、26 至 30 个品，是把琴杆和面板上的品合在一起算的，和上面的数字大致相合。
 
-弹布尔是维吾尔族木卡姆和民间歌舞中的重要弹拨乐器，可独奏，也常与都塔尔、热瓦甫和手鼓合奏。外侧复弦形成三组课程，中间单弦与外侧课程在旋律、和声和持续音中承担不同功能。模型保留五根弦的独立路由，让每根弦都连接到琴桥、琴枕、对应弦轴和尾部固定点。
+## 演奏
 
-模型依据通用形制，不复刻任何一件馆藏或任何一位制作者的作品。
+坐着弹，琴箱靠在右腿上。南疆多用牛角或塑料拨片，北疆在右手食指上绑一个钢丝指拨。
+
+## 容易做错的地方
+
+- 最高的一排品不在琴杆上，而是粘在面板上。
+- 三组弦是「二、一、二」，不是五根等距。
+- 琴箱不宽。中国艺术研究院收藏的几件，全长 114 至 141 厘米，面宽只有 12.5 至 14.4 厘米。
+
+## 推测和简化
+
+- 北疆式的面宽没有查到数字，只说「较大」，按展厅照片估为 17 厘米；南疆式约 13.5 厘米。两种的厚度都是估计。
+- 品的位置按展厅照片量出的间隔和半音排列推算：第一品之后空一个半音，其余依次相隔半音。
+- 面板左下方的深色护板见于展厅照片，大小是估计。
+- 资料也有「左三正二」的弦轴排法，模型只做了「左二正三」。哪根弦连到哪个弦轴是估计。
 
 ## 来源
 
-- [喀什地区行政公署 · 中国维吾尔十二木卡姆乐器简介](https://www.kashi.gov.cn/ksdqxzgs/c106706/202011/5acebe1c503b44cf9518e0bf1a2e23b7.shtml)
-- [喀什地区行政公署 · 维吾尔民族乐器](https://www.kashi.gov.cn/ksdqxzgs/c106706/202101/e139eacaa03143d48eae5847e0e1e839.shtml)
-- [日本东京艺术大学 Geidai Global Art Catalog · tanbūr](https://www.geidai.ac.jp/labs/koizumi/english/gcato/html-text/261.html)
-- [中国非物质文化遗产网 · 新疆民族乐器篇之一—弹拨尔](https://www.ihchina.cn/Article/Index/detail?id=11166)
-- [Wende Museum · Traditional Central Asian Musical Instruments](https://wendemuseum.org/traditional-central-asian-musical-instruments-from-the-collection-of-ian-price/)
+- 360 百科《弹布尔》：南疆、北疆、中音三种形制，馆藏尺寸，演奏方法（已读原文）
+  <https://baike.so.com/doc/6295456-6508975.html>
+- 喀什地区行政公署《中国维吾尔十二木卡姆乐器简介》：长度、品数、弦的分组、琴箱做法（已读原文）
+  <https://www.kashi.gov.cn/ksdqxzgs/c106706/202011/5acebe1c503b44cf9518e0bf1a2e23b7.shtml>
+- 新疆博物馆展厅照片：深色肩板、面板上的短品、护板、镶边（已看图）
+  <https://www.jianshu.com/p/2287c9f48a1e>
+- 中国非物质文化遗产网《新疆民族乐器篇之一：弹拨尔》：五根钢丝弦，维吾尔族最长的乐器（已读原文）
+  <https://www.ihchina.cn/Article/Index/detail?id=11166>
+
+照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
 
 ## English summary
 
-The Uyghur tanbur is a long-necked plucked lute associated with Uyghur muqam. This model uses a half-pear or gourd-like resonator, two sound holes, five metal strings arranged as three courses, a lower bridge, a nut and five tuning pegs. Each string has an explicit route from its tail pin over the bridge and nut to its own peg. Regional sources differ on fret counts, so twenty-six, twenty-eight and thirty-fret presets are provided.
+The tanbur is the longest Uyghur instrument. Its five steel strings form three courses: a pair, a single string and another pair. The northern form is about 147 cm long, with 18 frets tied round the neck and eight to ten bamboo frets glued to the board. The southern form is about 130 cm long, with 16 frets and two teardrop sound holes. Both have a flat-topped head with T-shaped pegs, here two on the left side and three in front. The width of the northern bowl was estimated from a museum showcase photo, and the depth of both bowls is also an estimate.

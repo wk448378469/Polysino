@@ -159,3 +159,27 @@ export const tPeg = (shaft: number, r: number, bar: number): BufferGeometry =>
 /** A flat plate with its back at z = `from`, for inlay and thin boards. */
 export const plate = (outline: Point2[], from: number, thick: number): BufferGeometry =>
   extrudeShape(shapeFrom(outline), thick).translate(0, 0, from + thick / 2);
+
+/**
+ * Bone chips set in a dark band along the edge of a symmetric board. `right` is the
+ * right half of the outline from foot to neck; the board's front is z = 0.
+ */
+export function chipBorder(right: readonly Point2[], inset: number, count: number): { band: BufferGeometry; chips: BufferGeometry } {
+  const len = right.slice(1).map(([x, y], i) => Math.hypot(x - right[i]![0], y - right[i]![1])), total = len.reduce((u, v) => u + v, 0);
+  const walk = (s: number): Point2 => {
+    let i = 0;
+    while (i < len.length - 1 && s > len[i]!) s -= len[i++]!;
+    const [u, v] = [right[i]!, right[i + 1]!], f = s / len[i]!;
+    return [u[0] + (v[0] - u[0]) * f, u[1] + (v[1] - u[1]) * f];
+  };
+  const inward = (path: readonly Point2[]) => path.map(([x, y], i): Point2 => {
+    const [u, v] = [path[Math.max(0, i - 1)]!, path[Math.min(path.length - 1, i + 1)]!], l = Math.hypot(v[0] - u[0], v[1] - u[1]);
+    return [x - (v[1] - u[1]) / l * inset, y + (v[0] - u[0]) / l * inset];
+  });
+  const both = (q: Point2[], from: number, t: number) => [plate(q, from, t), plate(q.map(([x, y]): Point2 => [-x, y]).reverse(), from, t)];
+  const outer = Array.from({ length: count + 1 }, (_, i) => walk(total * i / count * .985)), inner = inward(outer);
+  return {
+    band: combine(both([...right, ...inward(right).reverse()], -.0004, .0009)),
+    chips: combine(outer.flatMap((s, i) => i % 2 || i === count ? [] : both([s, outer[i + 1]!, inner[i + 1]!, inner[i]!], -.0002, .0012))),
+  };
+}

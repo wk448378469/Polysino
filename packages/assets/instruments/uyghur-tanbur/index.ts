@@ -1,209 +1,139 @@
 /**
- * Uyghur tanbur (维吾尔族弹布尔): a long-necked plucked lute with a
- * half-pear resonator, five strings arranged as three courses, a small bridge,
- * tied frets and five tuning pegs.
- * Cultural notes and sources: ./culture.md
+ * Uyghur tanbur (弹布尔): the longest Uyghur lute, five steel strings in three courses.
+ * The northern form carries extra frets glued to the board; the southern one is
+ * shorter and has two sound holes. Sources: ./culture.md
  *
- * Meters, Y up, origin at bottom-center, soundboard faces +Z.
+ * Meters, Y up, strings face +Z. Inside createAsset y = 0 is the foot of the bowl and
+ * everything is laid out at the northern length; the southern form is scaled at the end.
  */
-import type { BufferGeometry, Vector3Tuple } from 'three';
+import type { Vector3Tuple } from 'three';
 import {
-  AssetBuilder,
-  box,
-  combine,
-  defineParams,
-  extrudeFront,
-  lerp,
-  resolveParams,
-  rod,
-  type AssetMeta,
-  type Localized,
-  type ParamValues,
-  type Point2,
+  AssetBuilder, bowlShell, box, chipBorder, combine, defineParams, extrudeShape, loft, plate, resolveParams, rod, shapeFrom, tPeg,
+  type AssetMeta, type BowlRing, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-tanbur',
-  version: '0.1.0',
-  category: 'instruments',
-  ethnicGroups: ['uyghur'],
+  id: 'uyghur-tanbur', version: '0.2.0', category: 'instruments', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族弹布尔', en: 'Uyghur tanbur' },
   summary: {
-    zh: '维吾尔族木卡姆传统中的长颈弹拨乐器，半梨形整木共鸣箱配薄面板、双音孔、二十六至三十个琴杆品位和五根金属弦。五根弦分成三组，外侧两组为复弦，中间为单弦，分别经过琴桥、琴枕和琴头的五个弦轴，尾部固定在同一尾板。',
-    en: 'The Uyghur tanbur is a long-necked plucked lute associated with muqam. It has a half-pear wooden resonator, thin soundboard, paired sound holes, twenty-six to thirty frets and five metal strings. The strings form three courses, with doubled outer courses and a single middle course, crossing the bridge and nut to five tuning pegs and terminating at a shared tailpiece.',
+    zh: '维吾尔族乐器里最长的一种，立起来快到成年人的下巴。五根钢丝弦分成三组，两边成对，中间单独一根：外侧一对弹旋律，其余的跟着共鸣。它是木卡姆乐队里的主要乐器，也常用来独奏。',
+    en: 'The longest of the Uyghur instruments, standing nearly chin-high beside an adult. Its five steel strings form three courses, a pair on each side and a single string between them: one outer pair plays the melody while the others ring along. It is a leading voice in the muqam ensemble and is often played solo.',
   },
-  tags: ['instrument', 'plucked', 'lute', 'five-string', 'three-courses', 'tanbur', 'tambur', 'uyghur', 'xinjiang', 'muqam'],
-  dimensions: [0.29, 1.48, 0.15],
-  triangleBudget: 3200,
-  license: 'CC-BY-4.0',
+  tags: ['新疆', '伊犁', '喀什', '弹拨', '木卡姆', '钢丝弦', 'Xinjiang', 'Ili', 'Kashgar', 'plucked', 'muqam', 'long-necked lute'],
+  dimensions: [0.17, 1.47, 0.161], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
-  frets: {
-    type: 'choice', default: 'twentyEight', options: ['twentySix', 'twentyEight', 'thirty'],
-    optionLabels: {
-      twentySix: { zh: '二十六品', en: 'Twenty-six frets' },
-      twentyEight: { zh: '二十八品', en: 'Twenty-eight frets' },
-      thirty: { zh: '三十品', en: 'Thirty frets' },
+  form: {
+    type: 'choice', default: 'northern', options: ['northern', 'southern'], affects: 'geometry',
+    optionLabels: { northern: { zh: '北疆式', en: 'Northern' }, southern: { zh: '南疆式', en: 'Southern' } },
+    label: { zh: '地方形制', en: 'Regional form' },
+    describe: {
+      zh: '北疆式长约 147 厘米，琴颈上缠 18 个品，面板上还粘着一排竹品。南疆式长约 130 厘米，16 个品，面板上部开两个水滴形音孔。',
+      en: 'The northern form is about 147 cm long, with 18 tied frets and a row of bamboo frets glued to the board. The southern one is about 130 cm long, with 16 frets and two teardrop sound holes.',
     },
-    affects: 'geometry', label: { zh: '品位数量', en: 'Frets' },
-    describe: { zh: '资料中常见二十六至三十个琴杆品位，默认取二十八品。', en: 'Sources describe twenty-six to thirty tied frets. The default is twenty-eight.' },
   },
-  body: {
-    type: 'choice', default: 'halfPear', options: ['halfPear', 'gourd'],
-    optionLabels: { halfPear: { zh: '半梨形', en: 'Half pear' }, gourd: { zh: '长瓢形', en: 'Long gourd' } },
-    affects: 'geometry', label: { zh: '共鸣箱', en: 'Resonator' },
-    describe: { zh: '弹布尔共鸣箱常呈半梨形或长瓢形，常由整块桑木挖制。', en: 'Tanbur resonators are commonly half-pear or long gourd-shaped and carved from a solid block of mulberry wood.' },
+  inlay: {
+    type: 'toggle', default: true, affects: 'geometry', label: { zh: '骨饰', en: 'Bone inlay' },
+    describe: { zh: '面板四周黑白相间的镶边，琴颈上的菱形和长尖叶。', en: 'A black and white border round the board, with diamonds and long leaf points on the neck.' },
   },
-  woodColor: {
-    type: 'color', default: '#63351f', label: { zh: '木色', en: 'Wood' },
-    describe: { zh: '共鸣箱、琴杆、琴头和弦轴的木色。', en: 'Wood color for the resonator, neck, pegbox and tuning pegs.' },
-  },
-  faceColor: {
-    type: 'color', default: '#c48a4e', label: { zh: '面板与琴桥', en: 'Soundboard and bridge' },
-    describe: { zh: '薄木面板、琴桥和尾板的颜色。', en: 'Color of the thin soundboard, bridge and tailpiece.' },
-  },
-  stringColor: {
-    type: 'color', default: '#ded4bd', label: { zh: '金属弦与品', en: 'Metal strings and frets' },
-    describe: { zh: '五根金属弦、品位和弦枕附近的颜色。', en: 'Color of the five metal strings, frets and string contact points.' },
-  },
-  accentColor: {
-    type: 'color', default: '#d2b174', label: { zh: '骨木装饰', en: 'Bone and trim' },
-    describe: { zh: '琴桥、弦枕和琴身骨饰的颜色。', en: 'Color of the bridge, nut and bone inlay.' },
-  },
+  woodColor: { type: 'color', default: '#6b3a26', label: { zh: '琴箱与琴颈', en: 'Bowl and neck' }, describe: { zh: '桑木或核桃木。', en: 'Mulberry or walnut.' } },
+  faceColor: { type: 'color', default: '#cda766', label: { zh: '面板', en: 'Soundboard' }, describe: { zh: '桐木薄板。', en: 'Thin paulownia board.' } },
+  boneColor: { type: 'color', default: '#ece3cb', label: { zh: '骨饰与品', en: 'Bone and frets' }, describe: { zh: '骨片镶嵌、品和弦枕。', en: 'Bone inlay, frets and nut.' } },
 });
 
 export type UyghurTanburParams = ParamValues<typeof params>;
-
 export const presets = {
-  twentySix: { frets: 'twentySix' },
-  twentyEight: {},
-  thirty: { frets: 'thirty' },
-  halfPear: {},
-  gourd: { body: 'gourd', woodColor: '#7a482a' },
+  northern: {},
+  southern: { form: 'southern', inlay: false, woodColor: '#8a5530', faceColor: '#d6b279' },
+  walnut: { woodColor: '#4a2c20', faceColor: '#b98a52' },
 } satisfies Record<string, Partial<UyghurTanburParams>>;
-
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  twentySix: { zh: '二十六品', en: 'Twenty-six frets' },
-  twentyEight: { zh: '二十八品', en: 'Twenty-eight frets' },
-  thirty: { zh: '三十品', en: 'Thirty frets' },
-  halfPear: { zh: '半梨形琴箱', en: 'Half pear body' },
-  gourd: { zh: '长瓢形琴箱', en: 'Long gourd body' },
+  northern: { zh: '北疆式', en: 'Northern' }, southern: { zh: '南疆式素面', en: 'Southern, plain' }, walnut: { zh: '深色核桃木', en: 'Dark walnut' },
 };
 
-function outline(kind: UyghurTanburParams['body']): Point2[] {
-  if (kind === 'gourd') return [
-    [0, 0], [0.08, 0.025], [0.12, 0.09], [0.115, 0.16], [0.08, 0.22],
-    [0.06, 0.29], [0.07, 0.36], [0.105, 0.43], [0.11, 0.5], [0.08, 0.56],
-    [0.038, 0.6], [-0.038, 0.6], [-0.08, 0.56], [-0.11, 0.5], [-0.105, 0.43],
-    [-0.07, 0.36], [-0.06, 0.29], [-0.08, 0.22], [-0.115, 0.16], [-0.12, 0.09], [-0.08, 0.025],
-  ];
-  return [
-    [0, 0], [0.09, 0.028], [0.13, 0.1], [0.135, 0.2], [0.12, 0.31],
-    [0.085, 0.41], [0.042, 0.47], [-0.042, 0.47], [-0.085, 0.41],
-    [-0.12, 0.31], [-0.135, 0.2], [-0.13, 0.1], [-0.09, 0.028],
-  ];
-}
-
-function teardrop(cx: number, cy: number, sx: number, sy: number): Point2[] {
-  return Array.from({ length: 12 }, (_, i) => {
-    const a = -Math.PI / 2 + (i / 12) * Math.PI * 2;
-    const width = 0.72 + 0.28 * Math.cos(a);
-    return [cx + Math.cos(a) * sx * width, cy + Math.sin(a) * sy] as Point2;
-  });
-}
+const BOWL: readonly BowlRing[] = [
+  [0, .022, .03], [.014, .045, .066], [.042, .068, .102], [.08, .081, .122], [.125, .085, .127], [.19, .078, .116],
+  [.26, .062, .093], [.33, .045, .068], [.4, .032, .05], [.47, .024, .039], [.525, .02, .034],
+];
+const JOIN = .525, NUT = 1.35, TOP = 1.47;
+const half = (y: number) => .02 - .009 * (y - JOIN) / (TOP - JOIN);
 
 export function createAsset(input: Partial<UyghurTanburParams> = {}) {
-  const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id)
-    .zone('wood', p.woodColor).zone('face', p.faceColor).zone('strings', p.stringColor)
-    .zone('accent', p.accentColor).zone('shadow', '#21140d');
-  const body = outline(p.body);
-  const bodyTop = p.body === 'gourd' ? 0.60 : 0.47;
-  const neckBottom = bodyTop - 0.02;
-  const neckTop = 1.20;
-  const headBottom = neckTop;
-  const front = 0.056;
+  const p = resolveParams(params, input), north = p.form === 'northern';
+  const b = new AssetBuilder(meta.id).zone('wood', p.woodColor).zone('face', p.faceColor).zone('bone', p.boneColor)
+    .zone('dark', '#35201a').zone('string', '#cfc9b8');
+  const BOARD = .003, F = .003; // the board's front is z = 0 and the neck stands 3 mm proud
+  const flip = (q: Point2[]) => q.map(([x, y]): Point2 => [-x, y]).reverse();
+  const mirror = (q: Point2[]) => [...q, ...flip(q.filter(([x]) => x > 0))];
+  const rings = north ? BOWL : BOWL.map(([y, w, d], i): BowlRing => i === BOWL.length - 1 ? [y, w, d] : [y, w * .9, d * .86]);
+  const edge = (y: number) => {
+    const i = Math.max(1, rings.findIndex(r => r[0] >= y)), [u, v] = [rings[i - 1]!, rings[i]!];
+    return u[1] + (v[1] - u[1]) * (y - u[0]) / (v[0] - u[0]);
+  };
+  const right = rings.map(([y, w]): Point2 => [w, y]);
 
-  const resonator = extrudeFront(body, 0.105, { bevel: 0.006 });
-  resonator.translate(0, 0, -0.004);
-  b.add('resonator', resonator, 'wood');
-  const face = extrudeFront(body.map(([x, y]) => [x * 0.95, 0.24 + (y - 0.24) * 0.95] as Point2), 0.006);
-  face.translate(0, 0, front);
-  b.add('soundboard', face, 'face');
-  const holes = combine([
-    teardrop(-0.045, bodyTop - 0.105, 0.021, 0.046),
-    teardrop(0.045, bodyTop - 0.105, 0.021, 0.046),
-  ].map((shape) => extrudeFront(shape, 0.001)));
-  holes.translate(0, 0, front + 0.003);
-  b.add('sound_holes', holes, 'shadow', { shade: 0.72 });
-
-  const bridgeY = 0.12;
-  b.add('bridge', box([0.19, 0.016, 0.018], [0, bridgeY, front + 0.009]), 'accent', { shade: 1.1 });
-  b.add('tailpiece', box([0.14, 0.044, 0.018], [0, 0.032, front + 0.006]), 'wood', { shade: 0.72 });
-
-  b.add('neck', box([0.064, neckTop - neckBottom, 0.043], [0, (neckTop + neckBottom) / 2, 0.007]), 'wood', { shade: 1.05 });
-  const fretCount = p.frets === 'twentySix' ? 26 : p.frets === 'thirty' ? 30 : 28;
-  const frets: BufferGeometry[] = [];
-  for (let i = 0; i < fretCount; i++) {
-    const y = lerp(neckBottom + 0.035, neckTop - 0.052, i / (fretCount - 1));
-    frets.push(rod([-0.041, y, 0.044], [0.041, y, 0.044], 0.00145, 4));
+  if (north) {
+    b.add('resonator', bowlShell(rings).translate(0, 0, -BOARD), 'wood');
+    b.add('soundboard', plate(mirror(right), -BOARD, BOARD), 'face');
+    // Dark plates on the board: one under the high frets, one where the right wrist rests.
+    b.add('shoulder', plate(mirror([[0, .335], [.01, .348], [.021, .346], [.029, .366], [edge(.4) - .006, .4], [edge(.47) - .006, .47], [.0145, JOIN]]), -.0004, .0016), 'dark');
+    const rest = (g: number): Point2[] => flip([[edge(.012) - .007, .012], ...[.03, .06, .095, .13, .165].map((y): Point2 => [edge(y) - .0065, y]), [.063 - g, .152], [.047 - g, .12], [.04 - g, .085], [.038 - g, .05], [.034 - g, .016]]);
+    b.add('wrist_plate', plate(rest(0), 0, .0012), 'dark');
+    if (p.inlay) b.add('wrist_plate_edge', plate(rest(.0022), -.0004, .001), 'bone');
+  } else {
+    // Hollowed bowl under a thin board with two open teardrops.
+    b.add('resonator', bowlShell(rings, 8, { open: true }).translate(0, 0, -BOARD), 'wood');
+    b.add('resonator_hollow', bowlShell(rings.slice(2, 9).map(([y, w, d]): BowlRing => [y, w - .008, d - .012]), 8, { open: true, inward: true }).translate(0, 0, -BOARD), 'wood', { shade: .5 });
+    const drop: Point2[] = [[.024, .262], [.029, .266], [.031, .273], [.029, .282], [.024, .302], [.019, .282], [.017, .273], [.019, .266]];
+    b.add('soundboard', extrudeShape(shapeFrom(mirror(right), [drop, flip(drop)]), BOARD).translate(0, 0, -BOARD / 2), 'face');
   }
-  b.add('frets', combine(frets), 'strings', { shade: 0.84 });
 
-  const head = extrudeFront([[-0.05, 0], [0.05, 0], [0.058, 0.06], [0.054, 0.16], [0.046, 0.23], [-0.046, 0.23], [-0.054, 0.16], [-0.058, 0.06]], 0.052);
-  head.translate(0, headBottom, 0.006);
-  b.add('pegbox', head, 'wood', { shade: 0.92 });
-  const pegPoints: Vector3Tuple[] = [];
-  const pegParts: BufferGeometry[] = [];
-  for (let i = 0; i < 5; i++) {
-    const side = i % 2 === 0 ? -1 : 1;
-    const y = headBottom + 0.035 + i * 0.042;
-    const base: Vector3Tuple = [side * 0.041, y, 0.058];
-    pegParts.push(rod(base, [side * 0.104, y, 0.058], 0.0038, 5, 0.0055));
-    pegParts.push(box([0.022, 0.022, 0.012], [side * 0.111, y, 0.058]));
-    pegPoints.push(base);
+  b.add('neck', bowlShell([[JOIN - .012, half(JOIN), .036], [JOIN + .06, half(JOIN + .06), .029], [NUT, half(NUT), .023], [TOP, half(TOP), .022]], 6).translate(0, 0, F), 'wood');
+
+  // The first tied fret is a semitone above the nut, the second a tone further, then semitones.
+  const BR = .135, scale = NUT - BR, at = (semitone: number) => BR + scale * 2 ** (-semitone / 12);
+  const tied = north ? 18 : 16;
+  b.add('frets', combine(Array.from({ length: tied }, (_, i) => at(i ? i + 2 : 1)).map(y => box([half(y) * 2 + .0006, .0022, .0012], [0, y, F + .0003]))), 'bone');
+  if (north) b.add('board_frets', combine(Array.from({ length: 9 }, (_, i) => box([.028 - i * .0008, .0026, .0022], [.0015, at(20 + i), .0019]))), 'bone');
+
+  if (p.inlay) {
+    const { band, chips } = chipBorder(right, .006, 41);
+    b.add('border', band, 'dark');
+    b.add('border_chips', chips, 'bone');
+    b.add('neck_edge', combine([-1, 1].map(k => {
+      const [lo, hi] = [JOIN - .012, TOP], q: Point2[] = [[half(lo) - .0025, lo], [half(lo) + .0003, lo], [half(hi) + .0003, hi], [half(hi) - .0025, hi]];
+      return plate(k > 0 ? q : flip(q), F - .0004, .0008);
+    })), 'bone');
+    const leaf = (y: number, w: number, up: number, down: number): Point2[] => [[0, y - down], [w, y], [w * .35, y + up * .35], [0, y + up], [-w * .35, y + up * .35], [-w, y]];
+    b.add('inlay', combine([leaf(.66, .009, .09, .028), leaf(.86, .008, .06, .02), leaf(1.03, .0075, .05, .018), leaf(1.2, .007, .05, .016)].map(q => plate(q, F - .0003, .0007))), 'bone');
+    b.add('joint_block', plate([[-.0165, .572], [.0165, .572], [.0162, .608], [-.0162, .608]], F - .0003, .0005), 'bone');
+    b.add('joint_diamond', plate([[0, .576], [.012, .59], [0, .604], [-.012, .59]], F, .0005), 'dark');
   }
-  b.add('tuning_pegs', combine(pegParts), 'wood', { shade: 0.8 });
-  b.add('nut', box([0.15, 0.012, 0.014], [0, neckTop - 0.005, 0.05]), 'accent', { shade: 1.08 });
 
-  // Three courses: the outer two are doubled and the center course is single.
-  // Each string gets its own peg route, so the course layout remains inspectable.
-  const courseXs = [[-0.017, -0.008], [0], [0.008, 0.017]] as const;
-  const stringParts: BufferGeometry[] = [];
-  const tailPins: BufferGeometry[] = [];
-  let stringIndex = 0;
-  for (const course of courseXs) {
-    for (const x of course) {
-      const peg = pegPoints[stringIndex]!;
-      const nutX = x * 0.75;
-      const tail: Vector3Tuple = [x, 0.042, front + 0.024];
-      const bridge: Vector3Tuple = [x, bridgeY, front + 0.032];
-      const nut: Vector3Tuple = [nutX, neckTop - 0.005, 0.059];
-      stringParts.push(rod(tail, bridge, 0.00155, 4), rod(bridge, nut, 0.00155, 4), rod(nut, peg, 0.00155, 4));
-      tailPins.push(rod([x, 0.034, front + 0.016], [x, 0.034, front + 0.028], 0.0025, 4));
-      stringIndex++;
-    }
-  }
-  b.add('tail_pins', combine(tailPins), 'accent', { shade: 0.9 });
-  b.add('strings', combine(stringParts), 'strings');
+  b.add('nut', box([half(NUT) * 2, .004, .0036], [0, NUT, F + .0014]), 'bone');
 
-  // A narrow hand guard and geometric inlay make the instrument read as a
-  // tanbur without obscuring the bridge or the five-string route.
-  b.add('hand_guard', box([0.045, 0.22, 0.006], [0.085, 0.25, front + 0.006]), 'accent', { shade: 0.82 });
-  const inlays: BufferGeometry[] = [];
-  for (let i = 0; i < 5; i++) {
-    const y = lerp(0.08, bodyTop - 0.06, i / 4);
-    inlays.push(box([0.004, 0.018, 0.003], [-0.11 + i * 0.055, y, front + 0.006]));
-  }
-  b.add('body_inlay', combine(inlays), 'accent', { shade: 0.86 });
+  // Two T-shaped pegs on the left side of the flat-topped head and three through its front.
+  const side = [1.388, 1.43], front: Point2[] = [[-.0015, 1.448], [.003, 1.41], [.0072, 1.372]];
+  b.add('tuning_pegs', combine([
+    ...side.map(y => tPeg(.026, .0026, .022).rotateZ(Math.PI).translate(-half(y) + .006, y, F - .009)),
+    ...front.map(([x, y]) => tPeg(.03, .0021, .02).rotateX(Math.PI / 2).rotateY(-Math.PI / 2).translate(x, y, F - .006)),
+  ]), 'dark');
 
-  b.centerOnGround({ x: false, z: false });
-  return b.finish({
-    assetId: meta.id,
-    params: p,
-    courseLayout: { outer: 'double', middle: 'single', count: 3 },
+  const CROWN = .0145, r = .0006, over = F + .0032 + r * .5;
+  b.add('bridge', loft([{ at: [0, BR, -.0004], rx: .024, ry: .0034 }, { at: [0, BR, CROWN], rx: .019, ry: .0013 }], { rect: true }), 'wood', { shade: 1.3 });
+  b.add('tailpiece', box([.036, .006, .014], [0, -.0012, -.0068]), 'bone');
+  const strings = ([[-.0155, -.0078], [-.0125, -.0054], [0, 0], [.0125, .0054], [.0155, .0078]] as const).map(([x, n], i): Vector3Tuple[] => {
+    const start: Vector3Tuple[] = [[x * .8, .0004, .0005], [x, BR, CROWN + r * .5], [n, NUT, over]];
+    if (i > 1) { const [fx, fy] = front[i - 2]!; return [...start, [fx, fy, F + .002]]; }
+    const y = side[i]!, e = -half(y) + .0042;
+    return [...start, [e, y, F + .0004], [e, y, F - .0065]];
   });
+  strings.forEach((q, i) => b.add(`string_${i + 1}`, combine(q.slice(1).map((v, j) => rod(q[j]!, v, r, 3))), 'string'));
+
+  b.scale((north ? 1.47 : 1.3) / (TOP + .0042)); // the tailpiece reaches 4.2 mm below the bowl
+  b.centerOnGround();
+  return b.finish({ assetId: meta.id, params: p, courseLayout: { outer: 'double', middle: 'single', count: 3, totalStrings: 5 } });
 }
 
 export default createAsset;

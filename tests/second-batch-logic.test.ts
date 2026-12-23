@@ -1275,3 +1275,38 @@ describe('kobyz', () => {
     }
   });
 });
+
+describe('tanbur', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  const names = (g: Group) => g.children.map(c => c.name);
+  it('has the recorded length and frets of each regional form', () => {
+    for (const [form, length, frets] of [['northern', 1.47, 18], ['southern', 1.3, 16]] as const) {
+      const g = make('uyghur-tanbur', { form }), all = new Box3().setFromObject(g);
+      expect(all.max.y - all.min.y).toBeCloseTo(length, 2);
+      copiesOf(part(g, 'frets'), frets);
+      expect(names(g).includes('board_frets')).toBe(form === 'northern');
+    }
+    const g = make('uyghur-tanbur');
+    copiesOf(part(g, 'board_frets'), 9);
+    expect(size(g, 'board_frets').max.y).toBeLessThan(size(g, 'soundboard').max.y);
+  });
+  it('opens two sound holes in the southern board only', () => {
+    const g = make('uyghur-tanbur', { form: 'southern', inlay: false }), foot = size(g, 'soundboard').min.y;
+    for (const x of [-0.0212, 0.0212]) {
+      const hit = hits(g, [x, foot + 0.245, 1], [0, 0, -1])[0]!;
+      expect(hit.object.name).toBe('resonator_hollow');
+      expect(size(g, 'soundboard').max.z - hit.point.z).toBeGreaterThan(0.03);
+    }
+  });
+  it('holds every piece and carries five strings from tail to peg above the frets', () => {
+    for (const form of ['northern', 'southern']) for (const inlay of [true, false]) {
+      const g = make('uyghur-tanbur', { form, inlay });
+      expect(floatingParts(g, 0.0016)).toEqual([]);
+      for (let i = 1; i <= 5; i++) {
+        const s = part(g, `string_${i}`);
+        for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) expect(touches(s, part(g, name), 0.001), `${form} ${i} ${name}`).toBe(true);
+        expect(touches(s, part(g, 'frets')), `${form} ${i} frets`).toBe(false);
+      }
+    }
+  });
+});
