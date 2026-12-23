@@ -1515,3 +1515,29 @@ describe('Bai tie-dye cloth', () => {
     }
   });
 });
+
+describe('Dong pipa head', () => {
+  const inputs = (['large', 'medium', 'small'] as const).flatMap(size => (['three', 'four', 'five'] as const).map(strings => ({ size, strings })));
+  it.each(inputs)('winds every string on its own peg inside an open slot %o', input => {
+    const model = make('dong-pipa', { ...input, ribbon: false });
+    const head = part(model, 'head'), pegs = part(model, 'pegs');
+    const n = input.strings === 'three' ? 3 : input.strings === 'four' ? 4 : 5;
+    const pegCopies = copiesOf(pegs, n);
+    for (let i = 0; i < n; i++) {
+      const string = part(model, `string_${i + 1}_peg`);
+      expect(touches(string, pegCopies[i]!), 'string ' + (i + 1)).toBe(true);
+      expect(touches(string, head), 'string ' + (i + 1) + ' cuts the head').toBe(false);
+      expect(touches(pegCopies[i]!, head)).toBe(true);
+    }
+    const a = new Box3().setFromObject(pegCopies[0]!), b = new Box3().setFromObject(pegCopies[1]!);
+    const between = (a.max.y + b.min.y) / 2;
+    expect(hits(only(model, 'head'), [.0003, between, 1], [0, 0, -1]).length, 'slot is open').toBe(0);
+  });
+  it('bends back, and ties the silk onto the head', () => {
+    const model = make('dong-pipa');
+    const head = new Box3().setFromObject(part(model, 'head')), neck = new Box3().setFromObject(part(model, 'neck'));
+    expect(head.min.z).toBeLessThan(neck.max.z - .06);
+    expect(head.max.x - head.min.x).toBeGreaterThan(.07);
+    expect(touches(part(model, 'silk_knot'), part(model, 'head'))).toBe(true);
+  });
+});

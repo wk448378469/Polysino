@@ -343,8 +343,8 @@ const labels: Record<string, Localized> = {
     en: 'Two dragons swim down the hammered silver horns toward a pearl. Thin pins hold the horns and fan above a crown of silver flowers, so everything trembles with each step.',
   },
   'dong-pipa': {
-    zh: '小小的木琴箱，连着细长无品的琴杆。大琵琶能为叙事长歌伴奏，小琵琶则常由唱歌的人自己弹。',
-    en: 'A slim fretless neck rises from a shallow wooden body. Large lutes accompany long narrative songs. Singers often play the smaller ones themselves.',
+    zh: '小小的木琴箱，连着细长无品的琴杆。宽宽的琴头向后弯去，弦就绕在中间的通槽里。大琵琶能为叙事长歌伴奏，小琵琶则常由唱歌的人自己弹。',
+    en: 'A slim fretless neck rises from a shallow wooden body to a broad head that bends back, with the strings wound inside its open slot. Large lutes accompany long narrative songs. Singers often play the smaller ones themselves.',
   },
   'dong-drum-tower': {
     zh: '层层飞檐像一株杉树，立在侗寨中央。楼顶的鼓声一响，寨里人便聚到楼下的火塘边，议事、歇脚、唱歌。',
