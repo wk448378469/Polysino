@@ -1691,3 +1691,29 @@ describe('Bonan belt knife', () => {
     expect(touches(part(model, 'sheath_cord'), sheath)).toBe(true);
   });
 });
+
+describe('Yengisar knife', () => {
+  const blades = ['crescent', 'fishBelly', 'straight'] as const, handles = ['birdHead', 'curved', 'straight'] as const;
+  it.each(blades)('slides the %s blade through an open sheath', blade => {
+    for (const handle of handles) for (const knife of ['halfDrawn', 'sheathed'] as const) {
+      const model = make('yengisar-knife', { blade, handle, knife });
+      for (const wall of ['sheath', 'sheath_tip', 'belt_loop']) expect(touches(part(model, 'blade'), part(model, wall)), `${handle} ${knife} ${wall}`).toBe(false);
+      expect(touches(part(model, 'bolster'), part(model, 'sheath')), `${handle} ${knife}`).toBe(knife === 'sheathed');
+      expect(touches(part(model, 'pommel'), part(model, 'belt_loop'))).toBe(false);
+    }
+    const open = make('yengisar-knife', { blade }), box = new Box3().setFromObject(part(open, 'sheath')), c = box.getCenter(new Vector3());
+    expect(hits(only(open, 'sheath', 'sheath_tip', 'sheath_welt'), [c.x, 1, 0], [0, -1, 0])[0]!.point.y).toBeLessThan(box.min.y + (box.max.y - box.min.y) * .3);
+  });
+  it.each(handles)('joins and closes every section of the %s handle', handle => {
+    checkShell(only(make('yengisar-knife', { handle, inlay: false }), 'bolster', 'plates', 'pommel'));
+    const model = make('yengisar-knife', { handle, inlay: false });
+    expect(touches(part(model, 'blade'), part(model, 'bolster'))).toBe(true);
+    expect(touches(part(model, 'plates'), part(model, 'bolster'))).toBe(true);
+    expect(touches(part(model, 'plates'), part(model, 'pommel'))).toBe(true);
+  });
+  it('sweeps the point back and hooks the head forward', () => {
+    const model = make('yengisar-knife'), box = (n: string) => new Box3().setFromObject(part(model, n));
+    expect(box('blade').min.x).toBeLessThan(box('bolster').min.x - .005);
+    expect(box('pommel').max.x).toBeGreaterThan(box('plates').max.x + .006);
+  });
+});
