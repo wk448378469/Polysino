@@ -253,6 +253,12 @@ export function createAsset(input: Partial<RawapParams> = {}) {
   b.add('bridge', loft([{ at: [0, by, 0.0055], rx: 0.033, ry: 0.005 }, { at: [0, by, 0.0205], rx: 0.03, ry: 0.0016 }], { rect: true }), 'inlay', { shade: 0.92 });
   b.add('string_holder', box([0.026, 0.014, 0.012], [0, 0.0072, 0.004]), 'wood', { shade: 0.7 });
   b.add('nut', box([0.027, 0.005, 0.008], [0, top - 0.003, nf + 0.002]), 'inlay');
+  // Support the second bend between the cheeks where the box turns back.
+  const turnY = top + 0.0135, turnZ = root[2] + 0.004;
+  if (bent) {
+    b.add('string_guide', rod([-0.011, turnY - 0.0026, turnZ - 0.002],
+      [0.011, turnY - 0.0026, turnZ - 0.002], 0.0034, 10), 'inlay');
+  }
   const mainLines: BufferGeometry[] = [];
   const resonatorLines: BufferGeometry[] = [];
   for (let i = 0; i < strings; i++) {
@@ -260,13 +266,13 @@ export function createAsset(input: Partial<RawapParams> = {}) {
     const r = i === 0 ? 0.0009 : 0.0006;
     const a: Vector3Tuple = [k * 0.018, 0.011, 0.0098];
     const c: Vector3Tuple = [k * 0.04, by, 0.0205];
-    const d: Vector3Tuple = [k * 0.021, top - 0.003, nf + 0.0065];
+    const d: Vector3Tuple = [k * 0.013, top - 0.003, nf + 0.0065];
     // Up to the peg and onto its shaft, between the cheeks.
     const [, y, z] = along(pegD(i), 0.0028);
     const end: Vector3Tuple = [k * 0.01, y, z];
     const route: BufferGeometry[] = [rod(a, c, r, 3), rod(c, d, r, 3)];
     if (bent) {
-      const over: Vector3Tuple = [k * 0.014, top + 0.0135, root[2] + 0.004];
+      const over: Vector3Tuple = [k * 0.011, turnY, turnZ];
       route.push(rod(d, over, r, 3), rod(over, end, r, 3));
     } else route.push(rod(d, end, r, 3));
     (i === 0 ? mainLines : resonatorLines).push(...route);

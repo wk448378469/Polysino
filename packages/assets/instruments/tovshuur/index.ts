@@ -277,7 +277,7 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
   const boxFront = boardFront, boxBack = neckBack;
   const boxDepth = boxFront - boxBack;
   b.add('peg_box', combine([
-    extrudeShape(shapeFrom(rect(cheek, 0, boxH), [rect(slot, 0.005, boxH - 0.008)]), boxDepth).translate(0, neckTop, (boxFront + boxBack) / 2),
+    extrudeShape(shapeFrom(rect(cheek, 0, boxH), [rect(slot, 0.0015, boxH - 0.008)]), boxDepth).translate(0, neckTop, (boxFront + boxBack) / 2),
     box([slot * 2 + 0.002, boxH - 0.011, 0.005], [0, neckTop + boxH / 2 - 0.0015, boxBack + 0.003]),
   ]), 'wood', { shade: 0.93 });
   const pegZ = (boxFront + boxBack) / 2;

@@ -40,6 +40,7 @@ describe('collection', () => {
     ['milk-tea-pot', { shape: 'kettle' }, '提梁', 'low, round kettle'],
     ['milk-tea-pot', { mouth: 'lid' }, '上细下粗', 'flat round lid'],
     ['milk-tea-pot', { spout: 'none' }, '没有嘴', 'no spout'],
+    ['milk-tea-pot', { spout: 'straight' }, '直嘴', 'straight spout'],
     ['ovoo', { center: 'pole' }, '一根木杆', 'single pole'],
     ['ovoo', { tiers: 3 }, '一层层', 'tiers'],
     ['xianrenzhu', { cover: 'frame' }, '迁走', 'moved on'],
@@ -57,6 +58,9 @@ describe('collection', () => {
     ['daur-house', { bays: 'two' }, '七扇窗', 'seven windows'],
     ['derung-bamboo-bag', { display: 'hung' }, '拉成一个尖角', 'pulls to a point'],
     ['derung-bamboo-bag', { stripes: false }, '不加染色篾片', 'No dyed splints'],
+    ['tibetan-lute', { head: 'plain', ornament: false }, '素面琴头', 'plain head'],
+    ['tibetan-lute', { ornament: false }, '去掉彩绘', 'Without painted trim'],
+    ['achang-husa-knife', { silverColor: '#c49a4a' }, '黄铜色', 'brass tone'],
     ['achang-husa-knife', { style: 'wooden' }, '只护住刀的一面', 'covers one side only'],
     ['achang-husa-knife', { style: 'wooden', display: 'beside' }, '燕尾', 'swallow’s tail'],
     ['achang-husa-knife', { display: 'beside' }, '刀已出鞘', 'Drawn from the sheath'],
@@ -179,11 +183,15 @@ describe('collection', () => {
     for (const { meta } of assets) {
       const folder = new URL('../packages/assets/' + meta.category + '/' + meta.id + '/', import.meta.url);
       const text = readFileSync(new URL('culture.md', folder), 'utf8');
-      const bibliography = text.split('## 来源')[1]?.split('\n## ')[0] ?? '';
-      const urls = bibliography.match(/https?:\/\//g) ?? [];
+      const bibliography = ['来源', '复核来源'].map(heading =>
+        text.split('## ' + heading)[1]?.split('\n## ')[0] ?? '').join('\n');
+      const entries = [...bibliography.matchAll(/<(https?:\/\/[^>]+)>|\]\((https?:\/\/[^)]+)\)/g)];
+      expect(entries.length, meta.id).toBe(bibliography.match(/https?:\/\//g)?.length);
+      const urls = new Set(entries.map(match => match[1] ?? match[2]!));
       const links = sourceLinks(text);
       expect(links.length, meta.id).toBeGreaterThan(0);
-      expect(links.length, meta.id).toBe(urls.length);
+      expect(new Set(links.map(l => l.href)), meta.id).toEqual(urls);
+      expect(links.length, meta.id).toBe(urls.size);
       for (const { href } of links) {
         expect(['http:', 'https:'], meta.id).toContain(new URL(href).protocol);
         expect(bibliography.includes('<' + href + '>') || bibliography.includes('](' + href + ')'), href).toBe(true);

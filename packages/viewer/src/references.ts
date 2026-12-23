@@ -7,7 +7,10 @@ type SourceLink = { title: string; href: string };
 
 /** Read both ordinary Markdown links and the angle-bracket links used in the notes. */
 export function sourceLinks(markdown: string): SourceLink[] {
-  const bibliography = markdown.split('## 来源')[1]?.split('\n## ')[0] ?? '';
+  const bibliography = markdown.split(/^## /m)
+    .filter(section => /^(?:来源|复核来源)\s*(?:\n|$)/.test(section))
+    .map(section => section.slice(section.indexOf('\n') + 1))
+    .join('\n');
   const links: SourceLink[] = [];
   let pendingTitle = '';
   for (const line of bibliography.split('\n')) {
@@ -28,7 +31,12 @@ export function sourceLinks(markdown: string): SourceLink[] {
     links.push({ title, href: angleLink[1]! });
     pendingTitle = '';
   }
-  return links;
+  const seen = new Set<string>();
+  return links.filter(({ href }) => {
+    if (seen.has(href)) return false;
+    seen.add(href);
+    return true;
+  });
 }
 
 export function firstPhoto(markdown: string) {

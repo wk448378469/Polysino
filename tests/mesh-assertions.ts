@@ -1,4 +1,4 @@
-import { Box3, BufferGeometry, Float32BufferAttribute, Mesh, Ray, Triangle, Vector3, type Group } from 'three';
+import { Box3, BufferAttribute, BufferGeometry, Float32BufferAttribute, Mesh, Ray, Triangle, Vector3, type Group } from 'three';
 import { expect } from 'vitest';
 
 // Colour zones are separate meshes. Weld positions virtually, then require
@@ -22,6 +22,17 @@ export function checkShell(group: Group) {
   expect(duplicates).toBe(0);
   const unmatched = [...edges].filter(e => !edges.has(e.split('/').reverse().join('/')));
   expect(unmatched).toEqual([]);
+}
+
+// combine() keeps equal-size copies in order, even if their surfaces touch.
+export function copiesOf(mesh: Mesh, count: number) {
+  const xyz = mesh.geometry.getAttribute('position').array;
+  const size = xyz.length / count;
+  expect(size % 9, mesh.name).toBe(0);
+  return Array.from({ length: count }, (_, i) => {
+    const points = new BufferAttribute(xyz.subarray(i * size, (i + 1) * size), 3);
+    return new Mesh(new BufferGeometry().setAttribute('position', points), mesh.material);
+  });
 }
 
 // Test contacts against actual triangles. Box overlap alone lets a string end

@@ -57,11 +57,12 @@ export function addLute(b: AssetBuilder, s: LuteSpec) {
 
   b.add('neck', loft([
     { at: [0, s.shoulder - 0.02, FRONT - s.neckDepth / 2], rx: s.neck[0], ry: s.neckDepth / 2 },
-    { at: [0, s.nut + 0.004, FRONT - s.neckDepth / 2], rx: s.neck[1], ry: s.neckDepth / 2 },
+    { at: [0, s.nut + 0.001, FRONT - s.neckDepth / 2], rx: s.neck[1], ry: s.neckDepth / 2 },
   ], { rect: true }), z.wood, { shade: 1.08 });
   const [sw, sl] = s.slot;
   const tilted = (g: BufferGeometry) => g.translate(0, 0, -FRONT).rotateX(-(s.tilt ?? 0)).translate(0, s.nut, FRONT);
-  const slot: Point2[] = [[-sw, 0.006], [sw, 0.006], [sw, sl], [-sw, sl]];
+  // Leave room behind the nut for the shortest string to descend into the slot.
+  const slot: Point2[] = [[-sw, 0.002], [sw, 0.002], [sw, sl], [-sw, sl]];
   b.add('head', tilted(extrudeShape(shapeFrom(s.head, [slot]), s.headDepth).translate(0, 0, FRONT - s.headDepth / 2)), z.wood);
 
   const pz = FRONT - s.headDepth / 2;
@@ -90,7 +91,7 @@ export function addLute(b: AssetBuilder, s: LuteSpec) {
     const [ey, ez] = place(y, pz + PEG - FRONT);
     const path: Vector3Tuple[] = [
       [k * 0.012, s.tail, 0.006], [k * 0.017, s.bridge, bridgeTop],
-      [k * s.neck[1] * 0.66, s.nut, FRONT + NUT], [k * sw * 0.62, ey, ez],
+      [k * (sw - 0.0012), s.nut, FRONT + NUT], [k * sw * 0.62, ey, ez],
     ];
     strings.push(combine(path.slice(1).map((p, j) => rod(path[j]!, p, 0.0008, 3))));
   }

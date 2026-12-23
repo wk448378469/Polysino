@@ -270,7 +270,8 @@ export function createAsset(input: Partial<OrdosHeaddressParams> = {}) {
   if (p.stand) {
     const prof: Point2[] = [0, 1, 2, 3, 4].map((i) => {
       const t = -Math.PI / 2 + (i / 4) * Math.PI;
-      return [RX * Math.cos(t), HC + HY * Math.sin(t)] as Point2;
+      // Keep the widest ring level with the lining of the headband.
+      return [RX * Math.cos(t), i === 2 ? BAND_Y0 + 0.005 : HC + HY * Math.sin(t)] as Point2;
     });
     const head = lathe(prof, 8);
     head.translate(0, -HC, 0).scale(1, 1, KZ).translate(0, HC, 0);

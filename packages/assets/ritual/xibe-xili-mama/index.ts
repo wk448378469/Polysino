@@ -63,7 +63,7 @@ export function createAsset(input: Partial<XibeXiliMamaParams> = {}) {
   const strip = (x: number, zone: 'red' | 'blue') => { const y = hang(x); items[zone]!.push(loft([[.006, .009, 0], [-.05, .014, .008], [-.17, .016, .002]].map(([h, w, z]) => ({ at: [x, y + h!, z!] as Vector3Tuple, rx: w!, ry: .0014 })), { rect: true })); };
   const cradle = (x: number) => {
     const y = tie(x, .055), o = y - .02;
-    items.ties!.push(rod([x, y + .004, 0], [x - .034, o, 0], .001, 3), rod([x, y + .004, 0], [x + .034, o, 0], .001, 3));
+    items.ties!.push(rod([x, y + .004, 0], [x - .0375, o, 0], .001, 3), rod([x, y + .004, 0], [x + .0375, o, 0], .001, 3));
     items.cradles!.push(box([.078, .004, .032], [x, o - .02, 0]), ...[-1, 1].flatMap(k => [box([.078, .02, .003], [x, o - .009, k * .0155]), box([.003, .022, .034], [x + k * .0375, o - .009, 0])]));
   };
   const boot = (x: number) => { const y = tie(x, .035); items.boots!.push(...[-1, 1].map(k => extrudeFront([[-.007, 0], [-.007, -.05], [.022, -.05], [.022, -.041], [.007, -.032], [.007, 0]], .011).rotateY(k * .5).translate(x, y + .002, k * .007))); };

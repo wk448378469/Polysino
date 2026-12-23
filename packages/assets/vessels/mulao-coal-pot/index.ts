@@ -72,7 +72,7 @@ export function createAsset(input: Partial<MulaoCoalPotParams> = {}) {
   }
   if (p.lid) {
     const r = top[0], y = top[1] + .003;
-    b.add('lid', lathe([[0, y - .002], [r - .012, y - .002], [r - .01, y + .001], [r + .002, y + .002], [r + .001, y + .008], [r * .55, y + .024], [.018, y + .03], [.0125, y + .036], [.019, y + .047], [.013, y + .054], [0, y + .056]], SEG), 'glaze', { shade: 1.14 });
+    b.add('lid', lathe([[0, y - .002], [r - .012, y - .002], [r - .01, y + .001], [r + .002, y + .001], [r + .001, y + .008], [r * .55, y + .024], [.018, y + .03], [.0125, y + .036], [.019, y + .047], [.013, y + .054], [0, y + .056]], SEG), 'glaze', { shade: 1.14 });
   }
   b.scale(k);
   b.centerOnGround();

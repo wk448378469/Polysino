@@ -1,7 +1,7 @@
 import { Box3, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3, type Group } from 'three';
 import { describe, expect, it } from 'vitest';
 import { assets } from '@polysino/assets';
-import { checkShell, floatingParts, touches } from './mesh-assertions.ts';
+import { checkShell, copiesOf, floatingParts, touches } from './mesh-assertions.ts';
 
 const ids = ['blang-ding', 'pumi-goat-lute', 'nu-dabiya', 'qiang-flute', 'manchu-octagonal-drum', 'sapayi', 'gelao-bamboo-ball',
   'mulao-coal-pot', 'medog-stone-pot', 'paiwan-linked-cup', 'tatar-embroidered-cap', 'naxi-star-cape', 'shui-baby-carrier',
@@ -37,9 +37,47 @@ describe('every loose piece is held by something', () => {
 });
 
 describe('strings and sound chambers', () => {
-  it.each(['blang-ding', 'pumi-goat-lute', 'nu-dabiya'])('runs the strings of %s over tail, bridge, nut and pegs', id => {
-    const g = make(id);
-    for (const name of ['tailpiece', 'bridge', 'nut', 'pegs']) expect(touches(part(g, 'strings'), part(g, name)), name).toBe(true);
+  it.each([
+    ['blang-ding', {}, 4], ['pumi-goat-lute', {}, 4], ['nu-dabiya', {}, 4],
+    ['lisu-waist-fiddle', { length: .3 }, 2], ['lisu-waist-fiddle', { length: .6 }, 2],
+    ['tibetan-lute', {}, 6], ['tibetan-lute', { head: 'plain', ornament: false }, 6],
+    ['rawap', { pegbox: 'bent' }, 5], ['rawap', { pegbox: 'straight' }, 5],
+    ['rawap', { pegbox: 'bent', resonators: 'six' }, 7], ['rawap', { pegbox: 'straight', resonators: 'six' }, 7],
+  ] as const)('routes each %s string to its own shaft without crossing the head or another string on %j', (id, input, count) => {
+    const g = make(id, input);
+    const rawap = id === 'rawap', fiddle = id === 'lisu-waist-fiddle';
+    const strings = rawap
+      ? [part(g, 'main_string'), ...copiesOf(part(g, 'sympathetic_strings'), count - 1)]
+      : copiesOf(part(g, 'strings'), count);
+    const pegs = copiesOf(part(g, 'pegs'), count);
+    const anchors = ['bridge', 'nut', rawap ? 'string_holder' : fiddle ? 'tail_loop' : 'tailpiece'];
+    if (fiddle) anchors.push('bow_hair');
+    if ('pegbox' in input && input.pegbox === 'bent') {
+      anchors.push('string_guide');
+      expect(touches(part(g, 'string_guide'), part(g, 'peg_box'))).toBe(true);
+    }
+    const assigned = new Set<number>();
+    strings.forEach((string, i) => {
+      for (const name of anchors) expect(touches(string, part(g, name)), name + ' at ' + i).toBe(true);
+      for (const name of ['head', 'head_arc', 'peg_tips', 'peg_box', 'neck']) {
+        if (g.getObjectByName(name)) expect(touches(string, part(g, name)), name + ' at ' + i).toBe(false);
+      }
+      for (const other of strings.slice(i + 1)) expect(touches(string, other)).toBe(false);
+      const hits = pegs.flatMap((peg, j) => touches(string, peg) ? [j] : []);
+      expect(hits, 'peg contacts for string ' + i).toHaveLength(1);
+      assigned.add(hits[0]!);
+    });
+    expect(assigned.size).toBe(count);
+  });
+
+  it('keeps both tovshuur strings clear of the foot of the peg box', () => {
+    const g = make('tovshuur');
+    for (const [name, peg] of [['string_low_peg', 'peg_l'], ['string_high_peg', 'peg_r']] as const) {
+      const span = part(g, name);
+      expect(touches(span, part(g, 'nut'))).toBe(true);
+      expect(touches(span, part(g, peg))).toBe(true);
+      expect(touches(span, part(g, 'peg_box'))).toBe(false);
+    }
   });
 
   it.each(['blang-ding', 'nu-dabiya'])('opens the sound holes of %s into the body', id => {
@@ -57,6 +95,61 @@ describe('strings and sound chambers', () => {
     const g = only(make('qiang-flute', { tassel: false }), 'pipes', 'reeds');
     const box = new Box3().setFromObject(part(g, 'pipes')), y = (box.min.y + box.max.y) / 2;
     for (const k of [-1, 1]) expect(hits(g, [-1, y, k * (box.max.z - box.min.z) / 4], [1, 0, 0])).toEqual([]);
+  });
+});
+
+describe('supports and fittings', () => {
+  it.each(['up', 'down'])('rests the deer hat on a continuous display stand with flaps %s', flaps => {
+    const g = make('roe-deer-hat', { flaps });
+    const chain = ['display_base', 'display_post', 'display_neck', 'display_head', 'hide_band'];
+    for (let i = 1; i < chain.length; i++) expect(touches(part(g, chain[i - 1]!), part(g, chain[i]!)), chain[i]).toBe(true);
+  });
+
+  it('seats the Ordos band on the display head', () => {
+    const g = make('ordos-headdress');
+    expect(touches(part(g, 'display_head'), part(g, 'headband_lining'))).toBe(true);
+  });
+
+  it.each(['open', 'closed'])('fastens the window surrounds and %s shutters to the logs', shutters => {
+    for (const layers of [15, 16, 17, 18]) {
+      expect(floatingParts(make('russian-log-house', { layers, shutters }), .0001)).toEqual([]);
+    }
+  });
+
+  it('supports both reeds and both rings, including the horn rattle', () => {
+    for (const [id, input, name, seat] of [
+      ['qiang-flute', {}, 'reeds', 'pipes'],
+      ['sapayi', { kind: 'horn' }, 'big_rings', 'staples'],
+      ['sapayi', { kind: 'wood' }, 'big_rings', 'staples'],
+    ] as const) {
+      const g = make(id, input);
+      for (const piece of copiesOf(part(g, name), 2)) expect(touches(piece, part(g, seat)), name).toBe(true);
+    }
+  });
+
+  it('attaches every miniature cradle to its thread', () => {
+    for (const generations of [3, 4, 5]) {
+      const g = make('xibe-xili-mama', { generations });
+      for (const piece of copiesOf(part(g, 'cradles'), generations === 5 ? 3 : 2)) {
+        expect(touches(piece, part(g, 'threads'))).toBe(true);
+      }
+    }
+  });
+
+  it('rests both coal pot lids on the lip and the basket floor on its lining', () => {
+    for (const form of ['jar', 'pan']) {
+      const g = make('mulao-coal-pot', { form, lid: true });
+      expect(touches(part(g, 'lid'), part(g, 'body'))).toBe(true);
+    }
+    const bag = make('derung-bamboo-bag');
+    for (const name of ['lining_light', 'lining_dark']) expect(touches(part(bag, 'floor'), part(bag, name))).toBe(true);
+  });
+
+  it('grounds each log and ember under the Medog pot', () => {
+    const g = make('medog-stone-pot');
+    for (const [name, count] of [['firewood', 3], ['embers', 5]] as const) {
+      for (const piece of copiesOf(part(g, name), count)) expect(new Box3().setFromObject(piece).min.y).toBeCloseTo(0, 6);
+    }
   });
 });
 
@@ -123,6 +216,27 @@ describe('Mongolian tea jug', () => {
   it.each([{ mouth: 'crest' }, { mouth: 'lid', spout: 'none' }, { shape: 'kettle' }])('holds every fitting on %j', input => {
     expect(floatingParts(make('milk-tea-pot', input), .0016)).toEqual([]);
   });
+
+  for (const input of [{ mouth: 'crest' }, { mouth: 'lid' }, { shape: 'kettle' }]) {
+    it.each(['curved', 'straight', 'none'])('seals the vessel around the %s outlet ' + JSON.stringify(input), spout => {
+      const g = make('milk-tea-pot', { ...input, spout });
+      const collar = input.mouth === 'crest' ? ['collar', 'collar_inside'] : [];
+      const shell = only(g, 'body', 'inside', ...collar, ...(spout === 'none' ? [] : ['spout']));
+      checkShell(shell);
+      const y = input.shape === 'kettle' ? .055 : .17;
+      const first = hits(shell, [0, y, 0], [0, 0, 1])[0]!;
+      expect(first.object.name).toBe(spout === 'none' ? 'inside' : 'spout');
+    });
+    it.each([0, 1, 2, 3, 4])('fits %i bands clear of the straight spout ' + JSON.stringify(input), bands => {
+      const g = make('milk-tea-pot', { ...input, spout: 'straight', bands });
+      const hoops = g.children.filter(m => m.name.startsWith('band_'));
+      expect(hoops).toHaveLength(bands);
+      for (const hoop of hoops) {
+        expect(touches(part(g, hoop.name), part(g, 'body'))).toBe(true);
+        expect(touches(part(g, hoop.name), part(g, 'spout'))).toBe(false);
+      }
+    });
+  }
 });
 
 describe('Ordos headdress', () => {

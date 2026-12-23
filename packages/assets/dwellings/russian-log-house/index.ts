@@ -84,14 +84,14 @@ export function createAsset(input: Partial<RussianLogHouseParams> = {}) {
   const glass: BufferGeometry[] = [], white: BufferGeometry[] = [], trim: BufferGeometry[] = [];
   const win = (place: (g: BufferGeometry) => BufferGeometry, w = .82, h = 1.12, small = false) => {
     glass.push(place(box([w, h, .04], [0, 0, .02])));
-    white.push(...[box([.045, h, .05], [0, 0, .04]), box([w, .045, .05], [0, h * .18, .04]), ...[-1, 1].map(k => box([.11, h + .12, .09], [k * (w / 2 + .05), 0, .04])), box([w + .42, .09, .14], [0, -h / 2 - .08, .06])].map(place));
+    white.push(...[box([.045, h + .08, .05], [0, 0, .04]), box([w, .045, .05], [0, h * .18, .04]), ...[-1, 1].map(k => box([.12, h + .12, .118], [k * (w / 2 + .05), 0, .026])), box([w + .42, .09, .14], [0, -h / 2 - .08, .06])].map(place));
     const q = w / 2 + .17, y = h / 2 + .05;
     white.push(place(extrudeFront([[-q, y], [q, y], [q + .06, y + .1], [.22, y + .16], [0, y + .34], [-.22, y + .16], [-q - .06, y + .1]], .09).translate(0, 0, .05)));
     trim.push(place(extrudeFront([[0, y + .06], [.09, y + .13], [0, y + .25], [-.09, y + .13]], .03).translate(0, 0, .105)));
     trim.push(place(extrudeFront([[-q, -h / 2 - .12], [-q + .1, -h / 2 - .24], [-.2, -h / 2 - .17], [0, -h / 2 - .3], [.2, -h / 2 - .17], [q - .1, -h / 2 - .24], [q, -h / 2 - .12]], .05).translate(0, 0, .04)));
     if (small) return;
     for (const k of [-1, 1]) {
-      const sw = w / 2 - .005, open = p.shutters === 'open', x = open ? k * (w / 2 + .11 + sw / 2) : k * sw / 2, z = open ? .06 : .085;
+      const sw = w / 2 - .005, open = p.shutters === 'open', x = open ? k * (w / 2 + .109 + sw / 2) : k * sw / 2, z = open ? .06 : .085;
       trim.push(place(box([sw, h, .035], [x, 0, z])));
       white.push(place(extrudeFront([[x, -.17], [x + .1, 0], [x, .17], [x - .1, 0]], .012).translate(0, h * .2, z + .02)), place(box([sw * .66, .05, .012], [x, -h * .3, z + .02])));
     }

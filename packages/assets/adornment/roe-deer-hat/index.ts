@@ -209,14 +209,16 @@ export function createAsset(input: Partial<RoeDeerHatParams> = {}) {
   if (p.stand) {
     const prof: Point2[] = [0, 1, 2, 3, 4, 5, 6].map((i) => {
       const t = -Math.PI / 2 + (i / 6) * Math.PI;
-      return [RX * Math.cos(t), HC + HY * Math.sin(t)] as Point2;
+      // The wider upper head supports the inside of the hide band.
+      const radius = i >= 3 ? RX + 0.008 : RX;
+      return [radius * Math.cos(t), HC + HY * Math.sin(t)] as Point2;
     });
     const head = lathe(prof, 8);
     head.translate(0, -HC, 0).scale(1, 1, KZ).translate(0, HC, 0);
     b.add('display_head', head, 'stand');
-    b.add('display_neck', lathe([[0.034, HC - 0.17], [0.032, HC - 0.08]], 8), 'stand', { shade: 0.92 });
+    b.add('display_neck', lathe([[0, HC - 0.17], [0.034, HC - 0.17], [0.032, HC - 0.08]], 8), 'stand', { shade: 0.92 });
     b.add('display_post', lathe([[0.012, 0.02], [0.012, HC - 0.17]], 6), 'stand', { shade: 0.8 });
-    b.add('display_base', lathe([[0.075, 0], [0.075, 0.012], [0.05, 0.02], [0, 0.021]], 10), 'stand', { shade: 0.85 });
+    b.add('display_base', lathe([[0, 0], [0.075, 0], [0.075, 0.012], [0.05, 0.02], [0, 0.021]], 10), 'stand', { shade: 0.85 });
   }
 
   // The head skin: an outer face, a lining a little inside it, and the turned edge between them.

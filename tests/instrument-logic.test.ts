@@ -78,7 +78,7 @@ const tuningParts: Record<string, [string, string]> = {
   sihu: ['strings', 'peg'],
   'dong-pipa': ['strings', 'pegs'],
   rawap: ['main_string', 'pegs'],
-  'tibetan-lute': ['strings', 'peg_tips'],
+  'tibetan-lute': ['strings', 'pegs'],
   'yi-four-string': ['strings', 'tuning_pegs'],
   dombra: ['strings', 'tuning_pegs'],
   'kazakh-kobyz': ['strings', 'tuning_pegs'],
@@ -553,19 +553,19 @@ describe('instrument structural logic', () => {
       const strings = mergedBox(parts, (name) => name === 'strings');
       const bridge = mergedBox(parts, (name) => name === 'bridge');
       const nut = mergedBox(parts, (name) => name === 'nut');
-      const pegs = mergedBox(parts, (name) => name === 'peg_tips');
+      const pegs = mergedBox(parts, (name) => name === 'pegs');
       const tail = mergedBox(parts, (name) => name === 'tailpiece');
       expect(root.userData.courseLayout).toEqual({ courses: 3, stringsPerCourse: 2, totalStrings: 6 });
       expect(strings, 'tibetan lute six strings').toBeDefined();
       expect(bridge, 'tibetan lute bridge').toBeDefined();
       expect(nut, 'tibetan lute nut').toBeDefined();
-      expect(pegs, 'tibetan lute peg tips').toBeDefined();
+      expect(pegs, 'tibetan lute shafts').toBeDefined();
       expect(tail, 'tibetan lute tailpiece').toBeDefined();
       expect(gap(strings!, bridge!, 'z'), 'tibetan lute strings float above bridge').toBeLessThan(0.025);
       expect(overlap(strings!, bridge!, 'x'), 'tibetan lute strings miss bridge').toBeGreaterThan(0);
       expect(gap(strings!, nut!, 'y'), 'tibetan lute strings stop before nut').toBeLessThan(0.025);
       expect(overlap(strings!, nut!, 'x'), 'tibetan lute strings miss nut').toBeGreaterThan(0);
-      expect(gap(strings!, pegs!, 'y'), 'tibetan lute strings stop before peg tips').toBeLessThan(0.03);
+      expect(gap(strings!, pegs!, 'y'), 'tibetan lute strings stop before pegs').toBeLessThan(0.03);
       expect(gap(strings!, tail!, 'y'), 'tibetan lute strings miss tailpiece').toBeLessThan(0.03);
     }
   });

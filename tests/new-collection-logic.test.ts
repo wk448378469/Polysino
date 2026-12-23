@@ -1,7 +1,7 @@
-import { Box3, BufferAttribute, BufferGeometry, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3, type Group } from 'three';
+import { Box3, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3, type Group } from 'three';
 import { describe, expect, it } from 'vitest';
 import { assets } from '@polysino/assets';
-import { checkShell, touches } from './mesh-assertions.ts';
+import { checkShell, copiesOf, touches } from './mesh-assertions.ts';
 
 const make = (id: string, input = {}) => assets.find(a => a.meta.id === id)!.createAsset(input) as Group;
 const part = (group: Group, name: string) => {
@@ -22,17 +22,10 @@ const only = (group: Group, keep: RegExp) => {
   return group;
 };
 
-// combine() concatenates identical copies in order. Check each copy so
-// one grounded oar or beater can't hide its suspended neighbours.
 function checkEachContact(copies: Mesh, count: number, support: Mesh) {
-  const xyz = copies.geometry.getAttribute('position').array;
-  const size = xyz.length / count;
-  expect(size % 9).toBe(0);
-  for (let i = 0; i < count; i++) {
-    const points = new BufferAttribute(xyz.subarray(i * size, (i + 1) * size), 3);
-    const copy = new Mesh(new BufferGeometry().setAttribute('position', points), both);
+  copiesOf(copies, count).forEach((copy, i) => {
     expect(touches(copy, support), copies.name + ' #' + (i + 1)).toBe(true);
-  }
+  });
 }
 
 describe('continuous hats', () => {

@@ -65,7 +65,7 @@ export function createAsset(input: Partial<SapayiParams> = {}) {
   b.add('iron_plates', combine(spots.map(t => bind(t, .016))), 'iron', { shade: .7 });
   const big = .052, wire = .0026, small = .0125, rings: BufferGeometry[] = [], staples: BufferGeometry[] = [], little: BufferGeometry[] = [];
   for (const t of spots) {
-    const [x, yy, , r] = line(t, 1), eye = yy - r - .008, c = eye - big + wire;
+    const [x, yy, , r] = line(t, 1), eye = yy - r - .008, c = eye - big + wire + .0007;
     staples.push(new TorusGeometry(.0068, .0018, 4, 8).rotateY(Math.PI / 2).translate(x, eye, 0));
     rings.push(new TorusGeometry(big, wire, 5, 18).translate(x, c, 0));
     for (let i = 0; i < p.rings; i++) {

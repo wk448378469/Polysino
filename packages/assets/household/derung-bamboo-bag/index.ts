@@ -94,7 +94,7 @@ export function createAsset(input: Partial<DerungBambooBagParams> = {}) {
   b.add('lining_light', up(quadMesh(lining[0])), 'bamboo', { shade: 0.82 });
   b.add('lining_dark', up(quadMesh(lining[1])), 'bamboo', { shade: 0.62 });
   const floor = (y: number, off: number, down: boolean) => {
-    const q = Array.from({ length: N }, (_, i) => { const [x, , z] = wall(angle(i), 0.03, off); return [x, y, z] as Vector3Tuple; });
+    const q = Array.from({ length: N }, (_, i) => { const [x, , z] = wall(angle(i), y / H, off); return [x, y, z] as Vector3Tuple; });
     return triMesh(Array.from({ length: N - 2 }, (_, i) => (down ? [q[0]!, q[i + 1]!, q[i + 2]!] : [q[0]!, q[i + 2]!, q[i + 1]!])));
   };
   b.add('floor', up(floor(0.035 * H, -THICK, false)), 'bamboo', { shade: 0.6 });

@@ -532,6 +532,16 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return undefined;
   },
+  'tibetan-lute': p => {
+    if (p.head === 'plain') return {
+      zh: '素面琴头向后弯成半弧，两侧各有三根弦轴。顺着弦往下看，六根弦两两并排，越过琴码。',
+      en: 'The plain head curves back in a half circle, with three pegs on either side. Follow the six strings down to the bridge in three pairs.',
+    };
+    if (p.ornament === false) return {
+      zh: '去掉彩绘，能看清琴杆在音箱上方逐渐展宽。琴头向后弯，末端的龙头又向前卷回。',
+      en: 'Without painted trim, the flare of the neck above the body stands out. The head bends back, then curls forward into a dragon.',
+    };
+  },
   rawap: p => {
     if (p.pegbox === 'straight') return {
       zh: '弦槽顺着琴杆平直伸出，T 形弦轴分在左右。琴杆根部的一对月牙弯角，弯向蒙皮的小音箱。',
@@ -642,6 +652,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '这把壶没有嘴，奶茶就从高高翘起的壶口倒出来。把手在另一侧，正对着壶口的低处。',
       en: 'With no spout, the tea pours over the high side of the collar. The handle sits behind, where the rim is lowest.',
     };
+    if (p.spout === 'straight') return {
+      zh: '直嘴从壶身中段斜伸向上，与僧帽口的高处朝向同一侧。另一侧的把手用两枚铜座固定。',
+      en: 'The straight spout rises toward the high side of the collar. Two mounts hold the handle on the opposite side.',
+    };
   },
   'blang-ding': p => {
     if (p.body === 'peach') return {
@@ -751,6 +765,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.display === 'beside') return {
       zh: '刀已出鞘，刀叶窄长，尖头朝下。蒜头形的柄头起着一圈棱。',
       en: 'Drawn from the sheath, the blade is long and narrow, point down. Ribs run round the garlic-shaped pommel.',
+    };
+    if (p.silverColor === '#c49a4a') return {
+      zh: '这款佩刀的刀柄和鞘都调成了黄铜色。柄头一圈棱线收向顶端，缠绳的末端垂着长穗。',
+      en: 'The handle and sheath have a brass tone here. Ridges taper to a point on the pommel, and a long tassel hangs from the binding.',
     };
     return undefined;
   },

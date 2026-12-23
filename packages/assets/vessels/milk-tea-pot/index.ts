@@ -11,13 +11,14 @@ import {
   box,
   combine,
   defineParams,
+  flip,
   lathe,
   lerp,
   loft,
-  pipe,
   quadMesh,
   resolveParams,
   ring,
+  triMesh,
   type AssetMeta,
   type Localized,
   type LoftSection,
@@ -145,27 +146,88 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   lidded: { zh: '扁盖无嘴壶', en: 'Lidded, no spout' },
 };
 
+// Cut the two front facets of each wall around the same eight vertices
+// that start the spout. The bore then opens all the way into the vessel.
+function vessel(b: AssetBuilder, outside: Point2[], inside: Point2[], sides: number, row: number, path: LoftSection[]) {
+  const lip: Vector3Tuple[][] = [];
+  const tubes: BufferGeometry[] = [];
+  for (const inner of [false, true]) {
+    const profile = inner ? inside : outside;
+    const wall = lathe(profile, sides);
+    const parts: BufferGeometry[] = [wall];
+    if (path.length) {
+      const [r0, y0] = profile[row]!, [r1, y1] = profile[row + 1]!;
+      const radius = (y: number) => lerp(r0, r1, (y - y0) / (y1 - y0));
+      const sections = inner ? path.map(s => ({ ...s, rx: s.rx - 0.0028, ry: s.ry - 0.0028 })) : path;
+      const tube = loft(sections, { sides: 8, capStart: false, capEnd: false });
+      const pos = tube.getAttribute('position');
+      const loop = Array.from({ length: 8 }, (_, i): Vector3Tuple => {
+        const a = i * Math.PI / 4, r = sections[0]!.rx;
+        const x = r * Math.cos(a), y = path[0]!.at[1] + r * Math.sin(a);
+        const z = radius(y) - Math.abs(x) * Math.tan(Math.PI / sides);
+        pos.setXYZ(i, x, y, z);
+        return [x, y, z];
+      });
+      tubes.push(inner ? flip(tube) : tube);
+      lip.push(loop.map((_, i) => new Vector3().fromBufferAttribute(pos, pos.count - 8 + i).toArray()));
+
+      // LatheGeometry stores one column per angle and six indices per quad.
+      const stride = profile.length - 1;
+      wall.setIndex(Array.from(wall.index!.array).filter((_, i) => {
+        const face = Math.floor(i / 6);
+        return face !== row && face !== (sides - 1) * stride + row;
+      }));
+      const corner = (side: number, level: number) => new Vector3().fromBufferAttribute(
+        wall.getAttribute('position'), side * profile.length + row + level).toArray();
+      const br = corner(1, 0), tr = corner(1, 1), bl = corner(sides - 1, 0), tl = corner(sides - 1, 1);
+      const fill: Vector3Tuple[][] = [
+        [br, tr, loop[0]!], [tl, bl, loop[4]!],
+        [tr, corner(0, 1), loop[2]!], [corner(0, 1), tl, loop[2]!],
+        [bl, corner(0, 0), loop[6]!], [corner(0, 0), br, loop[6]!],
+      ];
+      [tr, tl, bl, br].forEach((point, i) => {
+        const j = i * 2;
+        fill.push([point, loop[j + 1]!, loop[j]!], [point, loop[(j + 2) % 8]!, loop[j + 1]!]);
+      });
+      parts.push(triMesh(fill));
+    }
+    if (inner) b.add('inside', flip(combine(parts)), 'copper', { shade: 0.6 });
+    else b.add('body', combine(parts), 'copper');
+  }
+  if (path.length) {
+    const [outer, inner] = lip;
+    const rim = outer!.map((p, i) => [p, outer![(i + 1) % 8]!, inner![(i + 1) % 8]!, inner![i]!]);
+    b.add('spout', combine([...tubes, quadMesh(rim)]), 'copper', { shade: 0.95 });
+  }
+}
+
 export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('copper', p.bodyColor).zone('fitting', p.bandColor).zone('shadow', '#2a1a10');
   const S = 14;
   const nBands = Math.round(p.bands);
-  // The spout is a real tube, open at the lip.
-  const spout = (sections: LoftSection[]) => {
-    if (p.spout !== 'none') b.add('spout', pipe(sections, 0.0028, { sides: 7, side: [1, 0, 0] }), 'copper', { shade: 0.95 });
-  };
+  const spout = (points: [number, number, number][]): LoftSection[] => p.spout === 'none' ? []
+    : points.map(([y, z, r]) => ({ at: [0, y, z], rx: r, ry: r }));
 
   if (p.shape === 'dombo') {
     const N = 18, wall = 0.003, crest = p.mouth === 'crest', top = 0.295;
     const rAt = (y: number) => crest ? 0.056 : lerp(0.075, 0.052, y / top);
     // Rolled hoops with a groove between two ridges.
     const hoop = (y: number, h = 0.009) => { const r = rAt(y); return lathe([[r - 0.002, y - h], [r + 0.0035, y - h], [r + 0.005, y - h / 2], [r + 0.0025, y], [r + 0.005, y + h / 2], [r + 0.0035, y + h], [r - 0.002, y + h]], N); };
-    b.add('body', lathe([[0, 0], [rAt(0), 0], [rAt(top), top]], N), 'copper');
-    const ri = rAt(top) - wall;
-    b.add('inside', lathe([[ri, top], [rAt(0) - wall, 0.012], [0, 0.012]], N), 'copper', { shade: 0.6 });
+    const ri = rAt(top) - wall, z0 = rAt(0.17);
+    const inside: Point2[] = [[0, 0.012], [rAt(0.012) - wall, 0.012], [ri, top]];
+    if (!crest) inside.push([rAt(top), top]);
+    vessel(b, [[0, 0], [rAt(0), 0], [rAt(top), top]], inside, N, 1, spout(p.spout === 'curved'
+      ? [[0.17, z0, 0.0145], [0.172, z0 + 0.02, 0.0125], [0.195, z0 + 0.04, 0.0105],
+        [0.235, z0 + 0.05, 0.009], [0.275, z0 + 0.06, 0.008], [0.298, z0 + 0.08, 0.0078]]
+      : [[0.17, z0, 0.015], [0.285, z0 + 0.075, 0.008], [0.292, z0 + 0.086, 0.0092]]));
     b.add('foot_band', hoop(0.0095), 'fitting');
     b.add('rim_band', hoop(top - 0.008), 'fitting');
-    for (let i = 0; i < nBands; i++) b.add(`band_${i}`, hoop(lerp(0, top - 0.004, (i + 1) / (nBands + 1)), 0.0075), 'fitting');
+    for (let i = 0; i < nBands; i++) {
+      const y = lerp(0, top - 0.004, (i + 1) / (nBands + 1));
+      const overSpout = p.spout !== 'none' && y > 0.147 && y < 0.201;
+      b.add(`band_${i}`, hoop(overSpout ? 0.202 : y, 0.0075), 'fitting');
+    }
     if (crest) {
       // The collar is lowest over the handle and sweeps up to a peak in front.
       const h = (a: number) => 0.012 + 0.1 * ((1 + Math.cos(a)) / 2) ** 0.6 + 0.008 * Math.max(0, Math.cos(a)) ** 12;
@@ -185,10 +247,6 @@ export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
       b.add('lid', lathe([[0, top + 0.0005], [r + 0.007, top + 0.0005], [r + 0.008, top + 0.006], [r * 0.8, top + 0.015], [0, top + 0.02]], N), 'copper', { shade: 1.08 });
       b.add('lid_loop', ring(0.006, 0.0105, -0.002, 0.002, 8).rotateX(Math.PI / 2).translate(0, top + 0.026, 0), 'fitting');
     }
-    const z0 = rAt(0.17);
-    spout(p.spout === 'curved'
-      ? [[0.165, z0 - 0.0055, 0.0145], [0.172, z0 + 0.02, 0.0125], [0.195, z0 + 0.04, 0.0105], [0.235, z0 + 0.05, 0.009], [0.275, z0 + 0.06, 0.008], [0.298, z0 + 0.08, 0.0078]].map(([y, z, w]) => ({ at: [0, y!, z!] as Vector3Tuple, rx: w!, ry: w! }))
-      : [[0.17, z0 - 0.0065, 0.015], [0.285, z0 + 0.075, 0.008], [0.292, z0 + 0.086, 0.0092]].map(([y, z, w]) => ({ at: [0, y!, z!] as Vector3Tuple, rx: w!, ry: w! })));
     // A strap handle hangs from two riveted lugs behind.
     const [hi, lo] = [0.262, 0.125], bh = -rAt(hi), bl = -rAt(lo);
     const handle: [number, number][] = [[hi, bh - 0.008], [hi + 0.012, bh - 0.028], [hi - 0.006, bh - 0.05], [0.2, bl - 0.05], [0.15, bl - 0.036], [lo, bl - 0.008]];
@@ -197,29 +255,27 @@ export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
     b.add('handle_lugs', combine(lugs), 'fitting', { shade: 0.8 });
   } else {
     const body: Point2[] = [
-      [0.001, 0], [0.09, 0], [0.112, 0.03], [0.125, 0.08], [0.12, 0.13], [0.09, 0.17], [0.056, 0.19], [0.056, 0.2],
+      [0, 0], [0.09, 0], [0.112, 0.03], [0.125, 0.08], [0.12, 0.13], [0.09, 0.17], [0.056, 0.19], [0.056, 0.2],
     ];
-    b.add('body', lathe(body, S), 'copper');
+    const inside: Point2[] = body.map(([r, y]) => [Math.max(0, r - 0.003), Math.max(0.004, y)]);
+    inside.push([0.056, 0.2]);
+    vessel(b, body, inside, S, 2, spout(p.spout === 'curved'
+      ? [[0.055, 0.1185, 0.018], [0.11, 0.16, 0.013], [0.17, 0.195, 0.01], [0.2, 0.215, 0.012]]
+      : [[0.055, 0.1185, 0.018], [0.19, 0.21, 0.01], [0.2, 0.218, 0.012]]));
     b.add('mouth', ring(0.044, 0.058, 0.199, 0.202, S), 'shadow');
     b.add('lid', lathe([[0.058, 0.2], [0.042, 0.222], [0.001, 0.232]], S), 'copper', { shade: 1.05 });
     b.add('lid_knob', lathe([[0.001, 0.228], [0.014, 0.232], [0.011, 0.255], [0.001, 0.26]], 8), 'fitting');
     b.add('foot_band', ring(0.089, 0.094, 0.002, 0.012, S), 'fitting');
-    const beltYs = nBands === 0 ? [] : nBands === 1 ? [0.105] : [0.07, 0.13];
-    beltYs.forEach((y, i) => b.add(`band_${i}`, ring(0.122, 0.129, y - 0.007, y + 0.007, S), 'fitting'));
-    spout(
-      p.spout === 'curved'
-        ? [
-            { at: [0, 0.06, 0.11], rx: 0.018, ry: 0.018 },
-            { at: [0, 0.11, 0.16], rx: 0.013, ry: 0.013 },
-            { at: [0, 0.17, 0.195], rx: 0.01, ry: 0.01 },
-            { at: [0, 0.2, 0.215], rx: 0.012, ry: 0.012 },
-          ]
-        : [
-            { at: [0, 0.07, 0.11], rx: 0.018, ry: 0.018 },
-            { at: [0, 0.19, 0.21], rx: 0.01, ry: 0.01 },
-            { at: [0, 0.2, 0.218], rx: 0.012, ry: 0.012 },
-          ],
-    );
+    // Follow the taper above and below the opening, leaving the bore clear.
+    const beltYs = [[], [0.105], [0.093, 0.121], [0.093, 0.121, 0.15], [0.023, 0.093, 0.121, 0.15]];
+    beltYs[nBands]!.forEach((y, i) => {
+      const row = body.findIndex(([, h]) => h > y);
+      const [r0, y0] = body[row - 1]!, [r1, y1] = body[row]!;
+      const r = (h: number) => lerp(r0, r1, (h - y0) / (y1 - y0));
+      const lo = y - 0.006, hi = y + 0.006;
+      b.add(`band_${i}`, lathe([[r(lo) - 0.001, lo], [r(lo) + 0.004, lo],
+        [r(hi) + 0.004, hi], [r(hi) - 0.001, hi]], S), 'fitting');
+    });
     // Bail handle arching over the lid along X, with two lugs
     const arc: LoftSection[] = [];
     for (let i = 0; i <= 8; i++) {

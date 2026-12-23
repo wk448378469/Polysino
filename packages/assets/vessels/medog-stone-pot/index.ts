@@ -72,8 +72,15 @@ export function createAsset(input: Partial<MedogStonePotParams> = {}) {
   if (p.hearth) {
     const seat = p.base === 'flat' ? R * .7 : R * .62;
     b.add('hearth_stones', combine([0, 1, 2].map(i => { const a = i * Math.PI * 2 / 3 + .5; return box([R * .5, y0 + .012, R * .42]).rotateY(a + .3 * i).translate(Math.sin(a) * seat, (y0 + .012) / 2, Math.cos(a) * seat); }).map((g, i) => jitter(g, [R * .05, 0, R * .05], i + 8))), 'rock');
-    b.add('firewood', combine([0, 1, 2].map(i => { const a = i * Math.PI * 2 / 3 + .5 + Math.PI / 3; return rod([Math.sin(a) * R * .12, R * .13, Math.cos(a) * R * .12], [Math.sin(a) * R * 1.35, R * .068, Math.cos(a) * R * 1.35], R * .075, 6); })), 'wood');
-    b.add('embers', combine([0, 1, 2, 3, 4].map(i => rock(R * .09, i + 20, .6).translate(Math.sin(i * 1.26) * R * .17, R * .06, Math.cos(i * 1.26) * R * .17))), 'ember');
+    const onGround = (g: BufferGeometry) => {
+      g.computeBoundingBox();
+      return g.translate(0, -g.boundingBox!.min.y, 0);
+    };
+    b.add('firewood', combine([0, 1, 2].map(i => {
+      const a = i * Math.PI * 2 / 3 + .5 + Math.PI / 3;
+      return onGround(rod([Math.sin(a) * R * .12, R * .13, Math.cos(a) * R * .12], [Math.sin(a) * R * 1.35, R * .068, Math.cos(a) * R * 1.35], R * .075, 6));
+    })), 'wood');
+    b.add('embers', combine([0, 1, 2, 3, 4].map(i => onGround(rock(R * .09, i + 20, .6)).translate(Math.sin(i * 1.26) * R * .17, 0, Math.cos(i * 1.26) * R * .17))), 'ember');
   }
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });

@@ -61,7 +61,7 @@ export function createAsset(input: Partial<QiangFluteParams> = {}) {
     const cut = pipeWithHoles(xs.map(x => ({ at: [x, y, k * z], rx: R, ry: R })), .0024, spans, { side: [0, 1, 0], sides: 8 });
     pipes.push(cut.tube); holes.push(cut.holes);
     // The reed tube plugs into the bore. Its upper face is shaved flat.
-    reeds.push(pipe([[-.04, .0045], [-.036, .0052], [-.006, .0058], [.008, .0068]].map(([x, r]) => ({ at: [x!, y, k * z], rx: r!, ry: r! })), .0014, { side: [0, 1, 0], sides: 8 }));
+    reeds.push(pipe([[-.04, .0045], [-.036, .0052], [-.006, .0058], [.008, R - .0024]].map(([x, r]) => ({ at: [x!, y, k * z], rx: r!, ry: r! })), .0014, { side: [0, 1, 0], sides: 8 }));
     slits.push(box([.03, .0008, .0042], [-.02, y + .0058, k * z]));
   }
   b.add('pipes', combine(pipes), 'bamboo');

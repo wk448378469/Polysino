@@ -305,7 +305,7 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
   // Three pegs a side, set along the arc.
   const pegs: BufferGeometry[] = [];
   const tips: BufferGeometry[] = [];
-  const pegT = Array.from({ length: 6 }, (_, i) => 0.2 + i * 0.115);
+  const pegT = Array.from({ length: 6 }, (_, i) => 0.26 + i * 0.105);
   pegT.forEach((t, i) => {
     const s = i % 2 ? 1 : -1;
     const [, y, z] = arc(t);
@@ -328,9 +328,12 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
     const tail: Vector3Tuple = [k * 0.014, bev + 0.032 * S + 0.01, front + 0.013];
     const top: Vector3Tuple = [k * 0.022, by, zs + 0.0135];
     const nut: Vector3Tuple = [k * 0.0095, nutY, fz + 0.006];
-    const [, py, pz] = arc(pegT[i]!);
-    const pegSide = i % 2 ? 1 : -1;
-    strings.push(rod(tail, top, r, 3), rod(top, nut, r, 3), rod(nut, [pegSide * 0.061, py, pz], r, 3));
+    // Fan each half out to its own side. The outermost strings take the
+    // lowest shafts, leaving a clear path around the solid curved head.
+    const side = i < 3 ? -1 : 1, row = i < 3 ? i : 5 - i;
+    const [, py, pz] = arc(pegT[row * 2 + (side > 0 ? 1 : 0)]!);
+    const peg: Vector3Tuple = [side * (0.042 - row * 0.006), py, pz + 0.0035];
+    strings.push(rod(tail, top, r, 3), rod(top, nut, r, 3), rod(nut, peg, r, 3));
   }
   b.add('strings', combine(strings), 'strings');
 
