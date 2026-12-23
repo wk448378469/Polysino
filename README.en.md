@@ -153,7 +153,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Bai tie-dye cloth](packages/assets/household/bai-tie-dye-cloth/culture.md) | Household | pattern, folds, fringe |
+| [Bai tie-dye cloth](packages/assets/household/bai-tie-dye-cloth/culture.md) | Household | pattern (medallion/butterflies/spider flowers), side, folds |
 | [Bai coin drum](packages/assets/instruments/bai-coin-drum/culture.md) | Instruments | six or eight sides, head width, stand |
 
 ### Yi

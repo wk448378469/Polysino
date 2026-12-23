@@ -415,8 +415,8 @@ const labels: Record<string, Localized> = {
     en: 'The thick thatch sits like a mushroom cap above a roof sealed with earth. The porch and side wing are flat on top, and grain is spread there to dry.',
   },
   'bai-tie-dye-cloth': {
-    zh: '靛蓝布面上露出一格格留白。把视线移到下摆，能看到扎染布在晾晒时留下的褶皱和线头。',
-    en: 'Resist-white shapes break up the indigo field. Along the hem, folds and loose threads show the cloth hanging to dry.',
+    zh: '从中心那朵花往外看，花瓣一圈套着一圈。每片白花都是扎紧了没染上的布，周围泛着一层浅蓝。转到背面，花纹一样清楚。',
+    en: 'Start at the flower in the middle and follow the petals outward, ring by ring. Each white shape is cloth that was bound too tight to take the dye, with a paler blue around it. Turn to the back and the pattern is just as clear.',
   },
   'yi-four-string': {
     zh: '转到侧面看龙头：张着嘴朝前，两只角往后翘。一排高高的品从短琴颈一直排到面板上，面板上还镂了四朵小花，那是音孔。换成小平头，琴就短了一截。',
@@ -1058,6 +1058,11 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   'hezhen-fish-skin-coat': p => p.form === 'jacket'
     ? { zh: '男式短衣 · 立领', en: 'Man’s jacket · standing collar' }
     : { zh: '女式长袍 · 圆领', en: 'Woman’s robe · round neck' },
+  'bai-tie-dye-cloth': p => p.pattern === 'butterflies'
+    ? { zh: '小蝴蝶满地排开，四边是毛虫花', en: 'Little butterflies all over, edged with caterpillar ties' }
+    : p.pattern === 'spiders'
+      ? { zh: '蜘蛛花满地排开，四边是毛虫花', en: 'Spider flowers all over, edged with caterpillar ties' }
+      : { zh: '团花方巾', en: 'Medallion cover' },
   'uyghur-qalun': p => p.courses === 'eighteen'
     ? (p.carving === false ? { zh: '十八组弦，素面', en: 'Eighteen pairs, plain' } : { zh: '十八组弦，花纹前板', en: 'Eighteen pairs, decorated' })
     : (p.carving === false ? { zh: '十六组弦，素面', en: 'Sixteen pairs, plain' } : { zh: '十六组弦，花纹前板', en: 'Sixteen pairs, decorated' }),

@@ -1488,3 +1488,30 @@ describe('Medog stone pot', () => {
     }
   });
 });
+
+describe('Bai tie-dye cloth', () => {
+  it('shows the same dyed pattern on both faces, never buried in a fold', () => {
+    for (const pattern of ['medallion', 'butterflies', 'spiders']) for (const folds of [0, 2, 3]) {
+      const g = make('bai-tie-dye-cloth', { pattern, folds });
+      const seen = (x: number, y: number, s: number) => hits(g, [x, y, s], [0, 0, -s])[0]?.object.name;
+      const p = part(g, 'resist_white').geometry.getAttribute('position');
+      let front = 0, back = 0, n = 0;
+      // Faces come in two equal halves: the front pattern, then the back.
+      for (let i = 0; i < p.count / 2; i += 3 * 7, n++) {
+        const at = (o: number, f: 'getX' | 'getY') => (p[f](o) + p[f](o + 1) + p[f](o + 2)) / 3;
+        const white = (o: number, s: number) => ['resist_white', 'pegs'].includes(seen(at(o, 'getX'), at(o, 'getY'), s) ?? '');
+        front += +white(i, 1); back += +white(i + p.count / 2, -1);
+      }
+      expect(front / n, `${pattern} ${folds}`).toBeGreaterThan(0.97);
+      expect(back / n, `${pattern} ${folds}`).toBeGreaterThan(0.97);
+    }
+  });
+  it('is a square held by its pegs', () => {
+    for (const size of [0.9, 1.15, 1.6]) {
+      const g = make('bai-tie-dye-cloth', { size }), b = new Box3().setFromObject(part(g, 'cloth'));
+      expect(b.max.x - b.min.x).toBeCloseTo(size, 3);
+      expect(b.max.y - b.min.y).toBeCloseTo(size, 3);
+      expect(floatingParts(g, 0.003)).toEqual([]);
+    }
+  });
+});

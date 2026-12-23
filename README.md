@@ -153,7 +153,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [白族扎染布](packages/assets/household/bai-tie-dye-cloth/culture.md) | 生活器具 | 纹样、布面褶皱、流苏 |
+| [白族扎染布](packages/assets/household/bai-tie-dye-cloth/culture.md) | 生活器具 | 花样（团花/小蝴蝶/蜘蛛花）、边长、布面褶皱 |
 | [白族金钱鼓](packages/assets/instruments/bai-coin-drum/culture.md) | 乐器 | 六角或八角、鼓面对角、陈列座 |
 
 ### 彝族

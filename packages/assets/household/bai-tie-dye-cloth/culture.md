@@ -1,17 +1,49 @@
 # 白族扎染布 · Bai tie-dye cloth
 
-大理周城是白族扎染的重要传承地之一。扎染在不同村镇、作坊和用途之间有很多变化，本模型只呈现布面、靛蓝和留白纹样的观察线索。
+- 民族：白族
+- 地区：云南大理周城、喜洲一带
+- 类别：生活器具 · 蓝白扎染方巾，可作桌布或门帘
+- 白族扎染技艺为国家级非物质文化遗产
 
-## 看点与建模依据
+## 形制要点
 
-- 常用棉布或棉麻布，先画、扎或缝，再浸染、蒸晒，拆开扎线后留下深浅不同的靛蓝与白色。
-- 纹样包括自然形和几何小纹样。模型用浅浮起的白色几何片表示留白，不把它当成真实刺绣。
-- 晾架是展示布匹的构图方式，布面褶皱和流苏只做比例提示。
+| 部位 | 资料记载 | 模型里的处理 |
+|---|---|---|
+| 用途 | 服装布料、桌布、床单、窗帘、手帕等，尺寸和形状各不相同 | 选方形桌布 |
+| 尺寸 | 一种在售方桌巾边长 115 厘米 | 默认边长 1.15 米，`size` 可以调 |
+| 颜色 | 以蓝白为主调，多为蓝底白花 | 深蓝底，白花，扎口周围留一层浅蓝 |
+| 老扎法 | 最早只有小蝴蝶、毛虫花、蜘蛛花三种，周城妇女都会 | 三种都有，`pattern` 可选小蝴蝶或蜘蛛花满地排开，毛虫花作边 |
+| 团花 | 照片里的大幅布，正中一朵花，外面套几圈花瓣和细线，四角斜着排带子和小花 | 默认花样照这个布局，图样重新编排 |
+
+## 制作
+
+先在白棉布上描出图样，再照着用针线一处处缝紧、扎牢，成一团“疙瘩花”，放进靛蓝染缸反复浸染，晾干后拆线。扎得紧的地方染不进去，露出白色；松一点的地方染成浅蓝。染料传统上用板蓝根等植物制成的蓝靛。
+
+## 容易做错的地方
+
+- 白花是没染上的布，不是绣上去或印上去的，所以正反两面都有。
+- 白花的边缘不整齐，扎口周围有深浅过渡。
+- 旧版模型用凸起的白色方块代替花纹，还加了没有依据的流苏，都已去掉。
+
+## 推测和简化
+
+- 小蝴蝶、毛虫花、蜘蛛花有名称记载，没有找到逐一标名的图。模型里的样子是按名称、扎法和照片推想的。
+- 115 厘米来自商品页面，只在搜索摘要里读到，不是馆藏记录。
+- 渐变用一层浅蓝表示，晾架和夹子只为展示。
 
 ## 来源
 
-- [中国非物质文化遗产网《白族扎染技艺》](https://www.ihchina.cn/project_details/14304.html-0)，核对材料、扎染工序、工具与纹样描述。
+- 中国非物质文化遗产网：《大理周城白族的扎染工艺》，品种、颜色、图案、染料（已读原文）
+  <https://www.ihchina.cn/news_1_details/11139.html>
+- 澎湃新闻：《大理周城扎染》，三种老扎法，大幅扎染的照片（已读原文，已看图）
+  <https://www.thepaper.cn/newsDetail_forward_1746035>
+- 新浪转载：《大理周城，蝴蝶泉边“白族扎染之乡”》，桌布的工序（已读原文）
+  <https://cj.sina.com.cn/articles/view/7453034762/1bc3c490a001012rxz>
+- 中国非物质文化遗产网：《白族扎染技艺》（已读原文）
+  <https://www.ihchina.cn/project_details/14304.html>
+
+照片只用来核对布局，没有收入本库；暂未找到开放授权的照片。
 
 ## English summary
 
-This is an educational display of Bai tie-dye cloth from the Dali region. The indigo panel, resist-white motifs, folds and fringe are simplified cues. Local patterns, workshop methods and finished uses vary widely.
+A square of indigo cloth from Zhoucheng, a Bai village in Dali, for use as a table cover or a door curtain. The cotton is stitched and bound into a tight bundle, dipped in indigo again and again, then untied. Tightly bound parts stay white and looser ones turn pale blue, so the pattern shows on both faces. The default layout follows large cloths in photographs: a central flower, rings of petals and slanting corner bands, newly arranged for this model. The butterfly, caterpillar and spider ties are recorded by name as the oldest three. Their shapes here are an interpretation.
