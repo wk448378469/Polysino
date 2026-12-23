@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
+  'kazakh-kobyz': {
+    zh: '往上半截里看，整块木头挖成了一个空碗，没有盖。皮只蒙在下半截，中间伸出一个尖角。转到背后，能看见两股马尾弦穿过琴头，绕在弦轴上。',
+    en: 'Look into the upper half: the block is hollowed into a bowl and left uncovered. Skin covers only the lower half and rises to a point in the middle. From behind you can see the two horsehair strands pass through the head and reach the pegs.',
+  },
   'uyghur-dutar': {
     zh: '转到侧面看，琴箱几乎和正面一样宽，像半个瓜。全琴只有两根弦、两个弦轴，一个朝前，一个朝左。把长度拉短，就是民间常见的小都塔尔。',
     en: 'Turn it sideways: the bowl is almost as deep as it is wide, like half a melon. There are only two strings and two pegs, one facing forward and one pointing left. Shorten it to get the small dutar more common at home.',
@@ -1024,6 +1028,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return names[String(p.pattern ?? 'almond')]!;
   },
+  'kazakh-kobyz': p => p.inlay === false
+    ? { zh: '素面琴头', en: 'Plain head' }
+    : { zh: '贝饰琴头', en: 'Shell-inlaid head' },
   'uyghur-dutar': p => {
     const small = Number(p.length ?? 1.4) < 1.1;
     return p.inlay === false

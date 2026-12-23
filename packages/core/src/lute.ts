@@ -131,8 +131,12 @@ export const smallPeg = (): BufferGeometry => lathe([[0, 0], [.0018, 0], [.0024,
 /** Cross-section of a lute bowl or neck: height, half-width, depth behind the flat front at z = 0. */
 export type BowlRing = readonly [y: number, half: number, depth: number];
 
-/** A closed half-round shell with a flat front, built from rings listed bottom to top. */
-export function bowlShell(rings: readonly BowlRing[], staves = 8): BufferGeometry {
+/**
+ * A closed half-round shell with a flat front, built from rings listed bottom to top.
+ * `open` leaves the front off; `inward` turns the faces round, for the inside of a hollow.
+ */
+export function bowlShell(rings: readonly BowlRing[], staves = 8, { open = false, inward = false } = {}): BufferGeometry {
+  const turn = (q: Vector3Tuple[]) => inward ? q.reverse() : q;
   const loops = rings.map(([y, w, d]) => Array.from({ length: staves + 1 }, (_, i): Vector3Tuple => {
     const a = i / staves * Math.PI;
     return [Math.cos(a) * w, y, -Math.sin(a) * d];
@@ -141,9 +145,10 @@ export function bowlShell(rings: readonly BowlRing[], staves = 8): BufferGeometr
   return combine([
     quadMesh(loops.slice(1).flatMap((hi, r) => {
       const lo = loops[r]!;
-      return [...hi.slice(1).map((_, i) => [lo[i]!, lo[i + 1]!, hi[i + 1]!, hi[i]!]), [lo[staves]!, lo[0]!, hi[0]!, hi[staves]!]];
+      const back = hi.slice(1).map((_, i) => [lo[i]!, lo[i + 1]!, hi[i + 1]!, hi[i]!]);
+      return (open ? back : [...back, [lo[staves]!, lo[0]!, hi[0]!, hi[staves]!]]).map(turn);
     })),
-    triMesh([...cap(loops[0]!, false), ...cap(loops[loops.length - 1]!, true)]),
+    triMesh([...cap(loops[0]!, false), ...cap(loops[loops.length - 1]!, true)].map(turn)),
   ]);
 }
 

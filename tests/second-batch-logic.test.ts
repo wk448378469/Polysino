@@ -1247,3 +1247,31 @@ describe('dutar', () => {
     expect(pegs.max.z - neck.max.z).toBeGreaterThan(0.015);
   });
 });
+
+describe('kobyz', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it('matches the museum piece: 72 by 18.5 by 8 cm', () => {
+    const g = make('kazakh-kobyz', { bow: false }), all = new Box3().setFromObject(g), body = size(g, 'body');
+    expect(all.max.y - all.min.y).toBeCloseTo(0.72, 2);
+    expect(body.max.x - body.min.x).toBeCloseTo(0.185, 3);
+    expect(size(g, 'front_rim').max.z - body.min.z).toBeCloseTo(0.08, 2);
+  });
+  it('leaves the upper bowl open and covers the lower half with skin', () => {
+    const g = make('kazakh-kobyz', { bow: false }), foot = size(g, 'body').min.y, front = size(g, 'front_rim').max.z;
+    for (const x of [-0.05, -0.03, 0.03, 0.05]) {
+      const hit = hits(g, [x, foot + 0.29, 1], [0, 0, -1])[0]!;
+      expect(hit.object.name).toBe('body_hollow');
+      expect(front - hit.point.z).toBeGreaterThan(0.045);
+    }
+    for (const y of [0.09, 0.15, 0.19]) expect(hits(g, [0.02, foot + y, 1], [0, 0, -1])[0]!.object.name).toBe('skin');
+  });
+  it('holds every piece and carries both strings from tail to peg', () => {
+    for (const bow of [true, false]) for (const inlay of [true, false]) expect(floatingParts(make('kazakh-kobyz', { bow, inlay }), 0.0016)).toEqual([]);
+    const g = make('kazakh-kobyz');
+    for (const s of ['string_1', 'string_2']) {
+      for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs', 'bow_hair']) expect(touches(part(g, s), part(g, name), 0.001), s + ' ' + name).toBe(true);
+      // The strings pass through their holes without cutting the head.
+      expect(touches(part(g, s), part(g, 'head')), s).toBe(false);
+    }
+  });
+});
