@@ -988,3 +988,28 @@ describe('Dai elephant-foot drum', () => {
     }
   });
 });
+
+describe('Jino great drum', () => {
+  const bounds = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
+  it('matches the measured museum drum', () => {
+    const g = make('jino-sun-drum', { stand: false, mallets: false });
+    expect(bounds(g, 'heads').getSize(new Vector3()).x).toBeCloseTo(.55, 2);
+    expect(bounds(g, 'sun_pegs').getSize(new Vector3()).y).toBeGreaterThan(.8);
+    expect(bounds(g, 'sun_pegs').min.y).toBeCloseTo(0, 3);
+  });
+
+  it('opens a sound hole through each side', () => {
+    const g = make('jino-sun-drum'), c = bounds(g, 'heads').getCenter(new Vector3());
+    // Through both holes a ray meets no wood at all; a little further along it hits the shell.
+    expect(hits(g, [c.x + 1, c.y + .003, c.z + .01], [-1, 0, 0])).toEqual([]);
+    expect(hits(g, [c.x + 1, c.y + .003, c.z + .1], [-1, 0, 0])[0]!.object.name).toBe('shell');
+  });
+
+  it.each([1.1, 1.3, 1.5])('carries pegs, studs and loops at length %s', depth => {
+    const g = make('jino-sun-drum', { depth });
+    expect(floatingParts(g, .001)).toEqual([]);
+    for (const n of ['sun_pegs', 'studs']) expect(touches(part(g, n), part(g, 'heads')), n).toBe(true);
+    expect(touches(part(g, 'carrying_loops'), part(g, 'shell'))).toBe(true);
+    expect(touches(part(g, 'sun_pegs'), part(g, 'stand_cradles'))).toBe(false);
+  });
+});

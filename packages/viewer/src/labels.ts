@@ -231,8 +231,8 @@ const labels: Record<string, Localized> = {
     en: 'The slender spout curves like a goose’s neck. It pours a thin stream, so the water for washing is always fresh and running.',
   },
   'jino-sun-drum': {
-    zh: '木条绕着鼓面伸开，像一轮太阳的光芒。它们也有实际用处，鼓皮就靠它们绷紧。',
-    en: 'Pegs spread around the head like rays of the sun. They do practical work too, keeping the skin tight.',
+    zh: '两端各有一圈木楔，像太阳的光芒。鼓皮是带毛的黄牛皮，中间磨得发白。鼓身侧面开着方形音孔。',
+    en: 'A ring of pegs surrounds each end like rays of the sun. The cowhide still has its hair, worn pale in the middle. Square sound holes open on the sides.',
   },
   'tu-wheel-swing': {
     zh: '车轴竖起来，两只车轮一上一下。上轮绑着长梯，梯子转起来，绳圈便向外飞去。',
@@ -1012,6 +1012,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '这双的底子又厚又弯，鞋头高高翘起，像一只小船。着地的地方更长，走起路来也更稳当。',
       en: 'This thick sole curves up under a raised toe like the bow of a boat. More of it meets the ground, which makes for a steadier step.',
     };
+  },
+  'jino-sun-drum': p => {
+    if (p.stand === false) return {
+      zh: '没有木架，大鼓就靠两端的木楔支在地上。顶上两只绳环，抬鼓时穿一根杆子。',
+      en: 'Without a stand the drum rests on the pegs at both ends. A pole goes through the two loops on top when it is carried.',
+    };
+    return undefined;
   },
   'dai-elephant-drum': p => {
     if (p.form === 'goblet') return {

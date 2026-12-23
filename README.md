@@ -289,7 +289,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [基诺族大鼓（太阳鼓）](packages/assets/instruments/jino-sun-drum/culture.md) | 乐器 | 木条数、鼓身长、木架、鼓槌 |
+| [基诺族大鼓（太阳鼓）](packages/assets/instruments/jino-sun-drum/culture.md) | 乐器 | 木楔数、鼓身长、木架、鼓槌 |
 
 ### 土族
 

@@ -227,7 +227,7 @@ describe('visible surfaces and supports', () => {
   });
 
   it('rests both beaters on the drum across the depth range', () => {
-    for (const depth of [.6, .74, 1.1]) {
+    for (const depth of [1.1, 1.3, 1.5]) {
       const drum = make('jino-sun-drum', { depth });
       checkEachContact(part(drum, 'mallets'), 2, part(drum, 'shell'));
     }
