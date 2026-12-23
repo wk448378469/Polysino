@@ -71,8 +71,8 @@ const labels: Record<string, Localized> = {
     en: 'The holes line up in pairs, so each finger covers two at once. Both bamboo reeds go in the mouth and the pipes sound together.',
   },
   'manchu-octagonal-drum': {
-    zh: '侧面的小窗里藏着成对的铜钹，手一摇就响。朝下的那边没有窗，留给两束长穗。',
-    en: 'Pairs of brass discs sit in windows around the frame and ring at a shake. The lowest side has no window. It holds the two tassels.',
+    zh: '成对的铜钹从七个花形孔里探出半边，手一摇就响。朝下的那边没有开孔，留给两束长穗。',
+    en: 'Pairs of brass cymbals stand half out of seven flower-shaped openings and ring at a shake. The lowest side has no opening. It holds the two tassels.',
   },
   'sapayi': {
     zh: '大铁环穿在木棒的环扣上，小铁环又套着大环。摇一下，两层铁环一齐撞响。',
@@ -731,12 +731,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   },
   'manchu-octagonal-drum': p => {
     if (p.tassels === false) return {
-      zh: '去掉长穗，更容易看清拼成八边的木框。七面小窗里都串着铜钹。',
-      en: 'Without tassels, the eight joined boards are easier to see. Brass discs hang in seven small windows.',
+      zh: '去掉长穗，更容易看清拼成八边的木框。七个花形孔里都串着铜钹。',
+      en: 'Without tassels, the eight joined boards are easier to see. Brass cymbals sit in seven flower-shaped openings.',
     };
     if (p.jingles === 'three') return {
-      zh: '每扇小窗里串着三枚铜钹，摇起来更加细密。底边两束长穗跟着摆动。',
-      en: 'Three brass discs share each window for a denser shimmer. The two long tassels swing below.',
+      zh: '每个花形孔里串着三枚铜钹，摇起来更加细密。底边两束长穗跟着摆动。',
+      en: 'Three brass cymbals share each opening for a denser shimmer. The two long tassels swing below.',
     };
   },
   'sapayi': p => {

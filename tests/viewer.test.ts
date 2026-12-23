@@ -105,7 +105,7 @@ describe('collection', () => {
     ['nu-dabiya', { holes: 'four' }, '面板上只有四个小圆孔', 'Four small round holes let the sound out of this board'],
     ['qiang-flute', { holes: 'five' }, '每支管上只有五个音孔', 'Each pipe has five holes'],
     ['manchu-octagonal-drum', { tassels: false }, '去掉长穗', 'Without tassels'],
-    ['manchu-octagonal-drum', { jingles: 'three' }, '每扇小窗里串着三枚铜钹', 'Three brass discs share each window for a denser shimmer'],
+    ['manchu-octagonal-drum', { jingles: 'three' }, '每个花形孔里串着三枚铜钹', 'Three brass cymbals share each opening for a denser shimmer'],
     ['sapayi', { kind: 'horn' }, '两只羊角弯成一对', 'A pair of curved horns carries the large iron rings'],
     ['gelao-bamboo-ball', { filling: 'straw' }, '这只球塞满稻草', 'This ball is packed with straw and rolls without a rattle'],
     ['gelao-bamboo-ball', { stick: true }, '旁边的弯头棍用来赶球', 'The crooked stick drives the ball'],

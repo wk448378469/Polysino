@@ -1541,3 +1541,38 @@ describe('Dong pipa head', () => {
     expect(touches(part(model, 'silk_knot'), part(model, 'head'))).toBe(true);
   });
 });
+
+describe('Manchu octagonal drum cymbals', () => {
+  const inputs = [.165, .17, .19].flatMap(diameter => (['two', 'three'] as const).map(jingles => ({ diameter, jingles })));
+  it.each(inputs)('threads them through open flower-shaped holes, clear of the wood %o', input => {
+    const model = make('manchu-octagonal-drum', input);
+    const wires = copiesOf(part(model, 'jingle_wires'), 7);
+    const discs = copiesOf(part(model, 'jingles'), input.jingles === 'two' ? 14 : 21);
+    const frame = part(model, 'frame'), stand = part(model, 'stand');
+    for (const wire of wires) expect(touches(wire, frame)).toBe(true);
+    const drum = new Box3().setFromObject(part(model, 'back_edge')), centre = drum.getCenter(new Vector3());
+    for (const disc of discs) {
+      expect(wires.some(w => touches(disc, w))).toBe(true);
+      expect(touches(disc, frame)).toBe(false);
+      expect(touches(disc, stand)).toBe(false);
+      const b = new Box3().setFromObject(disc);
+      // Parallel to the skin: thin along the drum's axis, wide across it.
+      expect(b.max.z - b.min.z).toBeLessThan(.004);
+      expect(Math.max(b.max.x - b.min.x, b.max.y - b.min.y)).toBeGreaterThan(.025);
+      const c = b.getCenter(new Vector3());
+      expect(Math.hypot(c.x - centre.x, c.y - centre.y)).toBeLessThan(input.diameter / 2);
+    }
+    expect(touches(stand, part(model, 'back_edge'))).toBe(true);
+  });
+  it('covers the rim with skin above a line of bone and leaves the back open', () => {
+    const model = make('manchu-octagonal-drum');
+    const box = (name: string) => new Box3().setFromObject(part(model, name));
+    const skin = box('skin'), bone = box('bone_line'), frame = box('frame');
+    expect(skin.max.z - skin.min.z).toBeGreaterThan(.012);
+    expect(skin.max.z).toBeGreaterThan(frame.max.z);
+    expect(skin.max.x).toBeGreaterThan(frame.max.x);
+    expect(Math.abs(bone.max.z - skin.min.z)).toBeLessThan(.001);
+    const c = skin.getCenter(new Vector3());
+    expect(hits(model, [c.x + .01, c.y + .01, -1], [0, 0, 1])[0]!.object.name).toBe('skin');
+  });
+});
