@@ -90,6 +90,10 @@ const labels: Record<string, Localized> = {
     zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
     en: 'The lugs and pot are one stone, with no joins to find. The wall is thinner at the lip and thicker below. Three hearth stones hold it.',
   },
+  'derung-bamboo-bag': {
+    zh: '底是长方的，往上慢慢收成圆口。两道深色断续纹绕着外壁，口沿用篾条缠得密密的。',
+    en: 'The base is oblong and the walls draw in to a round mouth. Two broken dark stripes circle the outside, and the rim is closely lashed.',
+  },
   'achang-husa-knife': {
     zh: '柄头像一只起棱的蒜头，顶上收成尖。红绳密密缠住银鞘，一侧垂下长穗。',
     en: 'The ribbed pommel is shaped like a head of garlic and rises to a point. Red cord is wound tightly round the silver sheath, with a long tassel at one side.',
@@ -724,6 +728,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '离开灶石，平平的锅底看得更清楚。两只锅耳和锅身本是一块石头。',
       en: 'Away from the hearth, the flat base is easier to see. Both lugs belong to the same block as the pot.',
     };
+  },
+  'derung-bamboo-bag': p => {
+    if (p.display === 'hung') return {
+      zh: '挎绳系在口沿两侧，挂起来时拉成一个尖角。底下看得见托住方底的竹框。',
+      en: 'The cord is tied to both sides of the rim and pulls to a point when the basket hangs. A bamboo frame holds the oblong base below.',
+    };
+    if (p.stripes === false) return {
+      zh: '外壁不加染色篾片，只见一经一纬交错的编纹。',
+      en: 'No dyed splints here, only the over-and-under pattern of the weave.',
+    };
+    return undefined;
   },
   'achang-husa-knife': p => {
     if (p.style === 'wooden') return p.display === 'beside' ? {

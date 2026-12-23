@@ -55,6 +55,8 @@ describe('collection', () => {
     ['ger', { felt: 'rolledUp' }, '夏天', 'summer'],
     ['ger', { flap: 'closed' }, '盖毡', 'felt is drawn'],
     ['daur-house', { bays: 'two' }, '七扇窗', 'seven windows'],
+    ['derung-bamboo-bag', { display: 'hung' }, '拉成一个尖角', 'pulls to a point'],
+    ['derung-bamboo-bag', { stripes: false }, '不加染色篾片', 'No dyed splints'],
     ['achang-husa-knife', { style: 'wooden' }, '只护住刀的一面', 'covers one side only'],
     ['achang-husa-knife', { style: 'wooden', display: 'beside' }, '燕尾', 'swallow’s tail'],
     ['achang-husa-knife', { display: 'beside' }, '刀已出鞘', 'Drawn from the sheath'],

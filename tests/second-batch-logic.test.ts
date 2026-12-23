@@ -788,3 +788,18 @@ describe('Achang Husa knife', () => {
     expect(hits(g, [c.x, .2, -1], [0, 0, 1])[0]!.object.name).toBe('sheath');
   });
 });
+
+describe('Derung bamboo shoulder basket', () => {
+  it.each([{}, { display: 'hung' }, { stripes: false, height: .16 }])('ties the cord to both sides of the rim on %j', input => {
+    const g = make('derung-bamboo-bag', input);
+    expect(touches(part(g, 'cord'), part(g, 'cord_knots'))).toBe(true);
+    expect(touches(part(g, 'cord'), part(g, 'weave_over'))).toBe(false);
+    if (input.display === 'hung') expect(touches(part(g, 'cord'), part(g, 'stand'))).toBe(true);
+    expect(floatingParts(g, .001)).toEqual([]);
+  });
+
+  it('is open at the mouth down to the floor', () => {
+    const g = make('derung-bamboo-bag'), c = new Box3().setFromObject(part(g, 'floor')).getCenter(new Vector3());
+    expect(hits(g, [c.x + .003, 1, c.z + .002], [0, -1, 0])[0]!.object.name).toBe('floor');
+  });
+});

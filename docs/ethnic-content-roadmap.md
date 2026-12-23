@@ -50,7 +50,7 @@
 - [x] 布朗族 · `blang-ding`
 - [x] 普米族 · `pumi-goat-lute`
 - [x] 怒族 · `nu-dabiya`、`nu-bamboo-cup`
-- [x] 独龙族 · `derung-blanket`
+- [x] 独龙族 · `derung-blanket`、`derung-bamboo-bag`
 - [x] 东乡族 · `dongxiang-felt-bow`
 - [x] 撒拉族 · `salar-wattle-house`
 - [x] 锡伯族 · `xibe-xili-mama`

@@ -96,6 +96,7 @@ import * as lisuWaistFiddle from './instruments/lisu-waist-fiddle/index.ts';
 import * as naxiHandDrum from './instruments/naxi-hand-drum/index.ts';
 import * as jingpoHornOboe from './instruments/jingpo-horn-oboe/index.ts';
 import * as achangHusaKnife from './tools/achang-husa-knife/index.ts';
+import * as derungBambooBag from './household/derung-bamboo-bag/index.ts';
 import * as nuBambooCup from './vessels/nu-bamboo-cup/index.ts';
 import * as nuDabiya from './instruments/nu-dabiya/index.ts';
 import * as qiangFlute from './instruments/qiang-flute/index.ts';
@@ -217,6 +218,7 @@ export const assets: readonly AssetModule[] = [
   naxiHandDrum,
   jingpoHornOboe,
   achangHusaKnife,
+  derungBambooBag,
   qiangFlute,
   manchuOctagonalDrum,
   sapayi,
