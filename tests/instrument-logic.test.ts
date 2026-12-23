@@ -40,7 +40,7 @@ const surfacePairs: Record<string, [string, string]> = {
   'uyghur-dutar': ['resonator', 'soundboard'],
   'uyghur-satar': ['resonator', 'soundboard'],
   'uyghur-tanbur': ['resonator', 'soundboard'],
-  'uyghur-aijieke': ['resonator', 'skin'],
+  'uyghur-aijieke': ['staves_dark', 'soundboard'],
   'uyghur-qalun': ['resonator', 'soundboard'],
   'uyghur-khushtar': ['resonator', 'soundboard'],
 };
@@ -59,7 +59,7 @@ const bridgePairs: Record<string, [string, string]> = {
   'uyghur-dutar': ['soundboard', 'bridge'],
   'uyghur-satar': ['soundboard', 'bridge'],
   'uyghur-tanbur': ['soundboard', 'bridge'],
-  'uyghur-aijieke': ['skin', 'bridge'],
+  'uyghur-aijieke': ['soundboard', 'bridge'],
   'uyghur-qalun': ['soundboard', 'bridge'],
   'uyghur-khushtar': ['soundboard', 'bridge'],
 };
@@ -634,54 +634,6 @@ describe('instrument structural logic', () => {
       expect(overlap(strings!, bridge!, 'z'), 'qalun strings miss bridge width').toBeGreaterThan(0);
       expect(overlap(strings!, tail!, 'z'), 'qalun strings miss tail posts').toBeGreaterThan(0);
       expect(overlap(strings!, pegs!, 'z'), 'qalun strings miss tuning peg bank').toBeGreaterThan(0);
-    }
-  });
-
-  it('keeps aijieke melody and sympathetic strings on separate hardware routes', () => {
-    const asset = assets.find((candidate) => candidate.meta.id === 'uyghur-aijieke')!;
-    for (const input of [
-      { mainStrings: 'one', sympatheticStrings: 'six' },
-      {},
-      { mainStrings: 'three', sympatheticStrings: 'twelve' },
-    ] as const) {
-      const root = asset.createAsset(input);
-      const parts = meshes(root);
-      const main = mergedBox(parts, (name) => name === 'main_strings');
-      const sympathy = mergedBox(parts, (name) => name === 'sympathetic_strings');
-      const bridge = mergedBox(parts, (name) => name === 'bridge');
-      const guide = mergedBox(parts, (name) => name === 'sympathetic_bridge');
-      const nut = mergedBox(parts, (name) => name === 'nut');
-      const pegs = mergedBox(parts, (name) => name === 'tuning_pegs');
-      const sympatheticPegs = mergedBox(parts, (name) => name === 'sympathetic_pegs');
-      const tail = mergedBox(parts, (name) => name === 'tailpiece');
-      const anchors = mergedBox(parts, (name) => name === 'tail_anchor');
-      const bow = mergedBox(parts, (name) => name === 'bow_hair');
-      const mainCount = input.mainStrings === 'one' ? 1 : input.mainStrings === 'three' ? 3 : 2;
-      const sympathyCount = input.sympatheticStrings === 'six' ? 6 : input.sympatheticStrings === 'twelve' ? 12 : 8;
-      expect(root.userData.courseLayout).toEqual({ courses: mainCount + sympathyCount, stringsPerCourse: 1, totalStrings: mainCount + sympathyCount, melodyStrings: mainCount, sympatheticStrings: sympathyCount });
-      expect(main, 'aijieke melody strings').toBeDefined();
-      expect(sympathy, 'aijieke sympathetic strings').toBeDefined();
-      expect(bridge, 'aijieke main bridge').toBeDefined();
-      expect(guide, 'aijieke sympathetic bridge').toBeDefined();
-      expect(nut, 'aijieke nut').toBeDefined();
-      expect(pegs, 'aijieke melody pegs').toBeDefined();
-      expect(sympatheticPegs, 'aijieke sympathetic pegs').toBeDefined();
-      expect(tail, 'aijieke tailpiece').toBeDefined();
-      expect(anchors, 'aijieke tail anchors').toBeDefined();
-      expect(bow, 'aijieke bow hair').toBeDefined();
-      for (const [label, strings] of [['melody', main!], ['sympathetic', sympathy!]] as const) {
-        const support = label === 'melody' ? bridge! : guide!;
-        const hardware = label === 'melody' ? pegs! : sympatheticPegs!;
-        expect(gap(strings, support, 'z'), `aijieke ${label} strings float above bridge`).toBeLessThan(0.025);
-        expect(overlap(strings, support, 'x'), `aijieke ${label} strings miss bridge`).toBeGreaterThan(0);
-        expect(gap(strings, nut!, 'y'), `aijieke ${label} strings stop before nut`).toBeLessThan(0.025);
-        expect(overlap(strings, nut!, 'x'), `aijieke ${label} strings miss nut`).toBeGreaterThan(0);
-        expect(gap(strings, hardware, 'y'), `aijieke ${label} strings stop before pegs`).toBeLessThan(0.03);
-        expect(gap(strings, tail!, 'y'), `aijieke ${label} strings miss tailpiece`).toBeLessThan(0.03);
-      }
-      expect(gap(sympathy!, anchors!, 'y'), 'aijieke sympathetic strings miss tail anchors').toBeLessThan(0.03);
-      expect(overlap(main!, bow!, 'y'), 'aijieke bow misses melody span').toBeGreaterThan(0);
-      expect(overlap(main!, bow!, 'x'), 'aijieke bow is not between melody strings').toBeGreaterThan(0);
     }
   });
 

@@ -7,7 +7,7 @@
  */
 import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, extrudeShape, lathe, loft, quadMesh, resolveParams, rod, shapeFrom, triMesh,
+  AssetBuilder, box, combine, defineParams, eggPeg, extrudeShape, lathe, loft, quadMesh, resolveParams, rod, shapeFrom, smallPeg, triMesh,
   type AssetMeta, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
@@ -70,15 +70,6 @@ const skin = (rings: Vector3Tuple[][], inward = false) => rings.slice(1).flatMap
 }));
 const lid = (ring: Vector3Tuple[], up: boolean) => ring.slice(2).map((_, i) => up ? [ring[0]!, ring[i + 1]!, ring[i + 2]!] : [ring[0]!, ring[i + 2]!, ring[i + 1]!]);
 
-/** A peg along +x, starting at x = 0 inside the wood, with an egg-shaped grip. */
-const peg = (shaft: number, length: number, r: number, sides: number): BufferGeometry => lathe([
-  [0, 0], [r * .26, 0], [r * .3, shaft], [r * .5, shaft + length * .1], [r, shaft + length * .48],
-  [r * .85, shaft + length * .72], [r * .28, shaft + length * .9], [0, shaft + length],
-], sides).rotateZ(-Math.PI / 2);
-
-/** The smaller sympathetic pegs, with fewer faces. */
-const smallPeg = (): BufferGeometry => lathe([[0, 0], [.0018, 0], [.0024, .015], [.0068, .0235], [.0045, .031], [0, .036]], 4).rotateZ(-Math.PI / 2);
-
 export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('wood', p.woodColor).zone('top', p.topColor).zone('dark', p.darkColor)
@@ -138,7 +129,7 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
   // Outer strings go to the lower pegs, so no two strings cross.
   const pegs = [[-1, .011], [-1, .052], [1, .065], [1, .031]] as const;
   b.add('tuning_pegs', combine(pegs.map(([k, y]) => {
-    const g = peg(.028, .045, .0115, 6).translate(-.0095, 0, 0);
+    const g = eggPeg(.028, .045, .0115, 6).translate(-.0095, 0, 0);
     return (k < 0 ? g.rotateZ(Math.PI) : g).translate(0, NUT + y, pz);
   })), 'dark');
 

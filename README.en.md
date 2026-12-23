@@ -101,7 +101,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Uyghur dutar](packages/assets/instruments/uyghur-dutar/culture.md) | Instruments | resonator, frets |
 | [Uyghur satar](packages/assets/instruments/uyghur-satar/culture.md) | Instruments | sympathetic strings, resonator |
 | [Uyghur tanbur](packages/assets/instruments/uyghur-tanbur/culture.md) | Instruments | frets, resonator |
-| [Uyghur aijieke (gijak)](packages/assets/instruments/uyghur-aijieke/culture.md) | Instruments | melody strings, sympathetic strings, resonator |
+| [Uyghur aijieke (gijak)](packages/assets/instruments/uyghur-aijieke/culture.md) | Instruments | form, bow |
 | [Uyghur qalun](packages/assets/instruments/uyghur-qalun/culture.md) | Instruments | string courses, box outline |
 | [Uyghur khushtar](packages/assets/instruments/uyghur-khushtar/culture.md) | Instruments | sympathetic strings, bow |
 | [Uyghur doppa cap](packages/assets/clothing/uyghur-doppa/culture.md) | Clothing | crown pattern, cap height, embroidery, beaded edge |

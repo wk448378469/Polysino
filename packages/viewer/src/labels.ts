@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
+  'uyghur-aijieke': {
+    zh: '圆箱上深浅木条相间，深色的开着小圆孔，往里看能见到绷着的皮膜。切到「哈密艾捷克」，琴箱变成细长的筒，弓毛从两根弦中间穿过，底下还藏着十根共鸣弦。',
+    en: 'Light and dark staves alternate round the body. Look through the small holes in the dark ones to find the skin stretched inside. Switch to the Hami form for a narrow tube, a bow threaded between two strings, and ten more strings hidden beneath.',
+  },
   'uyghur-khushtar': {
     zh: '先看琴头，一只百灵鸟正仰着头。再看琴颈左边，七个小弦轴拉着七根细弦，它们从主弦底下穿过，不用弓碰也会响。琴腰两侧的凹窝，是给弓让路的。',
     en: 'Start at the top, where a skylark lifts its head. Seven small pegs on one side of the neck hold thin strings that pass beneath the main four and ring without being touched. The scoops at the waist make room for the bow.',
@@ -1012,6 +1016,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return names[String(p.pattern ?? 'almond')]!;
   },
+  'uyghur-aijieke': p => p.form === 'hami'
+    ? { zh: '哈密艾捷克，十根共鸣弦', en: 'Hami form, ten sympathetic strings' }
+    : { zh: '四弦艾捷克', en: 'Four-string form' },
   'uyghur-khushtar': p => p.sympathetic === false
     ? { zh: '四根主弦', en: 'Four strings' }
     : { zh: '四根主弦，七根共鸣弦', en: 'Four strings and seven sympathetic' },

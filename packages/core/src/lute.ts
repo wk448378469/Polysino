@@ -1,6 +1,6 @@
 import type { BufferGeometry, Vector3Tuple } from 'three';
 import type { AssetBuilder } from './builder.ts';
-import { box, extrudeShape, rod, shapeFrom, type Point2 } from './geometry.ts';
+import { box, extrudeShape, lathe, rod, shapeFrom, type Point2 } from './geometry.ts';
 import { combine, loft } from './geometry2.ts';
 
 /**
@@ -116,3 +116,12 @@ export function luteStrap(top: number, bottom: number, back: number, bulge: numb
   ];
   return loft(pts.map(at => ({ at, rx: 0.014, ry: 0.0016 })), { rect: true, side: [0.6, 0.6, 0.4] });
 }
+
+/** A peg along +x, starting at x = 0 inside the wood, with an egg-shaped grip. */
+export const eggPeg = (shaft: number, length: number, r: number, sides: number): BufferGeometry => lathe([
+  [0, 0], [r * .26, 0], [r * .3, shaft], [r * .5, shaft + length * .1], [r, shaft + length * .48],
+  [r * .85, shaft + length * .72], [r * .28, shaft + length * .9], [0, shaft + length],
+], sides).rotateZ(-Math.PI / 2);
+
+/** A small peg for a sympathetic string, with fewer faces. */
+export const smallPeg = (): BufferGeometry => lathe([[0, 0], [.0018, 0], [.0024, .015], [.0068, .0235], [.0045, .031], [0, .036]], 4).rotateZ(-Math.PI / 2);

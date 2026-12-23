@@ -1158,3 +1158,46 @@ describe('khushtar', () => {
     }
   });
 });
+
+describe('aijieke', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  const height = (g: Group) => { const b = new Box3().setFromObject(g); return b.max.y - b.min.y; };
+  it('has the published sizes', () => {
+    const modern = make('uyghur-aijieke'), hami = make('uyghur-aijieke', { form: 'hami' });
+    expect(height(modern)).toBeCloseTo(0.7, 2);
+    expect(size(modern, 'post').min.y).toBeCloseTo(0, 4);
+    expect(height(hami)).toBeCloseTo(0.97, 2);
+    const tube = new Box3().union(size(hami, 'resonator')).union(size(hami, 'skin'));
+    expect(tube.max.z - tube.min.z).toBeCloseTo(0.175, 2);
+    expect(tube.max.x - tube.min.x).toBeCloseTo(0.124, 2);
+  });
+  it.each(['modern', 'hami'])('holds every piece and carries the strings from tail to peg (%s)', form => {
+    for (const bow of [true, false]) expect(floatingParts(make('uyghur-aijieke', { form, bow }), 0.0016)).toEqual([]);
+    const g = make('uyghur-aijieke', { form });
+    for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs', 'bow_hair']) expect(touches(part(g, 'main_strings'), part(g, name), 0.0009), name).toBe(true);
+    if (form === 'hami') for (const name of ['bridge', 'neck', 'sympathetic_pegs']) expect(touches(part(g, 'sympathetic_strings'), part(g, name), 0.0009), name).toBe(true);
+  });
+  it('threads the Hami bow over one main string and under the other', () => {
+    const g = make('uyghur-aijieke', { form: 'hami' }), y = (size(g, 'bow_hair').min.y + size(g, 'bow_hair').max.y) / 2;
+    const body = size(g, 'neck'), cx = (body.min.x + body.max.x) / 2;
+    const first = [-1, 1].map(k => {
+      for (let dx = 0.0045; dx < 0.0068; dx += 0.0001) {
+        const names = hits(g, [cx + k * dx, y, 0.5], [0, 0, -1]).map(h => h.object.name).filter(n => n === 'bow_hair' || n === 'main_strings');
+        if (names.includes('main_strings')) return names[0];
+      }
+      return undefined;
+    });
+    expect([...first].sort()).toEqual(['bow_hair', 'main_strings']);
+  });
+  it('opens round holes that look in on the skin', () => {
+    const g = only(make('uyghur-aijieke', { bow: false }), 'staves_dark', 'membrane');
+    const box = size(g, 'membrane'), c = box.getCenter(new Vector3());
+    let open = 0;
+    for (let i = 0; i < 720; i++) {
+      const a = i / 360 * Math.PI, r = i % 2 ? 0.0775 : 0.079;
+      const first = hits(g, [c.x + r * Math.cos(a), c.y + r * Math.sin(a), 1], [0, 0, -1])[0];
+      if (first?.object.name === 'membrane') open++;
+    }
+    expect(open).toBeGreaterThan(8);
+  });
+});
