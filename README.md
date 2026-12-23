@@ -257,7 +257,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [保安族腰刀](packages/assets/tools/baoan-knife/culture.md) | 工具 | 入鞘与否、刀柄、刀长、佩链 |
+| [保安族腰刀](packages/assets/tools/baoan-knife/culture.md) | 工具 | 入鞘与否、刀柄、鞘箍、刀长、挂环 |
 
 ### 傈僳族
 

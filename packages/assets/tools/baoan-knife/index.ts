@@ -1,17 +1,18 @@
+import type { Vector3Tuple } from 'three';
 import {
-  AssetBuilder, bladeOutline, box, combine, defineParams, extrudeFront, lathe, loft, pipe, resolveParams, ring, surfaceDisc, surfaceRibbon,
+  AssetBuilder, box, combine, defineParams, extrudeFront, loft, pipe, resolveParams, ring, surfaceDisc, triMesh,
   type AssetMeta, type Localized, type ParamValues, type Point2, type SurfacePoint,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'baoan-knife', version: '0.1.0', category: 'tools', ethnicGroups: ['bonan'],
+  id: 'baoan-knife', version: '0.2.0', category: 'tools', ethnicGroups: ['bonan'],
   name: { zh: '保安族腰刀', en: 'Bonan belt knife' },
   summary: {
-    zh: '甘肃积石山下的大河家，保安族铁匠世代打刀。一把好刀要经过四十到八十道工序，坯料夹钢，再反复烧炼淬水。「什样锦」的刀柄把铜、牛角、骨片和彩料一层层叠起来磨平，转动时一道道颜色露在外面。',
-    en: 'In Dahejia, below the Jishi Mountains of Gansu, Bonan smiths have forged knives for generations. A fine one takes forty to eighty steps, with steel set into the blank and careful quenching. The many-coloured handle stacks copper, horn, bone and dyed layers, then grinds them flush.',
+    zh: '甘肃积石山下的大河家，保安族铁匠世代打刀。一把好刀要经过四十到八十道工序，坯料夹钢，再反复烧炼淬水。「什样锦」的刀柄用黑牛角和金属片一层层叠合，点上圆点，磨平抛光。柄尾展开成扇形，一道道弧线像水波。',
+    en: 'In Dahejia, below the Jishi Mountains of Gansu, Bonan smiths have forged knives for generations. A fine one takes forty to eighty steps, with steel set into the blank and careful quenching. The many-coloured handle stacks black horn and metal, set with dots and ground flush. It opens into a fan at the end, crossed by rippling arcs.',
   },
   tags: ['甘肃', '积石山', '大河家', '什样锦', '锻制', '铜鞘', 'Gansu', 'Jishishan', 'Dahejia', 'Baoan', 'blade', 'metalwork'],
-  dimensions: [0.114, 0.288, 0.022], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.098, 0.307, 0.019], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -24,86 +25,117 @@ export const params = defineParams({
   handle: {
     type: 'choice', options: ['layered', 'horn'], default: 'layered', affects: 'geometry',
     label: { zh: '刀柄', en: 'Handle' },
-    optionLabels: { layered: { zh: '什样锦', en: 'Many-coloured layers' }, horn: { zh: '牛角柄', en: 'Horn' } },
-    describe: { zh: '多层彩料叠成的柄，或两端包铜的牛角柄。', en: 'A stack of coloured layers, or horn between copper ends.' },
+    optionLabels: { layered: { zh: '什样锦', en: 'Many-coloured layers' }, horn: { zh: '素牛角', en: 'Plain horn' } },
+    describe: { zh: '牛角与金属层叠的柄，或只点几颗圆点的牛角柄。', en: 'Horn and metal in layers, or horn with a few dots.' },
+  },
+  bands: {
+    type: 'choice', options: ['three', 'five', 'seven'], default: 'three', affects: 'geometry',
+    label: { zh: '鞘箍', en: 'Sheath bands' },
+    optionLabels: { three: { zh: '三道', en: 'Three' }, five: { zh: '五道', en: 'Five' }, seven: { zh: '七道', en: 'Seven' } },
+    describe: { zh: '常见三道或五道，上海博物馆的一把有七道。', en: 'Three or five are usual. One in the Shanghai Museum has seven.' },
   },
   length: {
-    type: 'range', default: .27, min: .2, max: .36, step: .01, unit: 'm', affects: 'geometry',
+    type: 'range', default: .3, min: .2, max: .36, step: .01, unit: 'm', affects: 'geometry',
     label: { zh: '刀长', en: 'Knife length' },
     describe: { zh: '连柄的总长，刀鞘随之缩放。', en: 'Overall length with the handle. The sheath follows it.' },
   },
-  chain: {
+  ring: {
     type: 'toggle', default: true, affects: 'geometry',
-    label: { zh: '佩链', en: 'Chain' },
-    describe: { zh: '鞘口一侧用来挂在腰带上的链环。', en: 'Links that hang the sheath from a belt.' },
+    label: { zh: '挂环', en: 'Hanging ring' },
+    describe: { zh: '鞘口一侧的小环，穿绳佩在腰间。', en: 'A small ring beside the mouth takes the belt cord.' },
   },
-  copperColor: { type: 'color', default: '#c07a3e', label: { zh: '红铜', en: 'Copper' }, describe: { zh: '刀鞘的铜皮和柄端。', en: 'Copper sheet on the sheath and handle.' } },
-  silverColor: { type: 'color', default: '#cfd0cb', label: { zh: '白铜', en: 'White metal' }, describe: { zh: '鞘箍、链环和护手。', en: 'Sheath bands, chain and bolster.' } },
-  hornColor: { type: 'color', default: '#3a2a24', label: { zh: '牛角', en: 'Horn' }, describe: { zh: '柄上牛角层的颜色。', en: 'Horn parts of the handle.' } },
-  accentColor: { type: 'color', default: '#b32a34', label: { zh: '彩层', en: 'Coloured layers' }, describe: { zh: '什样锦里最亮的一层。', en: 'The brightest layers in the stack.' } },
+  sheathColor: { type: 'color', default: '#cf9d3f', label: { zh: '铜鞘', en: 'Sheath' }, describe: { zh: '刀鞘的铜皮。', en: 'Sheet copper or brass over the wooden core.' } },
+  bandColor: { type: 'color', default: '#b4623a', label: { zh: '箍', en: 'Bands' }, describe: { zh: '鞘箍、侧边绞丝和挂环。', en: 'Bands, side cord and ring.' } },
+  hornColor: { type: 'color', default: '#2a2320', label: { zh: '牛角', en: 'Horn' }, describe: { zh: '柄上牛角层的颜色。', en: 'Horn parts of the handle.' } },
+  metalColor: { type: 'color', default: '#d9cda6', label: { zh: '金属层', en: 'Metal layers' }, describe: { zh: '柄上的金属层、护口和柄尾。', en: 'Metal layers, collar and butt.' } },
+  dotColor: { type: 'color', default: '#d8553f', label: { zh: '圆点', en: 'Dots' }, describe: { zh: '嵌在牛角上的彩点。', en: 'Coloured dots set in the horn.' } },
 });
 
 export type BonanKnifeParams = ParamValues<typeof params>;
 export const presets = {
-  layered: {}, horn: { handle: 'horn', copperColor: '#b9a06a' }, sheathed: { display: 'sheathed' }, green: { accentColor: '#2b7f62', silverColor: '#dfc98a' },
+  layered: {}, seven: { bands: 'seven', sheathColor: '#b86f3c', bandColor: '#cfd0cb' }, horn: { handle: 'horn', bands: 'five', bandColor: '#d8b45c' },
+  sheathed: { display: 'sheathed' },
 } satisfies Record<string, Partial<BonanKnifeParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  layered: { zh: '什样锦', en: 'Many colours' }, horn: { zh: '牛角柄', en: 'Horn handle' }, sheathed: { zh: '入鞘', en: 'Sheathed' }, green: { zh: '绿层黄铜', en: 'Green and brass' },
+  layered: { zh: '什样锦', en: 'Many colours' }, seven: { zh: '七道银箍', en: 'Seven silver bands' }, horn: { zh: '素牛角', en: 'Plain horn' }, sheathed: { zh: '入鞘', en: 'Sheathed' },
 };
 
 export function createAsset(input: Partial<BonanKnifeParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id).zone('copper', p.copperColor).zone('silver', p.silverColor).zone('horn', p.hornColor).zone('accent', p.accentColor)
-    .zone('bone', '#e9dfc6').zone('teal', '#2c7c86').zone('steel', '#bfc6ca').zone('shadow', '#1d1714');
-  // Millimetres, point down. The knife is 270 long: 160 of blade, 110 of handle.
-  const beside = p.display === 'beside';
-  const kx = beside ? -36 : 0, sx = beside ? 30 : 0, mouth = 178;
-  // Side by side they hang level at the bolster; sheathed, the bolster meets the mouth.
-  const bolster = beside ? 178 : mouth + 1;
-  const outline = bladeOutline({ length: 158, width: 25, backStraight: .74, belly: .55, heel: .94 }).map(([x, y]): Point2 => [-x, -y]);
-  const place = <T extends { translate(x: number, y: number, z: number): T }>(g: T) => g.translate(kx, bolster, 0);
-  b.add('blade', place(extrudeFront(outline, 3.4, { bevel: .8 })), 'steel');
-  const face = (k: number): SurfacePoint => (u, v) => [k * u, v, k * 1.7];
+  const b = new AssetBuilder(meta.id).zone('sheath', p.sheathColor).zone('band', p.bandColor).zone('horn', p.hornColor).zone('metal', p.metalColor).zone('dot', p.dotColor)
+    .zone('steel', '#bfc6ca').zone('shadow', '#4a4d50');
+  // Millimetres, point down, the back on +X. The knife is 360 long: 200 of blade, 15 of collar, 145 of grip.
+  const beside = p.display === 'beside', kx = beside ? -34 : 0, sx = beside ? 30 : 0, mouth = 222;
+  const place = <T extends { translate(x: number, y: number, z: number): T }>(g: T) => g.translate(kx, mouth - 14, 0);
+  // Straight back and edge; the point is one slanting cut.
+  const outline: Point2[] = [[14, 1], [-14, 1], [-14, -160], [-9, -174], [14, -200]];
+  b.add('blade', place(extrudeFront(outline, 3.6, { bevel: .8 })), 'steel');
   if (beside) {
-    b.add('blade_groove', place(combine([1, -1].map((k) => surfaceRibbon(face(k), [[k * 6, -8], [k * 6, -60], [k * 6, -112]], 2.2, .25)))), 'shadow');
-    b.add('blade_inlay', place(combine([1, -1].flatMap((k) => [-22, -34, -46].map((y) => surfaceDisc(face(k), k * -1.5, y, 2.9, .3, 10, .5))))), 'copper');
+    const face = (k: number): SurfacePoint => (u, v) => [k * u, v, k * 1.8];
+    b.add('blade_stars', place(combine([1, -1].flatMap(k => Array.from({ length: 7 }, (_, i) => surfaceDisc(face(k), k * 4, -16 - i * 8, 2.4, .25, 10, .5))))), 'shadow');
   }
-  const sec = (y: number, rx: number, rz: number) => ({ at: [0, y, 0] as [number, number, number], rx, ry: rz });
-  b.add('bolster', place(loft([sec(-1, 16, 7.8), sec(2, 14.5, 7.5), sec(8, 13, 7.5)], { sides: 10 })), 'silver');
-  // The grip swells in the palm; every layer is a slice of that one form.
-  const grip = (y: number) => { const t = (y - 8) / 88; return sec(y, 11.4 + 2.4 * Math.sin(t * Math.PI) + 1.6 * t, 7.4 + 1.5 * Math.sin(t * Math.PI) + .6 * t); };
-  const layers: Record<string, ReturnType<typeof loft>[]> = {};
-  const slice = (zone: string, y0: number, y1: number) => {
-    const cuts = Math.max(1, Math.round((y1 - y0) / 16));
-    (layers[zone] ??= []).push(loft(Array.from({ length: cuts + 1 }, (_, i) => grip(y0 + (y1 - y0) * i / cuts)), { sides: 10, capStart: false, capEnd: false }));
-  };
-  if (p.handle === 'layered') {
-    const stack: [string, number][] = [['copper', 3], ['accent', 7], ['bone', 3], ['horn', 9], ['copper', 2], ['teal', 7], ['bone', 3], ['accent', 6], ['horn', 8], ['bone', 3],
-      ['teal', 7], ['copper', 2], ['horn', 9], ['bone', 3], ['accent', 7], ['copper', 3], ['horn', 6]];
-    let y = 8;
-    for (const [zone, h] of stack) { slice(zone, y, y + h); y += h; }
-  } else { slice('copper', 8, 18); slice('horn', 18, 84); slice('copper', 84, 96); }
-  for (const [zone, parts] of Object.entries(layers)) b.add('grip_' + zone, place(combine(parts)), zone);
-  const end = grip(96);
-  b.add('pommel', place(loft([end, sec(100, end.rx + 1.6, end.ry + 1), sec(106, end.rx, end.ry), sec(110, 7, 4.5)], { sides: 10, capStart: false })), 'copper');
-  b.add('grip_rivets', place(combine([30, 74].map((y) => { const s = grip(y); return lathe([[0, -s.ry - .6], [2, -s.ry - .6], [2, s.ry + .6], [0, s.ry + .6]], 7).rotateX(Math.PI / 2).translate(0, y, 0); }))), 'silver');
+  const sec = (y: number, rx: number, rz: number) => ({ at: [0, y, 0] as Vector3Tuple, rx, ry: rz });
+  // The collar slides into the mouth of the sheath and a thin lip stops it there.
+  b.add('bolster', place(loft([sec(0, 14.6, 5.4), sec(13.7, 14.6, 6.2), sec(13.8, 19.5, 8.6), sec(16, 19, 8.4)], { sides: 12 })), 'metal');
 
-  const S = (y: number, rx: number, rz: number) => ({ at: [sx, y, 0] as [number, number, number], rx, ry: rz });
-  const width = (y: number) => 13.5 + 4 * Math.min(1, y / 84), depth = (y: number) => 7.2 + 2 * Math.min(1, y / 120);
-  b.add('sheath', pipe([S(8, width(8), depth(8)), S(60, width(60), depth(60)), S(84, width(84), depth(84)), S(120, width(120), depth(120)), S(mouth - 4, width(mouth), depth(mouth))], 2.2, { sides: 12 }), 'copper');
-  const band = (y0: number, y1: number, k = 1.4) => loft([S(y0, width(y0) - .15, depth(y0) - .15), S(y0 + 1.5, width(y0) + k, depth(y0) + k), S(y1 - 1.5, width(y1) + k, depth(y1) + k), S(y1, width(y1) - .15, depth(y1) - .15)], { sides: 12, capStart: false, capEnd: false });
-  b.add('sheath_bands', combine([band(28, 38), band(84, 96), band(138, 150)]), 'silver');
-  b.add('sheath_mouth', pipe([S(mouth - 9, width(mouth) + 1.6, depth(mouth) + 1.6), S(mouth, width(mouth) + 1.6, depth(mouth) + 1.6)], 3.6, { sides: 12 }), 'silver');
-  b.add('sheath_tip', loft([S(0, 5, 4), S(4, 10, 6.6), S(12, width(12) + 1.4, depth(12) + 1.4), S(14, width(14) + .2, depth(14) + .2)], { sides: 12, capEnd: false }), 'silver');
-  const front: SurfacePoint = (u, v) => [sx + u, v, depth(v) * Math.sqrt(Math.max(.01, 1 - (u / width(v)) ** 2))];
-  const lozenge = (y: number) => surfaceRibbon(front, [[0, y - 15], [6, y], [0, y + 15], [-6, y], [0, y - 15]], 1.5, .8);
-  b.add('sheath_chasing', combine([lozenge(61), lozenge(117), ...[61, 117].map((y) => surfaceDisc(front, 0, y, 3, .7, 8))]), 'silver', { shade: .92 });
-  if (p.chain) {
-    const link = (x: number, y: number, flat: boolean) => { const g = ring(3.6, 5.6, -.9, .9, 8).rotateX(Math.PI / 2); if (!flat) g.rotateY(Math.PI / 2); return g.scale(1, 1.25, 1).translate(x, y, 0); };
-    const x = sx + 24.5;
-    b.add('chain', combine([box([9, 5, 4], [sx + 20.5, 144, 0]), ...[0, 1, 2, 3, 4].map((i) => link(x + .4 * i, 139 - i * 10.4, i % 2 === 0))]), 'silver', { shade: .9 });
+  // One grip surface. Straight layers become arcs towards the fan-shaped butt.
+  const N = 12, GRIP = 145;
+  const t = (y: number) => Math.max(0, Math.min(1.05, y / GRIP));
+  const half = (y: number) => 13.2 - 1.2 * Math.sin(Math.min(1, t(y) * 1.5) * Math.PI) + 7.5 * Math.max(0, t(y) - .55) ** 1.5 / .3;
+  const thick = (y: number) => 8.2 - .8 * Math.sin(t(y) * Math.PI), bend = (y: number) => -5 * t(y) ** 2.4;
+  const arch = (s: number) => s < 67 ? 0 : s < 85 ? 21 * (s - 67) / 18 : 21 - 10 * (s - 85) / 48;
+  const loop = (s: number) => Array.from({ length: N }, (_, i): Vector3Tuple => {
+    const a = i / N * Math.PI * 2, u = Math.cos(a), v = Math.sin(a);
+    const y = s + arch(s) * (1 - u * u) + 8 * u * Math.max(0, (s - 67) / 66);
+    return [bend(y) + half(y) * u, 15 + y, thick(y) * Math.sign(v) * Math.abs(v) ** .75];
+  });
+  const layers: Record<string, Vector3Tuple[][]> = {};
+  const slice = (zone: string, s0: number, s1: number) => {
+    const [lo, hi] = [loop(s0), loop(s1)], out = layers[zone] ??= [];
+    for (let i = 0; i < N; i++) { const j = (i + 1) % N; out.push([lo[i]!, hi[j]!, lo[j]!], [lo[i]!, hi[i]!, hi[j]!]); }
+  };
+  const layered = p.handle === 'layered';
+  if (layered) {
+    slice('horn', 0, 40);
+    for (let y = 40; y < 67; y += 8) { slice('metal', y, y + 3); slice('horn', y + 3, Math.min(67, y + 8)); }
+    slice('horn', 67, 85);
+    for (let i = 0; i < 7; i++) { slice('metal', 85 + i * 6.4, 87.8 + i * 6.4); slice('horn', 87.8 + i * 6.4, 91.4 + i * 6.4); }
+    slice('metal', 129.8, 133);
+  } else { [0, 40, 67, 85, 107, 129].forEach((s, i, all) => i && slice('horn', all[i - 1]!, s)); slice('metal', 129, 133); }
+  const end = loop(133), start = loop(0);
+  const fan = (q: Vector3Tuple[], up: boolean) => {
+    const c = [0, 1, 2].map(k => q.reduce((n, v) => n + v[k]!, 0) / N) as Vector3Tuple;
+    return q.map((v, i) => up ? [c, q[(i + 1) % N]!, v] : [c, v, q[(i + 1) % N]!]);
+  };
+  layers.horn!.push(...fan(start, false)); layers.metal!.push(...fan(end, true));
+  for (const [zone, list] of Object.entries(layers)) b.add('grip_' + zone, place(triMesh(list)), zone);
+  // Dots ride on the flat faces: a flower on the plain horn, rows between the bands, one on the dome.
+  const side = (k: number): SurfacePoint => (u, v) => {
+    const y = v - 15, w = Math.max(-1, Math.min(1, (k * u - bend(y)) / half(y)));
+    return [k * u, v, k * thick(y) * (1 - w * w) ** .375];
+  };
+  const dots = (small: [number, number, number][]) => place(combine([1, -1].flatMap(k => small.map(([x, y, r]) => surfaceDisc(side(k), k * (x + bend(y)), 15 + y, r, .3, r < 1.2 ? 5 : 7)))));
+  const petals = Array.from({ length: 6 }, (_, i): [number, number, number] => [6 * Math.cos(i * Math.PI / 3), 20 + 6 * Math.sin(i * Math.PI / 3), 1.1]);
+  b.add('dots', dots([[0, 20, 2.1], ...(layered ? [[0, 82, 2.6]] as [number, number, number][] : [])]), 'dot');
+  b.add('pins', dots([...petals, ...(layered ? [45.5, 53.5, 61.5].flatMap(y => [-6, 0, 6].map((x): [number, number, number] => [x, y, .9])) : [[0, 58, 1.6], [0, 92, 1.6]] as [number, number, number][])]), 'metal');
+
+  const width = (y: number) => 19 + 2 * y / mouth, depth = (y: number) => 9 + y / mouth;
+  const S = (y: number, k = 0) => ({ at: [sx, y, 0] as Vector3Tuple, rx: width(y) + k, ry: depth(y) + k });
+  b.add('sheath', pipe([S(6), S(mouth - 4)], 2.2, { sides: 12 }), 'sheath');
+  b.add('sheath_tip', loft([S(0, -2.5), S(2, 1), S(11, 1), S(12, -.2)], { sides: 12, capEnd: false }), 'band');
+  b.add('sheath_mouth', pipe([S(mouth - 10, 1.5), S(mouth, 1.5)], 4.6, { sides: 12 }), 'band');
+  // Each band is a pair of ridges, or one flat hoop when there are seven. The mouth counts as the first.
+  const n = { three: 3, five: 5, seven: 7 }[p.bands], step = { three: 44, five: 27, seven: 29 }[p.bands];
+  const rows = Array.from({ length: n - 1 }, (_, i) => mouth - 5 - (i + 1) * step);
+  b.add('sheath_bands', combine(rows.map(y => loft([S(y - 4.5, -.2), S(y - 2.5, 1.5), ...(n < 7 ? [S(y, .5)] : []), S(y + 2.5, 1.5), S(y + 4.5, -.2)], { sides: 12, capStart: false, capEnd: false }))), 'band');
+  // A twisted wire runs down the back edge of the sheath.
+  const wire = 15, wy = (i: number) => 9 + (mouth - 17) * i / (wire - 1);
+  b.add('sheath_cord', loft(Array.from({ length: wire }, (_, i) => ({ at: [sx + width(wy(i)) + .5, wy(i), 0] as Vector3Tuple, rx: i % 2 ? 1.9 : 1.1, ry: i % 2 ? 1.1 : 1.9 })), { sides: 4 }), 'band', { shade: .92 });
+  if (p.ring) {
+    const y = mouth - 16, x = sx + width(y);
+    b.add('hanging_ring', combine([box([7, 4, 4], [x + 3, y, 0]), ring(4.6, 6.8, -1, 1, 10).rotateX(Math.PI / 2).translate(x + 5, y - 5.2, 0)]), 'band');
   }
-  b.scale(p.length / 270);
+  b.scale(p.length / 360);
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }

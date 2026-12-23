@@ -211,8 +211,8 @@ const labels: Record<string, Localized> = {
     en: 'A knife and a pair of chopsticks share one slim sheath. The pouch beside them holds flint and tinder; its bowed steel edge strikes the spark.',
   },
   'baoan-knife': {
-    zh: '铜、牛角、骨片和彩料叠成刀柄，磨平以后，每一层都成了一道色环。',
-    en: 'Copper, horn, bone and coloured layers form the grip. Ground flush, each one becomes a bright ring.',
+    zh: '黑牛角里夹着一层层金属，先是直线，到柄尾变成弧线，随着扇形一圈圈荡开。刀尖斜着一刀切出。',
+    en: 'Metal layers cross the black horn in straight lines, then arch and ripple out into the fan-shaped butt. One slanting cut makes the point.',
   },
   'lisu-crossbow': {
     zh: '弓片横穿木托，麻弦搭在两端。扳机是骨头做的，整张弩找不到一件金属。',
@@ -1020,8 +1020,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   },
   'baoan-knife': p => {
     if (p.handle === 'horn') return {
-      zh: '刀柄中段是一整块牛角，握处微微鼓起。两端包铜，金属的光泽衬出牛角的深色。',
-      en: 'A single piece of horn swells gently at the grip. Copper caps at either end frame the dark horn.',
+      zh: '刀柄是素净的黑牛角，只嵌几颗圆点。柄尾照样展开成扇形，镶一道金属边。',
+      en: 'The grip is plain black horn with a few dots set in it. The butt still opens into a fan, edged with metal.',
+    };
+    if (p.bands === 'seven') return {
+      zh: '七道箍从鞘口一直排到鞘尾。上海博物馆的一把，就是铜鞘包着七道银箍。',
+      en: 'Seven bands run from the mouth to the foot of the sheath. One in the Shanghai Museum has seven silver bands on copper.',
     };
   },
   'zhuang-bronze-drum': p => {

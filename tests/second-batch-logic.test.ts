@@ -1663,3 +1663,31 @@ describe('Nu fretless lute', () => {
     expect(touches(part(g, 'cavity'), part(g, 'body_back'))).toBe(true);
   });
 });
+
+describe('Bonan belt knife', () => {
+  it.each(['layered', 'horn'] as const)('closes the %s grip and opens it into a fan', handle => {
+    checkShell(only(make('baoan-knife', { handle }), 'grip_horn', 'grip_metal'));
+    const model = make('baoan-knife', { handle }), grip = only(make('baoan-knife', { handle }), 'grip_horn', 'grip_metal');
+    const box = new Box3().setFromObject(grip), h = box.max.y - box.min.y;
+    const width = (k: number) => {
+      const y = box.min.y + h * k, z = (box.min.z + box.max.z) / 2;
+      return hits(grip, [1, y, z], [-1, 0, 0])[0]!.point.x - hits(grip, [-1, y, z], [1, 0, 0])[0]!.point.x;
+    };
+    expect(width(.88)).toBeGreaterThan(width(.4) * 1.3);
+    expect(touches(part(model, 'grip_horn'), part(model, 'bolster'))).toBe(true);
+  });
+  it('keeps the published proportions', () => {
+    const model = make('baoan-knife', { length: .36 }), size = (name: string) => new Box3().setFromObject(part(model, name)).getSize(new Vector3());
+    expect(size('blade').y).toBeCloseTo(.2, 2);
+    expect(size('blade').x).toBeCloseTo(.029, 2);
+  });
+  it.each([['three', 3], ['five', 5], ['seven', 7]] as const)('counts the mouth among %s bands', (bands, n) => {
+    const model = make('baoan-knife', { bands }), sheath = part(model, 'sheath');
+    const hoops = copiesOf(part(model, 'sheath_bands'), n - 1);
+    for (const hoop of hoops) expect(touches(hoop, sheath)).toBe(true);
+    const lowest = Math.min(...hoops.map(h => new Box3().setFromObject(h).min.y));
+    expect(lowest).toBeGreaterThan(new Box3().setFromObject(part(model, 'sheath_tip')).max.y);
+    expect(touches(part(model, 'hanging_ring'), sheath)).toBe(true);
+    expect(touches(part(model, 'sheath_cord'), sheath)).toBe(true);
+  });
+});
