@@ -239,8 +239,8 @@ const labels: Record<string, Localized> = {
     en: 'A cart axle stands on end with a wheel above and another below. As the ladder on top spins, its rope loops fly outward.',
   },
   'dai-bamboo-house': {
-    zh: '一根根柱子把家托离湿地，楼下留给牲畜和农具。沿楼梯走上去，先到前廊，再到露天的晒台。',
-    en: 'Posts lift the home above damp ground, leaving room below for animals and tools. The stairs lead to a shaded porch, then an open drying deck.',
+    zh: '一根根柱子把家托离湿地，楼下留给牲畜和农具。沿楼梯走上去，先到前廊，再到露天的晒台。门里就是火塘。',
+    en: 'Posts lift the home above damp ground, leaving room below for animals and tools. The stairs lead to a shaded porch, then an open drying deck. The hearth is just inside the door.',
   },
   'li-boat-house': {
     zh: '茅草从屋脊一直盖到近地处，像一条翻过来的船。门开在一头，泥墙躲在草檐后面。',

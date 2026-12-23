@@ -917,3 +917,30 @@ describe('Derung bamboo shoulder basket', () => {
     expect(hits(g, [c.x + .003, 1, c.z + .002], [0, -1, 0])[0]!.object.name).toBe('floor');
   });
 });
+
+describe('Dai stilt house', () => {
+  const bounds = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
+  it.each([1.6, 2, 2.6])('opens the door and windows right through at floor height %s', stilts => {
+    const g = make('dai-bamboo-house', { stilts }), pot = bounds(g, 'hearth_pot').getCenter(new Vector3());
+    const seen = (from: [number, number, number], dir: [number, number, number]) => hits(g, from, dir)[0]!.object.name;
+    // The doorway sits left of the hearth axis, so look in a little to the side.
+    expect(seen([pot.x + 5, pot.y + .35, pot.z + .3], [-1, 0, 0])).not.toMatch(/walls|frame/);
+    const frames = bounds(g, 'window_frames');
+    const front = hits(g, [pot.x - .8, stilts + 1.33, frames.max.z + 1], [0, 0, -1]).map(h => h.object.name);
+    expect(front[0]).not.toMatch(/woven/);
+  });
+
+  it.each(['thatch', 'tile'])('keeps every post under the %s roof', roof => {
+    const g = make('dai-bamboo-house', { roof }), posts = bounds(g, 'posts');
+    for (const x of [posts.min.x + .12, posts.max.x - .12]) for (const z of [-1.1, 1.1]) {
+      const mid = (posts.min.z + posts.max.z) / 2;
+      expect(hits(g, [x, 20, mid + z], [0, -1, 0])[0]!.object.name).toMatch(/^roof/);
+    }
+  });
+
+  it('crosses the gable boards only on the thatched roof', () => {
+    const above = (roof: string) => { const g = make('dai-bamboo-house', { roof }); return bounds(g, 'gable_boards').max.y - bounds(g, 'ridge').max.y; };
+    expect(above('thatch')).toBeGreaterThan(.3);
+    expect(above('tile')).toBeLessThan(.1);
+  });
+});

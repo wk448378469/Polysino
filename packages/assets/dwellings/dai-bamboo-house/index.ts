@@ -12,7 +12,7 @@ export const meta: AssetMeta = {
     en: 'In humid Xishuangbanna, Dai houses stand on rows of posts. Tools and animals shelter below while the family lives above, with a hall and bedrooms behind woven walls. Stairs lead to a covered porch and an open deck for washing and drying grain. The high, steep roof throws the rain well clear of the walls.',
   },
   tags: ['云南', '西双版纳', '干栏', '前廊', '晒台', '茅草', '缅瓦', 'Yunnan', 'Xishuangbanna', 'stilt house', 'bamboo', 'thatch'],
-  dimensions: [14.34, 8.295, 10.702], triangleBudget: 5000, license: 'CC-BY-4.0',
+  dimensions: [14.34, 8.472, 10.702], triangleBudget: 5000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -33,7 +33,7 @@ export const params = defineParams({
     describe: { zh: '前廊外侧的露天竹台。', en: 'The open bamboo platform beyond the porch.' },
   },
   roofColor: { type: 'color', default: '#8f7747', label: { zh: '屋顶', en: 'Roof colour' }, describe: { zh: '茅草或瓦的颜色。', en: 'Colour of the thatch or tiles.' } },
-  wallColor: { type: 'color', default: '#c3a062', label: { zh: '竹墙', en: 'Walls' }, describe: { zh: '竹篾墙的颜色。', en: 'Woven bamboo walls.' } },
+  wallColor: { type: 'color', default: '#c3a062', label: { zh: '竹墙', en: 'Walls' }, describe: { zh: '竹片斜拼的墙面。', en: 'Walls of split bamboo laid on the slant.' } },
   woodColor: { type: 'color', default: '#6b4a31', label: { zh: '木构', en: 'Timber' }, describe: { zh: '柱、梁、楼梯的颜色。', en: 'Posts, beams and stairs.' } },
 });
 
@@ -53,42 +53,74 @@ export function createAsset(input: Partial<DaiHouseParams> = {}) {
   const xs = [-5, -3, -1, 1, 3, 5], zs = [-3.3, -1.1, 1.1, 3.3];
   const eave = F + 1.75, plate = F + 2.25;
   // Twenty-four posts in a six by four grid carry both floor and roof.
-  b.add('posts', combine(xs.flatMap((x) => zs.map((z) => rod([x, p.roof === 'tile' ? .1 : 0, z], [x, plate + (Math.abs(z) < 2 ? .9 : 0), z], .12, 7, .1)))), 'wood');
+  b.add('posts', combine(xs.flatMap((x) => zs.map((z) => rod([x, p.roof === 'tile' ? .1 : 0, z], [x, plate + (Math.abs(z) > 2 ? 0 : Math.abs(x) > 4 ? .4 : .9), z], .12, 6, .1)))), 'wood');
   // Older rules kept stone plinths, like tiled roofs, from ordinary households.
   if (p.roof === 'tile') b.add('post_stones', combine(xs.flatMap((x) => zs.map((z) => box([.42, .16, .42], [x, .08, z])))), 'stone');
   b.add('floor_beams', combine([...zs.map((z) => box([10.5, .18, .14], [0, F - .22, z])), ...xs.map((x) => box([.14, .14, 7], [x, F - .1, 0]))]), 'wood', { shade: .85 });
   b.add('floor', box([10.6, .08, 7.2], [0, F, 0]), 'bamboo');
   b.add('wall_plates', combine([...[-Z, Z].map((z) => box([10.4, .14, .14], [0, plate - .05, z])), ...[-X, X].map((x) => box([.14, .14, 6.8], [x, plate - .05, 0]))]), 'wood');
 
-  // Walls lean out a little towards the eaves, in panels of split bamboo.
+  b.add('purlins', combine([-1.1, 1.1].map((z) => box([6.4, .13, .13], [0, plate + .92, z]))), 'wood', { shade: .85 });
+
+  // Walls lean out a little towards the eaves. Split bamboo is laid on the
+  // slant, so neighbouring panels meet in diamonds. Openings go right through.
   const f = F + .04, t = plate - .1, lean = .16;
-  const light: Vector3Tuple[][] = [], dark: Vector3Tuple[][] = [];
-  const wall = (a: [number, number], c: [number, number], out: [number, number], n: number) => {
-    const at = (s: number, y: number, k: number): Vector3Tuple => {
-      const o = k + (y === t ? lean : 0);
-      return [a[0] + (c[0] - a[0]) * s + out[0] * o, y, a[1] + (c[1] - a[1]) * s + out[1] * o];
-    };
-    for (let i = 0; i < n; i++) {
-      const [s0, s1] = [i / n, (i + 1) / n];
-      (i % 2 ? dark : light).push([at(s0, f, .14), at(s1, f, .14), at(s1, t, .14), at(s0, t, .14)]);
-      dark.push([at(s1, f, .09), at(s0, f, .09), at(s0, t, .09), at(s1, t, .09)]);
+  const light: Vector3Tuple[][] = [], dark: Vector3Tuple[][] = [], inside: Vector3Tuple[][] = [];
+  type At = (u: number, y: number, k: number) => Vector3Tuple;
+  const tilt = (y: number, k: number) => k + lean * (y - f) / (t - f);
+  const front: At = (u, y, k) => [u, y, Z + tilt(y, k)];
+  const back: At = (u, y, k) => [-u, y, -Z - tilt(y, k)];
+  const end: At = (u, y, k) => [-X - tilt(y, k), y, u];
+  const inner: At = (u, y, k) => [porch + tilt(y, k), y, -u];
+  const span = (a: number, c: number, n: number) => Array.from({ length: n }, (_, i) => a + (c - a) * i / n);
+  const wall = (at: At, us: number[], ys: number[], open: number[], rows: [number, number]) => {
+    for (let i = 0; i + 1 < us.length; i++) for (let j = 0; j + 1 < ys.length; j++) {
+      const q = (k: number) => [at(us[i]!, ys[j]!, k), at(us[i + 1]!, ys[j]!, k), at(us[i + 1]!, ys[j + 1]!, k), at(us[i]!, ys[j + 1]!, k)];
+      const [o, n] = [q(.14), q(.09)] as [Vector3Tuple[], Vector3Tuple[]];
+      const hole = (a: number, c: number) => open.includes(a) && c >= rows[0] && c < rows[1];
+      if (hole(i, j)) continue;
+      const [a, c, d, e] = o as [Vector3Tuple, Vector3Tuple, Vector3Tuple, Vector3Tuple];
+      if ((i + j) % 2) { light.push([a, c, d]); dark.push([a, d, e]); } else { light.push([a, c, e]); dark.push([c, d, e]); }
+      inside.push([n[1]!, n[0]!, n[3]!, n[2]!]);
+      // Close the cut edge wherever the wall stops.
+      const cut = (m: number, w: number) => inside.push([o[w]!, o[m]!, n[m]!, n[w]!]);
+      if (j === 0 || hole(i, j - 1)) cut(0, 1);
+      if (i + 2 === us.length || hole(i + 1, j)) cut(1, 2);
+      if (j + 2 === ys.length || hole(i, j + 1)) cut(2, 3);
+      if (i === 0 || hole(i - 1, j)) cut(3, 0);
     }
-    light.push([at(1, f, .14), at(1, f, .09), at(1, t, .09), at(1, t, .14)], [at(0, f, .09), at(0, f, .14), at(0, t, .14), at(0, t, .09)]);
   };
-  const e = .14;
-  wall([-X - e, Z], [porch, Z], [0, 1], 14);
-  wall([porch, -Z], [-X - e, -Z], [0, -1], 14);
-  wall([-X, -Z - e], [-X, Z + e], [-1, 0], 12);
-  wall([porch, Z + e], [porch, -Z - e], [1, 0], 12);
-  b.add('woven_walls', quadMesh(light), 'wall');
-  b.add('woven_walls_alternate', quadMesh(dark), 'wall', { shade: .84 });
-  const batten = (y: number) => { const o = e + .03 + lean * (y - f) / (t - f); return [box([porch + X + .3, .07, .06], [(porch - X) / 2, y, Z + o]), box([porch + X + .3, .07, .06], [(porch - X) / 2, y, -Z - o]), box([.06, .07, 6.9], [-X - o, y, 0])]; };
-  b.add('wall_battens', combine([f + .5, f + 1.35].flatMap(batten)), 'wood');
-  const slant = e + .02 + lean * .55;
-  b.add('windows', combine([-3.6, -.6].map((x) => box([.9, .62, .08], [x, f + 1, Z + slant]))), 'shadow');
-  b.add('window_frames', combine([-3.6, -.6].flatMap((x) => [box([1.06, .08, .14], [x, f + .66, Z + slant]), ...[-.3, -.1, .1, .3].map((d) => box([.05, .62, .12], [x + d, f + 1, Z + slant]))])), 'wood');
-  b.add('house_door', box([.1, 1.75, .95], [porch + .24, f + .88, .4]), 'shadow');
-  b.add('house_door_frame', combine([box([.14, 1.85, .1], [porch + .24, f + .92, -.12]), box([.14, 1.85, .1], [porch + .24, f + .92, .92]), box([.16, .1, 1.2], [porch + .26, f + 1.8, .4])]), 'wood');
+  const e = .14, y1 = f + .6, y2 = f + 1.45, head = f + 1.78, level = [f, y1, y2, t];
+  const windows: [At, number, number][] = [[front, -4.3, -3], [front, -1.2, .1], [end, -1.1, 1.1]];
+  wall(front, [-X - e, -4.3, -3, ...span(-2.4, -1.2, 2), -1.2, .1, ...span(.75, porch, 3), porch], level, [1, 5], [1, 2]);
+  wall(back, [...span(-porch, X + e, 12), X + e], level, [], [0, 0]);
+  wall(end, [...span(-Z - e, -1.1, 3), -1.1, 1.1, ...span(1.83, Z + e, 2), Z + e], level, [3], [1, 2]);
+  wall(inner, [...span(-Z - e, -.87, 4), -.87, .07, ...span(.75, Z + e, 4), Z + e], [f, f + .9, head, t], [4], [0, 2]);
+  b.add('woven_walls', triMesh(light), 'wall');
+  b.add('woven_walls_alternate', triMesh(dark), 'wall', { shade: .84 });
+  b.add('wall_inside', quadMesh(inside), 'wall', { shade: .7 });
+  const batten = (y: number) => { const o = tilt(y, e + .03); return [box([porch + X + .3, .07, .06], [(porch - X) / 2, y, Z + o]), box([porch + X + .3, .07, .06], [(porch - X) / 2, y, -Z - o]), box([.06, .07, 6.9], [-X - o, y, 0])]; };
+  b.add('wall_battens', combine([f + .47, f + 1.6].flatMap(batten)), 'wood');
+  b.add('window_frames', combine(windows.flatMap(([at, u0, u1]) => {
+    const c = [at(u0, y1, .13), at(u1, y1, .13), at(u1, y2, .13), at(u0, y2, .13)];
+    return c.map((q, i) => rod(q, c[(i + 1) % 4]!, .055, 4));
+  })), 'wood');
+  // Window bars spread like a fan from the middle of the sill.
+  b.add('window_bars', combine(windows.flatMap(([at, u0, u1]) => {
+    const m = (u0 + u1) / 2, w = (u1 - u0) / 2, h = y2 - y1, n = w > 1 ? 9 : 7;
+    return Array.from({ length: n }, (_, i) => {
+      const a = Math.PI * (i + 1) / (n + 1), k = Math.min(w / Math.abs(Math.cos(a) || 1e-9), h / Math.sin(a));
+      return rod(at(m, y1, .115), at(m + Math.cos(a) * k, y1 + Math.sin(a) * k, .115), .02, 4);
+    });
+  })), 'bamboo');
+  b.add('house_door_frame', combine([rod(inner(-.87, f, .13), inner(-.87, head, .13), .06, 4), rod(inner(.07, f, .13), inner(.07, head, .13), .06, 4), rod(inner(-.95, head, .13), inner(.15, head, .13), .06, 4)]), 'wood');
+  // Inside, bedrooms lie behind a partition and the hall keeps the hearth.
+  const wide = (x0: number, x1: number, h0: number, h1: number) => box([x1 - x0, h1 - h0, .05], [(x0 + x1) / 2, (h0 + h1) / 2, -1.1]);
+  b.add('partition', combine([wide(-X - .05, .4, f, t), wide(1.3, porch + .1, f, t), wide(.4, 1.3, head, t)]), 'wall', { shade: .75 });
+  b.add('hearth_frame', combine([box([1.2, .18, .09], [0, f + .09, .45]), box([1.2, .18, .09], [0, f + .09, -.45]), box([.09, .18, .81], [.555, f + .09, 0]), box([.09, .18, .81], [-.555, f + .09, 0])]), 'wood', { shade: 1.2 });
+  b.add('hearth_ash', box([1.02, .1, .81], [0, f + .05, 0]), 'shadow');
+  b.add('hearth_pot', combine([...[0, 1, 2].map((i) => { const a = i * Math.PI * 2 / 3; return rod([Math.sin(a) * .24, f + .09, Math.cos(a) * .24], [Math.sin(a) * .15, f + .4, Math.cos(a) * .15], .016, 4); }),
+    loft([[.37, .1], [.44, .19], [.55, .17], [.62, .1]].map(([y, r]) => ({ at: [0, f + y!, 0] as Vector3Tuple, rx: r!, ry: r! })), { sides: 8 })]), 'stone', { shade: .5 });
 
   // Hipped skirt below, steep gabled roof above, laid in overlapping courses.
   const thatch = p.roof === 'thatch', lip = thatch ? .13 : .05, rows = thatch ? 4 : 6;
@@ -103,7 +135,7 @@ export function createAsset(input: Partial<DaiHouseParams> = {}) {
       const [s0, s1] = [i / n, (i + 1) / n];
       tops[i % 2]!.push([L(s0, lip), R(s0, lip), R(s1, .02), L(s1, .02)]);
       edges.push([L(s0, i ? 0 : -.05), R(s0, i ? 0 : -.05), R(s0, lip), L(s0, lip)]);
-      edges.push([L(s0, 0), L(s0, lip), L(s1, .02), L(s1, 0)], [R(s0, lip), R(s0, 0), R(s1, 0), R(s1, .02)]);
+      edges.push([L(s0, -.05), L(s0, lip), L(s1, .02), L(s1, -.05)], [R(s0, lip), R(s0, -.05), R(s1, -.05), R(s1, .02)]);
     }
     under.push([R(0, -.05), L(0, -.05), L(1, -.05), R(1, -.05)]);
   };
@@ -122,13 +154,33 @@ export function createAsset(input: Partial<DaiHouseParams> = {}) {
   })), 'wall', { shade: .8 });
   b.add('hip_ridges', combine(E.map((q, i) => { const m = M[i]!; return loft([{ at: [q[0], q[1] + .06, q[2]], rx: .11, ry: .1 }, { at: [m[0], m[1] + .06, m[2]], rx: .11, ry: .1 }], { sides: 5 }); })), 'roof', { shade: .8 });
   b.add('ridge', loft([-rx - .1, 0, rx + .1].map((x) => ({ at: [x, yr + .05, 0] as Vector3Tuple, rx: thatch ? .24 : .14, ry: thatch ? .17 : .13 })), { sides: 6, side: [0, 0, 1] }), 'roof', { shade: .76 });
-  if (thatch) b.add('ridge_pins', combine(Array.from({ length: 8 }, (_, i) => { const x = -rx + .4 + (2 * rx - .8) * i / 7; return [rod([x, yr + .42, .3], [x, yr - .28, -.42], .035, 4), rod([x, yr + .42, -.3], [x, yr - .28, .42], .035, 4)]; }).flat()), 'bamboo');
+  // Boards close the gable edges. On a thatched roof they cross above the ridge.
+  const reach = thatch ? 1.2 : 1;
+  b.add('gable_boards', combine([1, -1].flatMap((k) => [1, -1].map((s) => {
+    const x = k * (rx + (s > 0 ? .035 : .105)), z0 = bz + .18, y0 = yb - .16;
+    return loft([{ at: [x, y0, s * z0], rx: .035, ry: .11 }, { at: [x, y0 + (yr + .02 - y0) * reach, s * z0 * (1 - reach)], rx: .035, ry: .085 }], { rect: true, side: [1, 0, 0] });
+  }))), 'bamboo', { shade: .85 });
+  if (thatch) {
+    // Loose straw hangs in uneven points along the eaves.
+    const straw: Vector3Tuple[][] = [];
+    E.forEach((a, i) => {
+      const c = E[(i + 1) % 4]!, n = i % 2 ? 24 : 32, out = [[0, 1], [1, 0], [0, -1], [-1, 0]][i]!;
+      for (let k = 0; k < n; k++) {
+        const at = (s: number, y: number, o: number): Vector3Tuple => [a[0] + (c[0] - a[0]) * s + out[0]! * o, eave + y, a[2] + (c[2] - a[2]) * s + out[1]! * o];
+        const drop = .13 + .12 * ((k * 7 + i * 3) % 5) / 4;
+        const q = [at(k / n, .02, 0), at((k + .5 + .3 * (k % 3 - 1)) / n, -drop, .05), at((k + 1) / n, .02, 0)] as [Vector3Tuple, Vector3Tuple, Vector3Tuple];
+        straw.push(q, [q[2], q[1], q[0]]);
+      }
+    });
+    b.add('eave_straw', triMesh(straw), 'roof', { shade: .8 });
+  }
 
   // The porch keeps its rail except where the stairs arrive.
   const rail = (a: Vector3Tuple, c: Vector3Tuple, base = f) => {
-    const len = Math.hypot(c[0] - a[0], c[2] - a[2]), n = Math.max(2, Math.round(len / .3));
+    const len = Math.hypot(c[0] - a[0], c[2] - a[2]), n = Math.max(1, Math.round(len / .75));
     const mix = (s: number, y: number): Vector3Tuple => [a[0] + (c[0] - a[0]) * s, y, a[2] + (c[2] - a[2]) * s];
-    return [rod(mix(0, F + .85), mix(1, F + .85), .045, 5), rod(mix(0, F + .2), mix(1, F + .2), .03, 4), ...Array.from({ length: n + 1 }, (_, i) => rod(mix(i / n, base), mix(i / n, F + .85), .022, 4))];
+    return [rod(mix(0, F + .85), mix(1, F + .85), .045, 5), ...[.68, .16].map((y) => rod(mix(0, F + y), mix(1, F + y), .03, 4)),
+      ...Array.from({ length: n }, (_, i) => [rod(mix(i / n, F + .16), mix((i + 1) / n, F + .68), .018, 3), rod(mix(i / n, F + .68), mix((i + 1) / n, F + .16), .018, 3)]).flat(), ...Array.from({ length: n + 1 }, (_, i) => rod(mix(i / n, base), mix(i / n, F + .85), .028, 4))];
   };
   const rails = [...rail([porch + .35, 0, Z + .15], [3.15, 0, Z + .15]), ...rail([5.15, 0, -Z - .1], [porch + .3, 0, -Z - .1])];
   const D = X + 3, dz: [number, number] = [-2.6, 1.6];
