@@ -65,7 +65,7 @@ const bridgePairs: Record<string, [string, string]> = {
 };
 
 const playingSurfaceParts: Record<string, string[]> = {
-  hulusi: ['gourd', 'mouthpiece'],
+  hulusi: ['gourd', 'melody'],
   'dai-elephant-drum': ['shell', 'drumhead'],
   janggu: ['body', 'low_head', 'high_head'],
   dap: ['frame', 'skin'],
@@ -284,8 +284,10 @@ describe('instrument structural logic', () => {
       for (const name of names) expect(parts.get(name), `${id} ${name}`).toBeDefined();
       if (id === 'hulusi') {
         const gourd = parts.get('gourd')!;
-        const mouthpiece = parts.get('mouthpiece')!;
-        expect(gap(gourd, mouthpiece, 'y'), `${id} mouthpiece gap`).toBeLessThan(0.004);
+        const mouthpiece = meshes(asset.createAsset({ style: 'stage' })).find((part) => part.name === 'mouthpiece')!.box;
+        const staged = meshes(asset.createAsset({ style: 'stage' })).find((part) => part.name === 'gourd')!.box;
+        expect(gourd.max.y).toBeGreaterThan(parts.get('melody')!.max.y);
+        expect(gap(staged, mouthpiece, 'y'), `${id} mouthpiece gap`).toBeLessThan(0.004);
       }
       if (id === 'dai-elephant-drum') {
         const shell = parts.get('shell')!;

@@ -944,3 +944,27 @@ describe('Dai stilt house', () => {
     expect(above('tile')).toBeLessThan(.1);
   });
 });
+
+describe('gourd flute', () => {
+  it('has open finger holes in front and one behind', () => {
+    const g = make('hulusi', { tassel: false }), pipe = new Box3().setFromObject(part(g, 'melody'));
+    const c = pipe.getCenter(new Vector3());
+    const wallAt = (y: number, dz: number) => hits(g, [c.x, pipe.min.y + y, c.z + dz], [0, 0, -Math.sign(dz)])[0]!;
+    for (const y of [.022, .08, .097, .109, .129, .147, .1705]) expect(wallAt(y, 1).distance, `front ${y}`).toBeGreaterThan(1);
+    expect(wallAt(.191, -1).distance).toBeGreaterThan(1);
+    expect(wallAt(.06, 1).distance).toBeLessThan(1);
+    expect(wallAt(.147, -1).distance).toBeLessThan(1);
+  });
+
+  it.each(['two', 'three'])('ties the strips of %s pipes to the melody pipe', pipes => {
+    const g = make('hulusi', { pipes });
+    for (const n of ['melody', 'long_drone', ...(pipes === 'three' ? ['short_drone'] : [])])
+      expect(new Box3().setFromObject(part(g, n)).intersectsBox(new Box3().setFromObject(part(g, 'strip_binding'))), n).toBe(true);
+    expect(floatingParts(g, .001)).toEqual([]);
+  });
+
+  it('keeps every stage part attached', () => {
+    expect(floatingParts(make('hulusi', { style: 'stage' }), .001)).toEqual([]);
+    expect(touches(part(make('hulusi'), 'tassel_cord'), part(make('hulusi'), 'melody'))).toBe(true);
+  });
+});

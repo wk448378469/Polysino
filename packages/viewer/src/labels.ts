@@ -379,8 +379,8 @@ const labels: Record<string, Localized> = {
     en: 'The carved horse arches its neck and hangs its head above the strings, with a mane cut in locks behind. Each of the two stout pegs tunes one horsehair string.',
   },
   hulusi: {
-    zh: '一只干葫芦，几根竹管。云南梁河的傣族、德昂族和阿昌族都吹奏这种乐器。正面有六个按音孔，第七个藏在背面。',
-    en: 'In Lianghe, musicians fit bamboo pipes into a dried gourd. Six finger holes face the player’s audience. The seventh is hidden on the back.',
+    zh: '葫芦柄上直接开了吹口。两边的副管削出一条竹片，贴着主管扎紧。正面六个按音孔，第七个藏在背面。',
+    en: 'The gourd’s own stem is the mouthpiece. Each side pipe ends in a strip of bamboo tied against the melody pipe. Six finger holes face front, and the seventh hides behind.',
   },
   'she-bamboo-hat': {
     zh: '从笠尖往下看，深色折纹刚好围成一圈。把斗笠翻过来，能看见两条绸带从哪里系上竹圈。',
@@ -1012,6 +1012,21 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '这双的底子又厚又弯，鞋头高高翘起，像一只小船。着地的地方更长，走起路来也更稳当。',
       en: 'This thick sole curves up under a raised toe like the bow of a boat. More of it meets the ground, which makes for a steadier step.',
     };
+  },
+  hulusi: p => {
+    if (p.pipes === 'one') return {
+      zh: '只留一根主管，没有副管的长音相伴。正面六个按音孔，第七个在背面。',
+      en: 'Only the melody pipe is left, without the steady notes of the drones. Six holes face front and the seventh is behind.',
+    };
+    if (p.style === 'stage') return {
+      zh: '葫芦顶上另装了一只吹嘴，管端缠着彩线。副管末端切平，不再和主管扎在一起。',
+      en: 'A separate mouthpiece sits on the gourd and colored thread binds the pipe ends. The drones are cut square and no longer tied to the melody pipe.',
+    };
+    if (p.pipes === 'two') return {
+      zh: '主管旁边只有一支长副管，末端削成竹片，扎在主管上。',
+      en: 'A single long drone stands beside the melody pipe. Its end is cut to a strip and tied on.',
+    };
+    return undefined;
   },
   'dai-bamboo-house': p => {
     if (p.deck === false) return {
