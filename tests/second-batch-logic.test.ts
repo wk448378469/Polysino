@@ -1056,3 +1056,30 @@ describe('Bronze drum', () => {
     expect(touches(part(g, 'handles'), part(g, 'body'))).toBe(true);
   });
 });
+
+describe('Uyghur aywan house', () => {
+  const open = make('uyghur-aywan-house', { openRoof: true, grapeTrellis: false });
+  const centre = new Box3().setFromObject(part(open, 'skylight_lattice')).getCenter(new Vector3());
+
+  it('lets daylight into the hall through all four sides of the skylight', () => {
+    const g = make('uyghur-aywan-house', { grapeTrellis: false });
+    const solid = ['skylight_lattice', 'skylight_curb', 'skylight_roof', 'skylight_cap', 'parapet', 'flat_roof'].map(n => part(g, n));
+    const c = new Box3().setFromObject(part(g, 'skylight_lattice')).getCenter(new Vector3()).add(new Vector3(.18, 0, .18));
+    for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) expect(new Raycaster(c, new Vector3(d[0], 0, d[1])).intersectObjects(solid)).toHaveLength(0);
+  });
+
+  it('keeps the doorways between hall and rooms open and the platforms clear of them', () => {
+    const walls = part(open, 'inner_walls'), blocks = part(open, 'platforms');
+    const ground = new Box3().setFromObject(part(open, 'terrace')).max.y;
+    for (const d of [[1, 0], [-1, 0], [0, -1]]) for (const h of [.2, 1.9]) {
+      const ray = new Raycaster(new Vector3(centre.x, ground + h, centre.z), new Vector3(d[0], 0, d[1]), 0, 3.2);
+      expect(ray.intersectObjects([walls, blocks])).toHaveLength(0);
+    }
+  });
+
+  it('carries the skylight on the hall posts', () => {
+    for (const [a, c] of [['hall_posts', 'hall_beams'], ['skylight_curb', 'hall_beams'], ['skylight_lattice', 'skylight_curb'], ['hall_posts', 'terrace']] as const) {
+      expect(touches(part(open, a), part(open, c)), `${a} on ${c}`).toBe(true);
+    }
+  });
+});

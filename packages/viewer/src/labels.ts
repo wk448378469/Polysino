@@ -455,8 +455,8 @@ const labels: Record<string, Localized> = {
     en: 'Silk is tied, dyed, joined, and handwoven into atlas bands. Turn to the side to see the soft vertical drape and the optional fringe along the finished edge.',
   },
   'uyghur-aywan-house': {
-    zh: '土墙围出院子，面向院内的阿依旺廊架提供遮阴。院中高台和葡萄架把一家人的坐卧、待客和纳凉连在一起。',
-    en: 'Earthen walls enclose the court, while the inward-facing aywan provides shade. A raised supa and grape trellis connect sitting, hospitality, and summer cooling.',
+    zh: '屋顶正中高出一截，四面都是花格窗，底下就是中厅。揭开屋顶，能看见厅里的四根柱子和角上的土炕。',
+    en: 'The middle of the roof stands higher, with lattice windows on all four sides. Below it lies the hall. Lift the roof to see its four posts and the platforms in the corners.',
   },
   'kazakh-syrmak-felt': {
     zh: '两种对比色羊毛毡相互剪嵌，沿剪口缝上装饰绳，四边和中心组成对称的羊角、植物或几何纹样。',
@@ -980,6 +980,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.form === 'low') return {
       zh: '这种鼓身子矮，鼓沿没有青蛙。鼓胸圆圆鼓出，腰间铸着一道棱。',
       en: 'This kind sits low and has no frogs on its rim. The chest swells out, and a cast ridge runs round the waist.',
+    };
+  },
+  'uyghur-aywan-house': p => {
+    if (p.openRoof) return {
+      zh: '屋顶揭开了。四根柱子托着中间的花格窗，居室围在三面，厅的四角都砌着土炕。',
+      en: 'With the roof off, four posts hold up the lattice windows in the middle. Rooms lie on three sides, and an earthen platform fills each corner of the hall.',
     };
   },
   'jing-monochord': p => {

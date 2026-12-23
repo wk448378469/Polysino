@@ -124,6 +124,7 @@ describe('collection', () => {
     ['shui-baby-carrier', { coins: false }, '没有钉小铜片', 'no copper discs'],
     ['shui-baby-carrier', { tail: false }, '收起尾片', 'Without the tail'],
     ['zhuang-bronze-drum', { form: 'low' }, '鼓沿没有青蛙', 'no frogs on its rim'],
+    ['uyghur-aywan-house', { openRoof: true }, '屋顶揭开了', 'With the roof off'],
     ['derung-blanket', { tools: false }, '长毯对折搭在竹竿上', 'The long blanket folds over a bamboo pole'],
     ['derung-blanket', { fringe: false }, '毯边收得平整', 'The ends are finished straight'],
     ['dongxiang-felt-bow', { stage: 'rolling' }, '羊毛已经卷进竹帘', 'The wool is rolled inside the mat and tied with six ropes'],
@@ -244,32 +245,31 @@ describe('detail camera', () => {
 });
 
 describe('initial camera', () => {
-  it.each([.65, 1.5, 3])('centers every model inside the frame at aspect %s', aspect => {
-    for (const asset of assets) {
-      const model = asset.createAsset();
-      const size = new Box3().setFromObject(model).getSize(new Vector3());
-      const dir = viewDirection(asset.meta.id, size);
-      const camera = new PerspectiveCamera(29, aspect);
-      const { target, distance } = composition(model, camera, dir, .82);
-      camera.position.copy(target).addScaledVector(dir, distance);
-      camera.near = distance * .002;
-      camera.far = distance * 30;
-      camera.updateProjectionMatrix();
-      camera.lookAt(target);
-      camera.updateMatrixWorld();
-      const extent = new Box3();
-      const point = new Vector3();
-      model.traverse(node => {
-        if (!(node instanceof Mesh)) return;
-        const pos = node.geometry.getAttribute('position');
-        for (let i = 0; i < pos.count; i++) {
-          extent.expandByPoint(point.fromBufferAttribute(pos, i).applyMatrix4(node.matrixWorld).project(camera));
-        }
-      });
-      const { min, max } = extent;
-      expect(Math.max(-min.x, -min.y, max.x, max.y), asset.meta.id).toBeCloseTo(.82, 5);
-      expect(Math.max(-min.z, max.z)).toBeLessThan(1);
-    }
+  // One small case per model, so a busy machine cannot time out the whole set.
+  it.each(assets.flatMap(asset => [.65, 1.5, 3].map(aspect => [asset.meta.id, aspect, asset] as const)))('centers %s inside the frame at aspect %s', (_id, aspect, asset) => {
+    const model = asset.createAsset();
+    const size = new Box3().setFromObject(model).getSize(new Vector3());
+    const dir = viewDirection(asset.meta.id, size);
+    const camera = new PerspectiveCamera(29, aspect);
+    const { target, distance } = composition(model, camera, dir, .82);
+    camera.position.copy(target).addScaledVector(dir, distance);
+    camera.near = distance * .002;
+    camera.far = distance * 30;
+    camera.updateProjectionMatrix();
+    camera.lookAt(target);
+    camera.updateMatrixWorld();
+    const extent = new Box3();
+    const point = new Vector3();
+    model.traverse(node => {
+      if (!(node instanceof Mesh)) return;
+      const pos = node.geometry.getAttribute('position');
+      for (let i = 0; i < pos.count; i++) {
+        extent.expandByPoint(point.fromBufferAttribute(pos, i).applyMatrix4(node.matrixWorld).project(camera));
+      }
+    });
+    const { min, max } = extent;
+    expect(Math.max(-min.x, -min.y, max.x, max.y), asset.meta.id).toBeCloseTo(.82, 5);
+    expect(Math.max(-min.z, max.z)).toBeLessThan(1);
   });
 });
 
@@ -290,16 +290,16 @@ describe('garments and dwellings', () => {
 
   it('keeps the aywan house spatial parts separate', () => {
     const asset = getAsset('uyghur-aywan-house')!;
-    const open = asset.createAsset({ grapeTrellis: false, supa: false });
-    const shaded = asset.createAsset({ grapeTrellis: true, supa: true, aywan: 'deep' });
+    const closed = asset.createAsset();
+    const open = asset.createAsset({ grapeTrellis: false, openRoof: true });
     const names = (root: Mesh['parent']) => {
       const out: string[] = [];
       root?.traverse(object => { if (object instanceof Mesh) out.push(object.name); });
       return out;
     };
-    expect(names(open)).toEqual(expect.arrayContaining(['courtyard_walls', 'aywan_columns', 'aywan_beam', 'aywan_rafters']));
+    expect(names(open)).toEqual(expect.arrayContaining(['outer_walls', 'inner_walls', 'hall_posts', 'platforms', 'skylight_lattice']));
     expect(names(open)).not.toContain('grape_trellis');
-    expect(names(open)).not.toContain('supa_platform');
-    expect(names(shaded)).toEqual(expect.arrayContaining(['grape_trellis', 'supa_platform', 'supa_edge']));
+    expect(names(open)).not.toContain('flat_roof');
+    expect(names(closed)).toEqual(expect.arrayContaining(['grape_trellis', 'flat_roof', 'skylight_roof', 'veranda_posts']));
   });
 });
