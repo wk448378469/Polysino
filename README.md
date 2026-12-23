@@ -71,7 +71,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [狗拉雪橇（拖日乞）](packages/assets/vehicles/hezhen-sled/culture.md) | 交通 | 长、宽、座高、铺面（柳条/木板）、停车棍（放在橇上/交叉撑地）、套绳狗数 |
 | [赫哲鱼叉](packages/assets/tools/hezhen-fish-spear/culture.md) | 工具 | 活柄/连柄、叉头脱开、柄长、叉头长、叉齿 |
 | [鱼楼子（塔克吐）](packages/assets/architecture/hezhen-storehouse/culture.md) | 建筑 | 柱脚（四根/六根）、离地高度、墙（原木/柳条篱笆）、木梯、晾鱼架、鱼坯数 |
-| [赫哲族鱼皮衣](packages/assets/clothing/hezhen-fish-skin-coat/culture.md) | 服饰 | 衣长、下摆宽度、贴花纹样、腰带 |
+| [赫哲族鱼皮衣](packages/assets/clothing/hezhen-fish-skin-coat/culture.md) | 服饰 | 款式（女式长袍/男式短衣）、补绣纹样 |
 
 ### 朝鲜族
 

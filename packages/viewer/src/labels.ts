@@ -423,8 +423,8 @@ const labels: Record<string, Localized> = {
     en: 'Look at the dragon from the side: mouth open, facing forward, horns swept back. The tall frets run from the short neck right on to the board, and the four small flowers cut through it are the sound holes. With a plain head the lute is noticeably shorter.',
   },
   'hezhen-fish-skin-coat': {
-    zh: '鱼皮先晒干、刮鳞、夯熟，再拼成下摆展开的长衣。转到衣襟和袖口，能看见鱼皮线收出的边和剪贴的卷草纹。',
-    en: 'Fish skins are dried, softened, and stitched into a long coat that widens at the hem. Turn toward the placket and cuffs to see the thread edging and cut appliqué scrolls.',
+    zh: '衣身和袖子都是一条条鱼皮竖着拼起来的。长袍前面素净，花纹都在背后，转过去就能看到成对的云卷纹。腰间没有接缝，也不系带。换成短衣，领子会立起来，衣襟上多了鱼皮绳盘扣。',
+    en: 'Body and sleeves are pieced from upright strips of fish skin. The robe is plain in front and saves its ornament for the back, so turn it around for the paired cloud scrolls. It has no waist seam and no belt. Switch to the jacket for a standing collar and knotted cords.',
   },
   'tibetan-wooden-bowl': {
     zh: '木纹绕过低低的碗腹，一直收进碗心。翻过碗来，足底微微拱起，只有一圈窄边落在桌面上。',
@@ -1047,6 +1047,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   'kyrgyz-komuz': p => p.neck === 'natural'
     ? { zh: '原木琴杆', en: 'Bare wood neck' }
     : { zh: '漆色指板', en: 'Painted fingerboard' },
+  'hezhen-fish-skin-coat': p => p.form === 'jacket'
+    ? { zh: '男式短衣 · 立领', en: 'Man’s jacket · standing collar' }
+    : { zh: '女式长袍 · 圆领', en: 'Woman’s robe · round neck' },
   'uyghur-qalun': p => p.courses === 'eighteen'
     ? (p.carving === false ? { zh: '十八组弦，素面', en: 'Eighteen pairs, plain' } : { zh: '十八组弦，花纹前板', en: 'Eighteen pairs, decorated' })
     : (p.carving === false ? { zh: '十六组弦，素面', en: 'Sixteen pairs, plain' } : { zh: '十六组弦，花纹前板', en: 'Sixteen pairs, decorated' }),

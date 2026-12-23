@@ -1,40 +1,54 @@
 # 赫哲族鱼皮衣 · Hezhen fish-skin coat
 
 - 民族：赫哲族
-- 赫哲语名称：乌提库（不同资料的转写可能不同）
-- 类别：服饰 · 鱼皮长衣
+- 地区：黑龙江同江等地
+- 赫哲语名称：乌提库（各家转写不同，也写作“鸟提库”）
+- 类别：服饰 · 鱼皮长袍与短衣
+- 赫哲族鱼皮制作技艺 2006 年列入第一批国家级非物质文化遗产名录
 
 ## 形制要点
 
-| 部位 | 资料中的形制 | 模型里的处理 |
+| 部位 | 资料记载 | 模型里的处理 |
 |---|---|---|
-| 材料 | 鱼皮经过剥皮、晒干、刮鳞、夯熟、染色后使用 | `coat_body`、`sleeve_l`、`sleeve_r` 用浅黄褐色鱼皮区分主体 |
-| 衣形 | 长衣通常过膝，腰身略窄，底摆和下身较宽，整体接近扇形 | `coatLength` 和 `hemWidth` 控制上窄下宽的轮廓 |
-| 拼接 | 由数十张鱼皮剪裁后拼缝，接缝是衣形的一部分 | 身片、袖片、衣襟和袖口保留独立语义部件与滚边 |
-| 开襟 | 藏品中可见大襟、斜襟和前胸装饰 | `diagonal_placket`、`collar` 和一排可见缝线表现斜襟 |
-| 装饰 | 狗鱼皮或怀头鱼皮可染色后剪成卷草纹、鱼纹等贴花 | `appliqué` 预设提供素面、卷草纹和鱼纹 |
-| 收束 | 腰间可配鱼皮带或布带，袖口有滚边 | `belt`、`waist_belt` 和两侧 `cuff_*` |
+| 长袍尺寸 | 黑龙江省民族博物馆藏一件，衣长 110.5、胸围 117、袖长 54.6、肩宽 65 厘米，征集于同江 | 默认照此 |
+| 长袍领襟 | 圆领，有领口无立领，向穿着者右侧掩 | 照此 |
+| 长袍衣身 | 全身一体，中间无腰，长过膝，下摆稍宽 | 没有腰带，也没有腰缝；下摆两侧开衩 |
+| 长袍镶边 | 领口、袖口、两侧拼接深色鱼皮宽边 | 照此，袖口和下摆再加一道浅色细条 |
+| 长袍花纹 | 前身素净，背面丰富，左右对称，以卷曲的云纹为主 | 背后是对称的云卷纹，前面只在领襟、袖口和左侧边上有 |
+| 短衣 | 民族文化宫藏男式一件，长 69、胸围 104 厘米；立领、右衽大襟、鱼皮绳盘扣，袖口、衣襟和下摆饰“S”形纹 | `form` 选短衣 |
+| 鱼皮 | 一条条竖着拼缝，选颜色相近的相接 | 衣身和袖子都由深浅相间的长条拼成 |
 
 ## 容易做错的地方
 
-- 鱼皮衣是拼接服装，不是整块光滑的塑料外壳。模型保留身片、袖片和接缝，方便查看制作逻辑。
-- “鱼皮衣”是广义称呼，长衣、短衣、套裤、鞋和包袱皮都属于鱼皮服饰。这个资产只表现长衣，不把一种地方形制写成唯一标准。
-- 装饰纹样存在地区和时代差异。素面、卷草纹和鱼纹是可切换的展示变体，颜色是概念化的低多边形配色。
-- 鱼皮服饰曾是渔猎生活中的实用衣物，如今更多出现在博物馆、传承展示和节庆场合。模型不附着人物或特定仪式姿态。
+- 长袍不系腰带，也不在腰间断开。旧版模型腰间横了一根带子，已经去掉。
+- 立领是男式短衣的，长袍只有圆领口。
+- 衣襟向穿着者的右侧掩，从正面看是在画面左边。
+- 鱼皮轻薄柔软，和棉布差不多，不是硬壳。
+
+## 推测和简化
+
+- 两件藏品的轮廓从照片上量出。下摆宽约 84 厘米、袖口宽约 16 厘米是照片比例，不是记载。
+- 短衣的袖长没有记载，按照片估计。
+- 长袍的系扣在照片上看不清，没有做。
+- 藏品背后有飞鸟、二鸟衔日、熊面和虎面等图案。模型只用通用的云卷纹，不复刻那一件。
+- 资料说男式也有对襟的，没有做。
+- 木架只为展示，不是赫哲族器物。
 
 ## 来源
 
-- 中央民族大学民族博物馆：《北方民族服饰》
-  <https://bwg.muc.edu.cn/info/1021/1153.htm>
-- 中国丝绸博物馆：《一物 Vol.48｜赫哲族鱼皮服饰》
+- 生活报（黑龙江日报报业集团）：省民族博物馆鱼皮袍的尺寸、领襟、镶边和背后纹饰（已读原文，已看图）
+  <https://news.qq.com/rain/a/20240718A05QTH00>
+- 民族文化宫：《赫哲族鱼皮衣》，长袍与短衣的区别、短衣尺寸（已读原文，已看图）
+  <https://www.cpon.cn/cms/a/7007.html>
+- 中国丝绸博物馆：《一物 Vol.48｜赫哲族鱼皮服饰》，拼缝、鱼皮线（已读原文，已看图）
   <https://www.chinasilkmuseum.com/cs/info_164.aspx?itemid=28462&parent=>
-- 中国非物质文化遗产网：《赫哲族鱼皮制作技艺》
+- 中央民族大学民族博物馆：《北方民族服饰》，贴花马哈鱼皮男服（已读原文，已看图）
+  <https://bwg.muc.edu.cn/info/1021/1153.htm>
+- 中国非物质文化遗产网：《赫哲族鱼皮制作技艺》（已读原文）
   <https://www.ihchina.cn/Article/Index/detail?id=14425>
-- 北京服装学院民族服饰博物馆藏品说明：《赫哲族鱼皮饰如意卷草纹大襟衣》
-  <https://artsandculture.google.com/asset/hezhe-people%E2%80%99s-fish-skin-jacket-with-diagonal-placket-and-vol-grass-patterns/AgHWiehmU4JvqQ?hl=zh-cn>
 
-模型依据的是公开资料中反复出现的长衣、斜襟、拼皮和贴花特征。面片数量、缝线密度和配色是展示用近似，不复刻某一件馆藏。
+照片只用来核对形制，没有收入本库。Wikimedia Commons 上有两张同类衣物的照片，还没有取到，授权也未核对。
 
 ## English summary
 
-Hezhen fish-skin clothing is made from softened and stitched fish skins. The long coat commonly falls below the knee, narrows at the waist, and opens into a wider hem. Museum examples show separate panels, diagonal fronts, finished cuffs, and appliqué cut from dyed fish skin or leather. Scrolls and fish motifs vary by region and period, so this asset offers plain, scroll, and fish variants. The model represents a long coat for study and exhibition. It does not claim that one silhouette or decoration is the only Hezhen form.
+Hezhen fish-skin clothing is pieced from strips of softened skin, mostly salmon. The default model is a woman's robe sized after one in the Heilongjiang Museum of Nationalities: 110.5 cm long, 117 cm around the chest. It has a round neck with no standing collar and no belt or waist seam. It closes on the wearer's right, and dark bands run around the neck, cuffs, sides and hem. Its front is plain and its back carries paired cloud scrolls. The second form is a man's jacket, 69 cm long, with a standing collar and knotted cords, after one in the Cultural Palace of Nationalities in Beijing. The scrolls are generic, and the wooden stand is only for display.

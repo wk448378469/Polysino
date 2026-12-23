@@ -1429,3 +1429,35 @@ describe('komuz', () => {
     }
   });
 });
+
+describe('fish-skin coat', () => {
+  const FORMS = [['robe', 1.105, 1.17], ['jacket', 0.69, 1.04]] as const;
+  const span = (g: Group) => ['skin_strips_light', 'skin_strips_dark', 'dark_bands'].reduce((b, n) => b.expandByObject(part(g, n)), new Box3());
+  it('matches the length and chest of the two museum garments', () => {
+    for (const [form, length, round] of FORMS) {
+      const g = make('hezhen-fish-skin-coat', { form }), b = span(g);
+      expect(b.max.y - b.min.y, form).toBeCloseTo(length, 2);
+      const y = b.max.y - 0.236, xs = [-1, 1].map(k => hits(g, [k * 0.5, y - 0.004, 0.0001], [-k, 0, 0]).find(h => h.object.name !== 'display_stand')!.point.x);
+      expect(2 * (xs[1]! - xs[0]!), form).toBeCloseTo(round, 1);
+    }
+  });
+  it('has no belt, and a standing collar on the jacket only', () => {
+    const names = (form: string) => make('hezhen-fish-skin-coat', { form }).children.map(c => c.name);
+    expect(names('robe').some(n => /belt|collar/.test(n))).toBe(false);
+    expect(names('jacket')).toContain('standing_collar');
+  });
+  it('closes on the wearer\u2019s right and is hollow from hem to neck', () => {
+    for (const [form] of FORMS) {
+      const g = make('hezhen-fish-skin-coat', { form }), band = new Box3().setFromObject(part(g, 'right_closing_band'));
+      expect(-band.min.x).toBeGreaterThan(band.max.x + 0.05);
+      expect(hits(g, [0.03, 0.09, 0], [0, 1, 0]).filter(h => h.object.name !== 'display_stand')).toEqual([]);
+    }
+  });
+  it('hangs from the bar, with every ornament on the skin', () => {
+    for (const [form] of FORMS) for (const applique of ['scroll', 'plain']) {
+      const g = make('hezhen-fish-skin-coat', { form, applique });
+      expect(touches(part(g, 'display_stand'), part(g, 'lining'), 0.0016)).toBe(true);
+      expect(floatingParts(g, 0.008), `${form} ${applique}`).toEqual([]);
+    }
+  });
+});
