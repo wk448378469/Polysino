@@ -1310,3 +1310,32 @@ describe('tanbur', () => {
     }
   });
 });
+
+describe('dombra', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it('matches the recorded length and width', () => {
+    const g = make('dombra'), all = new Box3().setFromObject(g), board = size(g, 'soundboard');
+    expect(all.max.y - all.min.y).toBeCloseTo(1.03, 2);
+    expect(board.max.x - board.min.x).toBeCloseTo(0.245, 2);
+  });
+  it('gives the Abai body a flat back and a straight foot, the Jambyl a deep round one', () => {
+    const flat = make('dombra', { body: 'abai' }), pear = make('dombra');
+    const depth = (g: Group) => size(g, 'soundboard').max.z - size(g, 'soundbox').min.z;
+    expect(depth(flat)).toBeLessThan(0.06);
+    expect(depth(pear)).toBeGreaterThan(0.095);
+    const reaches = (g: Group) => hits(g, [0.07, size(g, 'soundboard').min.y + 0.004, 1], [0, 0, -1]).length > 0;
+    expect(reaches(flat)).toBe(true);
+    expect(reaches(pear)).toBe(false);
+  });
+  it('opens the sound hole, ties the chosen frets and turns the pegs from behind', () => {
+    for (const body of ['jambyl', 'abai']) for (const [frets, n] of [['nine', 9], ['thirteen', 13]] as const) for (const inlay of [true, false]) {
+      const g = make('dombra', { body, frets, inlay }), board = size(g, 'soundboard');
+      expect(floatingParts(g, 0.0016)).toEqual([]);
+      copiesOf(part(g, 'frets'), n);
+      const hit = hits(g, [0.001, board.min.y + (body === 'abai' ? 0.26 : 0.278), 1], [0, 0, -1])[0]!;
+      expect(board.max.z - hit.point.z, `${body} hole`).toBeGreaterThan(0.03);
+      expect(size(g, 'head').min.z - size(g, 'tuning_pegs').min.z).toBeGreaterThan(0.02);
+      for (const s of ['string_low', 'string_high']) for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) expect(touches(part(g, s), part(g, name), 0.001), `${body} ${s} ${name}`).toBe(true);
+    }
+  });
+});

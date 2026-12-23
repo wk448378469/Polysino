@@ -167,7 +167,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Kazakh dombra](packages/assets/instruments/dombra/culture.md) | Instruments | soundbox, frets |
+| [Kazakh dombra](packages/assets/instruments/dombra/culture.md) | Instruments | body, frets, horn pattern |
 | [Kazakh kobyz](packages/assets/instruments/kazakh-kobyz/culture.md) | Instruments | shell inlay, bow |
 | [Kazakh syrmak felt carpet](packages/assets/household/kazakh-syrmak-felt/culture.md) | Household | central motif, perimeter border, fringe |
 

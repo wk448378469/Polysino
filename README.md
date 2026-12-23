@@ -167,7 +167,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [哈萨克族冬不拉](packages/assets/instruments/dombra/culture.md) | 乐器 | 音箱、品位 |
+| [哈萨克族冬不拉](packages/assets/instruments/dombra/culture.md) | 乐器 | 琴身、品、羊角纹 |
 | [哈萨克族库布孜](packages/assets/instruments/kazakh-kobyz/culture.md) | 乐器 | 琴头贝饰、琴弓 |
 | [哈萨克族花毡](packages/assets/household/kazakh-syrmak-felt/culture.md) | 生活器具 | 中心纹样、四边边框、穗边 |
 

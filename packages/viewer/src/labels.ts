@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '把染过色的羊毛铺成花样，再一遍遍擀压。四角的小花呼应着毡心的团花，细密的菱纹围成一圈。',
     en: 'Dyed wool is laid out in patterns and rolled repeatedly. Small blossoms echo the central flower, framed by a row of diamonds.',
   },
+  dombra: {
+    zh: '换一换琴身：江布尔式是梨形，背面圆鼓；阿拜式圆肩平底，背面是平的。转到琴头背后，能看到两个弦轴的把手，弦绕在从正面露出来的那一头。',
+    en: 'Switch the body: the Jambyl is a pear with a rounded back, the Abai has round shoulders, a straight foot and a flat back. Behind the head you will find the grips of the two pegs. The strings wind on the ends that come out in front.',
+  },
   'uyghur-tanbur': {
     zh: '北疆式的琴杆上缠着 18 个品，再往下还有一排短品，直接粘在面板上。换成南疆式，这排短品没有了，面板上多了两个水滴形音孔。五根弦分成「二、一、二」三组。',
     en: 'The northern form has 18 frets tied round the neck and then a row of short ones glued to the board itself. Switch to the southern form and that row disappears, while two teardrop sound holes open in the board. The five strings are grouped two, one, two.',
@@ -1032,6 +1036,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return names[String(p.pattern ?? 'almond')]!;
   },
+  dombra: p => p.body === 'abai'
+    ? (p.frets === 'nine' ? { zh: '阿拜式，九品', en: 'Abai, nine frets' } : { zh: '阿拜式，十三品', en: 'Abai, thirteen frets' })
+    : (p.frets === 'nine' ? { zh: '江布尔式，九品', en: 'Jambyl, nine frets' } : { zh: '江布尔式，十三品', en: 'Jambyl, thirteen frets' }),
   'uyghur-tanbur': p => p.form === 'southern'
     ? (p.inlay === false ? { zh: '南疆式，素面', en: 'Southern, plain' } : { zh: '南疆式，骨饰', en: 'Southern, inlaid' })
     : (p.inlay === false ? { zh: '北疆式，素面', en: 'Northern, plain' } : { zh: '北疆式，骨饰', en: 'Northern, inlaid' }),

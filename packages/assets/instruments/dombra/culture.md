@@ -1,41 +1,56 @@
 # 哈萨克族冬不拉 · Kazakh dombra
 
-- 民族：哈萨克族（中国新疆伊犁、阿勒泰等地，以及哈萨克斯坦等地）
+- 民族：哈萨克族
+- 地区：新疆伊犁、阿勒泰等地，甘肃阿克塞
 - 类别：乐器 · 弹拨乐器
+- 又写作东不拉、东布拉
 
-> 状态：v0.1，模型表现两弦、长琴杆、系弦品、面板琴桥和琴头弦轴等结构。冬不拉在不同地区、年代和制作者手中有梨形、椭圆形等差异，本模型取适合展示结构的简化形制。
+## 形制要点
 
-## 形制要点（建模依据）
-
-| 部位 | 传统形制 | 模型里的处理 |
+| 部位 | 资料记载 | 模型里的处理 |
 |---|---|---|
-| 音箱 | 梨形或椭圆形木制音箱，连接长琴杆 | `soundbox`、`soundboard`，`body` 参数 |
-| 琴弦 | 两根弦，传统可用羊肠弦，现代常见尼龙或金属弦 | `strings`，每根弦从尾部经过琴桥、琴枕连接到对应弦轴 |
-| 琴桥 | 面板上的小木琴桥 | `bridge` |
-| 品位 | 常见七到九个以上的系弦品，也有不同制式 | `frets`，默认九个系弦品 |
-| 琴头 | 琴头有两个弦轴 | `pegbox`、`tuning_pegs` |
+| 尺寸 | 中国民族文化资源库著录一件新疆的冬不拉，长 103 厘米，音箱宽 24.5 厘米 | 江布尔式照这个尺寸 |
+| 江布尔式 | 音箱椭圆形，以阿肯江布尔的名字命名 | 梨形，背面由七条木板拼成圆鼓形 |
+| 阿拜式 | 文字资料说音箱是三角形，以诗人阿拜的名字命名；阿克塞县哈萨克族博物馆展柜里标着「阿拜冬不拉」的那把，圆肩，往下收窄，底边平直 | 照展柜里的实物做，琴身扁平 |
+| 音孔 | 面板中央偏上开一个圆形小孔 | 真正挖通 |
+| 品 | 老琴 8 至 11 个，用羊肠线缠成；另有 13 品、18 品的馆藏记录 | 九品或十三品，绕琴杆一圈 |
+| 弦 | 两根，原来用羊肠，现在多用尼龙缠钢丝 | 从琴底的小钮经琴码、弦枕到弦轴 |
+| 弦轴 | 两个 | 从琴头背面插入，弦绕在正面露出的一端 |
 
-## 用途与文化语境
+## 用途
 
-冬不拉用于独奏、冬不拉曲（küi）和弹唱。联合国教科文组织将“哈萨克传统冬不拉曲艺术”列入人类非物质文化遗产代表作名录，冬不拉曲以两弦、梨形或近似梨形的长颈弹拨琴演奏。
+阿肯是哈萨克族的民间歌手，抱着冬不拉即兴编词对唱，叫阿肯弹唱。冬不拉也用来独奏，曲子常讲一个故事。
 
-模型依据通用形制，不复刻任何一件馆藏或任何一位制作者的作品。
+## 容易做错的地方
+
+- 弦轴的把手在琴头背面，正面只看到两个小圆头。
+- 琴码很低，靠近琴底，不在面板中间。
+- 阿拜式不是尖头朝上的三角形，肩部是圆的，底边是平的。
+
+## 推测和简化
+
+- 阿拜式的长度没有查到数字，按同样的 103 厘米处理；宽度按展柜照片的比例推出，约 20 厘米。
+- 两种琴身的厚度都是估计。
+- 品的位置按半音排列，是估计；馆藏老琴的定音未必如此。
+- 面板上的羊角纹是重新画的，没有照搬哪一件。
 
 ## 来源
 
-- [UNESCO · Kazakh traditional art of dombra kuy](https://ich.unesco.org/en/RL/kazakh-traditional-art-of-dombra-kuy-00996)
-- [哈萨克斯坦驻斯特拉斯堡外交代表处 · Historical and Background Information on the Dombra](https://www.gov.kz/org/mfa-strasbourg/press/article/details/237792?lang=en)
-- [中国国家民族事务委员会 · 哈萨克族风俗习惯](https://www.neac.gov.cn/seac/ztzl/hskz/fsxg.shtml)
+- 中国民族文化资源库《冬不拉》：长 103 厘米、音箱宽 24.5 厘米（页面打不开，只在搜索摘要里读到）
+  <http://m.minwang.com.cn/eportal/ui?pageId=663068&articleKey=786292&columnId=748192>
+- 阿克塞县哈萨克族博物馆线上展《哈萨克族心灵的伙伴》：两种琴身的名称、弦，馆藏和展柜照片（已读原文，已看图）
+  <https://m.thepaper.cn/baijiahao_15363148>
+- 上海博物馆少数民族工艺馆：馆藏哈萨克族冬不拉照片（已看图）
+  <https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004218>
+- 东京艺术大学小泉文夫纪念资料室 266 号：长 99.4 厘米，一个音孔，18 个缠弦品（已读原文）
+  <https://www.geidai.ac.jp/labs/koizumi/english/gcato/html-text/266.html>
+- 哈萨克斯坦曼格斯套州历史与地方志博物馆：95×20 厘米，13 个缠弦品，两个弦轴（已读原文）
+  <https://e-museum.kz/en/exhibit/6a858b7c10697cd9e-en/>
+- 乐器大全网《冬不拉》：选材、老琴品数、阿肯弹唱（已读原文，网友文章，只作参考）
+  <https://www.yueqidaquan.com/archives/dong-bu-la>
 
-## 复核来源
-
-2026-12-19 编写时读过上列网页原文和以下资料：
-
-- 哈萨克斯坦驻伦敦外交代表处 · Music — <https://www.gov.kz/org/mfa-london/press/article/details/8515?lang=en>
-- Hartenberger World Musical Instrument Collection · Kazakhstan Dombra — <https://wmic.net/kazakhstan-dombra/>
-
----
+照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
 
 ## English summary
 
-The dombra is a two-stringed Kazakh plucked lute with a long neck, a pear-shaped or oval wooden soundbox, tied frets, a small bridge and two tuning pegs. It is used for solo kui performance and singing. Regional and historical forms vary, so this model presents a readable structural interpretation rather than a copy of one instrument.
+The dombra has two strings, a slender neck with tied frets, and two pegs pushed in from the back of the head. The Jambyl body is pear-shaped with a rounded staved back; its size follows a recorded Xinjiang piece 103 cm long and 24.5 cm wide. Written sources call the Abai body triangular, but the instrument labelled "Abai dombra" in the Aksai Kazakh museum has round shoulders that narrow to a straight foot, and the model follows that. Old instruments have about eight to eleven gut frets, later ones more. The length of the Abai form, the depth of both bodies and the fret positions are estimates, and the horn pattern is a new drawing.

@@ -374,7 +374,7 @@ describe('instrument structural logic', () => {
 
   it('keeps dombra and tovshuur strings seated through the neck joint', () => {
     for (const [id, inputs] of [
-      ['dombra', [{}, { body: 'oval', frets: 'raised' }]],
+      ['dombra', [{}, { body: 'abai', frets: 'nine' }]],
       ['tovshuur', [{}, { body: 'trapezoid', soundboard: 'wood' }]],
     ] as const) {
       const asset = assets.find((candidate) => candidate.meta.id === id)!;
