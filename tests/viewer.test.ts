@@ -113,6 +113,8 @@ describe('collection', () => {
     ['mulao-coal-pot', { lid: false }, '揭开盖子', 'Lift off the lid and the dark interior is visible to the base'],
     ['mulao-coal-pot', { engraving: false }, '没有刻纹', 'Without engraving'],
     ['medog-stone-pot', { base: 'round' }, '圆圆的锅底往里收', 'The base curves inward to meet the flames'],
+    ['medog-stone-pot', { lid: 'none' }, '掀开石盖', 'With the lid off'],
+    ['medog-stone-pot', { surface: 'chiselled' }, '还没有磨平', 'coarse chisel marks'],
     ['medog-stone-pot', { hearth: false }, '离开灶石', 'Away from the hearth'],
     ['paiwan-linked-cup', { carving: 'plain' }, '没有蛇纹', 'Without the snake'],
     ['paiwan-linked-cup', { cup: 'diamond' }, '两只菱形杯口对着握柄张开', 'Two diamond-shaped cups open between the handles'],

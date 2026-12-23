@@ -395,7 +395,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [墨脱石锅（门巴族、珞巴族）](packages/assets/vessels/medog-stone-pot/culture.md) | 饮食器具 | 口径、锅底、三石灶 |
+| [墨脱石锅（门巴族、珞巴族）](packages/assets/vessels/medog-stone-pot/culture.md) | 饮食器具 | 口径、锅底、石盖、外壁、三石灶 |
 
 ### 珞巴族
 

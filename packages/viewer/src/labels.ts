@@ -87,8 +87,8 @@ const labels: Record<string, Localized> = {
     en: 'Pine smoke gave the pot its dark shine. Below the neck a wave runs between two lines, scratched while the clay was still soft.',
   },
   'medog-stone-pot': {
-    zh: '锅耳和锅身是同一块石头，找不到接缝。锅口薄，锅底厚，三块灶石稳稳托住它。',
-    en: 'The lugs and pot are one stone, with no joins to find. The wall is thinner at the lip and thicker below. Three hearth stones hold it.',
+    zh: '锅身直上直下，像一只石桶。两条矮矮的锅耳贴着锅壁，和它是同一块石头。揭开石盖往里看，内壁满是一道道竖着的凿痕。',
+    en: 'The pot rises straight as a stone tub. Its two low lugs hug the wall and are part of the same block. Take off the lid and look in: the inside is lined with upright chisel marks.',
   },
   'derung-bamboo-bag': {
     zh: '底是长方的，往上慢慢收成圆口。两道深色断续纹绕着外壁，口沿用篾条缠得密密的。',
@@ -770,6 +770,14 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'medog-stone-pot': p => {
+    if (p.surface === 'chiselled') return {
+      zh: '外壁也留着一道道粗凿痕，还没有磨平。',
+      en: 'The outside still carries its coarse chisel marks and has not been rubbed smooth.',
+    };
+    if (p.lid === 'none') return {
+      zh: '掀开石盖，内壁一圈竖纹都是凿子留下的。',
+      en: 'With the lid off, the upright chisel marks show all round the inside.',
+    };
     if (p.base === 'round') return {
       zh: '圆圆的锅底往里收，更贴近火苗。锅耳从石壁上直接凿出来，没有接缝。',
       en: 'The base curves inward to meet the flames. The lugs were cut straight from the stone wall, without a join.',

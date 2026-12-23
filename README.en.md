@@ -395,7 +395,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Medog stone pot (Monpa, Lhoba)](packages/assets/vessels/medog-stone-pot/culture.md) | Vessels | diameter, base, hearth |
+| [Medog stone pot (Monpa, Lhoba)](packages/assets/vessels/medog-stone-pot/culture.md) | Vessels | diameter, base, lid, outside finish, hearth |
 
 ### Lhoba
 

@@ -1461,3 +1461,30 @@ describe('fish-skin coat', () => {
     }
   });
 });
+
+describe('Medog stone pot', () => {
+  const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it('is a straight tub, hollow under a lid that rests on the rim', () => {
+    for (const base of ['flat', 'round']) for (const surface of ['smooth', 'chiselled']) for (const diameter of [0.1, 0.3]) {
+      const g = make('medog-stone-pot', { base, surface, diameter, lid: 'none' }), rim = size(g, 'rim'), body = size(g, 'body');
+      expect(rim.max.x / body.max.x).toBeGreaterThan(0.94);
+      expect((body.max.y - body.min.y) / diameter).toBeCloseTo(0.72, 2);
+      const hit = hits(g, [0.002, 1, 0.001], [0, -1, 0])[0]!;
+      expect(hit.object.name).toBe('inside');
+      expect(hit.point.y - body.min.y).toBeGreaterThan(0.008);
+    }
+    for (const lid of ['arch', 'knob']) {
+      const g = make('medog-stone-pot', { lid });
+      expect(size(g, 'lid').min.y).toBeCloseTo(size(g, 'rim').max.y, 5);
+      expect(touches(part(g, 'lid'), part(g, 'lid_handle'))).toBe(true);
+    }
+  });
+  it('keeps the wall whole behind the lugs and nothing floating', () => {
+    for (const base of ['flat', 'round']) for (const hearth of [true, false]) for (const diameter of [0.1, 0.32]) for (const lid of ['arch', 'knob', 'none']) {
+      const g = make('medog-stone-pot', { base, hearth, diameter, lid });
+      expect(floatingParts(g, 0.0016), `${base} ${hearth} ${diameter} ${lid}`).toEqual([]);
+      const y = size(g, 'lugs').getCenter(new Vector3()).y;
+      expect(hits(g, [0.001, y, 0.001], [1, 0, 0])[0]!.object.name).toBe('inside');
+    }
+  });
+});
