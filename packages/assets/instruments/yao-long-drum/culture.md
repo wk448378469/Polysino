@@ -2,27 +2,39 @@
 
 ## 地区与用途
 
-用于广东连南、湖南江华、广西富川等地的长鼓舞。广西金秀另有黄泥鼓。
+用于广东连南、连山，湖南江华和广西富川等地的长鼓舞。盘王节、耍歌堂时，连南排瑶把鼓斜挎在肩上，右手拍鼓面，左手用竹片打另一端。过山瑶的小长鼓较小，舞者握着鼓腰边敲边舞。
 
 ## 看点与建模
 
-- 鼓身像两只喇叭对接，中间的细腰可以一手握住，两端蒙羊皮。
-- 湖南江华的资料按长度分小长鼓、中长鼓和大长鼓。不同地方的形制和尺寸有差异。
-- 金秀黄泥鼓分公鼓、母鼓，公鼓腰细长，母鼓粗短。模型的「细腰」「粗腰」只借用这一差别，不等于黄泥鼓。
+- **排瑶长鼓**：新华社 2025 年在连南油岭拍的照片里，鼓皮绷在比鼓口大一圈的箍上。白色绳索从一端直拉到另一端，两根一组穿过彩色短管，再分开系到箍上。红漆鼓身画着波纹，两头系白布带，布带末端是流苏。
+- 文字资料说，连南的鼓用绳索或牛筋连起两端鼓皮，相邻两根绳套一截可以活动的细竹管，移动竹管就能调节鼓皮松紧。模型照此做了六组绳和六个短管。
+- **小长鼓**：长 70 至 90 厘米，鼓腰直径 4 至 5 厘米，鼓面直径 8 至 10 厘米。另一处资料说鼓皮用鼓钉固定，鼓身画云头、日月、龙凤、花草。
+- 默认长 90 厘米，两种鼓都有这个长度。新华社报道里排瑶的鼓长约一米。
+
+## 尺寸说法不一
+
+- 一处资料写长鼓面径约 12 厘米、腰径 4 至 5 厘米、全长 80 至 110 厘米，没有说明是哪一种。排瑶长鼓的照片上，箍的直径接近一张脸的长度，明显大于 12 厘米。模型把鼓口做成约 12 厘米，箍做成 18 厘米。
+- 富川和金秀还有长 180 厘米以上的大长鼓，金秀的又叫黄泥鼓，分公鼓、母鼓。没有找到清楚的照片，没有做。
 
 ## 模型取舍
 
-- 鼓口直径、腰径和绳索走向是估计的。云纹和小铃为简化样式。
-- 没有收入开放授权的实物照片。
+- 排瑶长鼓的箍径、腰径（7 厘米）、波纹位置和短管大小按照片估计。有资料说两头大小不同，模型做成一样大。
+- 绳数有六至八条的说法，照片上只看得见一部分，模型做六组。
+- 小长鼓的铜铃、云纹和鼓钉数目是简化的，没有找到清楚的实物照片。
+- 肩带没有做。没有收入开放授权的实物照片。
 
 ## 来源
 
-2026-12-22 检索。
+2026-12-22 检索，2026-12-24 补充。
 
+- [新华网 · 特写：长鼓声声绕瑶寨](https://www.news.cn/20251208/43d0c4778a3145768d253ee44bd6dfec/c.html)，排瑶长鼓的照片、长度和打法。
+- [中国文物网转载非遗网 · 瑶族长鼓舞](http://www.wenwuchina.com/article/201722/289778.html)，小、中、大长鼓的尺寸，绳索和彩绘。
+- [一站阅读 · 古老的瑶族长鼓](https://www.a-site.cn/article/148015.html)，面径、腰径、鼓钉、竹管和彩绘题材。
+- [新浪博客 · 瑶族文化遗产（二）](https://blog.sina.com.cn/s/blog_4bb2af550100075s.html)，各地长鼓的分别和绳索调音。
 - [中国非物质文化遗产网 · 瑶族长鼓舞](https://www.ihchina.cn/project_details/13041.html)，鼓形、羊皮、流传地区。
+- [中国非物质文化遗产网 · 小长鼓舞](https://www.ihchina.cn/project_details/13044.html)，小长鼓与排瑶长鼓的分别，只读到搜索摘录。
 - [中国非物质文化遗产网 · 黄泥鼓舞](https://www.ihchina.cn/project_details/13045.html)，公鼓与母鼓。
-- [江华瑶族自治县人民政府 · 瑶文化](https://www.jh.gov.cn/jh/yzwh/202302/21bd39fb4e404c90832c6063e41a7289.shtml)，江华长鼓的尺寸分类、蒙皮和彩绘。
 
 ## English summary
 
-The Yao long drum joins two flared cups at a waist narrow enough to grip, with sheepskin at both ends. Dancers use it in Liannan, Jianghua and Fuchuan. The two waist choices borrow a contrast from the drums of Jinxiu but do not reproduce them. Diameters, lacing and painted clouds are estimates.
+The Liannan drum is modelled after news photographs from 2025. Its skins are stretched on hoops wider than the shell, and cords run from end to end through sliding tubes that tighten them. The small drum of the mountain Yao follows published sizes: 70 to 90 cm long, with a waist of 4 to 5 cm and heads of 8 to 10 cm. Hoop size, the Liannan waist and the painted patterns are estimates.

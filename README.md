@@ -213,7 +213,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [瑶族长鼓](packages/assets/instruments/yao-long-drum/culture.md) | 乐器 | 鼓长、鼓腰、小铃 |
+| [瑶族长鼓](packages/assets/instruments/yao-long-drum/culture.md) | 乐器 | 鼓式、鼓长、饰物 |
 
 ### 高山族
 

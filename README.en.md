@@ -213,7 +213,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Yao long drum](packages/assets/instruments/yao-long-drum/culture.md) | Instruments | length, waist, bells |
+| [Yao long drum](packages/assets/instruments/yao-long-drum/culture.md) | Instruments | form, length, trimmings |
 
 ### Gaoshan
 

@@ -101,6 +101,7 @@ describe('collection', () => {
     ['blang-ding', { body: 'melon' }, '中腰收进去', 'narrow waist'],
     ['pumi-goat-lute', { head: 'flat' }, '旧式琴头是平的', 'The older head is flat and uncarved'],
     ['pumi-goat-lute', { body: 'round' }, '这把琴的琴箱是圆的', 'This one has a round body covered with sheepskin'],
+    ['yao-long-drum', { form: 'small' }, '小长鼓没有绳索', 'The small drum has no cords'],
     ['yugur-tassel-hat', { crown: 'flat' }, '这是东部的样式', 'This is the eastern form'],
     ['nu-dabiya', { body: 'oval' }, '琴身是椭圆的，底边切平', 'This body is an oval cut flat at the base'],
     ['nu-dabiya', { body: 'trapezoid' }, '音箱两侧直直地张开', 'Straight sides give the body the shape of a wedge'],

@@ -1739,3 +1739,31 @@ describe('Yugur tasselled hat', () => {
     expect(rise('flat')).toBeGreaterThan(.008);
   });
 });
+
+describe('Yao long drum', () => {
+  it.each([.7, .9, 1.2])('runs cords from hoop to hoop clear of a %s m shell', length => {
+    const drum = make('yao-long-drum', { length }), cords = part(drum, 'cords');
+    expect(touches(cords, part(drum, 'body'))).toBe(false);
+    for (const side of ['left', 'right']) expect(touches(cords, part(drum, side + '_head'))).toBe(true);
+    for (const tube of copiesOf(part(drum, 'tuning_tubes'), 6)) expect(touches(tube, cords)).toBe(true);
+    expect(floatingParts(make('yao-long-drum', { length }), .0016)).toEqual([]);
+  });
+  it('keeps the small drum to its published sizes', () => {
+    const drum = make('yao-long-drum', { form: 'small', length: .8, trim: false });
+    const size = new Box3().setFromObject(drum).getSize(new Vector3());
+    expect(size.x).toBeCloseTo(.8, 2);
+    expect(size.z).toBeGreaterThan(.08);
+    expect(size.z).toBeLessThan(.1);
+    expect(drum.children.some(c => /cord|tube|sash/.test(c.name))).toBe(false);
+    for (const side of ['left', 'right']) for (const peg of copiesOf(part(drum, side + '_pegs'), 14)) expect(touches(peg, part(drum, side + '_head'))).toBe(true);
+    expect(floatingParts(make('yao-long-drum', { form: 'small' }), .0016)).toEqual([]);
+  });
+  it('hangs the sashes outside the cords and above the ground', () => {
+    const drum = make('yao-long-drum');
+    for (const side of ['left', 'right']) {
+      const sash = part(drum, side + '_sash');
+      expect(touches(sash, part(drum, 'cords'))).toBe(false);
+      expect(new Box3().setFromObject(sash).min.y).toBeGreaterThanOrEqual(0);
+    }
+  });
+});

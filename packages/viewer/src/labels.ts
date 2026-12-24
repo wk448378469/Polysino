@@ -179,8 +179,8 @@ const labels: Record<string, Localized> = {
     en: 'Hooks sprout from diamonds set within diamonds. The weaver works from the back, counting threads to build a pattern that stays hidden below.',
   },
   'yao-long-drum': {
-    zh: '两头像喇叭，中间细得一手就能握住。舞者抓着这截细腰，把鼓翻到肩上、转到膝下。',
-    en: 'The ends flare and the waist fits in one hand. Dancers grip it there as they turn the drum through each step.',
+    zh: '白绳从一头直拉到另一头，两根一组穿过蓝色短管。把短管推一推，绳子收紧，鼓声也跟着变。',
+    en: 'White cords run from end to end, paired through blue tubes. Slide a tube along and the cords tighten, which changes the sound of the drum.',
   },
   'tao-plank-boat': {
     zh: '船舷平平地走到头，忽然高高翘起，船头船尾一样高。三角纹沿着船边连成一圈，两端各画着一只船眼。',
@@ -1080,6 +1080,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     zh: '鼓身两端各刻了两圈三角纹，尖角对着尖角。中间仍是那道长槽，两头宽、中间窄。',
     en: 'Two rows of triangles ring each end of the log, point to point. Between them runs the long slot, wide at its ends and narrow in the middle.',
   } : undefined,
+  'yao-long-drum': p => {
+    if (p.form === 'small') return {
+      zh: '小长鼓没有绳索，鼓皮用一圈鼓钉钉牢。中间细得一手就能握住，舞者抓着这里把鼓翻来转去。',
+      en: 'The small drum has no cords. A row of pegs holds each skin. Its waist fits in one hand, and dancers grip it there to turn the drum.',
+    };
+  },
   'yugur-tassel-hat': p => {
     if (p.crown === 'flat') return {
       zh: '这是东部的样式，帽顶宽平，镶一圈黑边，像一顶礼帽。红缨从黑边下面齐齐垂落。',

@@ -186,13 +186,13 @@ describe('visible surfaces and supports', () => {
     }
   });
 
-  it.each(['slender', 'stout'])('faces both sets of painted clouds outwards on the %s drum', waist => {
-    const drum = make('yao-long-drum', { waist });
+  it.each([['corded', '_waves'], ['small', '_clouds']] as const)('faces the painting outwards on the %s drum', (form, paint) => {
+    const drum = make('yao-long-drum', { form });
     const c = box(drum, 'body').getCenter(new Vector3());
     const shell = part(drum, 'body');
     shell.material = both;
     for (const side of ['left', 'right']) {
-      const g = part(drum, side + '_clouds').geometry;
+      const g = part(drum, side + paint).geometry;
       const pos = g.getAttribute('position'), normal = g.getAttribute('normal');
       for (let i = 0; i < pos.count; i += 3) {
         const mid = new Vector3();
