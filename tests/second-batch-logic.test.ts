@@ -1767,3 +1767,24 @@ describe('Yao long drum', () => {
     }
   });
 });
+
+describe('Tajik eagle-bone flute', () => {
+  it.each([.22, .25, .28])('keeps its holes and ends to size on a %s m flute', length => {
+    const flute = make('tajik-eagle-flute', { set: 'single', length, engraving: false, cord: false });
+    const tube = new Box3().setFromObject(part(flute, 'single_flute'));
+    const holes = copiesOf(part(flute, 'single_finger_holes'), 3).map(o => new Box3().setFromObject(o));
+    const [first, second, third] = holes.map(o => (o.min.x + o.max.x) / 2).sort((a, b) => b - a) as [number, number, number];
+    // The bone curves, so its cut end leans a little past the axis.
+    expect(Math.abs(tube.max.x - first - .022)).toBeLessThan(.001);
+    expect(first - second).toBeCloseTo(.022, 3);
+    expect(second - third).toBeCloseTo(.022, 3);
+    for (const o of holes) expect(o.max.x - o.min.x).toBeCloseTo(.007, 3);
+    const pos = part(flute, 'single_flute').geometry.getAttribute('position');
+    const across = (near: (x: number) => boolean) => {
+      const z = Array.from({ length: pos.count }, (_, i) => i).filter(i => near(pos.getX(i))).map(i => pos.getZ(i));
+      return Math.max(...z) - Math.min(...z);
+    };
+    expect(across(x => x < tube.min.x + .003)).toBeCloseTo(.0155, 2);
+    expect(across(x => x > tube.max.x - .003)).toBeCloseTo(.0105, 2);
+  });
+});

@@ -187,8 +187,8 @@ const labels: Record<string, Localized> = {
     en: 'The gunwales run level, then sweep up to a tall bow and stern of equal height. Triangles chain along the edges, and an eye is painted at each end.',
   },
   'tajik-eagle-flute': {
-    zh: '两支笛子长短相同，孔位也一样，传统上取自同一只鹰的双翅。数一数，管上只有三个音孔。',
-    en: 'These two flutes match in length and hole position. By tradition they come from the wings of one eagle. Each has just three finger holes.',
+    zh: '两支笛子长短相同，孔位也一样，传统上取自同一只鹰的双翅。骨头本来是乳白色，在房梁上熏过半年才变成古铜色。',
+    en: 'These two flutes match in length and hole position. By tradition they come from the wings of one eagle. Half a year in the smoke of the house turned the white bone bronze.',
   },
   'kyrgyz-felt-hat': {
     zh: '四片白毡在帽顶会合，每片正中绣一朵卷草团花。帽檐向外翻起，露出整圈黑色的里子，两侧各开一个小口。',

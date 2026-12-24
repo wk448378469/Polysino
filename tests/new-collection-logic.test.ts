@@ -135,7 +135,8 @@ describe('open wind instruments and vessels', () => {
           const hit = firstHit(g, from, to.clone().sub(from));
           expect(hit?.distance ?? Infinity).toBeGreaterThan(from.distanceTo(to));
         }
-        for (const t of [.66, .77, .88]) {
+        // Holes sit 22 mm apart, counted from the far end.
+        for (const t of [3, 2, 1].map(i => 1 - i * .022 / .25)) {
           const from = at(t);
           expect(firstHit(g, from, new Vector3(0, 1, 0))).toBeUndefined();
           expect(firstHit(g, from, new Vector3(0, -1, 0))?.object.name).toBe(tube.name);
