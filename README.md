@@ -220,7 +220,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [达悟人拼板舟](packages/assets/vehicles/tao-plank-boat/culture.md) | 交通 | 大小、彩绘、船桨 |
-| [排湾族连杯](packages/assets/vessels/paiwan-linked-cup/culture.md) | 饮食器具 | 杯形、全长、蛇纹或素面 |
+| [排湾族连杯](packages/assets/vessels/paiwan-linked-cup/culture.md) | 饮食器具 | 横梁、全长、蛇纹或素面 |
 
 ### 塔吉克族
 

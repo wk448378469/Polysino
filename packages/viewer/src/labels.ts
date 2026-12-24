@@ -119,8 +119,8 @@ const labels: Record<string, Localized> = {
     en: 'A rattan braid grips the bamboo below the rim. Each handle is tightly lashed above and let into the wall below. With one on either side, two people can lift it together.',
   },
   'paiwan-linked-cup': {
-    zh: '两只杯子和三段握柄出自同一块木头。柄上的三角纹是百步蛇的背，两端各有一个蛇头。',
-    en: 'Both cups and all three lengths of handle come from one piece of wood. Dark triangles trace the snake’s back, with a head at each end.',
+    zh: '杯子、横梁和握把出自同一块木头。梁上那串深色菱形是百步蛇的花纹，蛇身就是横梁，蛇头在两边的握把上。',
+    en: 'Cups, bar and grips come from one piece of wood. The chain of dark diamonds marks a hundred-pacer snake. The bar is its body, and each grip is a head.',
   },
   'tatar-embroidered-cap': {
     zh: '金线从花心向两边卷开，绕着帽身重复六次。平平的帽顶上，还绣着一朵八瓣花。',
@@ -884,9 +884,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '没有蛇纹，木头的形状更清楚。两人各握一端，要同时倾杯才能喝到酒。',
       en: 'Without the snake, the carved form stands out. Two people hold the ends and must tip together to drink.',
     };
-    if (p.cup === 'diamond') return {
-      zh: '两只菱形杯口对着握柄张开，外壁刻着一圈三角。柄上蛇纹一路连到两端。',
-      en: 'Two diamond-shaped cups open between the handles. Triangles circle their walls and the snake runs out to both ends.',
+    if (p.bar === 'solid') return {
+      zh: '这根横梁是实心的，蛇纹刻在两个侧面。顺着蛇身看出去，两头的握把就是蛇首。',
+      en: 'This bar is solid, with snake markings carved on both sides. Follow the body outward and each grip becomes a snake’s head.',
     };
   },
   'tatar-embroidered-cap': p => {

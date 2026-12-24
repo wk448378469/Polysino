@@ -160,11 +160,18 @@ describe('hollow vessels and shells', () => {
     expect(hits(g, [0, 1, 0], [0, -1, 0])[0]!.object.name).toBe('inside');
   });
 
-  it.each([['hexagon'], ['diamond']])('keeps both %s cups empty, with no bar crossing the drink', cup => {
-    const g = make('paiwan-linked-cup', { cup });
-    for (const x of [-.0925, .0925]) expect(hits(g, [x, 1, 0], [0, -1, 0])[0]!.object.name).toBe('cup_insides');
-    for (const name of ['bar', 'handles']) expect(touches(part(g, 'cups'), part(g, name)), name).toBe(true);
-    checkShell(only(g, 'cups', 'cup_rims', 'cup_insides', 'cup_feet'));
+  it.each(['open', 'solid'])('keeps both cups empty, with no %s bar crossing the drink', bar => {
+    for (const length of [.54, .7, .78]) {
+      const g = make('paiwan-linked-cup', { bar, length });
+      for (const k of [-1, 1]) for (const x of [-.045, 0, .045]) expect(hits(g, [k * length * .26 + x, 1, 0], [0, -1, 0])[0]!.object.name).toBe('cup_insides');
+      for (const name of ['bar', 'grips']) for (const piece of copiesOf(part(g, name), name === 'grips' || bar === 'open' ? 2 : 1)) expect(touches(part(g, 'cups'), piece), name).toBe(true);
+      const size = new Box3().setFromObject(g).getSize(new Vector3());
+      expect(size.x).toBeCloseTo(length, 3);
+      expect(size.z).toBeCloseTo(.116, 3);
+      // Only the open form lets you see between the rails.
+      expect(hits(g, [0, .035, 1], [0, 0, -1]).length === 0).toBe(bar === 'open');
+      checkShell(only(g, 'cups', 'cup_rims', 'cup_insides', 'cup_feet'));
+    }
   });
 
   it.each([['women'], ['men']])('closes the %s cap with its lining under the crown', style => {

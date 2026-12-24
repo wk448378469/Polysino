@@ -2,27 +2,49 @@
 
 ## 地区与用途
 
-台湾屏东、台东的排湾族使用。两人并肩同饮，多用于待客和节庆。
+台湾屏东、台东的排湾族使用。两人并肩同饮，多用于婚礼、宴会和祭典。
 
 ## 看点与建模
 
-- 整木雕成双杯和长柄。台东达仁安朔的一件长 57、宽 9、高 6 厘米，杯距 18.5 厘米。
-- 屏东来义望嘉的一件长 62.5、高 6.5 厘米，杯距 15 厘米。古楼的一件长 64、高 4.8 厘米。
-- 百步蛇、人像等纹饰从前与贵族身份相连。
+- 整块木头刻出两只杯子、横梁和两端的握把。台湾历史博物馆的记录写明杯子是菱形，两杯之间以横木相连，横木作蛇身，握把作蛇首。
+- 三件馆藏的照片上，杯口都是四边内凹的菱形，长尖顺着横梁，两侧的角削平。模型照此制作。
+- **镂空双梁**：参照台湾历史博物馆 2002.004.0085，上下两根梁中间空开，握把也绕成空环。
+- **整根实梁**：参照顺益台湾原住民博物馆 M047800，梁侧刻菱形蛇纹，两端刻成蛇首。
+- 有雕刻的多为头目、贵族所用，素面的为平民所用。
+- 早期的连杯横木中空，两杯的酒可以相通。模型没有做这种通道。
+
+## 尺寸
+
+| 藏品 | 长 | 宽 | 高 |
+|---|---|---|---|
+| 台湾历史博物馆 2002.004.0085 | 73.5 | 12 | 7.2 |
+| 台湾历史博物馆 2017.025.0198 | 54.4 | 10.5 | 5.5 |
+| 顺益台湾原住民博物馆 M047800 | 70 | — | — |
+| 史语所历史文物陈列馆 E00418 | 71 | 10 | — |
+| 大英博物馆 As1965,01.2 | 78 | 9 | 5.2 |
+| 开放博物馆 安朔 | 57 | 9 | 6 |
+
+单位为厘米。自然科学博物馆的说明写连杯约长 45 至 90 厘米，以 65 至 75 厘米最常见。模型默认长 70、宽 11.6、高 7 厘米。
 
 ## 模型取舍
 
-- 默认尺寸参照安朔的一件，纹样另行设计，没有照抄藏品。
-- 杯口的六角、菱形和握柄轮廓为示意。来源没有说明婚礼专用，因此不作这种介绍。
+- 杯壁厚度、梁和握把的粗细按照片估计。蛇纹只保留一串深色菱形，没有照抄藏品的完整图案。
+- 蛇眼做成浅色小点是示意。人头、人像等雕刻没有做。
 
 ## 来源
 
-2026-12-22 检索。
+2026-12-22 检索，2026-12-24 补充。
 
+- [台湾历史博物馆 · 排湾族连杯 2002.004.0085](https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2002.004.0085)，照片、尺寸、形制和用途。
+- [台湾历史博物馆 · 排湾族喝酒连杯 2017.025.0198](https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.025.0198)，照片和尺寸。
+- [顺益台湾原住民博物馆 · 连杯 M047800](https://museum.org.tw/collection_detail.php?id=43)，照片、长度和用途。
+- [史语所历史文物陈列馆 · 双连杯](https://museum.sinica.edu.tw/collection/19/item/514/)，只读到搜索摘录，尺寸。
+- [大英博物馆 · As1965,01.2](https://www.britishmuseum.org/collection/object/A_As1965-01-2)，只读到搜索摘录，尺寸。
+- [自然科学博物馆 · 连杯](http://digimuse.nmns.edu.tw/Demo_2011/showMetadata.aspx?ObjectId=0b000001800347ac&TypeKind=kuUK&Type=nation&Part=&Domain=ha&Field=et)，只读到搜索摘录，常见长度和菱形杯。
 - [开放博物馆 · 排湾族连杯（安朔）](https://mioe.openmuseum.tw/muse/digi_object/1a9515adc2aa6946291a1f5f773f4919)，只读到搜索摘录，尺寸和地点。
 - [数位典藏 · 连杯（望嘉）](https://catalog.digitalarchives.tw/item/00/5b/85/fc.html)，只读到搜索摘录，尺寸和杯距。
 - [开放博物馆 · 连杯（古楼）](https://openmuseum.tw/muse/digi_object/4b0f2ea3bd7bdf8f3fec19359080cdf7)，只读到搜索摘录，尺寸。
 
 ## English summary
 
-Two people drink side by side from this double cup of the Paiwan in southern Taiwan. Cups and handles are carved from one piece. The default size follows a cup from Anshuo, 57 cm long. The snake ornament was once reserved for nobles. Cup outline and carving are generic designs. Museum records were read as search excerpts.
+Two people drink side by side from this double cup of the Paiwan in southern Taiwan. Cups, bar and grips are carved from one piece. Photographs from two Taiwanese museums show diamond-shaped cups with hollowed sides whose long points follow the bar. The bar may be two open rails or one solid piece with snake heads at the ends. Museum examples run from 54 to 78 cm, and the model is 70 cm long by default. Snake carving marked cups of chiefs and nobles. Wall thickness and bar sections are estimates.

@@ -220,7 +220,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Tao plank boat](packages/assets/vehicles/tao-plank-boat/culture.md) | Transport | size, painting, oars |
-| [Paiwan linked cup](packages/assets/vessels/paiwan-linked-cup/culture.md) | Vessels | cup shape, length, snake pattern or plain |
+| [Paiwan linked cup](packages/assets/vessels/paiwan-linked-cup/culture.md) | Vessels | open or solid bar, length, snake pattern or plain |
 
 ### Tajik
 

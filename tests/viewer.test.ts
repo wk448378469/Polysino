@@ -120,7 +120,7 @@ describe('collection', () => {
     ['medog-stone-pot', { surface: 'chiselled' }, '还没有磨平', 'coarse chisel marks'],
     ['medog-stone-pot', { hearth: false }, '离开灶石', 'Away from the hearth'],
     ['paiwan-linked-cup', { carving: 'plain' }, '没有蛇纹', 'Without the snake'],
-    ['paiwan-linked-cup', { cup: 'diamond' }, '两只菱形杯口对着握柄张开', 'Two diamond-shaped cups open between the handles'],
+    ['paiwan-linked-cup', { bar: 'solid' }, '这根横梁是实心的', 'This bar is solid'],
     ['tatar-embroidered-cap', { scarf: true }, '白色长巾从帽后垂下', 'A white veil falls from the back of the cap'],
     ['tatar-embroidered-cap', { decoration: 'beads' }, '小珠子一颗颗钉在绒面上', 'Tiny beads are stitched across the velvet around a row of diamonds'],
     ['tatar-embroidered-cap', { decoration: 'padded' }, '花瓣底下垫了东西', 'Padding lifts each petal above the velvet'],
