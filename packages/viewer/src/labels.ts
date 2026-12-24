@@ -123,8 +123,8 @@ const labels: Record<string, Localized> = {
     en: 'Cups, bar and grips come from one piece of wood. The chain of dark diamonds marks a hundred-pacer snake. The bar is its body, and each grip is a head.',
   },
   'tatar-embroidered-cap': {
-    zh: '金线从花心向两边卷开，绕着帽身重复六次。平平的帽顶上，还绣着一朵八瓣花。',
-    en: 'Gold scrolls curl out from each flower, six times round the cap. An eight-pointed bloom decorates the flat crown.',
+    zh: '绣线勾出一朵朵三瓣花，两旁的卷草向外打着弯，绕着帽身重复六次。平平的帽顶留着素净的绒面。',
+    en: 'Thread outlines a three-petalled flower with a scroll curling out on each side, six times round the cap. The flat crown is left as plain velvet.',
   },
   'naxi-star-cape': {
     zh: '七只小圆盘排成一行，丝线一圈圈盘出花来，中心垂下两根皮条。肩头那对大的是日和月。',
@@ -895,12 +895,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'A white veil falls from the back of the cap. The decorated front and sides remain in view.',
     };
     if (p.decoration === 'beads') return {
-      zh: '小珠子一颗颗钉在绒面上，围着菱形排开。每个菱形中间还有一朵小花。',
-      en: 'Tiny beads are stitched across the velvet around a row of diamonds. A small flower sits in each one.',
+      zh: '小珠子一颗颗钉在绒面上，三颗聚成一簇，旁边散着单颗。帽顶上也有。',
+      en: 'Tiny beads are stitched across the velvet, some in clusters of three and some alone. They cover the crown as well.',
     };
     if (p.decoration === 'padded') return {
-      zh: '花瓣底下垫了东西，一片片从绒面鼓起来。花心钉着一颗小珠。',
-      en: 'Padding lifts each petal above the velvet. A small bead marks the centre of every flower.',
+      zh: '花瓣里填了棉花，一片片从绒面鼓起来。粉花和蓝花挨个排开。',
+      en: 'Cotton stuffing lifts each petal above the velvet. Pink flowers take turns with blue ones.',
     };
     if (p.style === 'men') return {
       zh: '男帽比女帽矮，直直的帽身只有约五厘米。绣花仍绕着四周排成一圈。',

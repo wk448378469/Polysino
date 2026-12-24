@@ -180,6 +180,22 @@ describe('hollow vessels and shells', () => {
     expect(hits(g, [.02, 1, .01], [0, -1, 0]).map(h => h.object.name)).toEqual(['crown', 'lining']);
   });
 
+  it.each([['women'], ['men']])('stitches the padded flowers and beads onto the %s cap', style => {
+    const padded = make('tatar-embroidered-cap', { style, decoration: 'padded' });
+    for (const name of ['padded_flowers', 'padded_blue_flowers']) {
+      for (const flower of copiesOf(part(padded, name), 3)) {
+        expect(touches(flower, part(padded, 'side'))).toBe(true);
+        const box = new Box3().setFromObject(flower);
+        expect(box.min.y).toBeGreaterThan(0);
+        expect(box.max.y).toBeLessThan(style === 'men' ? .05 : .07);
+      }
+    }
+    const beaded = make('tatar-embroidered-cap', { style, decoration: 'beads' });
+    const beads = copiesOf(part(beaded, 'beads'), 90);
+    expect(beads.filter(o => touches(o, part(beaded, 'crown')))).toHaveLength(24);
+    expect(beads.filter(o => touches(o, part(beaded, 'side')))).toHaveLength(66);
+  });
+
   it('faces the outer side of each bamboo strip outward', () => {
     const g = make('gelao-bamboo-ball'), mesh = part(g, 'strip_lines');
     const p = mesh.geometry.getAttribute('position'), n = mesh.geometry.getAttribute('normal');
