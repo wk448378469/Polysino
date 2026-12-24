@@ -149,15 +149,16 @@ describe('open wind instruments and vessels', () => {
     checkShell(only(make('tajik-eagle-flute', { set: 'single' }), /^single_(flute|finger_holes)$/));
     checkShell(only(make('lahu-gourd-sheng'), /^(bamboo_pipes|finger_holes)$/));
     const organ = make('lahu-gourd-sheng');
-    const centre = box(organ, 'pipe_binding').getCenter(new Vector3());
+    // The ring of pipes stands 35 mm in from the back of the gourd.
+    const ringX = box(organ, 'gourd').min.x + .035;
     for (let i = 0; i < 5; i++) {
       const a = i / 5 * 2 * Math.PI + .3, out = new Vector3(Math.sin(a), 0, Math.cos(a));
-      const from = new Vector3(centre.x, .134, centre.z).addScaledVector(out, .019);
+      const from = new Vector3(ringX, .138, 0).addScaledVector(out, .017);
       expect(firstHit(organ, from, out)).toBeUndefined();
       expect(firstHit(organ, from, out.clone().negate())?.object.name).toBe('bamboo_pipes');
     }
     const mouth = box(organ, 'mouth_rim').getCenter(new Vector3());
-    const inward = new Vector3(-1, -2 / 24, 0);
+    const inward = new Vector3(-1, 2.5 / 19, 0).normalize();
     expect(firstHit(organ, mouth.addScaledVector(inward, -.002), inward)?.distance ?? Infinity).toBeGreaterThan(.025);
   });
 

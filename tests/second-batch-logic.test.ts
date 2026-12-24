@@ -1788,3 +1788,21 @@ describe('Tajik eagle-bone flute', () => {
     expect(across(x => x > tube.max.x - .003)).toBeCloseTo(.0105, 2);
   });
 });
+
+describe('Lahu gourd mouth organ', () => {
+  it('keeps the proportions of the photographed instrument', () => {
+    const organ = make('lahu-gourd-sheng'), size = new Box3().setFromObject(organ).getSize(new Vector3());
+    expect(size.x).toBeCloseTo(.215, 2);
+    expect(size.y).toBeCloseTo(.43, 3);
+    expect(size.z).toBeCloseTo(.075, 2);
+  });
+  it('passes every pipe through the gourd', () => {
+    const organ = make('lahu-gourd-sheng'), gourd = part(organ, 'gourd'), shell = new Box3().setFromObject(gourd);
+    for (const seals of ['wax_seals', 'lower_seals']) for (const seal of copiesOf(part(organ, seals), 5)) {
+      expect(touches(seal, gourd)).toBe(true);
+      expect(touches(seal, part(organ, 'bamboo_pipes'))).toBe(true);
+    }
+    expect(new Box3().setFromObject(part(organ, 'bamboo_pipes')).min.y).toBeLessThan(shell.min.y - .002);
+    expect(floatingParts(make('lahu-gourd-sheng', { tassel: true }), .0016)).toEqual([]);
+  });
+});

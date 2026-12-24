@@ -199,8 +199,8 @@ const labels: Record<string, Localized> = {
     en: 'Suns top the tall boards and moons the lower pair. Follow the fern scrolls upward. They recall an ancestral journey and guide the dancers.',
   },
   'lahu-gourd-sheng': {
-    zh: '五根竹管穿过葫芦，葫芦弯弯的细颈正好作吹口。每根管子靠近葫芦的地方，都有一个小孔。',
-    en: 'Five bamboo pipes pass through a gourd, and its curved neck becomes the mouthpiece. Look for a small hole near the base of each pipe.',
+    zh: '葫芦的细颈平伸出来，正好作吹口。五根竹管从葫芦里穿过，翻到底下看，能看见露出的管口。',
+    en: 'The long neck of the gourd makes a ready mouthpiece. Five bamboo pipes go right through the gourd. Tilt it to see their open ends underneath.',
   },
   'maonan-flower-hat': {
     zh: '最细密的花藏在帽沿底下。黑黄两色的菱形排成圈，戴帽的人一抬头，旁人才看得见。',
