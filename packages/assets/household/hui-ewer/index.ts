@@ -5,14 +5,14 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'hui-ewer', version: '0.1.0', category: 'household', ethnicGroups: ['hui'],
+  id: 'hui-ewer', version: '0.1.1', category: 'household', ethnicGroups: ['hui'],
   name: { zh: '回族汤瓶', en: 'Hui ablution ewer' },
   summary: {
-    zh: '汤瓶是回族家庭盛水净身的壶，礼拜前的小净就用它冲洗。壶身上小下大，一侧伸出鹅颈般的细嘴，另一侧是耳朵形的把手。水流细而不断，既省水，又保证用的是活水。汤瓶的图样也常画在清真餐馆的招牌上。',
-    en: 'Hui families pour water from this ewer to wash before prayer. The body is narrow above and broad below. A goose-neck spout curves from one side and an ear-shaped handle from the other. The thin stream saves water and keeps it running. Its outline also appears on the signs of halal restaurants.',
+    zh: '汤瓶是回族家庭盛水净身的壶，礼拜前的小净就用它冲洗。壶身上小下大，一侧高高伸出鹅颈般的细嘴，另一侧是耳朵形的把手。壶嘴比壶盖还高，平放时不会漏水。水流细而不断，既省水，又保证用的是活水。汤瓶的图样也常画在清真餐馆的招牌上。',
+    en: 'Hui families pour water from this ewer to wash before prayer. The body is narrow above and broad below. A goose-neck spout rises above the lid on one side, so nothing spills while the ewer stands. An ear-shaped handle curves from the other. The thin stream saves water and keeps it running. Its outline also appears on the signs of halal restaurants.',
   },
   tags: ['宁夏', '甘肃', '清真', '铜壶', '洗手壶', '小净', 'Ningxia', 'Gansu', 'halal', 'pitcher', 'copper'],
-  dimensions: [0.298, 0.3, 0.168], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.301, 0.3, 0.168], triangleBudget: 2000, license: 'CC-BY-4.0',
   etiquette: {
     zh: '汤瓶用于净身，与信仰生活相连。请不要画作酒具，也不要与饮酒、污秽的场景放在一起。',
     en: 'The ewer serves ritual washing. Please do not show it as a wine vessel or place it in scenes of drinking or filth.',
@@ -62,7 +62,8 @@ export function createAsset(input: Partial<EwerParams> = {}) {
   const b = new AssetBuilder(meta.id).zone(body, p.metalColor).zone('trim', p.trimColor);
   b.add('foot', lathe([[0, 5], [44, 5], [46, 0], [55, 0], [55, 5], [50, 10]], S), 'trim', { shade: .8 });
   b.add('lip', lathe([[37, 238], [40, 241], [37, 244], [32, 243]], S), 'trim');
-  const spout = [[-85, 78, 18], [-96, 84, 16], [-112, 104, 12.5], [-122, 134, 10], [-125, 166, 8.5], [-131, 196, 7.5], [-146, 217, 7], [-164, 222, 7.5], [-176, 216, 8.5]] as const;
+  // The outlet stands above the mouth, so a full ewer does not run over while it is upright.
+  const spout = [[-85, 78, 18], [-96, 84, 16], [-112, 104, 12.5], [-122, 138, 10], [-126, 178, 8.5], [-132, 220, 7.5], [-146, 254, 7], [-165, 268, 7.5], [-179, 262, 8.5]] as const;
   // Leave two facets on either side of the spout axis open between y=56 and 104.
   // Join each cut perimeter to its matching octagon on the neck.
   const skin = (profile: Point2[], inset: number) => {

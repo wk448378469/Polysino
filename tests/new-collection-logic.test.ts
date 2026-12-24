@@ -57,6 +57,8 @@ describe('hollow instruments and vessels', () => {
   it('opens the ewer when its lid is removed', () => {
     const y = (lid: boolean) => {
       const ewer = make('hui-ewer', { lid });
+      // Upright and full, it must not run over through the spout.
+      expect(new Box3().setFromObject(part(ewer, 'spout_rim')).min.y).toBeGreaterThan(new Box3().setFromObject(part(ewer, 'lip')).max.y);
       const c = box(ewer, 'body').getCenter(new Vector3());
       return firstHit(ewer, new Vector3(c.x + .002, 1, c.z + .001), new Vector3(0, -1, 0))!.point.y;
     };
