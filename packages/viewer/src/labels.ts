@@ -435,8 +435,8 @@ const labels: Record<string, Localized> = {
     en: 'Slender diamonds circle the belly. Above the rounded shoulder, a narrow neck supports a domed lid with a pointed knob.',
   },
   'yi-lacquer-dish': {
-    zh: '黑漆打底，红黄两色沿盘壁绕成一圈。把视角转到盘口上方，可以看见内壁的红线朝盘心收拢。',
-    en: 'Red and yellow bands circle the black lacquer. Tilt the dish towards you to see the red lines converge on the centre.',
+    zh: '盘里一圈圈小弧形叫指甲纹，黄漆勾边，黑漆作底，一直排到盘心的红点。口沿那圈锯齿红黄相间。',
+    en: 'The small arcs ringing the inside are called the fingernail pattern. Yellow outlines them on black, down to a red spot at the centre. Red and yellow teeth run round the rim.',
   },
   'mongolian-deel': {
     zh: '从立领沿着纽扣往下看，衣襟向穿着者右侧斜去。转到背面，可以看到绸带怎样收住腰间的布料。',

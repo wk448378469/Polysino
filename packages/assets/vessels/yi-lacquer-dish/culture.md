@@ -6,22 +6,24 @@
 
 ## 形制要点
 
-| 部位 | 建模依据与观察方式 |
-|---|---|
-| 盘身与口沿 | 中国民族博物馆的高足漆盘口沿外撇，矮足漆盘较浅，下腹较圆。调整 `foot` 同时改变盘腹和圈足轮廓。 |
-| 圈足 | `foot_ring` 一圈着地，`foot_stem` 从下往上收细，接到盘底。翻到下方能看到 `foot_hollow`，凹口止于盘底以下。 |
-| 盘腔 | 顺着 `inner_lip` 看向内壁，盘底的红黄同心线围住平坦的盘心。外壁与内壁在口沿相接。 |
-| 髹饰 | `painted` 切换黑漆素胎和彩绘。外壁折纹、盘内放射线和口沿色带直接划分在器表。 |
+- 高足盘用来盛饭。柏克博物馆收有一件，1994 年采自喜德县依洛乡。盘身浅，口沿宽而外翻。盘底是平的，直径约 17.8 厘米（7 英寸），坐在细腰圈足上，圈足底宽约 16.5 厘米（6.5 英寸）。
+- 盘内的同心纹带由一个个半圆组成，叫“指甲纹”。口沿一圈是红黄相间的锯齿。
+- 盘心有一个小红圆，外面围着黄地。盘底外面涂黄。外壁下缘是放大的指甲纹，叫“铁链纹”，黑地几乎全被红色盖住。
+- 圈足底缘为红色，足面也画半圆，细腰处有黄色的尖纹垂下来。
+- 矮足盘较浅，下腹较圆，参看中国民族博物馆的藏品。
 
 ## 模型取舍
 
-两款轮廓分别参考馆藏照片。默认口径 28 厘米是展示估值。折纹、放射线、色带数量和圈足内腔按低多边形展示需要设计。两种器形共用这套简化纹带，便于比较轮廓。实际漆器的纹样、材料与制作传统因地域和匠人而异。
+- 口径 30 厘米和高 14 厘米由照片按圈足宽度推算，不是馆方数据。
+- 馆藏纹样更密，外壁还有细点、小椭圆和短线。模型每圈做 16 个半圆，省去细部。盘心外的九个红色半圆也没有做。
+- 矮足款沿用同一套纹样，它的比例和花纹是估计。圈足内腔看不到，也是估计。
 
 ## 来源
 
+- [柏克博物馆 · 村落漆器](https://www.burkemuseum.org/static/mountainpatterns/lacquer/village.html)，高足盘的照片、尺寸和逐部位说明，英文存档页。
 - [中国民族博物馆 · 彝族漆器](https://www.cnmuseum.com/cn/album/1901/0756-1.htm)，参看“彩绘高足漆盘”和“彩绘矮足漆盘”。
 - [中国非物质文化遗产网 · 彝族漆器髹饰技艺（四川省喜德县）](https://www.ihchina.cn/project_details/14552.html)，参照木胎工序与三色髹饰。
 
 ## English summary
 
-This wooden serving dish draws on lacquer work from Xide in Liangshan, Sichuan. It combines a black ground with red and yellow painting. A tall, flaring profile and a shallower low-foot profile draw on two museum photographs. The dimensions, hollow under the foot and shared geometric decoration are illustrative. Turn off the paint to compare the two forms.
+The tall dish serves rice. It follows one in the Burke Museum, collected in Xide, Liangshan, in 1994. The museum gives a flat underside 7 inches across and a foot 6.5 inches wide. The rim diameter of 30 cm and height of 14 cm are worked out from the photograph. Rings of half circles inside are called the fingernail pattern, and a larger version on the outer wall is called the iron chain. The model uses fewer, larger arcs and leaves out fine dots and lines. The low dish's proportions and paint are estimates.

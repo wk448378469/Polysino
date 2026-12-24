@@ -10,7 +10,7 @@ describe.each(['high', 'low'] as const)('Yi lacquer dish, %s foot', foot => {
     const dish = createAsset({ foot, painted });
     checkShell(dish);
     expect(Boolean(dish.getObjectByName('wall_yellow'))).toBe(painted);
-    expect(Boolean(dish.getObjectByName('inner_rays'))).toBe(painted);
+    expect(Boolean(dish.getObjectByName('inner_wall_yellow'))).toBe(painted);
     if (!painted) expect(dish.children.every(o => o.userData.zone === 'black')).toBe(true);
   });
 
@@ -20,9 +20,10 @@ describe.each(['high', 'low'] as const)('Yi lacquer dish, %s foot', foot => {
     const rim = box('rim');
     expect(box('foot_ring').min.y).toBeCloseTo(0, 6);
     expect(box('foot_stem').max.y).toBeCloseTo(box('dish_base').min.y, 6);
-    expect(rim.max.y).toBeCloseTo(diameter * (foot === 'high' ? .537 : .358), 3);
-    const radius = new Vector3().fromBufferAttribute((dish.getObjectByName('rim') as Mesh).geometry.getAttribute('position'), 0);
-    expect(Math.hypot(radius.x, radius.z) * 2).toBeCloseTo(diameter, 6);
+    expect(rim.max.y).toBeCloseTo(diameter * (foot === 'high' ? .467 : .36), 2);
+    const edge = (dish.getObjectByName('rim') as Mesh).geometry.getAttribute('position');
+    const radius = Math.max(...Array.from({ length: edge.count }, (_, i) => Math.hypot(edge.getX(i), edge.getZ(i))));
+    expect(radius * 2).toBeCloseTo(diameter, 6);
     // Shoot off-centre to avoid grazing a shared triangle edge.
     const fromAbove = new Raycaster(new Vector3(.006, 1, .003), new Vector3(0, -1, 0));
     const fromBelow = new Raycaster(new Vector3(.006, -1, .003), new Vector3(0, 1, 0));
@@ -33,6 +34,13 @@ describe.each(['high', 'low'] as const)('Yi lacquer dish, %s foot', foot => {
     expect(footCavity.point.y).toBeGreaterThan(0);
     expect(well.point.y).toBeGreaterThan(footCavity.point.y);
     expect(well.point.y).toBeLessThan(rim.min.y);
+    if (foot === 'high') {
+      // The Xide dish: foot 6.5 in, flat underside 7 in.
+      const wide = (name: string) => (box(name).max.x - box(name).min.x) / diameter * 30;
+      expect(wide('foot_ring')).toBeCloseTo(16.5, 0);
+      expect(wide('dish_base')).toBeCloseTo(17.8, 0);
+      expect(box('dish_base').max.y - box('dish_base').min.y).toBeLessThan(1e-6);
+    }
   });
 });
 
