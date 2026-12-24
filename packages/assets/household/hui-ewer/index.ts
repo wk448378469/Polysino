@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'hui-ewer', version: '0.1.1', category: 'household', ethnicGroups: ['hui'],
+  id: 'hui-ewer', version: '0.1.2', category: 'household', ethnicGroups: ['hui'],
   name: { zh: '回族汤瓶', en: 'Hui ablution ewer' },
   summary: {
     zh: '汤瓶是回族家庭盛水净身的壶，礼拜前的小净就用它冲洗。壶身上小下大，一侧高高伸出鹅颈般的细嘴，另一侧是耳朵形的把手。壶嘴比壶盖还高，平放时不会漏水。水流细而不断，既省水，又保证用的是活水。汤瓶的图样也常画在清真餐馆的招牌上。',
@@ -107,11 +107,12 @@ export function createAsset(input: Partial<EwerParams> = {}) {
       const k = r * Math.cos(step / 2) / Math.cos(u - m);
       return [k * Math.sin(u), v, k * Math.cos(u)];
     };
-    const petals = [];
-    for (let i = 0; i < 10; i++) {
-      if (i === 7 || i === 8) continue;
-      const c = i / 10 * Math.PI * 2 + .001, w = Math.PI / 10;
-      petals.push(surfaceRibbon(belly, [[c - w, 62], [c - w * .9, 82], [c - w * .5, 95], [c, 102], [c + w * .5, 95], [c + w * .9, 82], [c + w, 62]], 2.6, .9));
+    // Each petal spans two facets of the wall and turns where the wall does, so no line dips under the surface.
+    const petals = [], w = Math.PI / 8;
+    for (let i = 0; i < 8; i++) {
+      if (i === 6) continue; // the spout
+      const c = i * Math.PI / 4;
+      for (const k of [-1, 1]) petals.push(surfaceRibbon(belly, [[c + k * w * .95, 58], [c + k * w * .95, 78], [c + k * w * .55, 94], [c + k * .004, 102]], 2.6, .9));
     }
     b.add('petal_band', combine(petals), 'trim');
     b.add('belly_rings', combine([ring(56, 82.4, 2), ring(110, 74, 2), ring(136, 60.4, 2)]), 'trim');
