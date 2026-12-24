@@ -313,7 +313,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Gelao bamboo ball](packages/assets/games/gelao-bamboo-ball/culture.md) | Games | hollow or solid, diameter, stick |
+| [Gelao bamboo ball](packages/assets/games/gelao-bamboo-ball/culture.md) | Games | diameter, pole, strip colours |
 
 ### Mulao
 

@@ -196,6 +196,16 @@ describe('hollow vessels and shells', () => {
     expect(beads.filter(o => touches(o, part(beaded, 'side')))).toHaveLength(66);
   });
 
+  it('winds the bamboo ball closed on every side', () => {
+    const g = make('gelao-bamboo-ball'), c = new Box3().setFromObject(part(g, 'strips')).getCenter(new Vector3());
+    for (let i = 0; i < 200; i++) {
+      const y = 1 - (i + .5) / 100, a = i * 2.39996, r = Math.sqrt(1 - y * y), out = new Vector3(r * Math.cos(a), y, r * Math.sin(a));
+      const first = hits(g, c.clone().add(out).toArray(), out.negate().toArray())[0];
+      // Whatever a ray meets first lies near the surface, so no gap opens onto the hollow.
+      expect(first!.point.distanceTo(c)).toBeGreaterThan(.075 * .9);
+    }
+  });
+
   it('faces the outer side of each bamboo strip outward', () => {
     const g = make('gelao-bamboo-ball'), mesh = part(g, 'strip_lines');
     const p = mesh.geometry.getAttribute('position'), n = mesh.geometry.getAttribute('normal');

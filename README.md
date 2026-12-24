@@ -313,7 +313,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [仡佬族篾鸡蛋](packages/assets/games/gelao-bamboo-ball/culture.md) | 游艺 | 空心或实心、直径、赶球棍 |
+| [仡佬族篾鸡蛋](packages/assets/games/gelao-bamboo-ball/culture.md) | 游艺 | 直径、赶球竿、篾色 |
 
 ### 仫佬族
 

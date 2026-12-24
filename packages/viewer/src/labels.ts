@@ -79,8 +79,8 @@ const labels: Record<string, Localized> = {
     en: 'Each large ring goes right round both rods, kept in place by small staples. At a shake it strikes the wood, and the little rings below clash along with it.',
   },
   'gelao-bamboo-ball': {
-    zh: '篾圈一条压着一条，绕出一只镂空的球。从缝里往下看，石子和铜钱就躺在球底。',
-    en: 'Bamboo bands pass over and under one another to make an open ball. Look through the gaps for the pebbles and coins inside.',
+    zh: '篾条一条压着一条，把球缠得密不透缝。里面藏着石子和铜钱，看不见，滚起来却听得到。',
+    en: 'Bamboo strips pass over and under one another until the ball is closed. The pebbles and coins inside stay out of sight, but they rattle as it rolls.',
   },
   'mulao-coal-pot': {
     zh: '黑亮的表面是松烟熏出来的。颈下两道弦纹夹着一圈水波，是罐坯还软的时候随手划上去的。',
@@ -750,13 +750,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'gelao-bamboo-ball': p => {
-    if (p.filling === 'straw') return {
-      zh: '这只球塞满稻草，滚起来没有声响。篾条紧紧箍在外面，抛接时更沉实。',
-      en: 'This ball is packed with straw and rolls without a rattle. Bamboo bands hold the filling tight.',
-    };
     if (p.stick === true) return {
-      zh: '旁边的弯头棍用来赶球。球里装着石子和铜钱，滚到哪里，响到哪里。',
-      en: 'The crooked stick drives the ball. Pebbles and coins inside make it rattle wherever it rolls.',
+      zh: '旁边的青竹竿用来赶球，一头削得露出白木。球里装着石子和铜钱，滚到哪里，响到哪里。',
+      en: 'The green bamboo pole drives the ball, and its end is pared to the pale wood. Pebbles and coins inside make it rattle wherever it rolls.',
     };
   },
   'mulao-coal-pot': p => {
