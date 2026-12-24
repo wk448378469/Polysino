@@ -67,8 +67,8 @@ const labels: Record<string, Localized> = {
     en: 'The fingerboard is bare, without a single fret. The head tilts back, so each string bends over the nut before reaching its peg. Small holes form a diamond on the soundboard.',
   },
   'qiang-flute': {
-    zh: '两排音孔齐齐并列，一根手指要同时按住两个。管头那对竹簧含进嘴里，双管一起出声。',
-    en: 'The holes line up in pairs, so each finger covers two at once. Both bamboo reeds go in the mouth and the pipes sound together.',
+    zh: '竹管削得方方正正，两支并起来也只有两厘米宽。音孔成对排着，一根手指同时按住两个。管尾特意留着粗粗的竹节。',
+    en: 'The bamboo is shaved square, and the pair is only two centimetres wide. Each finger covers two holes at once. A thick node is left at the foot of each pipe.',
   },
   'manchu-octagonal-drum': {
     zh: '成对的铜钹从七个花形孔里探出半边，手一摇就响。朝下的那边没有开孔，留给两束长穗。',

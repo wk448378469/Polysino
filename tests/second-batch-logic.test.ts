@@ -1806,3 +1806,22 @@ describe('Lahu gourd mouth organ', () => {
     expect(floatingParts(make('lahu-gourd-sheng', { tassel: true }), .0016)).toEqual([]);
   });
 });
+
+describe('Qiang flute', () => {
+  it.each(['six', 'five'])('shaves both pipes square with %s pairs of holes', holes => {
+    const flute = make('qiang-flute', { holes, tassel: false }), count = holes === 'six' ? 6 : 5;
+    const pos = part(flute, 'pipes').geometry.getAttribute('position'), whole = new Box3().setFromObject(part(flute, 'pipes'));
+    const middle = Array.from({ length: pos.count }, (_, i) => i).filter(i => Math.abs(pos.getX(i) - whole.min.x) < .001);
+    const span = (at: (i: number) => number) => Math.max(...middle.map(at)) - Math.min(...middle.map(at));
+    // Each pipe is 1 cm across, and the foot is thicker.
+    expect(span(i => pos.getZ(i))).toBeCloseTo(.02, 3);
+    expect(span(i => pos.getY(i))).toBeCloseTo(.01, 4);
+    expect(whole.max.y - whole.min.y).toBeGreaterThan(.012);
+    const bores = copiesOf(part(flute, 'finger_holes'), count * 2).map(o => new Box3().setFromObject(o));
+    for (const o of bores) {
+      expect(o.max.x - o.min.x).toBeCloseTo(.0042, 4);
+      expect(o.max.z - o.min.z).toBeCloseTo(.0042, 3);
+    }
+    checkShell(only(make('qiang-flute', { holes, tassel: false }), 'pipes', 'finger_holes'));
+  });
+});
