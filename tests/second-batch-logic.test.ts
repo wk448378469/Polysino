@@ -1832,3 +1832,25 @@ describe('Qiang flute', () => {
     checkShell(only(make('qiang-flute', { holes, tassel: false }), 'pipes', 'finger_holes'));
   });
 });
+
+describe('iron-ring rattle', () => {
+  it.each([['wood', .36], ['wood', .5], ['horn', .57]] as const)('passes both big rings round the %s body at %s m', (kind, length) => {
+    const rattle = make('sapayi', { kind, length }), rods = part(rattle, 'rods');
+    const small = copiesOf(part(rattle, 'small_rings'), 16), bigs = copiesOf(part(rattle, 'big_rings'), 2);
+    expect(copiesOf(rods, kind === 'horn' ? 1 : 2)).toHaveLength(kind === 'horn' ? 1 : 2);
+    expect(copiesOf(part(rattle, 'staples'), kind === 'horn' ? 2 : 4)).toHaveLength(kind === 'horn' ? 2 : 4);
+    const middle = new Box3().setFromObject(rods);
+    for (const ring of bigs) {
+      const box = new Box3().setFromObject(ring), size = box.getSize(new Vector3());
+      // 11 cm across, hung square to the rods, with the rods inside it.
+      expect(size.z).toBeGreaterThan(.105);
+      expect(size.z).toBeLessThan(.115);
+      expect(size.x).toBeLessThan(.007);
+      expect(box.min.z).toBeLessThan(middle.min.z);
+      expect(box.max.z).toBeGreaterThan(middle.max.z);
+      expect(small.filter(o => touches(o, ring))).toHaveLength(8);
+    }
+    expect(touches(bigs[0]!, bigs[1]!)).toBe(false);
+    expect(touches(part(rattle, 'small_rings'), part(rattle, 'stand'))).toBe(false);
+  });
+});

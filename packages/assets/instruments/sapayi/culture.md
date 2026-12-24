@@ -6,22 +6,28 @@
 
 ## 看点与建模
 
-- 木制的一种用两根硬木棒并排，长约 50 厘米，挂两只直径约 11 厘米的大铁环，每只大环套 8 至 10 个小环。
-- 羊角制的一种，馆藏实例长 57.8 厘米。另有长约 47 厘米、每环 9 至 15 个小环的记载。
-- 演奏时摇动，也用棒身碰击肩、手，让铁环相撞。
+- 木制的一种用两根硬木棒并排，长 35 至 50 厘米，套两只直径约 11 厘米的大铁环，每只大环再串 7 至 10 个小环。
+- 模型照“看得见的音乐”乐器收藏里一件维吾尔族萨巴依的照片做，那件长 36、宽 10、厚 5 厘米。木棒是车旋出来的，一头是握柄，中段有几道环棱，另一头收成尖顶。
+- 大铁环绕着两根棒整个套过去，在棒面上从四个小铁扣下面穿过，扣子底下垫白铁片。小环都落在大环底部。
+- 古老的一种用一支羊角，角身包铁皮保护，也让声音更清脆。馆藏实例长 57.8 厘米，另有约 47 厘米的记载。
+- 演奏时握住下端摇动，也用棒身碰击肩、手，让铁环相撞。
 
 ## 模型取舍
 
-- 羊角的弯度、镶饰和展示架为估计。
-- 小环数量是可调参数，各地做法并不统一。
+- 羊角制的没有照片，弯度、粗细和环扣是估计。原来做成一对羊角，两处资料都写一支，已改为一支。
+- 小环的数目各处说法不同，有 5 至 6、7 至 10、9 至 15 个几种，做成可调参数。
+- 大环的绞丝纹没有做。展示架是为了让铁环悬空，不属于乐器。
 
 ## 来源
 
-2026-12-22 检索。
+2026-12-22 检索，2026-12-24 补充。
 
+- [看得见的音乐 · 萨巴依](https://musicaparaver.org/instruments/sapayi)，西班牙的世界乐器收藏，照片和尺寸。
+- [洪啸音乐教育工作站 · 萨巴依](https://old.hongxiao.com/DY/Article/musicnatural/chianUSA/minyuedaji/jinshu/200509/447.html)，古今两种形制、环径、环数和铁皮。
+- [中音在线 · 萨巴依](http://www.musiceol.com/news/html/2015-9/20159816403088366524.html)，只读到搜索摘录，单支羊角、角长和小环数。
 - [百度百科 · 萨巴依](https://baike.baidu.com/item/%E8%90%A8%E5%B7%B4%E4%BE%9D/491934)，馆藏羊角萨巴依尺寸。
 - [中国民族乐器网 · 萨巴依制作](https://zgmzyq.cn/en/operating-guide/how-to-make-sabai.html)，只读到搜索摘录，木制形制、环径和环数。
 
 ## English summary
 
-A shaken rattle shared by Uzbek and Uyghur performers in Xinjiang. Two hardwood rods or horns carry large iron rings strung with smaller ones. Common wooden forms are about 50 cm long and one museum horn example measures 57.8 cm. Horn curves, mounts and the display stand are estimates.
+A shaken rattle shared by Uzbek and Uyghur performers in Xinjiang. The wooden form follows a photograph of a Uyghur piece 36 cm long. Two turned rods lie side by side, and each big iron ring goes right round both, held under small staples. Smaller rings slide along the bottom. Written sources give 35 to 50 cm for wooden ones. The older form uses a single horn, and one museum example measures 57.8 cm. The horn's curve and fittings are estimates, and the stand is for display.

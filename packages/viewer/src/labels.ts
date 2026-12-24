@@ -75,8 +75,8 @@ const labels: Record<string, Localized> = {
     en: 'Pairs of brass cymbals stand half out of seven flower-shaped openings and ring at a shake. The lowest side has no opening. It holds the two tassels.',
   },
   'sapayi': {
-    zh: '大铁环穿在木棒的环扣上，小铁环又套着大环。摇一下，两层铁环一齐撞响。',
-    en: 'Large iron rings hang from the rods and smaller ones hang from those. One shake sets both layers clashing.',
+    zh: '大铁环绕着两根木棒套了一整圈，只靠棒面上的小铁扣拦住。摇一下，大环打在木棒上，底下那串小环跟着响。',
+    en: 'Each large ring goes right round both rods, kept in place by small staples. At a shake it strikes the wood, and the little rings below clash along with it.',
   },
   'gelao-bamboo-ball': {
     zh: '篾圈一条压着一条，绕出一只镂空的球。从缝里往下看，石子和铜钱就躺在球底。',
@@ -745,8 +745,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   },
   'sapayi': p => {
     if (p.kind === 'horn') return {
-      zh: '两只羊角弯成一对，角上挂着大铁环。早先多用这种天然的弯角，木棒是后来常见的做法。',
-      en: 'A pair of curved horns carries the large iron rings. Horn was used in earlier times. Wooden rods later became common.',
+      zh: '一支弯弯的羊角，套着两只大铁环。环子撞到的地方包了铁皮，免得把角打坏。木棒是后来常见的做法。',
+      en: 'A single curved horn carries the large iron rings. Sheet iron guards it where they strike. Wooden rods later became common.',
     };
   },
   'gelao-bamboo-ball': p => {
