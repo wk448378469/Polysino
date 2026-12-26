@@ -32,7 +32,7 @@
 - [一站阅读 · 古老的瑶族长鼓](https://www.a-site.cn/article/148015.html)，面径、腰径、鼓钉、竹管和彩绘题材。
 - [新浪博客 · 瑶族文化遗产（二）](https://blog.sina.com.cn/s/blog_4bb2af550100075s.html)，各地长鼓的分别和绳索调音。
 - [中国非物质文化遗产网 · 瑶族长鼓舞](https://www.ihchina.cn/project_details/13041.html)，鼓形、羊皮、流传地区。
-- [中国非物质文化遗产网 · 小长鼓舞](https://www.ihchina.cn/project_details/13044.html)，小长鼓与排瑶长鼓的分别，只读到搜索摘录。
+- [中国非物质文化遗产网 · 小长鼓舞](https://www.ihchina.cn/project_details/13044.html)，连山过山瑶的小长鼓、名称由来和“造鼓舞”，2026-12-26 读过原文。
 - [中国非物质文化遗产网 · 黄泥鼓舞](https://www.ihchina.cn/project_details/13045.html)，公鼓与母鼓。
 
 ## English summary

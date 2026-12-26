@@ -38,7 +38,7 @@
 - [台湾历史博物馆 · 排湾族连杯 2002.004.0085](https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2002.004.0085)，照片、尺寸、形制和用途。
 - [台湾历史博物馆 · 排湾族喝酒连杯 2017.025.0198](https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.025.0198)，照片和尺寸。
 - [顺益台湾原住民博物馆 · 连杯 M047800](https://museum.org.tw/collection_detail.php?id=43)，照片、长度和用途。
-- [史语所历史文物陈列馆 · 双连杯](https://museum.sinica.edu.tw/collection/19/item/514/)，只读到搜索摘录，尺寸。
+- [史语所历史文物陈列馆 · 双连杯](https://museum.sinica.edu.tw/collection/19/item/514/)，尺寸，木料一体雕成，刻 14 个人、三条蛇，2026-12-26 读过原文。
 - [大英博物馆 · As1965,01.2](https://www.britishmuseum.org/collection/object/A_As1965-01-2)，只读到搜索摘录，尺寸。
 - [自然科学博物馆 · 连杯](http://digimuse.nmns.edu.tw/Demo_2011/showMetadata.aspx?ObjectId=0b000001800347ac&TypeKind=kuUK&Type=nation&Part=&Domain=ha&Field=et)，只读到搜索摘录，常见长度和菱形杯。
 - [开放博物馆 · 排湾族连杯（安朔）](https://mioe.openmuseum.tw/muse/digi_object/1a9515adc2aa6946291a1f5f773f4919)，只读到搜索摘录，尺寸和地点。

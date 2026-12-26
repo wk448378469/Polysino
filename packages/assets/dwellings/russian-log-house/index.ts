@@ -5,13 +5,13 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'russian-log-house', version: '0.1.0', category: 'dwellings', ethnicGroups: ['russian'],
+  id: 'russian-log-house', version: '0.1.1', category: 'dwellings', ethnicGroups: ['russian'],
   name: { zh: '俄罗斯族木刻楞', en: 'Russian log house' },
   summary: {
-    zh: '额尔古纳河边的俄罗斯族人家，把落叶松原木一根根横着垒起来，墙角互相咬住，缝里塞进苔藓挡风。人字形铁皮顶盖住阁楼。窗是家里最用心的地方，窗套刻着花，刷成白色和蓝色，百叶窗板白天敞开。',
-    en: 'Along the Ergun River, Russian families lay larch logs one on another, lock them at the corners and pack the seams with moss against the wind. A gabled tin roof covers the loft. The windows get the most care. Their surrounds are carved and painted white and blue, with shutters thrown open by day.',
+    zh: '额尔古纳河边的俄罗斯族人家，把原木一根根横着垒起来，墙角互相咬住，层与层之间夹上茅蒿挡风。人字形铁皮顶盖住阁楼。窗是家里最用心的地方，窗套刻着花，刷成白色和蓝色，百叶窗板白天敞开。',
+    en: 'Along the Ergun River, Russian families lay logs one on another, lock them at the corners and pack dry grass between the courses against the wind. A gabled tin roof covers the loft. The windows get the most care. Their surrounds are carved and painted white and blue, with shutters thrown open by day.',
   },
-  tags: ['内蒙古', '额尔古纳', '恩和', '室韦', '呼伦贝尔', '新疆', '塔城', '落叶松', '苔藓', '雕花窗', 'Inner Mongolia', 'Ergun', 'Enhe', 'log cabin', 'timber', 'larch', 'house'],
+  tags: ['内蒙古', '额尔古纳', '恩和', '室韦', '呼伦贝尔', '新疆', '塔城', '原木', '雕花窗', 'Inner Mongolia', 'Ergun', 'Enhe', 'log cabin', 'timber', 'house'],
   dimensions: [8.75, 6.26, 8.428], triangleBudget: 5000, license: 'CC-BY-4.0',
 };
 
@@ -19,7 +19,7 @@ export const params = defineParams({
   layers: {
     type: 'range', default: 16, min: 15, max: 18, step: 1, affects: 'geometry',
     label: { zh: '原木层数', en: 'Log courses' },
-    describe: { zh: '一般垒 15 至 18 层。', en: 'Usually 15 to 18 courses.' },
+    describe: { zh: '墙身垒多少层原木，层数是估计。', en: 'How many logs make up the wall. The count is an estimate.' },
   },
   shutters: {
     type: 'choice', options: ['open', 'closed'], default: 'open', affects: 'geometry',
@@ -28,7 +28,7 @@ export const params = defineParams({
     describe: { zh: '白天敞开，夜里合上。', en: 'Open by day and closed at night.' },
   },
   porch: { type: 'toggle', default: true, affects: 'geometry', label: { zh: '门斗', en: 'Porch' }, describe: { zh: '挡风的小门厅。', en: 'A small enclosed porch that keeps out the wind.' } },
-  logColor: { type: 'color', default: '#c08f4b', label: { zh: '原木', en: 'Logs' }, describe: { zh: '落叶松的黄褐色。', en: 'Golden brown larch.' } },
+  logColor: { type: 'color', default: '#c08f4b', label: { zh: '原木', en: 'Logs' }, describe: { zh: '原木的黄褐色。', en: 'Golden brown timber.' } },
   roofColor: { type: 'color', default: '#7a4a3c', label: { zh: '铁皮顶', en: 'Tin roof' }, describe: { zh: '常涂紫色或棕色。', en: 'Usually painted purple or brown.' } },
   trimColor: { type: 'color', default: '#3f7fae', label: { zh: '彩绘', en: 'Painted trim' }, describe: { zh: '窗套、窗板和檐板的蓝、绿色。', en: 'Blue or green on surrounds, shutters and eaves.' } },
 });
@@ -48,11 +48,11 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
 export function createAsset(input: Partial<RussianLogHouseParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('log', p.logColor).zone('roof', p.roofColor).zone('trim', p.trimColor)
-    .zone('white', '#f1eee4').zone('moss', '#6f7446').zone('glass', '#24343c').zone('brick', '#a4553d').zone('stone', '#8b8a84');
+    .zone('white', '#f1eee4').zone('packing', '#8c7c4c').zone('glass', '#24343c').zone('brick', '#a4553d').zone('stone', '#8b8a84');
   const W = 7.6, D = 5.6, r = .105, pitch = .185, base = .32, hx = W / 2, hz = D / 2, out = .3, eave = base + p.layers * pitch + .05;
   b.add('footing', combine([-1, 1].flatMap(k => [box([W + .35, base, .4], [0, base / 2, k * hz]), box([.4, base, D - .4], [k * hx, base / 2, 0])])), 'stone');
   // Side walls sit half a course higher, so the logs saddle at each corner.
-  const long: BufferGeometry[] = [], ends: BufferGeometry[] = [], moss: BufferGeometry[] = [];
+  const long: BufferGeometry[] = [], ends: BufferGeometry[] = [], packing: BufferGeometry[] = [];
   const log = (a: Vector3Tuple, c: Vector3Tuple, i: number) => rod(a, c, r * (i % 2 ? 1 : .96), 6, r * (i % 2 ? .96 : 1));
   for (let i = 0; i < p.layers; i++) {
     const y = base + r + i * pitch;
@@ -63,13 +63,13 @@ export function createAsset(input: Partial<RussianLogHouseParams> = {}) {
     }
   }
   b.add('logs', combine(long), 'log'); b.add('logs_alternate', combine(ends), 'log', { shade: .88 });
-  for (const k of [-1, 1]) moss.push(box([W, p.layers * pitch, .1], [0, base + p.layers * pitch / 2, k * hz]), box([.1, p.layers * pitch, D], [k * hx, base + p.layers * pitch / 2, 0]));
-  b.add('moss_seams', combine(moss), 'moss');
+  for (const k of [-1, 1]) packing.push(box([W, p.layers * pitch, .1], [0, base + p.layers * pitch / 2, k * hz]), box([.1, p.layers * pitch, D], [k * hx, base + p.layers * pitch / 2, 0]));
+  b.add('packing_seams', combine(packing), 'packing');
   // Boarded gables and a seamed tin roof.
   const over = .5, gx = hx + .55, rise = 2.25, ridge = eave + rise, slope = rise / hz;
   const boards = 10;
   b.add('gable_boards', combine([-1, 1].flatMap(k => Array.from({ length: boards }, (_, i) => { const a = -hz + D * i / boards, c = a + D / boards - .025, h = (z: number) => eave - .1 + Math.max(.02, (hz - Math.abs(z)) * slope); const m: Point2[] = a < 0 && c > 0 ? [[0, h(0)]] : []; return extrudeSide([[a, eave - .1], [c, eave - .1], [c, h(c)], ...m, [a, h(a)]], .06).translate(k * hx, 0, 0); }))), 'log', { shade: 1.12 });
-  b.add('gable_backs', combine([-1, 1].map(k => extrudeSide([[-hz, eave - .1], [hz, eave - .1], [0, ridge - .12]], .03).translate(k * hx, 0, 0))), 'moss', { shade: .6 });
+  b.add('gable_backs', combine([-1, 1].map(k => extrudeSide([[-hz, eave - .1], [hz, eave - .1], [0, ridge - .12]], .03).translate(k * hx, 0, 0))), 'packing', { shade: .6 });
   const ez = hz + over, ey = eave - over * slope, a = Math.atan(slope), sl = Math.hypot(ez, ridge - ey);
   const pane = (k: number, g: BufferGeometry) => g.rotateX(k * a).translate(0, (ridge + ey) / 2 + .05, k * ez / 2);
   b.add('tin_roof', combine([-1, 1].map(k => pane(k, box([2 * gx, .06, sl])))), 'roof');

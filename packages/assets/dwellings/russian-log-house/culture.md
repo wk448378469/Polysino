@@ -6,23 +6,23 @@
 
 ## 看点与建模
 
-- 落叶松原木层层横叠，转角开槽咬合，缝间填苔藓。原木直径约 20 厘米，一般垒 15 至 18 层。
-- 屋顶为人字形，今日多盖彩色铁皮。门窗套、檐板常有雕花和彩绘。
-- 基础早先用原木，后来多用石或混凝土。
+- 墙身全用原木横着叠起来。额尔古纳恩和的传承人李祖庆讲，原木两端开牙卯互相咬合，再用木楔固定；上层原木底下凿一条浅槽，中间夹“茅蒿”，逐层往上垒。
+- 屋顶为人字形，今日多盖彩色铁皮。门檐、窗檐和房檐有雕刻和彩绘，李家刻的是云字边、牡丹花和祥云。
 
 ## 模型取舍
 
-- 开间、进深、门斗和烟囱的位置为估计。
+- 原木直径（约 20 厘米）和层数（15 至 18）是估计。早先的笔记把这两个数，还有落叶松、苔藓填缝和基础的做法，记在下列网页名下；2026-12-26 重读原文，没有找到这些内容，**待核实**。
+- 开间、进深、门斗和烟囱的位置为估计。石基也是估计。
 - 转角用交错的圆木表示咬合，没有刻出每一道槽。室内没有展示。
 
 ## 来源
 
-2026-12-22 检索。
+2026-12-22 检索，2026-12-26 重读原文。
 
-- [中国非物质文化遗产网 · 俄罗斯族民居营造技艺](https://www.ihchina.cn/project_details/14694.html)，新疆的营造传统。
-- [中国非物质文化遗产网 · 木刻楞](https://www.ihchina.cn/news_1_details/9862.html)，额尔古纳的材料与结构。
-- [腾讯新闻 · 木刻楞](https://news.qq.com/rain/a/20230417A07J1A00)，只读到搜索摘录，原木直径与层数。
-- [内蒙古非物质文化遗产网 · 木刻楞](https://web.ichnmg.cn/project/detail.shtml?ichId=1140)，只读到搜索摘录，营造工序。
+- [中国非物质文化遗产网 · 俄罗斯族民居营造技艺](https://www.ihchina.cn/project_details/14694.html)，新疆塔城的营造传统，多为砖木结构，也有纯木的。
+- [中国非物质文化遗产网 · 木刻楞](https://www.ihchina.cn/news_1_details/9862.html)，额尔古纳木刻楞以原木叠摞为墙。
+- [中国新闻网 · 初探中国俄式建筑“木刻楞”](https://news.qq.com/rain/a/20230417A07J1A00)，咬合、填缝、雕刻，已读原文。
+- [内蒙古非物质文化遗产网 · 木刻楞](https://web.ichnmg.cn/project/detail.shtml?ichId=1140)，页面打不开，只读到搜索摘录。
 
 ## 参考图片
 
@@ -34,4 +34,4 @@
 
 ## English summary
 
-A log house of the Russian ethnic group in China, modelled on homes in Ergun, Inner Mongolia. Larch logs interlock at the corners with moss in the seams. Reports give logs about 20 cm thick and 15 to 18 courses. Carved, painted surrounds frame the windows. Plan size, porch and chimney position are estimates.
+A log house of the Russian ethnic group in China, modelled on homes in Ergun, Inner Mongolia. A local master builder describes notched ends locked with wooden wedges and dry grass laid between the courses. Log thickness and the number of courses are estimates. Carved, painted surrounds frame the windows. Plan size, porch and chimney position are estimates.
