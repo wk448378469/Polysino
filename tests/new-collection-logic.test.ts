@@ -84,6 +84,13 @@ describe('strings, supports and joints', () => {
     expect(s.min.x - limbs.min.x).toBeLessThan(.02);
     expect(gap(s, box(bow, 'nut')) <= .001).toBe(string === 'drawn');
   });
+  it('keeps the crossbow string the same length when it is drawn', () => {
+    const half = (string: string, length: number) => {
+      const s = box(make('lisu-crossbow', { string, length }), 'string');
+      return Math.hypot(s.max.x, s.max.z - s.min.z);
+    };
+    for (const length of [.57, .74, .8]) expect(Math.abs(half('drawn', length) - half('rest', length))).toBeLessThan(.012);
+  });
   it('sets every platform shoe block against the sole', () => {
     for (const sole of ['horseHoof', 'flowerpot', 'boat']) for (const heel of [.05, .1, .15]) {
       const shoes = make('manchu-platform-shoes', { sole, heel });

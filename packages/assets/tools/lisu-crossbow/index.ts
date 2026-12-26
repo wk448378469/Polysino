@@ -5,14 +5,14 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'lisu-crossbow', version: '0.1.0', category: 'tools', ethnicGroups: ['lisu'],
+  id: 'lisu-crossbow', version: '0.2.0', category: 'tools', ethnicGroups: ['lisu'],
   name: { zh: '傈僳族弩', en: 'Lisu crossbow' },
   summary: {
     zh: '怒江、维西的峡谷里，弩是傈僳族男子从前随身的猎具，节日上还要比一比谁射得准。弩身是一条木托，弓片横穿前端，麻弦向后拉，扣进弦槽，扳动骨制的弩机便把弦顶出去。整张弩不用一件金属。',
     en: 'In the gorges of the Nujiang and Weixi, Lisu men once carried crossbows to hunt and still test their aim at festivals. A springy wooden bow passes through the front of the stock. The hemp string catches in a notch and a bone trigger pushes it free. This regional type uses no metal at all.',
   },
   tags: ['云南', '怒江', '维西', '狩猎', '弩弓', '射弩', 'Yunnan', 'Nujiang', 'Weixi', 'hunting', 'archery', 'wood'],
-  dimensions: [0.958, 0.161, 0.847], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.958, 0.157, 0.847], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -52,30 +52,42 @@ export function createAsset(input: Partial<CrossbowParams> = {}) {
   const h = p.length / 2, y0 = .085, top = y0 + .065, bowZ = h - .075, bowY = y0 + .034;
   // The stock is deepest where the bow passes through and slims behind the trigger.
   b.add('stock', extrudeSide([[h, y0 + .026], [h, top], [-.05, top], [-h * .45, top - .006], [-h, top - .014], [-h, y0 + .016], [-h * .55, y0 + .026],
-    [-.04, y0 + .022], [.03, y0 + .024], [bowZ - .08, y0 + .012], [bowZ - .03, y0], [bowZ + .03, y0]], .03, { bevel: .003 }), 'stock');
+    [-.04, y0 + .022], [.03, y0 + .024], [bowZ - .08, y0 + .012], [bowZ - .03, y0], [bowZ + .03, y0]], .021, { bevel: .003 }), 'stock');
   b.add('bolt_groove', box([.005, .002, .25], [0, top + .0002, h - .127]), 'shadow');
-  b.add('nut', box([.022, .012, .03], [0, top + .003, -.004]), 'bone');
-  b.add('nut_notch', box([.0225, .004, .005], [0, top + .0085, -.001]), 'shadow');
+  b.add('nut', box([.0165, .008, .07], [0, top, -.004]), 'bone');
+  b.add('nut_notch', box([.017, .004, .005], [0, top + .0035, -.001]), 'shadow');
   b.add('trigger', extrudeSide([[-.004, top + .003], [.004, top + .003], [.006, y0 + .02], [.016, y0 - .035], [.008, y0 - .04], [-.006, y0 + .018]], .008), 'bone');
-  b.add('trigger_pin', rod([-.019, y0 + .034, .001], [.019, y0 + .034, .001], .003, 6), 'bamboo');
+  b.add('trigger_pin', rod([-.0145, y0 + .034, .001], [.0145, y0 + .034, .001], .003, 6), 'bamboo');
   const drawn = p.string === 'drawn';
-  const tipX = drawn ? .425 : .478, tipZ = bowZ - (drawn ? .175 : .06);
+  // Drawing pulls the tips back until the string, whose length is fixed, reaches the notch.
+  const span = .478, set = .11, arm = Math.hypot(span, set);
+  let back = set;
+  if (drawn) {
+    let hi = .3;
+    for (let i = 0; i < 30; i++) {
+      const d = (back + hi) / 2;
+      if (Math.hypot(.97 * Math.sqrt(arm ** 2 - d ** 2), bowZ - d) > .97 * span) back = d; else hi = d;
+    }
+  }
+  const tipX = Math.sqrt(arm ** 2 - back ** 2), tipZ = bowZ - back;
+  // The bow bends near the stock; its arms run out nearly straight.
+  const curve = (t: number) => bowZ + (tipZ - bowZ) * t ** (drawn ? 1.45 : 1.25);
   const limb = (k: number) => Array.from({ length: 7 }, (_, i) => {
     const t = i / 6;
-    return { at: [k * tipX * t, bowY, bowZ + (tipZ - bowZ) * t ** 1.9] as Vector3Tuple, rx: .019 - .01 * t, ry: .009 - .004 * t };
+    return { at: [k * tipX * t, bowY, curve(t)] as Vector3Tuple, rx: .019 - .01 * t, ry: .009 - .004 * t };
   });
   b.add('bow', combine([1, -1].map((k) => loft(limb(k), { sides: 6, side: [0, 1, 0] }))), 'bow');
-  const wrap = (k: number, t: number) => loft([t - .012, t + .012].map((s) => ({ at: [k * tipX * s, bowY, bowZ + (tipZ - bowZ) * s ** 1.9] as Vector3Tuple, rx: .021 - .01 * s, ry: .011 - .004 * s })), { sides: 6, side: [0, 1, 0] });
+  const wrap = (k: number, t: number) => loft([t - .012, t + .012].map((s) => ({ at: [k * tipX * s, bowY, curve(s)] as Vector3Tuple, rx: .021 - .01 * s, ry: .011 - .004 * s })), { sides: 6, side: [0, 1, 0] });
   b.add('bow_bindings', combine([1, -1].flatMap((k) => [wrap(k, .06), wrap(k, .97)])), 'hemp', { shade: .75 });
   // Over the stock the string rides just above the groove.
-  const mid: Vector3Tuple = [0, top + (drawn ? .009 : .0025), drawn ? -.001 : tipZ - .004];
+  const mid: Vector3Tuple = [0, top + (drawn ? .0055 : .0025), drawn ? -.001 : tipZ - .004];
   const tips = [-1, 1].map((k): Vector3Tuple => [k * tipX * .97, bowY, tipZ + .004]);
-  const over = [-1, 1].map((k): Vector3Tuple => [k * .013, mid[1], mid[2]]);
+  const over = [-1, 1].map((k): Vector3Tuple => [k * .0095, mid[1], mid[2]]);
   b.add('string', combine([rod(tips[0]!, over[0]!, .0018, 4), rod(over[0]!, over[1]!, .0018, 4), rod(over[1]!, tips[1]!, .0018, 4)]), 'hemp');
   const bolt = (x: number, y: number, z: number, len: number) => [
     rod([x, y, z], [x, y, z + len - .025], .0026, 5), rod([x, y, z + len - .025], [x, y, z + len], .0032, 5, .0004),
     extrudeFront([[-.014, 0], [.014, 0], [.004, .045], [-.004, .045]], .0012).rotateX(Math.PI / 2).translate(x, y, z + .012)];
-  b.add('bolt', combine(bolt(0, top + .0042, drawn ? .012 : tipZ + .004, drawn ? .33 : Math.min(.3, h - tipZ + .1))), 'bamboo');
+  b.add('bolt', combine(bolt(0, top + (drawn ? .0064 : .0042), drawn ? .012 : tipZ + .004, drawn ? .33 : Math.min(.3, h - tipZ + .1))), 'bamboo');
   b.add('display_rests', combine([bowZ - .16, -h * .7].map((z) => box([.1, z > 0 ? y0 + .02 : y0 + .024, .03], [0, (z > 0 ? y0 + .02 : y0 + .024) / 2, z]))), 'rest');
   if (p.quiver) {
     const x = .24, y = .034, a = -h + .02, e = a + .3;
