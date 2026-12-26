@@ -135,7 +135,7 @@ export function createAsset(input: Partial<DombraParams> = {}) {
   b.add('tailpiece', combine([rod([0, .002, -.012], [0, -.005, -.012], .004, 6), rod([0, -.0045, -.012], [0, -.0075, -.012], .0065, 6)]), 'accent');
   ([['low', -1], ['high', 1]] as const).forEach(([name, k], i) => {
     const [px, py] = pegs[i]!;
-    const path: Vector3Tuple[] = [[k * .0042, -.0035, -.0095], [k * .0048, -.0002, .0014 + r], [k * .0075, BR, CROWN + r * .5], [k * .0065, NUT, F + .0038 + r * .5], [px, py - .0036, F + .0045]];
+    const path: Vector3Tuple[] = [[k * .0042, -.0035, -.012], [k * .0048, -.0002, .0014 + r], [k * .0075, BR, CROWN + r * .5], [k * .0065, NUT, F + .0038 + r * .5], [px, py, F + .0045]];
     b.add(`string_${name}`, combine(path.slice(1).map((v, j) => rod(path[j]!, v, r, 4))), 'string');
   });
 

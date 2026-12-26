@@ -1337,7 +1337,10 @@ describe('tanbur', () => {
       expect(floatingParts(g, 0.0016)).toEqual([]);
       for (let i = 1; i <= 5; i++) {
         const s = part(g, `string_${i}`);
-        for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) expect(touches(s, part(g, name), 0.001), `${form} ${i} ${name}`).toBe(true);
+        for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) {
+          expect(touches(s, part(g, name), 0.001), `${form} ${i} ${name}`).toBe(true);
+          expect(touches(s, part(g, name), 0.0002), `${form} ${i} ${name} exact`).toBe(true);
+        }
         expect(touches(s, part(g, 'frets')), `${form} ${i} frets`).toBe(false);
       }
     }
@@ -1368,7 +1371,10 @@ describe('dombra', () => {
       const hit = hits(g, [0.001, board.min.y + (body === 'abai' ? 0.26 : 0.278), 1], [0, 0, -1])[0]!;
       expect(board.max.z - hit.point.z, `${body} hole`).toBeGreaterThan(0.03);
       expect(size(g, 'head').min.z - size(g, 'tuning_pegs').min.z).toBeGreaterThan(0.02);
-      for (const s of ['string_low', 'string_high']) for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) expect(touches(part(g, s), part(g, name), 0.001), `${body} ${s} ${name}`).toBe(true);
+      for (const s of ['string_low', 'string_high']) for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) {
+        expect(touches(part(g, s), part(g, name), 0.001), `${body} ${s} ${name}`).toBe(true);
+        expect(touches(part(g, s), part(g, name), 0.0002), `${body} ${s} ${name} exact`).toBe(true);
+      }
     }
   });
 });

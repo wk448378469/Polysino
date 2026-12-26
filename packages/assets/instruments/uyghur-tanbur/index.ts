@@ -127,7 +127,7 @@ export function createAsset(input: Partial<UyghurTanburParams> = {}) {
     const start: Vector3Tuple[] = [[x * .8, .0004, .0005], [x, BR, CROWN + r * .5], [n, NUT, over]];
     if (i > 1) { const [fx, fy] = front[i - 2]!; return [...start, [fx, fy, F + .002]]; }
     const y = side[i]!, e = -half(y) + .0042;
-    return [...start, [e, y, F + .0004], [e, y, F - .0065]];
+    return [...start, [e, y, F + .0004], [e, y, F - .009]];
   });
   strings.forEach((q, i) => b.add(`string_${i + 1}`, combine(q.slice(1).map((v, j) => rod(q[j]!, v, r, 3))), 'string'));
 
