@@ -1069,9 +1069,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       : { zh: '团花方巾', en: 'Medallion cover' },
   'uyghur-doppa': p => p.style === 'pearl'
     ? { zh: '串珠花帽，帽口宽、帽身圆', en: 'Pearl-beaded cap, wide at the mouth and rounded above' }
+    : p.style === 'tent' ? { zh: '塔什干花帽，每片一朵几何花', en: 'Tent-stitched cap with a geometric rose on each panel' }
     : p.style === 'scattered'
       ? { zh: '小花撒满四片帽坯', en: 'Small flowers scattered over all four panels' }
-      : { zh: '巴旦木花帽，黑底白纹', en: 'Badam cap in black and white' },
+      : { zh: '巴旦木花帽，长尾扫过每片帽坯', en: 'Badam cap, a long-tailed almond on each panel' },
   'wa-wooden-drum': p => p.carving === 'triangles' ? {
     zh: '鼓身两端各刻了两圈三角纹，尖角对着尖角。中间仍是那道长槽，两头宽、中间窄。',
     en: 'Two rows of triangles ring each end of the log, point to point. Between them runs the long slot, wide at its ends and narrow in the middle.',

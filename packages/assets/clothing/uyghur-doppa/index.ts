@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-doppa', version: '0.3.0', category: 'clothing', ethnicGroups: ['uyghur'],
+  id: 'uyghur-doppa', version: '0.4.0', category: 'clothing', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族花帽', en: 'Uyghur doppa cap' },
   nativeName: 'دوپپا',
   summary: {
@@ -20,15 +20,15 @@ export const meta: AssetMeta = {
     en: 'Four matching panels meet at the crown of this square-mouthed cap. Their seams stand up as ridges, along which it folds flat when not in use. The badam cap is black and white, with one curved almond on each panel. The pearl cap carries flowers and leaves sewn in small beads, once worn by women of wealthy families.',
   },
   tags: ['新疆', '喀什', '朵帕', '巴旦木', '刺绣', '米珠', 'Xinjiang', 'Kashgar', 'doppa', 'skullcap', 'almond', 'embroidery', 'beads'],
-  dimensions: [0.159, 0.101, 0.159], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.143, 0.101, 0.143], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
   style: {
-    type: 'choice', default: 'badam', options: ['badam', 'pearl', 'scattered'], affects: 'geometry',
-    optionLabels: { badam: { zh: '巴旦木花帽', en: 'Badam (almond)' }, pearl: { zh: '串珠花帽', en: 'Pearl-beaded' }, scattered: { zh: '满地散花', en: 'Scattered flowers' } },
+    type: 'choice', default: 'badam', options: ['badam', 'tent', 'pearl', 'scattered'], affects: 'geometry',
+    optionLabels: { badam: { zh: '巴旦木花帽', en: 'Badam (almond)' }, tent: { zh: '塔什干花帽', en: 'Tent-stitched rose' }, pearl: { zh: '串珠花帽', en: 'Pearl-beaded' }, scattered: { zh: '满地散花', en: 'Scattered flowers' } },
     label: { zh: '款式', en: 'Style' },
-    describe: { zh: '巴旦木花帽四壁直立，串珠花帽从帽口往上收圆。满地散花的四角突起，小花布满帽面。', en: 'The badam cap has upright walls. The pearl cap rounds inward from the mouth. Scattered flowers cover the whole of a square-cornered cap.' },
+    describe: { zh: '巴旦木花帽和塔什干花帽四壁直立，后者用斜针满绣几何花朵。串珠花帽从帽口往上收圆。满地散花的四角突起，小花布满帽面。', en: 'The badam and tent-stitched caps have upright walls; the second is covered in geometric roses. The pearl cap rounds inward from the mouth. Scattered flowers cover the whole of a square-cornered cap.' },
   },
   height: {
     type: 'range', default: .1, min: .084, max: .112, step: .004, unit: 'm', affects: 'geometry', label: { zh: '帽高', en: 'Height' },
@@ -36,18 +36,20 @@ export const params = defineParams({
   },
   velvetColor: { type: 'color', default: '#1d1d22', label: { zh: '帽面', en: 'Ground' }, describe: { zh: '帽面的绸缎或绒布。', en: 'Silk or velvet of the panels.' } },
   embroideryColor: { type: 'color', default: '#ece8dc', label: { zh: '绣线或米珠', en: 'Thread or beads' }, describe: { zh: '主要花纹的颜色。', en: 'Colour of the main pattern.' } },
-  accentColor: { type: 'color', default: '#c8434f', label: { zh: '配色', en: 'Second colour' }, describe: { zh: '散花的第二种绣线，或串珠帽上的金线。', en: 'The second thread of the scattered flowers, or the gold thread of the pearl cap.' } },
+  accentColor: { type: 'color', default: '#c8434f', label: { zh: '配色', en: 'Second colour' }, describe: { zh: '塔什干花帽的花朵、散花的第二种绣线，或串珠帽上的金线。', en: 'The tent-stitched rose, the second thread of the scattered flowers, or the gold thread of the pearl cap.' } },
   edgeColor: { type: 'color', default: '#26262c', label: { zh: '帽口边', en: 'Mouth band' }, describe: { zh: '帽口的绒布镶边。', en: 'The velvet band round the mouth.' } },
 });
 
 export type UyghurDoppaParams = ParamValues<typeof params>;
 export const presets = {
   badam: {},
+  tent: { style: 'tent', velvetColor: '#2f7257', embroideryColor: '#efe9d2', accentColor: '#c9203a', edgeColor: '#17171a' },
+  gold: { velvetColor: '#1b4537', embroideryColor: '#d8b566', edgeColor: '#141a18' },
   pearl: { style: 'pearl', velvetColor: '#7e2724', embroideryColor: '#f0e2c6', accentColor: '#b58a3c', edgeColor: '#17171a' },
   scattered: { style: 'scattered', velvetColor: '#1f4a40', embroideryColor: '#f0c667', accentColor: '#d6536a', edgeColor: '#17171a' },
 } satisfies Record<string, Partial<UyghurDoppaParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  badam: { zh: '黑白巴旦木', en: 'Black and white badam' }, pearl: { zh: '米珠花叶', en: 'Pearl flowers' }, scattered: { zh: '绿地散花', en: 'Flowers on green' },
+  badam: { zh: '黑白巴旦木', en: 'Black and white badam' }, tent: { zh: '绿地红花', en: 'Red roses on green' }, gold: { zh: '绿绒金珠', en: 'Gold on green velvet' }, pearl: { zh: '米珠花叶', en: 'Pearl flowers' }, scattered: { zh: '绿地散花', en: 'Flowers on green' },
 };
 
 type V = Vector3Tuple;
@@ -55,13 +57,15 @@ const sides = ['front', 'right', 'back', 'left'] as const;
 /** One side of the plan, as [across, out] for a half-width of 1. The corner is eased. */
 const PLAN: Point2[] = [[-.935, .935], [-.76, 1], [-.38, 1], [0, 1], [.38, 1], [.76, 1], [.935, .935]];
 const CLOTH = .0025;
+/** Drawn 15.4 cm across, then brought to the 14 cm square of two V&A caps, about 56 cm round. */
+const FIT = .14 / .1542;
 
 export function createAsset(input: Partial<UyghurDoppaParams> = {}) {
-  const p = resolveParams(params, input), pearl = p.style === 'pearl', H = p.height * (pearl ? .84 : 1);
+  const p = resolveParams(params, input), pearl = p.style === 'pearl', tent = p.style === 'tent', H = p.height / FIT * (pearl ? .84 : 1);
   const b = new AssetBuilder(meta.id).zone('velvet', p.velvetColor).zone('embroidery', p.embroideryColor).zone('accent', p.accentColor)
-    .zone('edge', p.edgeColor).zone('lining', '#b9a487');
+    .zone('edge', p.edgeColor).zone('lining', tent ? '#a8342f' : '#b9a487').zone('pink', '#d93a90').zone('navy', '#27306f').zone('teal', '#4fa9ad');
 
-  // Profile up the middle of a panel: [height, half-width]. The mouth is 58 cm round.
+  // Profile up the middle of a panel: [height, half-width]. The mouth is square.
   const R = .0765, hem = pearl ? .012 : .017;
   const profile: Point2[] = pearl
     ? [[0, R], [hem, R + .0005], [H * .36, R * .95], [H * .62, R * .8], [H * .83, R * .53], [H, .00002]]
@@ -81,12 +85,17 @@ export function createAsset(input: Partial<UyghurDoppaParams> = {}) {
     const s = lerp(s0, s1, t), over = Math.max(0, Math.abs(a) / s - .76);
     return [a, lerp(y0, y1, t) - (s1 - s0) / l * up, s * (1 - over * .371) + (y1 - y0) / l * up];
   };
+  const widthAt = (d: number) => {
+    let i = 1; while (i < along.length - 1 && d > along[i]!) i++;
+    return lerp(profile[i - 1]![1], profile[i]![1], (d - along[i - 1]!) / (along[i]! - along[i - 1]!));
+  };
   const T = along[2]!, top = along.at(-1)!;
   /** A stitched line, cut into short lengths wherever it crosses a bend in the cloth. */
   const thread = (path: readonly Point2[], w: number, up = .0008): V[][] => {
     const fine: Point2[] = path.flatMap((q, i): Point2[] => {
       const n = path[i + 1]; if (!n) return [[q[0], q[1]]];
-      const cuts = along.map(d => (d - q[1]) / (n[1] - q[1])).filter(t => t > .02 && t < .98).sort((x, y) => x - y);
+      const turnAt = widthAt((q[1] + n[1]) / 2) * .76;
+      const cuts = [...along.map(d => (d - q[1]) / (n[1] - q[1])), ...[-turnAt, turnAt].map(x => (x - q[0]) / (n[0] - q[0]))].filter(t => t > .02 && t < .98).sort((x, y) => x - y);
       return [[q[0], q[1]], ...cuts.map((t): Point2 => [lerp(q[0], n[0], t), lerp(q[1], n[1], t)])];
     });
     const edge = (k: number) => fine.map(([x, y], i): V => {
@@ -108,7 +117,7 @@ export function createAsset(input: Partial<UyghurDoppaParams> = {}) {
   };
   const closed = (q: Point2[]): Point2[] => [...q, q[0]!];
 
-  const main: V[][] = [], second: V[][] = [], beads: BufferGeometry[] = [];
+  const main: V[][] = [], second: V[][] = [], rose: V[][] = [], blue: V[][] = [], teal: V[][] = [], beads: BufferGeometry[] = [];
   const dot = (a: number, d: number, r: number) => {
     const foot = [0, 1, 2, 3].map(i => on(a + [r, 0, -r, 0][i]!, d + [0, r, 0, -r][i]!, .0002)), tip = on(a, d, r);
     beads.push(triMesh(foot.map((q, i) => [q, foot[(i + 1) % 4]!, tip])));
@@ -121,17 +130,88 @@ export function createAsset(input: Partial<UyghurDoppaParams> = {}) {
     return Array.from({ length: n }, (_, i) => [[at(i), at(i + 1), at(2 * n - i - 1)], [at(i), at(2 * n - i - 1), at(2 * n - i)]]).flat();
   };
   if (p.style === 'badam') {
-    // Two nested arches on each side of the wall, then one great almond on the crown.
-    const y0 = hem + .003, h = Math.min(.026, T - y0 - .005), W = .0345;
+    // Four nested arches along each side of the wall, then one great almond on the crown.
+    const y0 = hem + .003, h = Math.min(.021, T - y0 - .005), W = .0176;
     main.push(...across(y0, .0024));
-    for (const c of [-W, W]) for (const k of [0, 1]) {
-      const w = W - .0022 - k * .0042, t = y0 + h - k * .0044, e = .006 - k * .002;
-      main.push(...thread([[c - w, y0], [c - w, t - e], [c - w + e * .3, t - e * .3], [c - w + e, t], [c + w - e, t], [c + w - e * .3, t - e * .3], [c + w, t - e], [c + w, y0]], .0014));
-      main.push(...thread([[c - W + .009, y0 + h * (.27 + k * .25)], [c + W - .009, y0 + h * (.27 + k * .25)]], .0013));
+    for (const c of [-3 * W, -W, W, 3 * W]) {
+      for (const k of [0, 1]) {
+        const w = W - .0016 - k * .0034, t = y0 + h - k * .0038, e = .005 - k * .0018;
+        main.push(...thread([[c - w, y0], [c - w, t - e], [c - w + e, t], [c + w - e, t], [c + w, t - e], [c + w, y0]], .0012));
+      }
+      main.push(...thread([[c - W + .0075, y0 + h * .42], [c + W - .0075, y0 + h * .42]], .0013));
     }
-    const u = top - T, almond = (k: number) => drop([[-.036 + .012 * k, T + u * (.23 + .02 * k)], [.004, T + u * .16], [.027 - .03 * k, T + u * (.6 - .24 * k)]], .0205 * (1 - k), .62, 9);
-    for (const k of [0, .3, .6]) main.push(...thread(closed(almond(k)), k ? .0012 : .0017));
-    main.push(...patch(drop([[-.017, T + u * .265], [-.01, T + u * .25], [-.002, T + u * .28]], .0032, .8, 3)));
+    // A round head by one corner, two ringed eyes, and a long tail that sweeps over to the other.
+    const u = top - T;
+    const spine = (t: number): Point2 => { const v = 1 - t; return [v * v * -.05 + 2 * v * t * .002 + t * t * .06, T + u * (v * v * .13 + 2 * v * t * .66 + t * t * .05)]; };
+    const almond = (w: number, from: number, to: number): Point2[] => {
+      const stops = [0, .025, .08, .17, .3, .44, .6, .8, 1], n = stops.length - 1, half = (k: number, i: number): Point2 => {
+        const v = stops[i]!, t = from + (to - from) * v;
+        const [x, y] = spine(t), [m, q] = [spine(Math.max(0, t - .02)), spine(Math.min(1, t + .02))], l = Math.hypot(q[0] - m[0], q[1] - m[1]);
+        const g = k * w * (v < .17 ? Math.sqrt(1 - (1 - v / .17) ** 2) : v < .3 ? 1 : Math.pow((1 - v) / .7, 1.3));
+        return [x - g * (q[1] - m[1]) / l, y + g * (q[0] - m[0]) / l];
+      };
+      return [...Array.from({ length: n }, (_, i) => half(-1, i)), ...Array.from({ length: n }, (_, i) => half(1, n - i))];
+    };
+    main.push(...thread(closed(almond(.0125, 0, 1)), .0017), ...thread(closed(almond(.0088, .035, .8)), .0012));
+    for (const t of [.12, .34]) {
+      const [x, y] = spine(t), eye = (q: number) => Array.from({ length: 7 }, (_, i): Point2 => [x + Math.cos(i * 1.0472) * q, y + Math.sin(i * 1.0472) * q]);
+      const q = t < .2 ? .0052 : .0044;
+      main.push(...thread(eye(q), .0012, .0011), ...patch(eye(q * .42).slice(0, 6), .0011));
+    }
+  } else if (tent) {
+    // One geometric rose on the crown and half of another on the wall, in blocks of slanting stitches.
+    const u = top - T, C = (a: number, f: number): Point2 => [a, T + u * f], y0 = hem + .003, wall = T - .003 - y0, B = (a: number, f: number): Point2 => [a, y0 + wall * f];
+    // Cut a block at every bend of the cloth, so that it lies flat on both sides.
+    const block = (out: V[][], q: readonly Point2[], up = .0006) => {
+      for (let i = 1; i < along.length; i++) {
+        let poly = [...q];
+        for (const [lim, sign] of [[along[i - 1]!, 1], [along[i]!, -1]] as const) {
+          const next: Point2[] = [];
+          poly.forEach((m, j) => {
+            const n = poly[(j + 1) % poly.length]!, a = (m[1] - lim) * sign, c = (n[1] - lim) * sign;
+            if (a >= 0) next.push(m);
+            if (a * c < 0) next.push([lerp(m[0], n[0], a / (a - c)), lim]);
+          });
+          poly = next;
+        }
+        if (poly.length < 3) continue;
+        // Both sides of a bend share the point halfway between their two normals.
+        const v = poly.map(([a, d]): V => {
+          const [m, n] = [on(a, d - 1e-6, up), on(a, d + 1e-6, up)];
+          return [a, (m[1] + n[1]) / 2, (m[2] + n[2]) / 2];
+        });
+        for (let j = 2; j < v.length; j++) out.push([v[0]!, v[j - 1]!, v[j]!]);
+      }
+    };
+    const both = (out: V[][], q: readonly Point2[], up?: number) => { block(out, q, up); block(out, q.map(([a, d]): Point2 => [-a, d]).reverse(), up); };
+    const bud = (at: Point2, r: number) => both(rose, Array.from({ length: 6 }, (_, i): Point2 => [at[0] + Math.cos(i * 1.0472) * r, at[1] + Math.sin(i * 1.0472) * r]));
+    // The crown: a red heart between two white lines, with stepped leaves outside them.
+    block(second, [C(-.02, .06), C(.02, .06), C(.03, .17), C(.006, .53), C(-.006, .53), C(-.03, .17)]);
+    both(rose, [C(0, .1), C(.006, .1), C(.015, .33), C(.0105, .39)], .0011);
+    block(blue, [C(-.0025, .33), C(.0025, .33), C(.0025, .43), C(-.0025, .43)], .0011);
+    for (const k of [-1, 1]) main.push(...thread([C(k * .0325, .17), C(k * .0075, .55)], .0017));
+    const [p0, p1] = [C(.0345, .17), C(.0095, .55)], len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), e: Point2 = [(p1[0] - p0[0]) / len, (p1[1] - p0[1]) / len];
+    const step = (a: number, o: number): Point2 => [p0[0] + e[0] * a + e[1] * o, p0[1] + e[1] * a - e[0] * o];
+    for (const [i, out, w] of [[0, teal, .0105], [1, blue, .0095], [2, blue, .0085], [3, blue, .007]] as const) {
+      const a = .002 + i * .0092;
+      both(out, [step(a, .001), step(a, w), step(a + .0062, w), step(a + .0062, .001)]);
+    }
+    bud(C(.0465, .15), .0066);
+    both(teal, [C(.024, .045), C(.034, .045), C(.036, .12), C(.0325, .12)]);
+    // A small tulip under the crown.
+    block(second, [C(0, .67), C(.0052, .74), C(.004, .83), C(-.004, .83), C(-.0052, .74)]);
+    both(teal, [C(.002, .62), C(.0095, .625), C(.013, .68), C(.006, .68)]);
+    // The wall repeats the rose cut in two.
+    block(second, [B(-.0145, .02), B(.0145, .02), B(.0145, .74), B(.009, .96), B(-.009, .96), B(-.0145, .74)]);
+    block(rose, [B(-.008, .24), B(.008, .24), B(.008, .76), B(-.008, .76)], .0011);
+    block(blue, [B(-.0035, .38), B(.0035, .38), B(.0035, .62), B(-.0035, .62)], .0016);
+    both(blue, [B(.0165, .04), B(.0245, .04), B(.0245, .94), B(.0165, .94)]);
+    both(teal, [B(.0265, .04), B(.0345, .04), B(.0345, .4), B(.0265, .4)]);
+    both(teal, [B(.0265, .58), B(.0345, .58), B(.0345, .94), B(.0265, .94)]);
+    for (const k of [-1, 1]) for (const f of [.3, .68]) main.push(...thread([B(k * .0175, f), B(k * .0335, f)], .0016, .0012));
+    bud(B(.0445, .5), .0076);
+    // A pale line marks the fold between wall and crown.
+    main.push(...across(T + .0013, .0014));
   } else if (pearl) {
     // A spray from one node: two ribbed leaves below, stems, solid leaves and blossoms above.
     const n: Point2 = [0, .03];
@@ -165,14 +245,20 @@ export function createAsset(input: Partial<UyghurDoppaParams> = {}) {
   });
   const around = (g: () => BufferGeometry) => combine(sides.map((_, i) => turn(g(), i)));
   if (second.length) b.add('accent_thread', around(() => triMesh(second)), 'accent');
+  if (tent) {
+    b.add('stitched_buds', around(() => triMesh(rose)), 'pink');
+    b.add('stitched_blue', around(() => triMesh(blue)), 'navy');
+    b.add('stitched_teal', around(() => triMesh(teal)), 'teal');
+  }
   if (beads.length) b.add('bead_flowers', around(() => combine(beads.map(g => g.clone()))), 'embroidery', { shade: 1.04 });
   // The band is a little thicker than the panels and turns in under the mouth.
   const out = (i: number) => ring(i, -.0011), into = ring(0, CLOTH);
   b.add('mouth_band', around(() => quadMesh([...skirt(out(0), out(1)), ...skirt(out(1), ring(1)), ...skirt(into, out(0))])), 'edge');
   b.add('lining', around(() => quadMesh([0, 1, 2, 3, 4].flatMap(j => skirt(ring(j + 1, CLOTH), ring(j, CLOTH))))), 'lining');
   // Seams stand up where the panels meet.
-  b.add('seam_ridges', around(() => combine([1, 2, 3, 4].map(j => rod(ring(j)[6]!, ring(j + 1)[6]!, .0013, 4)))), 'velvet', { shade: 1.45 });
+  b.add('seam_ridges', around(() => combine([1, 2, 3, 4].map(j => rod(ring(j)[6]!, ring(j + 1)[6]!, .0013, 4)))), tent ? 'edge' : 'velvet', { shade: tent ? 1 : 1.45 });
 
+  b.scale(FIT);
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }

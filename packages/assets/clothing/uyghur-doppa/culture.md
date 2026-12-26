@@ -9,9 +9,11 @@
 
 | 部位 | 资料记载 | 模型里的处理 |
 |---|---|---|
+| 大小 | V&A 两顶女帽（FE.16-1983、FE.17-1983）都是长宽 14、高 10 厘米 | 底边 14 厘米见方，一圈约 56 厘米；默认高 10 厘米 |
 | 帽坯 | 四片三角形帽坯，每片花样相同；伊犁有一种多一瓣 | 四片，转角处拼缝 |
 | 帽形 | 方口，不戴时可以折平；有接缝起棱和不起棱两类 | 接缝起棱 |
-| 巴旦木花帽 | 黑底白纹，四个巴旦木纹，每片一个，像带弯尾的水滴；素雅，男子多戴 | 默认款式；墙边加一圈白线拱形纹 |
+| 巴旦木花帽 | 黑底白纹，四个巴旦木纹，每片一个，像带弯尾的水滴；素雅，男子多戴。V&A 三顶的照片里，圆头靠近一角，长尾横扫到另一角，墙边每片四个拱形纹 | 默认款式；圆头里绣两个同心圆，每片四个套叠的拱形。「绿绒金珠」的配色取自 FE.16-1983 |
+| 塔什干花帽 | 斜针满绣，绿地上每片一朵几何化的红花，黑绒帽口，棱用黑线；名称来自乌兹别克斯坦的塔什干，如今泛指这类几何花满绣帽，年轻女子戴 | 款式之一，墙上是半朵花，两旁配花苞和阶梯状的叶 |
 | 串珠花帽 | 图案全用珍珠串成，过去富裕人家女子喜欢戴 | 款式之一，花叶用米珠，枝条用金线 |
 | 满地散花 | 和田一带的塔什干花帽，四角突起，状如升斗，用大地散花图案 | 款式之一，小花布满帽面 |
 | 帽口 | 镶黑绒布边，里子用花布 | 深色宽边，浅色帽里 |
@@ -21,19 +23,26 @@
 - 帽顶是四片收成的弧顶，不是平屋顶。
 - 每片只有一颗大巴旦木，不是几片散叶子。
 - 各地、各年龄和男女的花帽都不同，没有唯一标准。
-- 旧版模型帽口周长约 68 厘米，比人头大得多，已改为约 58 厘米。
+- 巴旦木不是朝帽顶竖起的水滴，是贴着帽边横躺、尾巴甩向另一角。
+- 塔什干花帽是满绣，花和地都是针脚；模型里的地色只用平面表示。
 
 ## 推测和简化
 
-- 两件馆藏都没有公布尺寸。帽口周长按成人头围估计，帽高按照片比例定为约 10 厘米，串珠花帽约 8.4 厘米。
+- 黑白巴旦木帽和串珠花帽的馆藏没有公布尺寸，借用 V&A 两顶女帽的尺寸；串珠花帽按照片比例定为约 8.4 厘米高。
 - 有资料说于田、民丰一带另有一种高约五六厘米、口径不足十厘米的小花帽（只读到搜索摘要），没有做。
-- 花叶重新编排，不复刻馆藏那两件。
+- 花叶重新编排，不复刻任何一件馆藏；塔什干花帽的色块大小和排列是示意，绿绒帽上的亮片没有做。
 - 满地散花只有文字依据，花的样子是推想的。
 
 ## 来源
 
 - V&A 博物馆藏巴旦木花帽（FE.708-2022），20 世纪，新疆：四片帽坯、方底可折、黑绸白绣（已读原文，已看图）
   <https://collections.vam.ac.uk/item/O1733099/mans-skull-cap/>
+- V&A 博物馆藏巴旦木花帽（FE.709-2022）：每片四个拱形纹（已读原文，已看图）
+  <https://collections.vam.ac.uk/item/O1733100/>
+- V&A 博物馆藏绿绒金珠女帽（FE.16-1983），约 1980 年购于乌鲁木齐，14 × 14 × 10 厘米（已读原文，已看图）
+  <https://collections.vam.ac.uk/item/O24336/>
+- V&A 博物馆藏塔什干花帽（FE.17-1983），约 1980 年购于乌鲁木齐，14 × 14 × 10 厘米（已读原文，已看图）
+  <https://collections.vam.ac.uk/item/O24337/>
 - 中央民族大学民族博物馆：《少数民族头饰》，串珠绣花帽，20 世纪 50 年代（已读原文，已看图）
   <https://bwg.muc.edu.cn/info/1021/1159.htm>
 - 中国文物网：《民族花帽》，各地款式、起棱与不起棱（已读原文）
@@ -48,4 +57,4 @@
 
 ## English summary
 
-A doppa is a square-mouthed skullcap sewn from four matching panels. Raised seams run from the corners to the crown, and the cap folds flat along them. The default badam cap follows the layout of one in the V&A: black silk with one large curved almond in white on each panel, above a border of arches. The pearl cap follows one at Minzu University of China, with leaves and blossoms in small beads. The scattered-flower cap rests on written descriptions only. Neither museum gives measurements, so the size was set from an adult head and the proportions in the photographs. The patterns were newly arranged.
+A doppa is a square-mouthed skullcap sewn from four matching panels. Raised seams run from the corners to the crown, and the cap folds flat along them. The default badam cap follows the layout of two in the V&A: black silk with one large almond in white on each panel, its tail sweeping from corner to corner, above four arches a side. The tent-stitched cap, known as a tashkent doppa, has a geometric red rose on green. The pearl cap follows one at Minzu University of China, with leaves and blossoms in small beads. The scattered-flower cap rests on written descriptions only. Two women's caps in the V&A measure 14 cm square and 10 cm high; the model uses this size for the other styles as well. The patterns were newly arranged.
