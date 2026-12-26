@@ -829,6 +829,20 @@ describe('Nu bamboo cup', () => {
   });
 });
 
+describe('Hani cowrie belt', () => {
+  it.each([{}, { length: .45 }, { length: .7 }, { display: 'tied' }, { display: 'tied', length: .45 }, { display: 'tied', length: .7 }])('sews every shell and tie to the strap on %j', input => {
+    expect(floatingParts(make('hani-cowrie-belt', input), .0016)).toEqual([]);
+  });
+
+  it('faces the shells up on the table and outward in the ring', () => {
+    const laid = make('hani-cowrie-belt'), strap = new Box3().setFromObject(part(laid, 'strap'));
+    expect(new Box3().setFromObject(part(laid, 'shells')).max.y).toBeGreaterThan(strap.max.y + .004);
+    expect(new Box3().setFromObject(laid).getSize(new Vector3()).x).toBeCloseTo(.5, 2);
+    const ring = make('hani-cowrie-belt', { display: 'tied' });
+    expect(new Box3().setFromObject(part(ring, 'shells')).max.z).toBeGreaterThan(new Box3().setFromObject(part(ring, 'strap')).max.z + .004);
+  });
+});
+
 describe('Wa and Dai silver box', () => {
   it.each([{}, { lid: 'dome', diameter: .128, proportion: 1.1 }, { diameter: .07, proportion: .8 }, { diameter: .13, proportion: 1.15 }])('keeps its ornament on the silver on %j', input => {
     const g = make('wa-silver-box', input);

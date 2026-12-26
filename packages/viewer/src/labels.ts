@@ -122,6 +122,10 @@ const labels: Record<string, Localized> = {
     zh: '盒口和盒脚都向外撇，留出一圈光边。盖面由外到里是小方钉、花朵和断开的凸环，正中立着一只小钮。',
     en: 'Smooth rims flare out at lid and foot. From the edge inward, the lid carries small studs, flowers and a broken raised ring around a little knob.',
   },
+  'hani-cowrie-belt': {
+    zh: '贝壳一枚挨一枚斜着缝，排成两行，中间隔着一股布辫。布带两头编成绳，系在腰上。',
+    en: 'The shells are sewn aslant, edge to edge, in two rows with a braid between them. Both ends of the strap are plaited into ties.',
+  },
   'paiwan-linked-cup': {
     zh: '杯子、横梁和握把出自同一块木头。梁上那串深色菱形是百步蛇的花纹，蛇身就是横梁，蛇头在两边的握把上。',
     en: 'Cups, bar and grips come from one piece of wood. The chain of dark diamonds marks a hundred-pacer snake. The bar is its body, and each grip is a head.',
@@ -887,6 +891,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.lid === 'dome') return {
       zh: '傣族大银盒的盖面隆起，没有钮，盒壁分成一格一格的花纹。',
       en: 'The large Dai box has a domed lid without a knob, and its walls are divided into panels.',
+    };
+    return undefined;
+  },
+  'hani-cowrie-belt': p => {
+    if (p.display === 'tied') return {
+      zh: '两头的编绳在背后打结，贝壳朝外围成一圈。',
+      en: 'The plaited ends are knotted at the back, and the shells face outward all the way round.',
     };
     return undefined;
   },

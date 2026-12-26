@@ -50,6 +50,7 @@ import * as hulusi from './instruments/hulusi/index.ts';
 import * as elephantDrum from './instruments/dai-elephant-drum/index.ts';
 import * as jingxiBall from './adornment/jingxi-ball/index.ts';
 import * as haniMushroomHouse from './dwellings/hani-mushroom-house/index.ts';
+import * as haniCowrieBelt from './adornment/hani-cowrie-belt/index.ts';
 import * as baiCoinDrum from './instruments/bai-coin-drum/index.ts';
 import * as baiTieDyeCloth from './household/bai-tie-dye-cloth/index.ts';
 import * as yiFourString from './instruments/yi-four-string/index.ts';
@@ -169,6 +170,7 @@ export const assets: readonly AssetModule[] = [
   elephantDrum,
   jingxiBall,
   haniMushroomHouse,
+  haniCowrieBelt,
   baiTieDyeCloth,
   yiFourString,
   dombra,
