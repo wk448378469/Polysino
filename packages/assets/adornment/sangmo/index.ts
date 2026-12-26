@@ -22,7 +22,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'sangmo',
-  version: '0.1.0',
+  version: '0.1.1',
   category: 'adornment',
   ethnicGroups: ['korean'],
   name: { zh: '象帽', en: 'Sangmo (ribbon hat)' },
@@ -32,7 +32,7 @@ export const meta: AssetMeta = {
     en: 'The hat of the ribbon dance that crowns the Korean farmers’ dance. A small swivel stands on the crown with a long ribbon tied to it, and as the dancer swings head and neck the ribbon draws circles in the air. Short ones are a meter or so, long ones over ten; Wangqing County in Jilin has made one of 28 m. Another kind whirls a bunch of egret feathers. The farmers’ dance is on China’s national heritage list and UNESCO’s Representative List.',
   },
   tags: ['hat', 'dance', 'ribbon', 'festival', 'ich'],
-  dimensions: [0.579, 0.567, 0.588],
+  dimensions: [0.579, 0.542, 0.588],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -163,24 +163,24 @@ export function createAsset(input: Partial<SangmoParams> = {}) {
 
   // Swivel: a post with a ball head, beads, then the short stick.
   const top = y0 + 0.129;
-  b.add('swivel_post', lathe([[0.011, top - 0.004], [0.008, top + 0.012], [0.007, top + 0.03], [0.014, top + 0.037], [0.014, top + 0.047], [0, top + 0.054]], 8), 'accent');
+  b.add('swivel_post', lathe([[0.021, top - 0.005], [0.019, top + 0.004], [0.01, top + 0.007], [0.008, top + 0.011], [0.013, top + 0.016], [0.013, top + 0.023], [0, top + 0.029]], 8), 'accent');
   const whirl = p.pose === 'whirling';
-  const pivot: Vector3Tuple = [0, top + 0.044, 0];
+  const pivot: Vector3Tuple = [0, top + 0.0195, 0];
   // Direction in which the linkage leaves the post.
   const dir: Vector3Tuple = whirl ? [0.96, 0.28, 0] : [0.12, -0.02, -0.99];
   const along = (d: number, sag = 0): Vector3Tuple => [pivot[0] + dir[0] * d, pivot[1] + dir[1] * d - sag, pivot[2] + dir[2] * d];
   b.add(
     'swivel_beads',
-    combine([0, 1, 2, 3].map((i) => {
-      const g = new OctahedronGeometry(0.0075, 0);
-      g.translate(...along(0.018 + i * 0.0125));
+    combine([0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const g = new OctahedronGeometry(0.0062, 0);
+      g.translate(...along(0.017 + i * 0.0105));
       return g;
     })),
     'accent',
     { shade: 1.1 },
   );
   const tip = along(0.2, whirl ? 0 : 0.012);
-  b.add('swivel_stick', rod(along(0.064), tip, 0.0035, 5), 'trim');
+  b.add('swivel_stick', rod(along(0.082), tip, 0.0035, 5), 'trim');
 
   if (p.type === 'feather') {
     const n = 10;
