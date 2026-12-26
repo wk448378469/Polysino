@@ -1886,3 +1886,14 @@ describe('iron-ring rattle', () => {
     expect(touches(part(rattle, 'small_rings'), part(rattle, 'stand'))).toBe(false);
   });
 });
+
+describe('the prayer wheel keeps its weight tied to the drum in both forms', () => {
+  for (const form of ['flared', 'flat']) for (const turning of [true, false]) {
+    it(`${form}, ${turning ? 'turning' : 'at rest'}`, () => {
+      const wheel = make('tibetan-prayer-wheel', { form, turning });
+      expect(floatingParts(wheel, .0016)).toEqual([]);
+      expect(touches(part(wheel, 'chain'), part(wheel, 'weight'))).toBe(true);
+      expect(touches(part(wheel, 'chain'), part(wheel, form === 'flat' ? 'drum_bands' : 'drum_panels'))).toBe(true);
+    });
+  }
+});

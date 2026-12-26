@@ -23,7 +23,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'tibetan-prayer-wheel',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'ritual',
   ethnicGroups: ['tibetan'],
   name: { zh: '手持转经筒', en: 'Hand prayer wheel' },
@@ -33,7 +33,7 @@ export const meta: AssetMeta = {
     en: 'A devotional object carried by followers of Tibetan Buddhism. A metal drum holding a scroll of printed prayers turns on a pin in the handle; a small weight on a short chain keeps it spinning clockwise with a slight motion of the wrist. Each turn counts as reciting the prayers inside once.',
   },
   tags: ['ritual', 'sacred', 'buddhism', 'metal', 'handheld'],
-  dimensions: [0.17, 0.33, 0.14],
+  dimensions: [0.154, 0.306, 0.096],
   triangleBudget: 2000,
   sacred: true,
   etiquette: {
@@ -44,6 +44,21 @@ export const meta: AssetMeta = {
 };
 
 export const params = defineParams({
+  form: {
+    type: 'choice',
+    default: 'flared',
+    options: ['flared', 'flat'],
+    affects: 'geometry',
+    label: { zh: '筒式', en: 'Drum form' },
+    optionLabels: {
+      flared: { zh: '宽檐伞盖', en: 'Flared lid' },
+      flat: { zh: '平盖双层', en: 'Flat lid, two rows' },
+    },
+    describe: {
+      zh: '宽檐的盖子像伞一样隆起；平盖的筒身直上直下，中间一道箍把字板分成上下两圈。',
+      en: 'A flared lid rises like a parasol. The flat-lidded drum has straight sides, with a middle band parting two rows of panels.',
+    },
+  },
   length: {
     type: 'range',
     default: 0.3,
@@ -78,7 +93,7 @@ export const params = defineParams({
     default: true,
     affects: 'geometry',
     label: { zh: '镶嵌', en: 'Inlay' },
-    describe: { zh: '筒盖上镶的珊瑚和绿松石。', en: 'Coral and turquoise set in the lid.' },
+    describe: { zh: '伞盖上镶的珊瑚和绿松石；平盖不镶。', en: 'Coral and turquoise set in the flared lid; the flat lid has none.' },
   },
   stand: {
     type: 'toggle',
@@ -123,7 +138,7 @@ export type TibetanPrayerWheelParams = ParamValues<typeof params>;
 
 export const presets = {
   copper: {},
-  silver: { drumColor: '#a9aaa6', trimColor: '#d3d2c8', handleColor: '#3a2620' },
+  silver: { form: 'flat', length: 0.33, drumDiameter: 9, inlay: false, drumColor: '#a9aaa6', trimColor: '#d3d2c8', handleColor: '#3a2620' },
   plain: { drumDiameter: 7, inlay: false, drumColor: '#7c5236', trimColor: '#a58a56', turning: false },
 } satisfies Record<string, Partial<TibetanPrayerWheelParams>>;
 
@@ -145,9 +160,10 @@ export function createAsset(input: Partial<TibetanPrayerWheelParams> = {}) {
 
   const R = p.drumDiameter / 200;
   const base = p.stand ? 0.012 : 0;
-  const drumH = Math.min(R * 1.75, p.length * 0.3);
-  const lidH = R * 0.45;
-  const tipH = R * 0.95;
+  const flat = p.form === 'flat';
+  const drumH = Math.min(R * (flat ? 1.85 : 1.75), p.length * 0.3);
+  const lidH = R * (flat ? 0.07 : 0.45);
+  const tipH = R * (flat ? 0.55 : 0.95);
   const grip = p.length - drumH - lidH - tipH - 0.018; // handle length
   const at = (g: BufferGeometry, y: number) => g.translate(0, y, 0);
 
@@ -167,54 +183,85 @@ export function createAsset(input: Partial<TibetanPrayerWheelParams> = {}) {
   const y0 = bear + 0.012;
   const y1 = y0 + drumH;
   const N = 16;
-  b.add('drum_base', at(lathe([[0, 0], [R * 0.5, 0], [R * 1.14, drumH * 0.08], [R * 1.14, drumH * 0.13], [R, drumH * 0.16]], N), y0), 'trim', { shade: 0.9 });
-  b.add('drum', at(lathe([[R, drumH * 0.14], [R, drumH]], N), y0), 'drum');
-  const band = (a: number, c: number, r: number): BufferGeometry =>
-    at(lathe([[R, drumH * a], [R * r, drumH * (a + 0.015)], [R * r, drumH * (c - 0.015)], [R, drumH * c]], N), y0);
-  b.add('drum_bands', combine([band(0.2, 0.27, 1.035), band(0.86, 0.93, 1.035)]), 'trim');
-  const panels: BufferGeometry[] = [];
-  for (let i = 0; i < 8; i++) {
-    const g = box([R * 0.55, drumH * 0.4, R * 0.07], [0, y0 + drumH * 0.565, R * 0.975]);
-    g.rotateY(((i + 0.5) / 8) * Math.PI * 2);
-    panels.push(g);
-  }
-  b.add('drum_panels', combine(panels), 'drum', { shade: 1.18 });
+  if (flat) {
+    // Straight drum: rolled rims, a middle band and two rows of blank panels.
+    b.add('drum_base', at(lathe([[0, 0], [R * 1.05, 0], [R * 1.05, drumH * 0.07], [R, drumH * 0.09]], N), y0), 'trim', { shade: 0.9 });
+    b.add('drum', at(lathe([[R, drumH * 0.08], [R, drumH]], N), y0), 'drum');
+    const hoop = (a: number, c: number, r: number): BufferGeometry =>
+      at(lathe([[R * 0.995, drumH * a], [R * r, drumH * (a + 0.02)], [R * r, drumH * (c - 0.02)], [R * 0.995, drumH * c]], N), y0);
+    b.add('drum_bands', combine([hoop(0.45, 0.56, 1.06), hoop(0.91, 1, 1.05)]), 'trim');
+    const panels: BufferGeometry[] = [];
+    for (let i = 0; i < 8; i++) {
+      for (const c of [0.27, 0.735]) {
+        const g = box([R * 0.6, drumH * 0.27, R * 0.07], [0, y0 + drumH * c, R * 0.965]);
+        g.rotateY(((i + 0.5) / 8) * Math.PI * 2);
+        panels.push(g);
+      }
+    }
+    b.add('drum_panels', combine(panels), 'drum', { shade: 1.18 });
 
-  // Lid, petals and finial.
-  b.add('lid', at(lathe([[R, -0.001], [R * 1.17, 0], [R * 1.17, R * 0.06], [R * 0.72, lidH * 0.5], [R * 0.42, lidH], [0, lidH]], N), y1), 'drum', { shade: 0.92 });
-  b.add('lid_rim', at(lathe([[R * 1.15, -0.0005], [R * 1.2, R * 0.03], [R * 1.15, R * 0.075]], N), y1), 'trim');
-  const petals: BufferGeometry[] = [];
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    const d: [number, number] = [Math.sin(a), Math.cos(a)];
-    petals.push(rod([d[0] * R * 0.3, y1 + lidH * 1.02, d[1] * R * 0.3], [d[0] * R * 0.62, y1 + lidH * 0.66, d[1] * R * 0.62], R * 0.1, 5, R * 0.07));
-  }
-  b.add('lid_petals', combine(petals), 'trim', { shade: 0.95 });
-  const f = tipH;
-  b.add('finial', at(lathe([[R * 0.3, -0.001], [R * 0.16, f * 0.14], [R * 0.14, f * 0.24], [R * 0.3, f * 0.42], [R * 0.27, f * 0.52], [R * 0.1, f * 0.82], [0, f]], 8), y1 + lidH), 'trim');
+    // Flat lid with a low lotus in relief under a bud-shaped knob.
+    b.add('lid', at(lathe([[R, -0.0005], [R * 1.05, 0], [R * 1.05, lidH * 0.7], [R, lidH], [0, lidH]], N), y1), 'drum', { shade: 0.92 });
+    const petals: BufferGeometry[] = [];
+    for (let i = 0; i < 10; i++) {
+      const g = lathe([[1, 0], [0.7, 0.55], [0, 0.8]], 6);
+      g.scale(R * 0.13, R * 0.07, R * 0.27);
+      g.translate(0, y1 + lidH - 0.0002, R * 0.42);
+      g.rotateY((i / 10) * Math.PI * 2);
+      petals.push(g);
+    }
+    b.add('lid_petals', combine(petals), 'trim', { shade: 0.95 });
+    b.add('finial', at(lathe([[R * 0.2, -0.0005], [R * 0.13, tipH * 0.16], [R * 0.21, tipH * 0.42], [R * 0.19, tipH * 0.6], [R * 0.07, tipH * 0.86], [0, tipH]], 8), y1 + lidH), 'trim');
+  } else {
+    b.add('drum_base', at(lathe([[0, 0], [R * 0.5, 0], [R * 1.14, drumH * 0.08], [R * 1.14, drumH * 0.13], [R, drumH * 0.16]], N), y0), 'trim', { shade: 0.9 });
+    b.add('drum', at(lathe([[R, drumH * 0.14], [R, drumH]], N), y0), 'drum');
+    const band = (a: number, c: number, r: number): BufferGeometry =>
+      at(lathe([[R, drumH * a], [R * r, drumH * (a + 0.015)], [R * r, drumH * (c - 0.015)], [R, drumH * c]], N), y0);
+    b.add('drum_bands', combine([band(0.2, 0.27, 1.035), band(0.86, 0.93, 1.035)]), 'trim');
+    const panels: BufferGeometry[] = [];
+    for (let i = 0; i < 8; i++) {
+      const g = box([R * 0.55, drumH * 0.4, R * 0.07], [0, y0 + drumH * 0.565, R * 0.975]);
+      g.rotateY(((i + 0.5) / 8) * Math.PI * 2);
+      panels.push(g);
+    }
+    b.add('drum_panels', combine(panels), 'drum', { shade: 1.18 });
 
-  if (p.inlay) {
-    const stones = [0, 1].map((k) =>
-      combine(
-        [0, 1, 2].map((i) => {
-          const a = ((i * 2 + k + 0.5) / 6) * Math.PI * 2;
-          const g = lathe([[R * 0.13, 0], [R * 0.1, R * 0.07], [0, R * 0.1]], 6);
-          g.rotateZ(-0.42);
-          g.translate(R * 0.88, y1 + lidH * 0.3, 0);
-          g.rotateY(a);
-          return g;
-        }),
-      ),
-    );
-    b.add('inlay_coral', stones[0]!, 'coral');
-    b.add('inlay_turquoise', stones[1]!, 'turquoise');
+    // Lid, petals and finial.
+    b.add('lid', at(lathe([[R, -0.001], [R * 1.17, 0], [R * 1.17, R * 0.06], [R * 0.72, lidH * 0.5], [R * 0.42, lidH], [0, lidH]], N), y1), 'drum', { shade: 0.92 });
+    b.add('lid_rim', at(lathe([[R * 1.15, -0.0005], [R * 1.2, R * 0.03], [R * 1.15, R * 0.075]], N), y1), 'trim');
+    const petals: BufferGeometry[] = [];
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const d: [number, number] = [Math.sin(a), Math.cos(a)];
+      petals.push(rod([d[0] * R * 0.3, y1 + lidH * 1.02, d[1] * R * 0.3], [d[0] * R * 0.62, y1 + lidH * 0.66, d[1] * R * 0.62], R * 0.1, 5, R * 0.07));
+    }
+    b.add('lid_petals', combine(petals), 'trim', { shade: 0.95 });
+    const f = tipH;
+    b.add('finial', at(lathe([[R * 0.3, -0.001], [R * 0.16, f * 0.14], [R * 0.14, f * 0.24], [R * 0.3, f * 0.42], [R * 0.27, f * 0.52], [R * 0.1, f * 0.82], [0, f]], 8), y1 + lidH), 'trim');
+
+    if (p.inlay) {
+      const stones = [0, 1].map((k) =>
+        combine(
+          [0, 1, 2].map((i) => {
+            const a = ((i * 2 + k + 0.5) / 6) * Math.PI * 2;
+            const g = lathe([[R * 0.13, 0], [R * 0.1, R * 0.07], [0, R * 0.1]], 6);
+            g.rotateZ(-0.42);
+            g.translate(R * 0.88, y1 + lidH * 0.3, 0);
+            g.rotateY(a);
+            return g;
+          }),
+        ),
+      );
+      b.add('inlay_coral', stones[0]!, 'coral');
+      b.add('inlay_turquoise', stones[1]!, 'turquoise');
+    }
   }
 
   // Chain from an eye on the drum's side to the weight. Seen from above the drum
   // turns clockwise (angle grows from +X to +Z), so the weight trails behind.
-  const eyeY = y0 + drumH * 0.55;
+  const eyeY = y0 + drumH * (flat ? 0.505 : 0.55);
   const a0 = 0.5;
-  const len = R * 1.5;
+  const len = R * (flat ? 1.7 : 1.5); // about as long as the drum on museum pieces
   const steps = 5;
   const pt = (t: number): Vector3Tuple => {
     if (!p.turning) return [Math.cos(a0) * (R * 1.1 + R * 0.14 * Math.min(1, t * 3)), eyeY - len * t, Math.sin(a0) * (R * 1.1 + R * 0.14 * Math.min(1, t * 3))];
@@ -223,7 +270,7 @@ export function createAsset(input: Partial<TibetanPrayerWheelParams> = {}) {
     return [Math.cos(a) * r, eyeY - len * 0.16 * t * t, Math.sin(a) * r];
   };
   const links: BufferGeometry[] = [rod([Math.cos(a0) * R * 0.96, eyeY, Math.sin(a0) * R * 0.96], pt(0), 0.0026, 5)];
-  for (let i = 0; i < steps; i++) links.push(rod(pt(i / steps), pt((i + 0.86) / steps), i % 2 ? 0.0014 : 0.0021, 4));
+  for (let i = 0; i < steps; i++) links.push(rod(pt(i / steps), pt((i + 1.04) / steps), i % 2 ? 0.0014 : 0.0021, 4));
   b.add('chain', combine(links), 'trim', { shade: 0.8 });
   const w = lerp(0.006, 0.0085, (p.drumDiameter - 5) / 6);
   const ball = lathe([[0, -w], [w * 0.8, -w * 0.6], [w, 0], [w * 0.8, w * 0.6], [0, w]], 8);

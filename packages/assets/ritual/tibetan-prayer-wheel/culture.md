@@ -4,17 +4,18 @@
 - 民族：藏族；藏传佛教流传的其他民族地区也使用
 - 类别：礼俗 · 法器（神圣之物）
 
-> 状态：v0.1，结构和礼俗读过原文，并与开放授权照片对照。
+> 状态：v0.2，结构和礼俗读过原文，并与开放授权照片和维多利亚与艾尔伯特博物馆的馆藏记录对照。
 
 ## 形制要点（建模依据）
 
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
 | 经筒 | 圆柱形金属筒，多有凸起花纹，里面装经卷 | `drum`、`drum_bands`、`drum_panels`；经卷在筒内，不可见 |
-| 大小 | 实例：一件长约 30 厘米、筒径约 8 厘米；一件 19 世纪的长约 20 厘米、筒径不到 5 厘米 | `length` 默认 0.30 m，`drumDiameter` 默认 8 cm |
+| 筒式 | 开放授权照片里的三件，盖和底都张出宽檐；维多利亚与艾尔伯特博物馆的几件多是平盖直筒，盖面有浅浮雕莲瓣，中间一道箍把字分成上下两圈 | `form`：`flared` 宽檐伞盖，`flat` 平盖双层 |
+| 大小 | 馆藏实例：银鎏金的一件高 33、宽 10 厘米；银筒乌木柄的一件高 25.7、筒径 6.35 厘米；骨制的一件高 24.8、筒径 5.7 厘米；单独的经筒长 7.6–10.2、直径 6–9.5 厘米。另有实例：一件长约 30 厘米、筒径约 8 厘米；一件 19 世纪的长约 20 厘米、筒径不到 5 厘米 | `length` 默认 0.30 m，`drumDiameter` 默认 8 cm |
 | 轴与垫 | 经筒套在手柄的金属轴上，轴承处常垫海螺片 | `pin`、`bearing` |
-| 坠子 | 筒侧用绳或短链系小坠，靠惯性让经筒持续转动 | `chain`、`weight`；`turning` 切换甩开和下垂 |
-| 筒盖 | 伞形盖，顶上有尖饰，有的镶珊瑚、绿松石 | `lid`、`finial`、`inlay` |
+| 坠子 | 筒侧用绳或短链系小坠，靠惯性让经筒持续转动；平盖双层的筒，链环多装在中间那道箍上，链子同筒身差不多长 | `chain`、`weight`；`turning` 切换甩开和下垂 |
+| 筒盖 | 伞形盖，顶上有尖饰，有的镶珊瑚、绿松石；平盖上是莲瓣和花苞形小钮 | `lid`、`finial`、`inlay` |
 | 手柄 | 木制或金属制 | `handle` |
 
 ## 有意省略的内容
@@ -23,6 +24,7 @@
 
 ## 容易做错的地方
 
+- 平盖双层的筒没有张出的宽檐，也不镶红绿石；两种筒式的部件不要混用。
 - 坠子系在筒身侧面，不在手柄上。
 - 转动方向从上往下看是顺时针；动画不要做反。模型里坠子落在转动方向的后面。
 - 木座是展示用的，不是经筒的一部分。
@@ -57,10 +59,20 @@
 - 西藏藏语言文字网：藏族习俗禁忌（不跨越、不逆转） — <http://cn.zyw.xizang.gov.cn/xzwh/xzwh_895/201805/t20180510_159741.html>
 - 中国人大网转载：西藏的风俗禁忌（不跨越法器、不逆转） — <http://www.npc.gov.cn/zgrdw/npc/zt/qt/xzdbtcfmj/2009-03/18/content_1493882.htm>
 
+2026-12-26 核对筒式和尺寸时读过维多利亚与艾尔伯特博物馆的下列馆藏记录，并看过照片（照片未收入本库）：
+
+- 银鎏金转经筒 IS.29 to B-1965 — <https://collections.vam.ac.uk/item/O456315/>
+- 银筒乌木柄转经筒 313-1906 — <https://collections.vam.ac.uk/item/O456230/>
+- 骨制转经筒 IS.30-1965 — <https://collections.vam.ac.uk/item/O118701/>
+- 铜经筒 819-1874 — <https://collections.vam.ac.uk/item/O456238/>
+- 银经筒 IM.98-1929 — <https://collections.vam.ac.uk/item/O456237/>
+- 银经筒 IM.99-1929 — <https://collections.vam.ac.uk/item/O456240/>
+- 铜经筒 IM.97-1929 — <https://collections.vam.ac.uk/item/O456246/>
+
 藏文写法见于维基词典和一部佛教百科的搜索摘录，待懂藏文的人确认。
 
 ---
 
 ## English summary
 
-The hand prayer wheel is a sacred object of Tibetan Buddhism. A metal drum holding a scroll of printed prayers turns on a pin set in the handle, often on a bearing of conch shell; a small weight on a chain keeps it spinning with a slight motion of the wrist. Each turn counts as one recitation of the prayers inside. It is turned clockwise as seen from above, and one does not step over it. Real drums carry a six-syllable mantra; the raised panels here are left blank on purpose, because imitation script would be out of place on a sacred object. The stand is only for display.
+The hand prayer wheel is a sacred object of Tibetan Buddhism. A metal drum holding a scroll of printed prayers turns on a pin set in the handle, often on a bearing of conch shell; a small weight on a chain keeps it spinning with a slight motion of the wrist. Each turn counts as one recitation of the prayers inside. It is turned clockwise as seen from above, and one does not step over it. Real drums carry a six-syllable mantra; the raised panels here are left blank on purpose, because imitation script would be out of place on a sacred object. Two drum forms are offered: one with a flared, parasol-like lid, and one with straight sides, a flat lotus lid and a middle band between two rows of panels, after several pieces in the Victoria and Albert Museum. The stand is only for display.
