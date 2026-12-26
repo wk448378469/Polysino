@@ -23,7 +23,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'lusheng',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'instruments',
   ethnicGroups: ['miao', 'dong'],
   name: { zh: '芦笙', en: 'Lusheng (bamboo mouth organ)' },
@@ -32,7 +32,7 @@ export const meta: AssetMeta = {
     en: 'A reed-pipe instrument of the Miao, the Dong and their neighbors. Six bamboo pipes in two rows pass through a spindle-shaped wooden wind chest, each with a bronze reed that sounds on both the in and the out breath; bamboo tubes or cones on the pipe ends make them louder. Men dance as they play, and dozens of lusheng of all sizes sound together at festivals.',
   },
   tags: ['instrument', 'wind', 'reed', 'bamboo', 'festival', 'ich'],
-  dimensions: [0.68, 1.05, 0.1],
+  dimensions: [0.675, 1.156, 0.079],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -132,15 +132,15 @@ export function createAsset(input: Partial<LushengParams> = {}) {
   const H = p.height;
   const n = p.pipes === 'four' ? 2 : p.pipes === 'six' ? 3 : 4; // per row
   const s = lerp(0.8, 1.15, (H - 0.5) / 1.1); // the chest grows far less than the pipes
-  const foot = H * 0.19;
+  const foot = H * 0.13;
   const r = 0.0085 * s;
-  const gap = r * 2.5;
+  const gap = r * 4; // a pipe's width of air between neighbors in a row
   const tilt = 0.12; // the chest rises a little toward the mouth
   const chestAt = (x: number): Vector3Tuple => [x, foot + 0.02 * s - x * tilt, 0];
 
-  // Spindle-shaped chest, thick at the pipes, drawn out toward the blowpipe
+  // Chest: a shouldered bulb round the pipes, a stub behind it and a long neck toward the blowpipe
   const cs = (x: number, ry: number, rz: number) => ({ at: chestAt(x * s), rx: rz * s, ry: ry * s });
-  const sections = [cs(0.15, 0.006, 0.008), cs(0.135, 0.021, 0.026), cs(0.06, 0.034, 0.041), cs(-0.04, 0.034, 0.041), cs(-0.15, 0.022, 0.026), cs(-0.3, 0.0125, 0.0135), cs(-0.36, 0.0115, 0.0115)];
+  const sections = [cs(0.19, 0.0085, 0.0085), cs(0.158, 0.011, 0.011), cs(0.15, 0.021, 0.023), cs(0.09, 0.033, 0.039), cs(-0.02, 0.034, 0.04), cs(-0.062, 0.025, 0.028), cs(-0.078, 0.0175, 0.018), cs(-0.36, 0.0112, 0.0112)];
   b.add('wind_chest', loft(sections, { sides: 10, side: [0, 0, 1] }), 'chest');
   const at = (x: number) => {
     const i = sections.findIndex((q, k) => k > 0 && q.at[0] <= x * s);
@@ -150,7 +150,7 @@ export function createAsset(input: Partial<LushengParams> = {}) {
   };
   b.add(
     'chest_hoops',
-    combine([0.122, 0.074, -0.075, -0.13, -0.2, -0.28].map((x) => loft([at(x), at(x - 0.009)], { sides: 10, side: [0, 0, 1], capStart: false, capEnd: false }))),
+    combine([0.177, 0.128, -0.024, -0.054, -0.09, -0.135, -0.18, -0.225, -0.27, -0.32].map((x) => loft([at(x), at(x - 0.009)], { sides: 10, side: [0, 0, 1], capStart: false, capEnd: false }))),
     'bindings',
   );
   b.add('blowpipe', rod(chestAt(-0.355 * s), chestAt(-0.5 * s), 0.009 * s, 7), 'pipes', { shade: 1.1 });
@@ -162,7 +162,7 @@ export function createAsset(input: Partial<LushengParams> = {}) {
   const tubes: BufferGeometry[] = [];
   const nodes: BufferGeometry[] = [];
   const holes: BufferGeometry[] = [];
-  const row = gap * 0.78;
+  const row = r * 1.95;
   for (let i = 0; i < n; i++) {
     for (const side of [-1, 1]) {
       const x = (0.045 + ((n - 1) / 2 - i) * 0) * s + ((n - 1) / 2 - i) * gap;

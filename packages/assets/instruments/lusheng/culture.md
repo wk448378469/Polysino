@@ -3,7 +3,7 @@
 - 民族：苗族、侗族；瑶、水、仡佬、布朗等民族也使用
 - 类别：乐器 · 吹奏乐器（簧管）
 
-> 状态：v0.1，形制和尺寸读过原文。没有找到芦笙近景的开放授权照片，管束排列等细节是推定的。
+> 状态：v0.2，形制和尺寸读过原文；2026-12-26 按台湾史语所一件贵州苗族芦笙的馆藏照片改正笙斗轮廓、管距和管脚。仍没有开放授权的近景照片。
 
 ## 形制要点（建模依据）
 
@@ -11,9 +11,9 @@
 
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
-| 笙斗 | 杉木挖空合成的纺锤形气箱，长 46–56 厘米、宽 4–9 厘米，外箍篾圈五至七道，涂桐油 | `wind_chest`、`chest_hoops`（6 道） |
+| 笙斗 | 杉木挖空合成的纺锤形气箱，长 46–56 厘米、宽 4–9 厘米，外箍篾圈五至七道，涂桐油。馆藏那件插管处鼓腹，肩部收住，接一段占全长六成多的细颈，另一端留一小截细尾；箍有十几道，多在颈上 | `wind_chest`、`chest_hoops`（10 道） |
 | 吹口 | 笙斗细端接一根竹管，长约 15 厘米、外径约 1.8 厘米 | `blowpipe` |
-| 笙管 | 白竹，直径约 1.2 厘米，分两排以 75–90 度插进笙斗，下端露出一截管脚 | `pipes`；`pipes` 参数可选四、六、八管 |
+| 笙管 | 白竹，直径约 1.2 厘米，分两排以 75–90 度插进笙斗，下端露出一截管脚；馆藏那件管脚约占管长的八分之一，同排的管子之间空出约一管宽 | `pipes`；`pipes` 参数可选四、六、八管 |
 | 按音孔 | 每管靠近笙斗处开一个圆孔 | `finger_holes` |
 | 簧片 | 响铜制，装在入斗处，外面看不到 | 没有做 |
 | 共鸣筒 | 笙管上端套较粗的竹筒，或竹篾编的喇叭 | `resonator` |
@@ -50,10 +50,11 @@
 
 - 中国文物网：苗族芦笙制作技艺（构造、尺寸、共鸣管、民俗） — <http://www.wenwuchina.com/article/201715/287692.html>
 - 洪啸音乐教育工作站：芦笙（民族分布、管数、共鸣筒） — <https://old.hongxiao.com/DY/Article/musicnatural/chianUSA/minyuechuiguanlei/huangguan/200509/415.html>
+- 中央研究院历史语言研究所历史文物陈列馆：苗族芦笙 E00181（贵州，1946 年入藏；2026-12-26 读，已看图，没有标尺寸） — <https://museum.sinica.edu.tw/en/collection/4/item/1444/>
 - 维基百科（中文）：芦笙（名录编号） — <https://zh.wikipedia.org/zh-cn/%E8%98%86%E7%AC%99>
 
 ---
 
 ## English summary
 
-The lusheng is a mouth organ of the Miao, the Dong and several neighboring peoples. Usually six bamboo pipes, in two rows, pass right through a spindle-shaped fir-wood wind chest about half a meter long, with a thin bamboo blowpipe at one end. Each pipe has a bronze reed hidden inside the chest and a finger hole just above it. A wider bamboo tube, or a cone woven of bamboo strips, makes the main pipes louder. Instruments come in sets from a hand's length to over two meters, and are played by dancing groups at festivals. They are treasured objects in Miao life. We found no openly licensed close-up, so the exact grouping of the pipes is inferred.
+The lusheng is a mouth organ of the Miao, the Dong and several neighboring peoples. Usually six bamboo pipes, in two rows, pass right through a spindle-shaped fir-wood wind chest about half a meter long, with a thin bamboo blowpipe at one end. Each pipe has a bronze reed hidden inside the chest and a finger hole just above it. A wider bamboo tube, or a cone woven of bamboo strips, makes the main pipes louder. Instruments come in sets from a hand's length to over two meters, and are played by dancing groups at festivals. They are treasured objects in Miao life. We found no openly licensed close-up, so the chest, the spacing of the pipes and their short feet follow a museum photograph of a Guizhou piece at Academia Sinica. Its pipes fan out slightly; here they stand parallel.
