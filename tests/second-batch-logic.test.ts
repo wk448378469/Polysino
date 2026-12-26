@@ -829,6 +829,24 @@ describe('Nu bamboo cup', () => {
   });
 });
 
+describe('Buyei applique band', () => {
+  const box = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
+  it.each([{}, { flowers: 2 }, { flowers: 4 }, { display: 'hung' }, { display: 'hung', flowers: 4 }])('lays the leaves on the cord and the cord on the cloth on %j', input => {
+    const g = make('buyei-applique-band', input), hung = input.display === 'hung';
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const cloth = box(g, 'cloth').getSize(new Vector3()), n = input.flowers ?? 3;
+    expect(hung ? cloth.y : cloth.x).toBeCloseTo(n * .16, 3);
+    expect(hung ? cloth.x : cloth.z).toBeCloseTo(.135, 3);
+    // Look at a leaf from its face: color first, then cord, then ground.
+    const order = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      const o: [number, number, number] = hung ? [.013 + i * .0008, box(g, 'cloth').min.y + .08 + .0055, 1] : [box(g, 'cloth').min.x + .08 + .0055 + i * .0008, 1, .004 + i * .0003];
+      order.add(hits(g, o, hung ? [0, 0, -1] : [0, -1, 0]).map(h => h.object.name.replace(/_(first|second|third)$/, '')).slice(0, 3).join('>'));
+    }
+    expect([...order].some(s => s.startsWith('leaves>cord_edges>cloth')), [...order].join(' | ')).toBe(true);
+  });
+});
+
 describe('Hani cowrie belt', () => {
   it.each([{}, { length: .45 }, { length: .7 }, { display: 'tied' }, { display: 'tied', length: .45 }, { display: 'tied', length: .7 }])('sews every shell and tie to the strap on %j', input => {
     expect(floatingParts(make('hani-cowrie-belt', input), .0016)).toEqual([]);

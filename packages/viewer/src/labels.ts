@@ -126,6 +126,10 @@ const labels: Record<string, Localized> = {
     zh: '贝壳一枚挨一枚斜着缝，排成两行，中间隔着一股布辫。布带两头编成绳，系在腰上。',
     en: 'The shells are sewn aslant, edge to edge, in two rows with a braid between them. Both ends of the strap are plaited into ties.',
   },
+  'buyei-applique-band': {
+    zh: '每朵团花八片叶子，两片一组换着颜色，外端裂成几个指尖。沿着叶子边缘，能看到一圈浅色细线。',
+    en: 'Each flower has eight leaves, changing color pair by pair and splitting into fingers at the tip. A fine pale cord runs along every edge.',
+  },
   'paiwan-linked-cup': {
     zh: '杯子、横梁和握把出自同一块木头。梁上那串深色菱形是百步蛇的花纹，蛇身就是横梁，蛇头在两边的握把上。',
     en: 'Cups, bar and grips come from one piece of wood. The chain of dark diamonds marks a hundred-pacer snake. The bar is its body, and each grip is a head.',
@@ -898,6 +902,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.display === 'tied') return {
       zh: '两头的编绳在背后打结，贝壳朝外围成一圈。',
       en: 'The plaited ends are knotted at the back, and the shells face outward all the way round.',
+    };
+    return undefined;
+  },
+  'buyei-applique-band': p => {
+    if (p.display === 'hung') return {
+      zh: '飘带竖着搭在横杆上，团花由上到下排成一列。',
+      en: 'The band hangs lengthwise over the rail, with its flowers in a column.',
     };
     return undefined;
   },
