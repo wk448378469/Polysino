@@ -15,7 +15,7 @@
 - [x] 苗族 · `lusheng`、`miao-silver-horns`、`miao-stilt-house`、`zhuang-bronze-drum`、`miao-silver-collar`、`miao-silver-bracelet`
 - [x] 侗族 · `lusheng`、`dong-drum-tower`、`dong-wind-rain-bridge`、`dong-pipa`、`zhuang-bronze-drum`
 - [x] 壮族 · `zhuang-bronze-drum`、`jingxi-ball`
-- [x] 傣族 · `hulusi`、`dai-elephant-drum`、`dai-bamboo-house`
+- [x] 傣族 · `hulusi`、`dai-elephant-drum`、`dai-bamboo-house`、`wa-silver-box`
 - [x] 德昂族 · `hulusi`（跨民族使用，文化说明需继续细分）
 - [x] 阿昌族 · `achang-husa-knife`、`hulusi`（跨民族使用，文化说明需继续细分）
 - [x] 哈尼族 · `hani-mushroom-house`
@@ -25,7 +25,7 @@
 - [x] 畲族 · `she-bamboo-hat`
 - [x] 黎族 · `li-tube-skirt`、`li-boat-house`
 - [x] 京族 · `jing-monochord`
-- [x] 佤族 · `wa-wooden-drum`
+- [x] 佤族 · `wa-wooden-drum`、`wa-silver-box`
 - [x] 羌族 · `qiang-watchtower`、`qiang-flute`
 - [x] 土家族 · `tujia-brocade`
 - [x] 瑶族 · `yao-long-drum`

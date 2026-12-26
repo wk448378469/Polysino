@@ -118,6 +118,10 @@ const labels: Record<string, Localized> = {
     zh: '口沿下的藤辫箍住竹筒，两只耳上端密密缠紧，下端插进杯壁。两边都有耳，正好两个人一起端。',
     en: 'A rattan braid grips the bamboo below the rim. Each handle is tightly lashed above and let into the wall below. With one on either side, two people can lift it together.',
   },
+  'wa-silver-box': {
+    zh: '盒口和盒脚都向外撇，留出一圈光边。盖面由外到里是小方钉、花朵和断开的凸环，正中立着一只小钮。',
+    en: 'Smooth rims flare out at lid and foot. From the edge inward, the lid carries small studs, flowers and a broken raised ring around a little knob.',
+  },
   'paiwan-linked-cup': {
     zh: '杯子、横梁和握把出自同一块木头。梁上那串深色菱形是百步蛇的花纹，蛇身就是横梁，蛇头在两边的握把上。',
     en: 'Cups, bar and grips come from one piece of wood. The chain of dark diamonds marks a hundred-pacer snake. The bar is its body, and each grip is a head.',
@@ -872,6 +876,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.liquor === true) return {
       zh: '杯里盛着酒。喝同心酒时，两人搂着肩、贴着脸，一个用左手，一个用右手，同时把杯子送到嘴边。',
       en: 'The cup is full. For one-heart wine, two people put their arms round each other, cheek to cheek, and raise it together, one with the left hand and one with the right.',
+    };
+    return undefined;
+  },
+  'wa-silver-box': p => {
+    if (p.display === 'open') return {
+      zh: '左边是带内筒的盒底，中间是浅屉，右边是盖子。浅屉坐在内筒里，盖子再从外面套下来。',
+      en: 'On the left is the base with its inner cylinder, then the shallow tray, then the cover. The tray sits inside the cylinder and the cover slides down over it.',
+    };
+    if (p.lid === 'dome') return {
+      zh: '傣族大银盒的盖面隆起，没有钮，盒壁分成一格一格的花纹。',
+      en: 'The large Dai box has a domed lid without a knob, and its walls are divided into panels.',
     };
     return undefined;
   },

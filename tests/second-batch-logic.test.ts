@@ -829,6 +829,28 @@ describe('Nu bamboo cup', () => {
   });
 });
 
+describe('Wa and Dai silver box', () => {
+  it.each([{}, { lid: 'dome', diameter: .128, proportion: 1.1 }, { diameter: .07, proportion: .8 }, { diameter: .13, proportion: 1.15 }])('keeps its ornament on the silver on %j', input => {
+    const g = make('wa-silver-box', input);
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const size = new Box3().setFromObject(g).getSize(new Vector3());
+    const p = { diameter: .075, proportion: .87, ...input };
+    expect(size.y).toBeCloseTo(p.diameter * p.proportion, 2);
+  });
+
+  it('nests the tray in the cylinder and the cylinder in the cover', () => {
+    for (const lid of ['knob', 'dome']) for (const proportion of [.8, 1.15]) {
+      const g = make('wa-silver-box', { display: 'open', lid, proportion });
+      const size = (n: string) => new Box3().setFromObject(part(g, n)).getSize(new Vector3());
+      expect(size('tray').x).toBeLessThan(size('inner_cylinder').x);
+      expect(size('cover_inside').x).toBeGreaterThan(size('inner_cylinder').x * .94);
+      const base = new Box3().setFromObject(part(g, 'inner_cylinder')), cover = new Box3().setFromObject(part(g, 'cover_inside'));
+      expect(cover.min.y).toBeCloseTo(0, 4);
+      expect(base.max.y).toBeGreaterThan(cover.max.y);
+    }
+  });
+});
+
 describe('Bai coin drum', () => {
   it.each([{}, { shape: 'octagon' }, { shape: 'octagon', diameter: .17 }, { diameter: .22, stand: false }])('hangs every coin on its nail on %j', input => {
     const g = make('bai-coin-drum', input);
