@@ -1079,6 +1079,7 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   'uyghur-atlas-silk': p => {
     const names: Record<string, Localized> = {
       almond: { zh: '巴旦木纹', en: 'Almond pattern' }, comb: { zh: '木梳纹', en: 'Comb pattern' }, lute: { zh: '热瓦普琴纹', en: 'Lute pattern' },
+      lattice: { zh: '方格菱花纹', en: 'Squares and diamonds' },
     };
     return names[String(p.pattern ?? 'almond')]!;
   },

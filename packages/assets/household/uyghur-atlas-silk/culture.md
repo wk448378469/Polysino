@@ -9,10 +9,10 @@
 
 | 部位 | 资料记载 | 模型里的处理 |
 |---|---|---|
-| 幅宽 | 一般只有 40 厘米；传统织机织一匹，长约 6 米 | 布面宽 40 厘米，只展示其中垂下的 1 至 1.7 米 |
+| 幅宽 | 一般只有 40 厘米；传统织机织一匹，长约 6 米 | `width` 默认 40 厘米，可调到 30；只展示其中垂下的 1 至 1.7 米 |
 | 染法 | 先把经线扎结、分层染色，再上机织；染液渗润，花纹边缘自然形成参差的色晕 | 布面分成 22 条经线带，颜色只顺着经线走，每条的断口高低不一 |
 | 排列 | 图案呈长条形，有的两个一排，有的三个一排交错排列 | 做成两个一排，上下重复三次 |
-| 题材 | 巴旦木、木梳、流苏、耳坠、锯子、镰刀、热瓦普琴等，抽象变形而来 | 可选巴旦木、木梳、热瓦普琴三种 |
+| 题材 | 巴旦木、木梳、流苏、耳坠、锯子、镰刀、热瓦普琴等，抽象变形而来 | 可选巴旦木、木梳、热瓦普琴，以及方格与菱形交替的几何纹 |
 | 颜色 | 常分黑、红、黄和多色几类；和田、洛浦多用黑白，喀什、莎车色彩更艳 | 预设有黄、黑、红和蓝底 |
 
 ## 容易做错的地方
@@ -21,9 +21,21 @@
 - 艾德莱斯绸是衣料，不是一种固定的衣服。它常做成连衣裙，也做头巾和披肩。
 - 黑艾德莱斯历史最久，多给中老年妇女做衣服；红色的受年轻女子喜爱。
 
+## 馆藏对照
+
+2026-12-26 读了英国 V&A 博物馆三匹扎经绸的著录，并看了照片：
+
+| 藏品 | 来历 | 长 × 宽 | 花纹 |
+|---|---|---|---|
+| 2106(IS) | 和田织造，1875 年 4 月购于莎车 | 254 × 30.5 厘米 | 白底，绛红方格与蓝、绿菱形交替，方格里有小菱形 |
+| 2113(IS) | 著录产地为中亚，1875 年以前 | 323 × 39.5 厘米 | 黄底石榴纹 |
+| IS.1366-1883 | 著录产地为中亚，1883 年购于莎车 | 127.5 × 41.4 厘米 | 绿底，两行花朵错开排列 |
+
+三匹的材质都写作丝、棉，经线扎染。后两匹的宽度和“幅宽 40 厘米”相符，和田那匹更窄。方格菱花纹和「和田方格」预设取第一匹的格局，每组方格加菱形约长 33 厘米，按照片比例量得；菱形只用一种配色，没有照搬。
+
 ## 推测和简化
 
-- 没有找到注明尺寸的馆藏单件。花纹是按资料里的题材和排列重新画的，没有照搬某一匹绸；每个花纹的长短是估计。
+- 花纹是按资料里的题材和排列重新画的，没有照搬某一匹绸；巴旦木、木梳和热瓦普琴花纹的长短是估计。
 - 真正的色晕细如羽毛，这里简化成锯齿。
 - 搭到横杆背后的一小截只做了底色。木架是陈列用的，不是传统器具。
 
@@ -35,6 +47,12 @@
   <https://china.gansudaily.com.cn/system/2024/02/26/030960329.shtml>
 - 新华网《艳丽艾德莱斯绸炫亮新疆洛浦》：幅宽、题材，以及织机、经线和成品照片（已读转载页）
   <https://www.163.com/dy/article/FIJLSJ4E054578U3.html>
+- 英国 V&A 博物馆：扎经绸 2106(IS)（已读著录，已看图）
+  <https://collections.vam.ac.uk/item/O143591/>
+- 英国 V&A 博物馆：扎经绸 2113(IS)（已读著录，已看图）
+  <https://collections.vam.ac.uk/item/O143523/>
+- 英国 V&A 博物馆：扎经绸 IS.1366-1883（已读著录，已看图）
+  <https://collections.vam.ac.uk/item/O143508/>
 - 中国非物质文化遗产网：新疆维吾尔族艾德莱斯绸织染技艺
   <https://www.ihchina.cn/project_details/14499.html>
 
@@ -42,4 +60,4 @@
 
 ## English summary
 
-Atlas silk is woven in Hotan, Lop, Kashgar and Yarkand in southern Xinjiang. The warp is tied and dyed in several baths before weaving, so colour runs along the threads and every motif ends in feathery edges. A bolt is only about 40 cm wide and about 6 m long. Motifs are drawn from almonds, combs, tassels, tools and lutes, usually set two or three across. Black, red, yellow and many-coloured cloths are the usual groups. The model shows a 40 cm wide length over a display stand. Its motifs are new drawings on traditional subjects, not a copy of one cloth.
+Atlas silk is woven in Hotan, Lop, Kashgar and Yarkand in southern Xinjiang. The warp is tied and dyed in several baths before weaving, so colour runs along the threads and every motif ends in feathery edges. A bolt is only about 40 cm wide and about 6 m long. Motifs are drawn from almonds, combs, tassels, tools and lutes, usually set two or three across. Black, red, yellow and many-coloured cloths are the usual groups. Three nineteenth-century lengths in the V&A measure 30.5, 39.5 and 41.4 cm across; the narrowest was woven in Hotan and is the source for the pattern of squares and diamonds. The model shows a length about 40 cm wide by default over a display stand. Its motifs are new drawings on traditional subjects, not a copy of one cloth.
