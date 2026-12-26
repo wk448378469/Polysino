@@ -353,6 +353,17 @@ describe('Conical pole lodge', () => {
 });
 
 describe('Tibetan six-string lute', () => {
+  it('keeps the painting on the neck of the Tibetan lute at every size', () => {
+    for (const length of [.86, 1.08, 1.3]) for (const soundbox of [.26, .29, .48]) {
+      const g = make('tibetan-lute', { length, soundbox });
+      const neck = new Box3().setFromObject(part(g, 'neck'));
+      for (const name of ['neck_jewels', 'neck_petals_blue', 'neck_petals_green']) {
+        const paint = new Box3().setFromObject(part(g, name));
+        expect(paint.max.x, `${name} ${length} ${soundbox}`).toBeLessThan(neck.max.x);
+        expect(paint.max.y).toBeLessThan(neck.max.y);
+      }
+    }
+  });
   it.each([{}, { head: 'plain', ornament: false }, { length: 1, soundbox: .48 }, { length: 1.3, soundbox: .26 }])('holds its carving, paint and strings together on %j', input => {
     const g = make('tibetan-lute', input);
     expect(floatingParts(g, .0016)).toEqual([]);

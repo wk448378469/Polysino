@@ -30,7 +30,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'tibetan-lute',
-  version: '0.2.0',
+  version: '0.2.1',
   category: 'instruments',
   ethnicGroups: ['tibetan'],
   name: { zh: '扎木聂（扎念琴）', en: 'Tibetan six-string lute' },
@@ -49,13 +49,13 @@ export const params = defineParams({
   length: {
     type: 'range',
     default: 1.08,
-    min: 1,
+    min: 0.86,
     max: 1.3,
     step: 0.01,
     unit: 'm',
     affects: 'geometry',
     label: { zh: '全长', en: 'Overall length' },
-    describe: { zh: '从琴箱底到琴头顶，传统琴约 108 厘米。', en: 'From the bottom of the body to the top of the head; about 108 cm for the traditional form.' },
+    describe: { zh: '从琴箱底到琴头顶，传统琴约 108 厘米，也有 86 厘米左右的短琴。', en: 'From the bottom of the body to the top of the head; about 108 cm for the traditional form, though some are as short as 86 cm.' },
   },
   soundbox: {
     type: 'range',
@@ -257,7 +257,8 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
     // Painted jewels climb the flare between pairs of petals, below a few bands of color.
     const paint: Record<'jewel' | 'panel' | 'accent', BufferGeometry[]> = { jewel: [], panel: [], accent: [] };
     for (let i = 0; i < 6; i++) {
-      const y = S * 1.07 + rise * (0.03 + i * 0.145), w = widthAt(y);
+      const y = S + rise * (0.08 + i * 0.145), w = widthAt(y);
+      if (y > S + rise - 0.052) break; // leave the color bands clear on a short neck
       const drop = dot(0, 0, 1, 0);
       drop.scale(w * 0.3, Math.min(S * 0.055, rise * 0.06), 1);
       drop.translate(0, bev + y, front + 0.0006);
@@ -266,7 +267,7 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
         const petal = lathe([[1, 0], [0, 0.0006]], 6);
         petal.rotateX(Math.PI / 2);
         petal.scale(w * 0.26, Math.min(S * 0.034, rise * 0.045), 1);
-        petal.translate(side * w * 0.66, bev + y - S * 0.02, front + 0.0005);
+        petal.translate(side * w * 0.66, bev + y - rise * 0.015, front + 0.0005);
         paint[i % 2 ? 'panel' : 'accent'].push(petal);
       }
     }

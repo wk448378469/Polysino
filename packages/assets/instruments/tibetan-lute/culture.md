@@ -10,7 +10,7 @@
 
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
-| 大小 | 全长约 108 厘米，音箱长约 29 厘米；改良的低音琴全长约 126 厘米、音箱约 48 厘米 | `length`、`soundbox` |
+| 大小 | 全长约 108 厘米，音箱长约 29 厘米；改良的低音琴全长约 126 厘米、音箱约 48 厘米。V&A 博物馆一件 19 世纪的六弦琴长 86.4 厘米、最宽 19.7 厘米 | `length`、`soundbox` |
 | 音箱 | 半葫芦形，上部较小，下部较大；照片里下腔近圆形，上腔短而宽 | `body`，上小下大、中间收腰；上腔盖蓝色木面板 `upper_panel` |
 | 蒙皮 | 山羊皮或獐子皮，两件参考实物的皮面都带绿色；20 世纪 60 年代起的改良琴蒙蟒皮 | `skin`，蒙在下部 |
 | 音孔 | 文字资料说是花朵形；照片里是两头卷起的云头形 | 按照片做成云头，`sound_hole` |
@@ -36,6 +36,9 @@
 
 - 中国非物质文化遗产网：藏族扎木聂弹唱 — <https://www.ihchina.cn/project_details/12733/>
 - 百度百科：扎年琴 — <https://baike.baidu.com/item/%E6%89%8E%E5%B9%B4%E7%90%B4/9372816>
+- V&A 博物馆：弦乐器 IM.198-1937（西藏，19 世纪；六弦、龙头，木胎包錾花黄铜，嵌绿松石和珊瑚；2026-12-26 读，已看图） — <https://collections.vam.ac.uk/item/O452335/>
+
+默认模型的音箱宽 19.4 厘米，和这件的最宽处相近。它通体包铜，音箱占全长近一半，模型没有做这种样式。
 
 模型依据的是通用形制，龙头和彩绘是简化造型，不复刻任何一件馆藏或任何一位制作者的作品。
 
@@ -61,4 +64,4 @@
 
 ## English summary
 
-The six-string lute of the Tibetans accompanies song and dance. Its body resembles half a gourd, small above and large below, faced with goat or deer skin; modern instruments developed since the 1960s use python skin, shown here only as a pattern. The long neck flares into the body and has no frets. The head bows backward and curls forward again, with three pegs on each side, ending in a carved dragon or left plain. The six strings run in three pairs and are plucked with a horn pick, the lute slung from the shoulder. The traditional size is about 108 cm. Singing to this lute has been on China's national intangible heritage list since 2008 (Hainan Tibetan Autonomous Prefecture, Qinghai). The outline, cloud-shaped sound hole and painted neck follow a modern lute in the Himalayan Tibet Museum, Darjeeling. The dragon head and painting are simplified.
+The six-string lute of the Tibetans accompanies song and dance. Its body resembles half a gourd, small above and large below, faced with goat or deer skin; modern instruments developed since the 1960s use python skin, shown here only as a pattern. The long neck flares into the body and has no frets. The head bows backward and curls forward again, with three pegs on each side, ending in a carved dragon or left plain. The six strings run in three pairs and are plucked with a horn pick, the lute slung from the shoulder. The traditional size is about 108 cm; a 19th-century brass-clad lute in the V&A is 86.4 cm long and 19.7 cm wide. Singing to this lute has been on China's national intangible heritage list since 2008 (Hainan Tibetan Autonomous Prefecture, Qinghai). The outline, cloud-shaped sound hole and painted neck follow a modern lute in the Himalayan Tibet Museum, Darjeeling. The dragon head and painting are simplified.
