@@ -24,7 +24,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'gayageum',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'instruments',
   ethnicGroups: ['korean'],
   name: { zh: '伽倻琴', en: 'Gayageum (Korean zither)' },
@@ -34,7 +34,7 @@ export const meta: AssetMeta = {
     en: 'The plucked zither of the Korean people. Its top is arched, and every string rests on its own forked bridge, the bridges slanting across it like a skein of geese. The right hand plucks while the left presses and shakes the strings beyond the bridges. The traditional form has 12 strings tied with cords at the tail; modern ones made in Yanbian and elsewhere have 18 or 21 and no cords. It came to China from the Korean peninsula in the late 19th century.',
   },
   tags: ['instrument', 'zither', 'string', 'wood', 'ich'],
-  dimensions: [1.52, 0.14, 0.21],
+  dimensions: [1.441, 0.147, 0.227],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -43,26 +43,27 @@ export const params = defineParams({
   strings: {
     type: 'choice',
     default: 'twelve',
-    options: ['twelve', 'eighteen', 'twentyOne'],
+    options: ['twelve', 'court', 'eighteen', 'twentyOne'],
     optionLabels: {
-      twelve: { zh: '12 弦（传统）', en: '12 (traditional)' },
+      twelve: { zh: '12 弦（散调琴）', en: '12 (sanjo)' },
+      court: { zh: '12 弦（羊耳头古琴）', en: '12 (court, T-shaped tail)' },
       eighteen: { zh: '18 弦（改良）', en: '18 (modern)' },
       twentyOne: { zh: '21 弦（改良）', en: '21 (modern)' },
     },
     affects: 'geometry',
     label: { zh: '弦数', en: 'Strings' },
-    describe: { zh: '传统琴 12 弦，尾端有系弦的绳；改良琴弦更多、琴身更宽，没有尾绳。', en: 'The traditional zither has 12 strings tied by cords at the tail; modern ones have more strings, a wider body and no cords.' },
+    describe: { zh: '传统琴 12 弦，尾端有系弦的绳：古制的雅乐琴宽大，琴尾伸出 T 形的羊耳头；散调琴窄小，琴尾稍宽。改良琴弦更多、琴身更宽，没有尾绳。', en: 'Traditional zithers have 12 strings tied by cords at the tail: the older court form is broad and ends in a T-shaped pair of ears, the sanjo form is slimmer and widens toward the tail. Modern ones have more strings, a wider body and no cords.' },
   },
   length: {
     type: 'range',
-    default: 1.52,
-    min: 1.42,
+    default: 1.44,
+    min: 1.36,
     max: 1.7,
-    step: 0.02,
+    step: 0.01,
     unit: 'm',
     affects: 'geometry',
     label: { zh: '琴长', en: 'Length' },
-    describe: { zh: '琴身总长，一般约 152 厘米。', en: 'Overall length, usually about 152 cm.' },
+    describe: { zh: '总长。散调琴约 144 厘米，雅乐琴连羊耳头约 165 厘米，改良琴约 152 厘米。', en: 'Overall length: about 144 cm for the sanjo form, 165 cm for the court form with its tail, and 152 cm for modern ones.' },
   },
   slant: {
     type: 'range',
@@ -118,13 +119,15 @@ export type GayageumParams = ParamValues<typeof params>;
 
 export const presets = {
   traditional: {},
+  court: { strings: 'court', length: 1.65, topColor: '#7d5a35', bodyColor: '#573420' },
   light: { topColor: '#b98d58', bodyColor: '#7a4c2c', cordColor: '#9c3a2e' },
-  eighteen: { strings: 'eighteen', topColor: '#8a6238' },
+  eighteen: { strings: 'eighteen', length: 1.52, topColor: '#8a6238' },
   twentyOne: { strings: 'twentyOne', length: 1.6, topColor: '#9c7446', bodyColor: '#5c3320' },
 } satisfies Record<string, Partial<GayageumParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   traditional: { zh: '传统 12 弦', en: 'Traditional 12' },
+  court: { zh: '羊耳头古琴', en: 'Court form' },
   light: { zh: '浅色 12 弦', en: 'Light 12' },
   eighteen: { zh: '改良 18 弦', en: 'Modern 18' },
   twentyOne: { zh: '改良 21 弦', en: 'Modern 21' },
@@ -140,16 +143,22 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
     .zone('cords', p.cordColor)
     .zone('shadow', '#1c1410');
 
-  const trad = p.strings === 'twelve';
+  const court = p.strings === 'court';
+  const trad = court || p.strings === 'twelve';
   const n = trad ? 12 : p.strings === 'eighteen' ? 18 : 21;
   const hl = p.length / 2;
-  const W = trad ? 0.21 : p.strings === 'eighteen' ? 0.26 : 0.3; // at the head
-  const side = 0.045;
+  const W = court ? 0.285 : trad ? 0.21 : p.strings === 'eighteen' ? 0.26 : 0.3; // at the widest
+  const side = trad ? 0.04 : 0.045;
+  const EARS = 0.14; // the T-shaped tail beyond the body
+  const tb = court ? -hl + EARS : -hl; // tail end of the body
   const arch = 0.022;
   const feet = 0.016;
 
-  // Half width along X: wide head, shallow waist, long body narrowing to the tail.
-  const plan: [number, number][] = [
+  // Half width along X. The sanjo body is 18 cm wide at the head, dips behind the
+  // shoulder and widens to 21 cm at the tail; the court body is a long even box.
+  const plan: [number, number][] = court ? [[hl, 0.47], [hl - 0.14, 0.475], [0, 0.49], [tb, 0.5]] : trad ? [
+    [hl, 0.43], [hl - 0.14, 0.43], [hl - 0.21, 0.43], [hl - 0.27, 0.395], [0, 0.44], [-hl, 0.5],
+  ] : [
     [hl, 0.5],
     [hl - 0.14, 0.49],
     [hl - 0.21, 0.455],
@@ -208,8 +217,20 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
     return g;
   };
   b.add('head', slab(HEAD, hl, 0.003), 'body');
-  b.add('tail', slab(-hl, -hl + 0.03, 0.004), 'body', { shade: 0.9 });
-  b.add('feet', combine([[hl - 0.06, 1], [hl - 0.06, -1], [-hl + 0.3, 1], [-hl + 0.3, -1]].map(([x, s]) => box([0.05, feet + 0.004, 0.02], [x!, (feet + 0.004) / 2, s! * W * 0.3]))), 'body', { shade: 0.8 });
+  if (court) {
+    // Neck and crosspiece of the "sheep's ears", 41.5 cm from tip to tip.
+    const half: [number, number][] = [[-0.004, 0.118], [0.03, 0.094], [0.062, 0.092], [0.078, 0.14], [0.072, 0.196], [0.088, 0.2075], [0.116, 0.194], [0.132, 0.12], [EARS, 0.05]];
+    const g = extrudeFront([...half.map(([d, w]): [number, number] => [w, d]), ...half.slice().reverse().map(([d, w]): [number, number] => [-w, d])], 0.02, { bevel: 0.003 });
+    g.rotateX(Math.PI / 2);
+    g.rotateY(-Math.PI / 2);
+    g.translate(tb, feet + side + 0.004, 0);
+    b.add('tail', combine([g, slab(tb, tb + 0.012, 0.002)]), 'body', { shade: 0.95 });
+  } else if (trad) {
+    const g = slab(-hl, -hl + 0.066, 0.005);
+    g.scale(1, 1, 0.228 / 0.21);
+    b.add('tail', g, 'body', { shade: 0.9 });
+  } else b.add('tail', slab(-hl, -hl + 0.03, 0.004), 'body', { shade: 0.9 });
+  b.add('feet', combine([[hl - 0.06, 1], [hl - 0.06, -1], [tb + 0.3, 1], [tb + 0.3, -1]].map(([x, s]) => box([0.05, feet + 0.004, 0.02], [x!, (feet + 0.004) / 2, s! * W * 0.3]))), 'body', { shade: 0.8 });
   b.add('sound_hole', box([0.002, 0.018, 0.07], [hl + 0.0005, feet + 0.026, 0]), 'shadow');
 
   if (p.ornament) {
@@ -229,15 +250,15 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
   // Strings run from the nut near the head, over the bridges, to the tail.
   const nut = HEAD - 0.012;
   const spread = (x: number, i: number) => lerp(0.86, -0.86, i / (n - 1)) * half(x);
-  const tailX = trad ? -hl + 0.24 : -hl + 0.09;
+  const tailX = trad ? tb + 0.24 : -hl + 0.09;
   b.add('nut', loft([-0.95, -0.5, 0, 0.5, 0.95].map((k) => ({ at: [nut, topY(nut, k * half(nut)) + 0.004, k * half(nut)] as Vector3Tuple, rx: 0.006, ry: 0.007 })), { side: [1, 0, 0], rect: true }), 'bridges');
   if (!trad) {
     b.add('tail_bridge', loft([-0.95, -0.5, 0, 0.5, 0.95].map((k) => ({ at: [tailX, topY(tailX, k * half(tailX)) + 0.004, k * half(tailX)] as Vector3Tuple, rx: 0.006, ry: 0.007 })), { side: [1, 0, 0], rect: true }), 'bridges');
   }
-  const BH = 0.055; // bridge height
   for (let i = 0; i < n; i++) {
     // The lowest string is nearest the far side with its bridge toward the tail.
     const k = i / (n - 1);
+    const BH = trad ? lerp(0.065, 0.07, k) : 0.055; // the thicker the string, the taller its bridge
     const bx = hl - 0.42 - p.slant * (1 - k) ** 0.8 - 0.06;
     const z = -spread(bx, i);
     const y = topY(bx, z);
@@ -267,13 +288,21 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
     const cords: BufferGeometry[] = [];
     for (let i = 0; i < n; i++) {
       const z = -spread(tailX, i);
-      const ze = -spread(-hl + 0.02, i);
       const y = topY(tailX, z);
       knots.push(rod([tailX, y, z], [tailX, y + 0.024, z], 0.0055, 5));
-      cords.push(rod([tailX - 0.004, y + 0.015, z], [-hl + 0.012, topY(-hl + 0.02, ze) + 0.007, ze], 0.0028, 3));
+      const from: Vector3Tuple = [tailX - 0.004, y + 0.015, z];
+      if (court) {
+        // Over the end of the body, then drawn together on the neck of the tail.
+        const edge = tb + 0.004, zb = -spread(edge, i);
+        const lip: Vector3Tuple = [edge, topY(edge, zb) + 0.0045, zb];
+        cords.push(rod(from, lip, 0.003, 3), rod(lip, [tb - 0.052, feet + side + 0.0155, zb * 0.66], 0.003, 3));
+      } else {
+        const x = tb + 0.05, ze = -spread(x, i);
+        cords.push(rod(from, [x, topY(x, ze) + 0.006, ze], 0.003, 3));
+      }
     }
     b.add('string_knots', combine(knots), 'strings', { shade: 0.8 });
-    const cx = -hl + 0.125;
+    const cx = tb + 0.145;
     const coil = (R: number, lift: number, sx: number) =>
       loft(
         Array.from({ length: 11 }, (_, i) => {
@@ -283,7 +312,7 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
         { sides: 4, side: [0, 1, 0] },
       );
     b.add('cords', combine(cords), 'cords');
-    b.add('cord_coil', combine([coil(0.05, 0.016, 0.9), coil(0.034, 0.025, 1.1)]), 'cords', { shade: 1.15 });
+    b.add('cord_coil', combine([coil(0.05, 0.0125, 0.9), coil(0.042, 0.021, 1)]), 'cords', { shade: 1.15 });
   } else {
     b.add('tuning_pins', combine(Array.from({ length: n }, (_, i) => {
       const x = -hl + 0.045 + (i % 2) * 0.016;

@@ -78,7 +78,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [朝鲜族长鼓](packages/assets/instruments/janggu/culture.md) | 乐器 | 鼓长、鼓面直径、鼓身口径、皮套位置、鼓槌与鼓鞭 |
-| [伽倻琴](packages/assets/instruments/gayageum/culture.md) | 乐器 | 弦数（12/18/21）、琴长、雁柱斜度、琴首镶嵌 |
+| [伽倻琴](packages/assets/instruments/gayageum/culture.md) | 乐器 | 形制与弦数（散调 12/雅乐 12/18/21）、琴长、雁柱斜度、琴首镶嵌 |
 | [象帽](packages/assets/adornment/sangmo/culture.md) | 饰品 | 飘带/羽毛、甩动/静止、飘带长、帽架 |
 
 ### 藏族

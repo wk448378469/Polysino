@@ -200,9 +200,21 @@ describe('instrument structural logic', () => {
     }
   });
 
+  it('widens the sanjo gayageum toward the tail and gives the court one its ears', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'gayageum')!;
+    const width = (input: object, name: string) => {
+      const box = mergedBox(meshes(asset.createAsset(input)), (part) => part === name)!;
+      return box.max.z - box.min.z;
+    };
+    expect(width({}, 'head')).toBeCloseTo(0.18, 2);
+    expect(width({}, 'soundboard')).toBeCloseTo(0.21, 2);
+    expect(width({ strings: 'court' }, 'soundboard')).toBeCloseTo(0.285, 2);
+    expect(width({ strings: 'court' }, 'tail')).toBeCloseTo(0.415, 1);
+  });
+
   it('keeps each gayageum string on its own movable bridge', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'gayageum')!;
-    for (const input of [{}, { strings: 'eighteen' }] as const) {
+    for (const input of [{ strings: 'twelve' }, { strings: 'court', length: 1.65 }, { strings: 'eighteen' }] as const) {
       const root = asset.createAsset(input);
       const parts = meshes(root);
       const n = input.strings === 'eighteen' ? 18 : 12;

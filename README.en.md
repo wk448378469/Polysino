@@ -78,7 +78,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Janggu (hourglass drum)](packages/assets/instruments/janggu/culture.md) | Instruments | length, head diameter, body diameter, sleeve position, mallet and whip |
-| [Gayageum (zither)](packages/assets/instruments/gayageum/culture.md) | Instruments | strings (12/18/21), length, bridge slant, head inlay |
+| [Gayageum (zither)](packages/assets/instruments/gayageum/culture.md) | Instruments | form and strings (sanjo 12/court 12/18/21), length, bridge slant, head inlay |
 | [Sangmo (ribbon hat)](packages/assets/adornment/sangmo/culture.md) | Adornment | ribbon/feathers, whirling/still, ribbon length, stand |
 
 ### Tibetan
