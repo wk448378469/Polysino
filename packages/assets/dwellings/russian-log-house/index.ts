@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'russian-log-house', version: '0.1.1', category: 'dwellings', ethnicGroups: ['russian'],
+  id: 'russian-log-house', version: '0.1.2', category: 'dwellings', ethnicGroups: ['russian'],
   name: { zh: '俄罗斯族木刻楞', en: 'Russian log house' },
   summary: {
     zh: '额尔古纳河边的俄罗斯族人家，把原木一根根横着垒起来，墙角互相咬住，层与层之间夹上茅蒿挡风。人字形铁皮顶盖住阁楼。窗是家里最用心的地方，窗套刻着花，刷成白色和蓝色，百叶窗板白天敞开。',
@@ -59,7 +59,9 @@ export function createAsset(input: Partial<RussianLogHouseParams> = {}) {
     for (const k of [-1, 1]) {
       const lot = (i + (k > 0 ? 1 : 0)) % 2 ? long : ends;
       lot.push(log([-hx - out, y, k * hz], [hx + out, y, k * hz], i));
-      if (i < p.layers - 1) lot.push(log([k * hx, y + pitch / 2, -hz - out], [k * hx, y + pitch / 2, hz + out], i + 1));
+      // The top side log is cut short, or its ends would come through the slope of the roof.
+      const reach = hz + (i === p.layers - 2 ? .13 : out);
+      if (i < p.layers - 1) lot.push(log([k * hx, y + pitch / 2, -reach], [k * hx, y + pitch / 2, reach], i + 1));
     }
   }
   b.add('logs', combine(long), 'log'); b.add('logs_alternate', combine(ends), 'log', { shade: .88 });

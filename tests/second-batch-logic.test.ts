@@ -829,6 +829,15 @@ describe('Nu bamboo cup', () => {
   });
 });
 
+describe('Russian log house', () => {
+  it.each([15, 16, 17, 18])('keeps every log under the tin roof with %i courses', layers => {
+    const g = make('russian-log-house', { layers, porch: false });
+    for (const x of [-3.95, -3.8, -3.65, 3.65, 3.8, 3.95]) for (let z = -3.12; z <= 3.13; z += .04) {
+      expect(hits(g, [x, 12, z], [0, -1, 0])[0]!.object.name, `${x}, ${z}`).toMatch(/^(tin_roof|roof_seams|ridge_cap)$/);
+    }
+  });
+});
+
 describe('Buyei applique band', () => {
   const box = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
   it.each([{}, { flowers: 2 }, { flowers: 4 }, { display: 'hung' }, { display: 'hung', flowers: 4 }])('lays the leaves on the cord and the cord on the cloth on %j', input => {
