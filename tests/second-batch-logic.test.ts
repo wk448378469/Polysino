@@ -1897,3 +1897,14 @@ describe('the prayer wheel keeps its weight tied to the drum in both forms', () 
     });
   }
 });
+
+describe('the butter-tea churn', () => {
+  for (const material of ['staves', 'bamboo']) for (const plunger of ['down', 'raised', 'beside']) {
+    it(`keeps its brass on the ${material} barrel with the plunger ${plunger}`, () => {
+      const churn = make('tibetan-tea-churn', { material, plunger });
+      expect(floatingParts(churn, .0016)).toEqual([]);
+      for (const collar of ['collar_top', 'collar_bottom']) expect(touches(part(churn, 'collar_lobes'), part(churn, collar))).toBe(true);
+      expect(touches(part(churn, 'plunger_ferrule'), part(churn, 'plunger_stick'))).toBe(true);
+    });
+  }
+});

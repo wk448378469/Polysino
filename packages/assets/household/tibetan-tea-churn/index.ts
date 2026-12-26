@@ -5,7 +5,7 @@
  *
  * Meters, Y up, origin at bottom-center.
  */
-import type { BufferGeometry, Vector3Tuple } from 'three';
+import type { Vector3Tuple } from 'three';
 import {
   AssetBuilder,
   box,
@@ -17,6 +17,7 @@ import {
   loft,
   resolveParams,
   ring,
+  triMesh,
   rod,
   shapeFrom,
   type AssetMeta,
@@ -27,17 +28,17 @@ import {
 
 export const meta: AssetMeta = {
   id: 'tibetan-tea-churn',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'household',
   ethnicGroups: ['tibetan'],
   name: { zh: '酥油茶桶', en: 'Butter-tea churn' },
   nativeName: 'མདོང་མོ',
   summary: {
-    zh: '藏族家庭打酥油茶的细长木桶。桶身用木板围成，箍着几道铜皮，上下两端包錾花铜边；搅拌器是一根长木柄，下端装一块凿有四个孔的圆板。把茶汁、酥油和盐倒进桶里，上下抽打，就成了酥油茶。',
-    en: 'The tall, slender churn in which Tibetan households make butter tea. Staves are bound with bands of brass, with chased brass collars at both ends; the plunger is a long stick ending in a round board with four holes. Tea, butter and salt are poured in and worked up and down until they blend.',
+    zh: '藏族家庭打酥油茶的细长木桶。桶身用木板围成，箍着几道起棱的铜皮，上下两端包铜，铜边剪成云头；搅拌器是一根长木柄，下端装一块凿有四个孔的圆板。把茶汁、酥油和盐倒进桶里，上下抽打，就成了酥油茶。',
+    en: 'The tall, slender churn in which Tibetan households make butter tea. Staves are bound with ribbed bands of brass, with a scalloped brass collar at each end; the plunger is a long stick ending in a round board with four holes. Tea, butter and salt are poured in and worked up and down until they blend.',
   },
   tags: ['household', 'tea', 'wood', 'brass', 'kitchen'],
-  dimensions: [0.2, 0.8, 0.2],
+  dimensions: [0.169, 0.89, 0.138],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -45,7 +46,7 @@ export const meta: AssetMeta = {
 export const params = defineParams({
   height: {
     type: 'range',
-    default: 0.62,
+    default: 0.68,
     min: 0.32,
     max: 1,
     step: 0.02,
@@ -56,14 +57,14 @@ export const params = defineParams({
   },
   diameter: {
     type: 'range',
-    default: 16,
+    default: 13,
     min: 10,
     max: 20,
     step: 1,
     unit: 'cm',
     affects: 'geometry',
     label: { zh: '桶径', en: 'Diameter' },
-    describe: { zh: '桶身直径，家用的约 16 厘米。', en: 'Diameter of the barrel, about 16 cm for household use.' },
+    describe: { zh: '桶身直径，家用的 13–16 厘米。', en: 'Diameter of the barrel, 13 to 16 cm for household use.' },
   },
   material: {
     type: 'choice',
@@ -137,6 +138,7 @@ export type TibetanTeaChurnParams = ParamValues<typeof params>;
 
 export const presets = {
   household: {},
+  broad: { height: 0.62, diameter: 16, woodColor: '#6b2f1e' },
   tall: { height: 0.96, hoops: 5, woodColor: '#8a4a2a' },
   travel: { height: 0.34, diameter: 10, hoops: 1, woodColor: '#5a2e20' },
   bamboo: { material: 'bamboo', woodColor: '#b08a48', metalColor: '#8f8a80', height: 0.7, hoops: 2 },
@@ -144,6 +146,7 @@ export const presets = {
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   household: { zh: '家用', en: 'Household' },
+  broad: { zh: '粗桶', en: 'Broad' },
   tall: { zh: '高桶', en: 'Tall' },
   travel: { zh: '外出小桶', en: 'Travel' },
   bamboo: { zh: '竹筒', en: 'Bamboo' },
@@ -199,35 +202,38 @@ export function createAsset(input: Partial<TibetanTeaChurnParams> = {}) {
   const ri = rAt(H) - wall;
   b.add('barrel_inside', lathe([[rAt(H) * 0.96, H - 0.001], [ri, H - 0.001], [ri, H * 0.45], [0, H * 0.45]], N), 'shadow');
 
-  // Chased collars at both ends and plain hoops between.
-  const hoop = (y: number, h: number, t = 0.0022) => {
-    const [r0, r1] = [rAt(y - h / 2) + t, rAt(y + h / 2) + t];
-    return lathe([[r0 - t * 2, y - h / 2], [r0, y - h / 2], [r1, y + h / 2], [r1 - t * 2, y + h / 2]], N);
+  // Brass sheet pressed into ribs: `ribs` ridges over a height of h, starting at y.
+  const ribbed = (y: number, h: number, ribs: number): Point2[] =>
+    Array.from({ length: ribs * 2 + 1 }, (_, i) => {
+      const at = y + (h * i) / (ribs * 2);
+      return [rAt(at) + (i % 2 ? 0.0042 : 0.002), at] as Point2;
+    });
+  const wrap = (prof: Point2[]) => {
+    const [first, last] = [prof[0]!, prof.at(-1)!];
+    return lathe([[first[0] - 0.005, first[1]], ...prof, [last[0] - 0.005, last[1]]], N);
   };
-  const collar = Math.min(0.07, H * 0.11);
-  b.add('collar_bottom', hoop(collar / 2, collar), 'metal');
-  b.add('collar_top', hoop(H - collar / 2, collar), 'metal');
-  b.add(
-    'collar_edges',
-    combine([0.005, collar - 0.004, H - collar + 0.004, H - 0.003].map((y) => hoop(y, 0.007, 0.0048))),
-    'metal',
-    { shade: 0.82 },
-  );
-  const bosses: BufferGeometry[] = [];
-  for (const y of [collar / 2, H - collar / 2]) {
+  const collar = Math.min(0.075, H * 0.11);
+  b.add('collar_bottom', wrap([...ribbed(0, collar * 0.42, 2), [rAt(collar * 0.7) + 0.002, collar * 0.7]]), 'metal');
+  b.add('collar_top', wrap([[rAt(H - collar * 0.7) + 0.002, H - collar * 0.7], ...ribbed(H - collar * 0.42, collar * 0.42, 2)]), 'metal');
+  // The edge toward the barrel is cut into lobes, one to a facet.
+  const lobes: Vector3Tuple[][] = [];
+  for (const [y, d] of [[collar * 0.69, 1], [H - collar * 0.69, -1]] as const) {
+    const h = collar * 0.36;
     for (let i = 0; i < N; i++) {
-      const a = ((i + 0.5) / N) * Math.PI * 2;
-      const g = lathe([[collar * 0.15, 0], [0, 0.004]], 4);
-      g.rotateX(Math.PI / 2);
-      g.translate(0, y, rAt(y) * Math.cos(Math.PI / N) + 0.0022);
-      g.rotateY(a);
-      bosses.push(g);
+      const point = (k: number, up: number): Vector3Tuple => {
+        const at = y + d * h * up, a = ((i + 0.5) / N) * Math.PI * 2, out = (rAt(at) + 0.002) * Math.cos(Math.PI / N), w = k * (rAt(at) + 0.002) * Math.sin(Math.PI / N);
+        return [Math.sin(a) * out + Math.cos(a) * w, at, Math.cos(a) * out - Math.sin(a) * w];
+      };
+      const q = [point(-1, 0), point(1, 0), point(0.78, 0.62), point(0, 1), point(-0.78, 0.62)];
+      if (d < 0) q.reverse();
+      lobes.push([q[0]!, q[1]!, q[2]!], [q[0]!, q[2]!, q[3]!], [q[0]!, q[3]!, q[4]!]);
     }
   }
-  b.add('collar_bosses', combine(bosses), 'metal', { shade: 1.15 });
+  b.add('collar_lobes', triMesh(lobes), 'metal', { shade: 1.06 });
+  const band = Math.min(0.034, H * 0.05);
   b.add(
     'hoops',
-    combine(Array.from({ length: p.hoops }, (_, i) => hoop(lerp(collar, H - collar, (i + 1) / (p.hoops + 1)), 0.02))),
+    combine(Array.from({ length: p.hoops }, (_, i) => wrap(ribbed(lerp(collar, H - collar, (i + 1) / (p.hoops + 1)) - band / 2, band, p.hoops > 3 ? 1 : 2)))),
     'metal',
     { shade: 0.95 },
   );
@@ -255,20 +261,20 @@ export function createAsset(input: Partial<TibetanTeaChurnParams> = {}) {
     b.add('plunger_board', g, 'plunger');
     const far: Vector3Tuple = [x, rs, z1 - L];
     b.add('plunger_stick', rod([x, y, z1 + 0.012], far, rs, 7), 'plunger');
-    const k0 = 0.9;
-    b.add('plunger_ferrule', rod([x, lerp(y, rs, k0), lerp(z1, z1 - L, k0)], [x, lerp(y, rs, 0.97), lerp(z1, z1 - L, 0.97)], rs * 1.15, 7), 'metal');
+    const at = (d: number): Vector3Tuple => [x, lerp(y, rs, d / L), z1 - d];
+    b.add('plunger_ferrule', combine([rod(at(L - extra * 0.6), at(L), rs * 1.15, 7), rod(at(L - 0.001), at(L + rs * 2.2), rs * 1.15, 7, rs * 0.15)]), 'metal');
   } else {
     const lift = p.plunger === 'raised' ? H * 0.42 : 0;
     const top = L + lift;
-    b.add('lid', lathe([[ri * 1.02, H - 0.012], [ri * 1.02, H - 0.004], [rs * 1.9, H + 0.004], [rs * 1.3, H + 0.004], [rs, H - 0.004]], N), 'plunger', { shade: 0.82 });
+    b.add('lid', lathe([[ri, H - 0.006], [rAt(H) * 0.99, H - 0.002], [rAt(H) * 0.97, H + 0.004], [rs * 1.9, H + 0.008], [rs * 0.9, H + 0.008]], N), 'plunger', { shade: 0.82 });
     b.add('plunger_stick', rod([0, H * 0.5, 0], [0, top, 0], rs, 7), 'plunger');
-    b.add('plunger_ferrule', rod([0, top - L * 0.1, 0], [0, top - L * 0.03, 0], rs * 1.15, 7), 'metal');
+    b.add('plunger_ferrule', combine([rod([0, top - extra * 0.6, 0], [0, top, 0], rs * 1.15, 7), rod([0, top - 0.001, 0], [0, top + rs * 2.2, 0], rs * 1.15, 7, rs * 0.15)]), 'metal');
   }
 
   if (p.strap) {
     const x = (y: number, out: number): Vector3Tuple => [-(rAt(y) + out), y, 0];
-    const [ya, yb] = [H - collar * 1.25, collar * 1.6];
-    const pts = [x(ya, 0.004), x(lerp(ya, yb, 0.12), 0.02), x(lerp(ya, yb, 0.5), 0.03), x(lerp(ya, yb, 0.88), 0.02), x(yb, 0.004)];
+    const [ya, yb] = [H - collar * 0.55, collar * 0.55];
+    const pts = [x(ya, 0.004), x(lerp(ya, yb, 0.08), 0.016), x(lerp(ya, yb, 0.55), 0.024), x(lerp(ya, yb, 0.93), 0.034), x(yb, 0.004)];
     b.add('strap', loft(pts.map((at) => ({ at, rx: 0.011, ry: 0.0018 })), { side: [0, 0, 1], rect: true }), 'strap');
     b.add('strap_staples', combine([ya, yb].map((y) => box([0.008, 0.012, 0.032], x(y, 0.004)))), 'metal', { shade: 0.7 });
   }
