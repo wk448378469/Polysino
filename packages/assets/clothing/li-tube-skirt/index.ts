@@ -5,17 +5,23 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'li-tube-skirt', version: '0.1.0', category: 'clothing', ethnicGroups: ['li'],
+  id: 'li-tube-skirt', version: '0.2.0', category: 'clothing', ethnicGroups: ['li'],
   name: { zh: '黎族人纹筒裙', en: 'Li tube skirt' },
   summary: {
     zh: '一圈小人藏在横纹与方格之间。海南黎族妇女将几幅织物拼接成裙，合缝后上下同宽。看这件短筒裙，裙头有成排的菱形，裙身织人纹，裙尾则由两幅格纹布接成。各地的筒裙长短有别，美孚方言区还见长及脚踝的款式，穿时在腰前叠褶。',
     en: 'Look for a row of small figures between the stripes and checks. Li women in Hainan join woven cloth into a tube of even width. On this short skirt, diamonds mark the upper section, figures cross the middle and two checked strips form the hem. Some Meifu skirts reach the ankles and fold at the front waist.',
   },
   tags: ['海南', '黎锦', '本地黎', '短筒裙', '织锦', '人形纹', 'Hainan', 'Hlai', 'brocade', 'weaving', 'textile'],
-  dimensions: [.303, .301, .14], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.303, 0.301, 0.14], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
+  form: {
+    type: 'choice', options: ['short', 'long'], default: 'short', affects: 'geometry',
+    label: { zh: '裙长', en: 'Length' },
+    optionLabels: { short: { zh: '短筒裙', en: 'Short' }, long: { zh: '长筒裙', en: 'Long' } },
+    describe: { zh: '短裙高约 30 厘米，横比竖长。长裙高约 86 厘米，深色底上排着细横纹。', en: 'The short skirt is about 30 cm high and wider than it is tall. The long one is about 86 cm, with fine stripes on a dark ground.' },
+  },
   drape: {
     type: 'range', default: .68, min: 0, max: 1, step: .01, affects: 'geometry',
     label: { zh: '撑开程度', en: 'Opening' },
@@ -42,10 +48,10 @@ export const params = defineParams({
 
 export type SkirtParams = ParamValues<typeof params>;
 export const presets = {
-  draped: {}, flat: { drape: 0 }, open: { drape: 1 }, bands: { figures: false },
+  draped: {}, long: { form: 'long', redColor: '#9c2f45', threadColor: '#cfc3a6', clothColor: '#1d1e26' }, flat: { drape: 0 }, open: { drape: 1 }, bands: { figures: false },
 } satisfies Record<string, Partial<SkirtParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  draped: { zh: '自然垂挂', en: 'Draped' }, flat: { zh: '平铺看纹', en: 'Laid flat' },
+  draped: { zh: '自然垂挂', en: 'Draped' }, long: { zh: '长筒裙', en: 'Long skirt' }, flat: { zh: '平铺看纹', en: 'Laid flat' },
   open: { zh: '撑开成筒', en: 'Opened out' }, bands: { zh: '看分幅', en: 'Bands only' },
 };
 
@@ -80,7 +86,9 @@ export function createAsset(input: Partial<SkirtParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('cloth', p.clothColor).zone('yarn', p.redColor)
     .zone('thread', p.threadColor).zone('ochre', '#da893d');
-  const panels = outline(p.drape);
+  const long = p.form === 'long', H = long ? 864 : 295;
+  // Laid flat, the short skirt is 36 cm across and the long one 66 cm.
+  const panels = outline(p.drape).map(q => q.multiplyScalar(long ? 66 / 36 : 1));
   const parts = new Map<string, { zone: string, faces: Vector3Tuple[][] }>();
   function add(name: string, zone: string, face: Vector3Tuple[]) {
     if (!parts.has(name)) parts.set(name, { zone, faces: [] });
@@ -119,9 +127,46 @@ export function createAsset(input: Partial<SkirtParams> = {}) {
       }
       add(name + '_eye', center ?? edge, center ? core : inset);
     }
-    add('inside_cloth', 'cloth', [at(60, 0, inner), at(0, 0, inner), at(0, 295, inner), at(60, 295, inner)]);
+    add('inside_cloth', 'cloth', [at(60, 0, inner), at(0, 0, inner), at(0, H, inner), at(60, H, inner)]);
     add('hem_fold', 'cloth', [at(0, 0, inner), at(60, 0, inner), at(60, 0), at(0, 0)]);
-    add('waist_fold', 'yarn', [at(0, 295), at(60, 295), at(60, 295, inner), at(0, 295, inner)]);
+    add('waist_fold', 'yarn', [at(0, H), at(60, H), at(60, H, inner), at(0, H, inner)]);
+
+    function motif(name: string, zone: string, faces: number[][], points: Point2[], y0: number, tall = 1) {
+      for (const face of faces) {
+        const tri = face.map(index => {
+          const [x, y] = points[index]!;
+          return at(x, y * tall + y0);
+        });
+        add(name, zone, [...tri, tri[2]!]);
+      }
+    }
+    if (long) {
+      // Groups of fine stripes, a broad red band low down and a row of figures above it.
+      const lines = (lo: number, hi: number, count = 1) => {
+        let from = lo;
+        for (let k = 0; k < count; k++) {
+          const y = lo + (hi - lo) * (k + .5) / count;
+          stripe('stripe_ground', 'cloth', from, y - 5); stripe('fine_stripes', 'thread', y - 5, y); stripe('ochre_stripes', 'ochre', y, y + 5);
+          from = y + 5;
+        }
+        stripe('stripe_ground', 'cloth', from, hi);
+      };
+      lines(0, 236, 3);
+      stripe('band_edge', 'thread', 236, 240);
+      diamond('broad_band', 240, 352, 'yarn', 'thread', 'cloth');
+      stripe('band_edge', 'thread', 352, 356);
+      lines(356, 412);
+      if (p.figures) {
+        motif('figure_ground', 'cloth', backdropFaces, [...field, ...figure], 412, 1.7);
+        motif('woven_figures', 'thread', figureFaces, figure, 412, 1.7);
+      } else stripe('figure_ground', 'cloth', 412, 514);
+      lines(514, 584);
+      for (const y of [584, 724]) {
+        diamond('small_diamonds', y, y + 60, 'cloth', 'thread');
+        lines(y + 60, y + 140);
+      }
+      continue;
+    }
 
     for (const y of [0, 52]) {
       const name = y ? 'upper_checks' : 'lower_checks';
@@ -132,18 +177,8 @@ export function createAsset(input: Partial<SkirtParams> = {}) {
     }
     stripe('lower_join', 'thread', 104, 108);
     if (p.figures) {
-      const ground = [...field, ...figure];
-      function motif(name: string, zone: string, faces: number[][], points: Point2[]) {
-        for (const face of faces) {
-          const tri = face.map(index => {
-            const [x, y] = points[index]!;
-            return at(x, y + 108);
-          });
-          add(name, zone, [...tri, tri[2]!]);
-        }
-      }
-      motif('figure_ground', 'cloth', backdropFaces, ground);
-      motif('woven_figures', 'thread', figureFaces, figure);
+      motif('figure_ground', 'cloth', backdropFaces, [...field, ...figure], 108);
+      motif('woven_figures', 'thread', figureFaces, figure, 108);
     } else stripe('figure_ground', 'cloth', 108, 168);
     stripe('upper_join', 'thread', 168, 172);
     for (const y of [172, 212, 252]) {

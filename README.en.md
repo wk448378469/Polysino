@@ -182,7 +182,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Li tube skirt](packages/assets/clothing/li-tube-skirt/culture.md) | Clothing | opening, woven figures, ground and yarn colours |
+| [Li tube skirt](packages/assets/clothing/li-tube-skirt/culture.md) | Clothing | short or long, opening, woven figures, ground and yarn colours |
 | [Li boat-shaped house](packages/assets/dwellings/li-boat-house/culture.md) | Homes | grounded or raised, length, things by the door |
 
 ### Jing

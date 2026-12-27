@@ -1261,6 +1261,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'li-tube-skirt': p => {
+    if (p.form === 'long') return {
+      zh: '长裙的底色很深，细横纹一道接一道。靠下那条红色宽花带最醒目，人纹就排在它的上方。',
+      en: 'Fine stripes run one after another over the dark ground of the long skirt. The broad red band low down stands out, with the figures just above it.',
+    };
     if (p.figures === false) return {
       zh: '中间留出一条素色裙身，更容易看清上下两道接缝。再往下，裙尾的两幅格纹也各有一条细边。',
       en: 'The plain central band reveals the two seams that join the sections. Each checked strip below has its own narrow border.',

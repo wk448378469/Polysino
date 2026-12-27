@@ -838,6 +838,19 @@ describe('Russian log house', () => {
   });
 });
 
+describe('Li long skirt', () => {
+  it.each([0, .68, 1])('keeps its girth and has no gap between the bands at opening %f', drape => {
+    const g = make('li-tube-skirt', { form: 'long', drape }), size = new Box3().setFromObject(g).getSize(new Vector3());
+    expect(size.y).toBeCloseTo(.864, 1);
+    if (drape === 0) expect(size.x).toBeGreaterThan(.64);
+    if (drape === 0) expect(size.x).toBeLessThan(.661);
+    // Every band covers the lining when seen from outside.
+    for (let y = .012; y < .85; y += .0037) for (const x of [-.05, .01, .06]) {
+      expect(hits(g, [x, y, 1], [0, 0, -1])[0]!.object.name, `${x}, ${y}`).not.toBe('inside_cloth');
+    }
+  });
+});
+
 describe('Tujia bed cover', () => {
   it.each([0, .3, 1])('sews three even panels with the twigs lying on the cloth at drape %f', drape => {
     const g = make('tujia-brocade', { form: 'cover', drape }), box = (n: string) => new Box3().setFromObject(part(g, n));
