@@ -6,7 +6,7 @@
  * Meters, Y up, origin at bottom-center. Built with the drum's axis along Z,
  * the skin toward +Z, then posed.
  */
-import { BufferAttribute, BufferGeometry, type Vector3Tuple } from 'three';
+import { BufferAttribute, BufferGeometry, Vector3, type Vector3Tuple } from 'three';
 import {
   AssetBuilder,
   combine,
@@ -22,7 +22,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'dap',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'instruments',
   ethnicGroups: ['uyghur'],
   name: { zh: '达甫（手鼓）', en: 'Dap (Uyghur frame drum)' },
@@ -32,7 +32,7 @@ export const meta: AssetMeta = {
     en: 'The Uyghur frame drum: a shallow mulberry-wood hoop with skin on one side and more than thirty small iron rings inside. Held up in both hands and struck with the fingers, it rustles and rings at every stroke. It sets the beat for dances and for the muqam suites.',
   },
   tags: ['instrument', 'percussion', 'drum', 'dance', 'muqam'],
-  dimensions: [0.44, 0.44, 0.14],
+  dimensions: [0.442, 0.444, 0.104],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -195,7 +195,9 @@ export function createAsset(input: Partial<DapParams> = {}) {
   }
 
   // Iron rings on staples inside the frame, near the open side
-  const r = Math.min(0.0095, ((R - t) * Math.PI) / p.rings * 0.62);
+  const r = Math.min(0.0095, ((R - t) * Math.PI) / p.rings * 0.62, H * 0.2);
+  // Which way is down once the drum has been turned into its pose
+  const down = new Vector3(0, -Math.cos(tilt), Math.sin(tilt));
   const rings: BufferGeometry[] = [];
   const staples: BufferGeometry[] = [];
   for (let i = 0; i < p.rings; i++) {
@@ -205,14 +207,22 @@ export function createAsset(input: Partial<DapParams> = {}) {
     const staple = loft([[ri - 0.004, y, 0], [ri + 0.002, y, 0]].map((at) => ({ at: at as Vector3Tuple, rx: 0.0014, ry: 0.0014 })), { sides: 3, side: [0, 1, 0], capStart: false, capEnd: false });
     staple.rotateY(a);
     staples.push(staple);
-    const pts: Vector3Tuple[] = [0, 1, 2, 3, 4, 5].map((k) => {
+    // Each ring hangs from its staple; where the frame is underneath, it rests along the wood instead.
+    const out = new Vector3(Math.cos(a), 0, -Math.sin(a));
+    const along = new Vector3(Math.sin(a), 0, Math.cos(a));
+    const hang = down.clone().addScaledVector(out, -Math.max(0, down.dot(out)));
+    hang.normalize().addScaledVector(out, -Math.max(0, 0.22 + hang.dot(out))).normalize();
+    // Under the top of the frame a ring hangs clear and shows its face; down the sides it turns flat to the wood.
+    const clear = -hang.dot(out), face = Math.min(1, (0.9 * clear) / Math.sqrt(Math.max(1e-6, 1 - clear * clear)));
+    const across = Math.abs(hang.y) > 0.75 ? along.clone()
+      : new Vector3(0, 1, 0).cross(hang).normalize().multiplyScalar(face).setY(Math.sqrt(1 - face * face));
+    across.addScaledVector(hang, -across.dot(hang)).normalize();
+    const top = out.clone().multiplyScalar(ri - 0.003).setY(y);
+    const pts = [0, 1, 2, 3, 4, 5].map((k) => {
       const u = (k / 5) * Math.PI * 2;
-      const [d, v] = [r - r * Math.cos(u), r * Math.sin(u)];
-      // The ring drops inward and toward the open side, turned a little each
-      return [ri - 0.002 - d * 0.75, y - d * 0.55, v * 0.95];
+      return top.clone().addScaledVector(hang, r - r * Math.cos(u)).addScaledVector(across, r * Math.sin(u)).toArray();
     });
-    const g = loft(pts.map((at) => ({ at, rx: 0.0014, ry: 0.0014 })), { sides: 3, side: [0.55, -0.75, 0], capStart: false, capEnd: false });
-    g.rotateY(a);
+    const g = loft(pts.map((at) => ({ at, rx: 0.0014, ry: 0.0014 })), { sides: 3, side: hang.clone().cross(across).toArray(), capStart: false, capEnd: false });
     rings.push(g);
   }
   put('rings', combine(rings), 'rings');

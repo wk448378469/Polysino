@@ -838,6 +838,26 @@ describe('Russian log house', () => {
   });
 });
 
+describe('Dap', () => {
+  it.each([{}, { pose: 'back' }, { pose: 'lying' }, { diameter: 20, rings: 36 }, { diameter: 26, pose: 'back' }, { diameter: 52, pose: 'lying' }])('lets the iron rings hang from the staples on %j', input => {
+    const g = make('dap', input), n = (input as { rings?: number }).rings ?? 32;
+    const rings = copiesOf(part(g, 'rings'), n), staples = copiesOf(part(g, 'staples'), n);
+    const middle = (m: Mesh) => new Box3().setFromObject(m).getCenter(new Vector3());
+    const drum = middle(part(g, 'frame')), radius = ((input as { diameter?: number }).diameter ?? 44) / 200;
+    rings.forEach((ring, i) => {
+      expect(touches(ring, part(g, 'staples'))).toBe(true);
+      const at = middle(ring), hook = middle(staples[i]!);
+      // Only the rings along the bottom have wood under them.
+      if (hook.y > drum.y - radius * .5) expect(at.y).toBeLessThan(hook.y - .002);
+      const v = ring.geometry.getAttribute('position'), tilt = input.pose === 'lying' ? Math.PI : input.pose === 'back' ? -Math.PI / 2 + .12 : Math.PI / 2 - .12;
+      for (let k = 0; k < v.count; k++) {
+        const q = new Vector3().fromBufferAttribute(v, k).sub(drum).applyAxisAngle(new Vector3(1, 0, 0), -tilt);
+        expect(Math.hypot(q.x, q.z)).toBeLessThan(radius - .009 + .0005);
+      }
+    });
+  });
+});
+
 describe('Buyei applique band', () => {
   const box = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
   it.each([{}, { flowers: 2 }, { flowers: 4 }, { display: 'hung' }, { display: 'hung', flowers: 4 }])('lays the leaves on the cord and the cord on the cloth on %j', input => {
