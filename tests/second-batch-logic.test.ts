@@ -838,6 +838,22 @@ describe('Russian log house', () => {
   });
 });
 
+describe('Tujia bed cover', () => {
+  it.each([0, .3, 1])('sews three even panels with the twigs lying on the cloth at drape %f', drape => {
+    const g = make('tujia-brocade', { form: 'cover', drape }), box = (n: string) => new Box3().setFromObject(part(g, n));
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const seams = copiesOf(part(g, 'seams'), 2).map(s => new Box3().setFromObject(s).getCenter(new Vector3()).x);
+    const cloth = box('reverse');
+    expect(cloth.max.x - cloth.min.x).toBeCloseTo(.936, 3);
+    expect(seams[0]! - cloth.min.x).toBeCloseTo(.312, 3);
+    expect(cloth.max.x - seams[1]!).toBeCloseTo(.312, 3);
+    // No gaps in the weave: something colored covers the back everywhere.
+    for (let x = cloth.min.x + .004; x < cloth.max.x; x += .0171) for (let y = cloth.min.y + .004; y < cloth.max.y - .03; y += .0193) {
+      expect(hits(g, [x, y, 1], [0, 0, -1])[0]!.object.name, `${x}, ${y}`).toMatch(/^(weft_|twigs|seams)/);
+    }
+  });
+});
+
 describe('Dap', () => {
   it.each([{}, { pose: 'back' }, { pose: 'lying' }, { diameter: 20, rings: 36 }, { diameter: 26, pose: 'back' }, { diameter: 52, pose: 'lying' }])('lets the iron rings hang from the staples on %j', input => {
     const g = make('dap', input), n = (input as { rings?: number }).rings ?? 32;

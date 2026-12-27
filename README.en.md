@@ -209,7 +209,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Tujia brocade](packages/assets/household/tujia-brocade/culture.md) | Household | hooks or diamonds, drape, fringe, colours |
+| [Tujia brocade](packages/assets/household/tujia-brocade/culture.md) | Household | hanging or three-panel bed cover, hooks or diamonds, drape, fringe, colours |
 
 ### Yao
 

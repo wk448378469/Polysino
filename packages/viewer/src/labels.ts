@@ -1046,6 +1046,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'tujia-brocade': p => {
+    if (p.form === 'cover') return {
+      zh: '两道竖缝把三幅窄布拼成一床被面。每幅一列六边形团花，上下两朵共用一道深色的框。',
+      en: 'Two seams join three narrow panels into one bed cover. Each has a column of six-sided medallions that share their dark frames.',
+    };
     if (p.pattern === 'diamonds') return {
       zh: '层层菱纹从中心向外展开，左右两边相互呼应。织工从背面数着经线，用彩纬挑出图案。',
       en: 'Nested diamonds spread out from the centre. The weaver counts warp threads from the back to place each coloured weft.',

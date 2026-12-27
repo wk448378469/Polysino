@@ -209,7 +209,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [土家族织锦](packages/assets/household/tujia-brocade/culture.md) | 生活器具 | 勾纹与菱纹、垂坠、流苏、配色 |
+| [土家族织锦](packages/assets/household/tujia-brocade/culture.md) | 生活器具 | 挂饰或三幅被面、勾纹与菱纹、垂坠、流苏、配色 |
 
 ### 瑶族
 
