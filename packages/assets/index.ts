@@ -77,6 +77,7 @@ import * as waWoodenDrum from './instruments/wa-wooden-drum/index.ts';
 import * as qiangWatchtower from './architecture/qiang-watchtower/index.ts';
 import * as tujiaBrocade from './household/tujia-brocade/index.ts';
 import * as yaoLongDrum from './instruments/yao-long-drum/index.ts';
+import * as yaoTasselledComb from './adornment/yao-tasselled-comb/index.ts';
 import * as taoPlankBoat from './vehicles/tao-plank-boat/index.ts';
 import * as tajikEagleFlute from './instruments/tajik-eagle-flute/index.ts';
 import * as kyrgyzFeltHat from './clothing/kyrgyz-felt-hat/index.ts';
@@ -199,6 +200,7 @@ export const assets: readonly AssetModule[] = [
   qiangWatchtower,
   tujiaBrocade,
   yaoLongDrum,
+  yaoTasselledComb,
   taoPlankBoat,
   tajikEagleFlute,
   kyrgyzFeltHat,

@@ -130,6 +130,10 @@ const labels: Record<string, Localized> = {
     zh: '每朵团花八片叶子，两片一组换着颜色，外端裂成几个指尖。沿着叶子边缘，能看到一圈浅色细线。',
     en: 'Each flower has eight leaves, changing color pair by pair and splitting into fingers at the tip. A fine pale cord runs along every edge.',
   },
+  'yao-tasselled-comb': {
+    zh: '十八根细条并排扎成一把梳子，下端削尖就是梳齿。梳背上的圆圈和小花，都是用小圆点排出来的。',
+    en: 'Eighteen slats are bound into one comb, and their pointed ends are the teeth. The rings and flowers on its back are all made of small dots.',
+  },
   'paiwan-linked-cup': {
     zh: '杯子、横梁和握把出自同一块木头。梁上那串深色菱形是百步蛇的花纹，蛇身就是横梁，蛇头在两边的握把上。',
     en: 'Cups, bar and grips come from one piece of wood. The chain of dark diamonds marks a hundred-pacer snake. The bar is its body, and each grip is a head.',
@@ -909,6 +913,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.display === 'hung') return {
       zh: '飘带竖着搭在横杆上，团花由上到下排成一列。',
       en: 'The band hangs lengthwise over the rail, with its flowers in a column.',
+    };
+    return undefined;
+  },
+  'yao-tasselled-comb': p => {
+    if (p.display === 'upright') return {
+      zh: '梳齿插在软垫里，两束红穗笔直垂下。绕到背面，能看到扎住细条的两道横线。',
+      en: 'With the teeth set in a cushion, both red tassels hang straight down. From behind you can see the two lines that bind the slats.',
+    };
+    if (p.dots === false) return {
+      zh: '去掉圆点，细条一根挨一根的样子更清楚。',
+      en: 'Without the dots, the row of separate slats is easier to see.',
     };
     return undefined;
   },

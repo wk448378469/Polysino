@@ -2034,3 +2034,17 @@ describe('the butter-tea churn', () => {
     });
   }
 });
+
+describe('Yao tasselled comb', () => {
+  const box = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
+  it.each([{}, { tassel: .2 }, { tassel: .36 }, { display: 'upright' }, { display: 'upright', tassel: .2 }, { display: 'upright', tassel: .36 }, { dots: false }])('keeps the recorded sizes and every part attached on %j', input => {
+    const g = make('yao-tasselled-comb', input);
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const comb = box(g, 'slats').union(box(g, 'slats_alternate')).getSize(new Vector3());
+    expect(Math.abs(comb.x - .0889)).toBeLessThan(.002);
+    const balls = box(g, 'wool_balls').getSize(new Vector3());
+    expect(Math.abs(Math.min(balls.y, balls.z) - .0762)).toBeLessThan(.005);
+    // Hanging tassels stop short of the foot of the stand.
+    if (input.display === 'upright') expect(box(g, 'tassels').min.y).toBeGreaterThan(.012);
+  });
+});

@@ -137,6 +137,8 @@ describe('collection', () => {
     ['dongxiang-felt-bow', { stage: 'rolling' }, '羊毛已经卷进竹帘', 'The wool is rolled inside the mat and tied with six ropes'],
     ['dongxiang-felt-bow', { rods: false }, '羊毛已经抽打过', 'The fleece has been beaten and spread on the mat'],
     ['xibe-xili-mama', { pouch: false }, '绳子已经请出来', 'The cord has been brought out and its pouch is absent'],
+    ['yao-tasselled-comb', { display: 'upright' }, '梳齿插在软垫里', 'With the teeth set in a cushion'],
+    ['yao-tasselled-comb', { dots: false }, '去掉圆点', 'Without the dots'],
     ['buyei-slab-house', { roof: 'scale' }, '石板大小不一', 'Slabs of different widths overlap in rows like fish scales'],
     ['buyei-slab-house', { pen: false }, '两侧底层没有开门', 'The lower side walls have no pen doors'],
     ['buyei-slab-house', { bays: 'five' }, '五间一字排开', 'Five bays stand in a row with the hall at the centre'],
