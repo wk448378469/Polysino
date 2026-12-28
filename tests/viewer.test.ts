@@ -151,6 +151,7 @@ describe('collection', () => {
     ['hui-ewer', { lid: false }, '壶盖取下来', 'With the lid off'],
     ['lahu-gourd-sheng', { gourd: 'long' }, '这只葫芦的颈', 'This gourd has a long, slender neck'],
     ['mongolian-deel', { front: 'square' }, '直角折下', 'square corner'],
+    ['yi-four-string', { board: 'carved' }, '满面雕花', 'Openwork carving'],
     ['she-phoenix-crown', { tassels: false }, '取下耳边的流苏', 'Without the tassels'],
     ['jino-pointed-hood', { cuff: true }, '戴时常把帽沿朝外折起', 'The edge is often folded outward'],
     ['lahu-bamboo-basket', { form: 'bag' }, '扁扁的竹挎包', 'A flat bamboo shoulder bag'],

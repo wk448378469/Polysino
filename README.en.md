@@ -162,7 +162,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Yi dragon-head four-string lute](packages/assets/instruments/yi-four-string/culture.md) | Instruments | body, head |
+| [Yi dragon-head four-string lute](packages/assets/instruments/yi-four-string/culture.md) | Instruments | body, head, board |
 | [Yi lacquer dish](packages/assets/vessels/yi-lacquer-dish/culture.md) | Food and drink | profile, diameter, painted bands |
 
 ### Kazakh

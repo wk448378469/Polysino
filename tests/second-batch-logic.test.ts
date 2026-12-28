@@ -1582,10 +1582,22 @@ describe('Yi four-string lute', () => {
       }
     }
   });
+  it('opens the carved board between gilded ribs round a mirror', () => {
+    const g = make('yi-four-string', { board: 'carved' }), at = (deg: number, d: number) => {
+      const a = deg * Math.PI / 180;
+      return hits(make('yi-four-string', { board: 'carved' }), [Math.cos(a) * d, 0.18 + Math.sin(a) * d, 1], [0, 0, -1])[0]!.object.name;
+    };
+    for (let i = 0; i < 8; i++) expect(at(22.5 + i * 45, 0.08)).toBe('box_inside');
+    for (const deg of [0, 45, 135, 180, 225, 315]) expect(at(deg, 0.08)).toBe('gilding');
+    expect(at(10, 0.01)).toBe('mirrors');
+    expect(at(11.25, 0.143)).toBe('mirrors');
+    expect(part(g, 'pompons')).toBeDefined();
+    expect(make('yi-four-string', { board: 'carved', head: 'plain' }).getObjectByName('pompons')).toBeUndefined();
+  });
   it('turns the dragon forward and holds every piece', () => {
     const d = size(make('yi-four-string'), 'dragon_head'), box = size(make('yi-four-string'), 'pegbox');
     expect(d.max.z - box.max.z).toBeGreaterThan(0.05);
-    for (const body of ['round', 'octagonal']) for (const head of ['dragon', 'plain']) expect(floatingParts(make('yi-four-string', { body, head }), 0.0016)).toEqual([]);
+    for (const body of ['round', 'octagonal']) for (const head of ['dragon', 'plain']) for (const board of ['flowers', 'carved']) expect(floatingParts(make('yi-four-string', { body, head, board }), 0.0016)).toEqual([]);
   });
   it('ties each string to the bridge and winds it on its own peg clear of the frets', () => {
     const g = make('yi-four-string');
