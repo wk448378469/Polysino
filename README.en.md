@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 125 models across 55 ethnic groups. The viewer lists shared traditions under each relevant group.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 126 models across 55 ethnic groups. The viewer lists shared traditions under each relevant group.
 
 ## Features
 
@@ -132,6 +132,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Gourd flute](packages/assets/instruments/hulusi/culture.md) (shared) | Instruments | traditional or stage style, one to three pipes, tassel, bamboo color |
+| [Water drum](packages/assets/instruments/deang-water-drum/culture.md) (De’ang) | Instruments | size, length, clay on the skin, mallet |
 | [Elephant-foot drum](packages/assets/instruments/dai-elephant-drum/culture.md) (Dai) | Instruments | long or middle drum, length, lacquer colors |
 | [Stilt house](packages/assets/dwellings/dai-bamboo-house/culture.md) (Dai) | Homes | thatch or tile roof, floor height, drying deck |
 | [Husa knife](packages/assets/tools/achang-husa-knife/culture.md) (Achang) | Tools | silver or wooden sheath, sheathed or drawn, length |

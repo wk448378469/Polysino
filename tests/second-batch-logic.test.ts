@@ -2164,3 +2164,24 @@ describe('Tu Nadun masks', () => {
     expect(back.point.z - new Box3().setFromObject(part(g, 'rim')).min.z).toBeGreaterThan(.09);
   });
 });
+
+describe('De’ang water drum', () => {
+  it.each([{}, { length: 1 }, { length: 1.2, mud: false }, { size: 'small' }, { size: 'small', length: 1.2 }])('holds together and stands on the ground on %j', input => {
+    const g = make('deang-water-drum', { ...input, mallet: false });
+    expect(floatingParts(g, .0016)).toEqual([]);
+    expect(new Box3().setFromObject(g).min.y).toBeCloseTo(0, 4);
+  });
+  it('matches the published length and head sizes', () => {
+    const size = (n: string) => new Box3().setFromObject(part(make('deang-water-drum'), n)).getSize(new Vector3());
+    expect(size('head_large').x).toBeCloseTo(.55, 1);
+    expect(size('head_small').x).toBeCloseTo(.28, 1);
+    expect(size('body').z).toBeCloseTo(1.1, 1);
+  });
+  it.each(['large', 'small'])('lets water through the hole into the hollow %s drum', size => {
+    const g = make('deang-water-drum', { size, mallet: false });
+    const c = new Box3().setFromObject(part(g, 'water_hole')).getCenter(new Vector3());
+    const down = hits(g, [c.x, c.y + .5, c.z], [0, -1, 0])[0]!;
+    expect(down.object.name).toBe('bore');
+    expect(c.y - down.point.y).toBeGreaterThan(.15);
+  });
+});

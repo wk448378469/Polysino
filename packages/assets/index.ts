@@ -47,6 +47,7 @@ import * as yengisarPotteryJar from './vessels/yengisar-pottery-jar/index.ts';
 import * as yiLacquerDish from './vessels/yi-lacquer-dish/index.ts';
 import * as milkTeaPot from './vessels/milk-tea-pot/index.ts';
 import * as hulusi from './instruments/hulusi/index.ts';
+import * as deangWaterDrum from './instruments/deang-water-drum/index.ts';
 import * as elephantDrum from './instruments/dai-elephant-drum/index.ts';
 import * as jingxiBall from './adornment/jingxi-ball/index.ts';
 import * as haniMushroomHouse from './dwellings/hani-mushroom-house/index.ts';
@@ -172,6 +173,7 @@ export const assets: readonly AssetModule[] = [
   miaoSilverCollar,
   miaoSilverBracelet,
   hulusi,
+  deangWaterDrum,
   elephantDrum,
   jingxiBall,
   haniMushroomHouse,

@@ -262,6 +262,10 @@ const labels: Record<string, Localized> = {
     zh: '车轴竖起来，两只车轮一上一下。上轮绑着长梯，梯子转起来，绳圈便向外飞去。',
     en: 'A cart axle stands on end with a wheel above and another below. As the ladder on top spins, its rope loops fly outward.',
   },
+  'deang-water-drum': {
+    zh: '大鼓卡在两副交叉的木架上，大头朝前，鼓面抹着黄泥。鼓身上面有个小圆孔，水就从那里灌进去。',
+    en: 'The large drum rests in two pairs of crossed posts, its big end forward and yellow clay on the skin. Water goes in through the small round hole on top.',
+  },
   'tu-nadun-mask': {
     zh: '杀虎将黑脸金眉，头上一对长角比脸还高。红鼻子下面是咧开的大嘴，两排牙都露在外面。',
     en: 'The Tiger Slayer has a black face, golden brows and a pair of horns taller than the face itself. Below the red nose, a wide grin bares both rows of teeth.',
@@ -1061,6 +1065,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.gourd === 'long') return {
       zh: '这只葫芦的颈又细又长，平平伸出去，吹的人离竹管更远。五根竹管的下端露在葫芦底下。',
       en: 'This gourd has a long, slender neck that runs out level, so the player sits farther from the pipes. The lower ends of all five show beneath the gourd.',
+    };
+    return undefined;
+  },
+  'deang-water-drum': p => {
+    if (p.size === 'small') return {
+      zh: '小水鼓系着布背带，挎在身前。右手拿槌敲大头，左手拍小头。',
+      en: 'A cloth strap hangs the small drum in front of the player. The right hand beats the big end with a mallet while the left slaps the small one.',
+    };
+    if (p.mud === false) return {
+      zh: '鼓面还没抹黄泥，整张牛皮露在外面。皮条两根一组，在鼓腰收拢，再向两头分开。',
+      en: 'No clay has been spread yet, so the whole hide shows. The thongs run in pairs, drawing together at the middle and parting toward each end.',
     };
     return undefined;
   },

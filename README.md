@@ -9,7 +9,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 - **poly**：多民族、多传统，也是 low-poly 的 poly
 - **Sino**：中国
 
-项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 125 件模型，涉及 55 个民族。同一件器物可以有多个民族标签。
+项目只做**器物与物质文化遗产**：乐器、居所、交通工具、宗教礼俗用品、生活器具、饰品等。从蒙古族器物起步，目前收录 126 件模型，涉及 55 个民族。同一件器物可以有多个民族标签。
 
 ## 特点
 
@@ -132,6 +132,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [葫芦丝](packages/assets/instruments/hulusi/culture.md)（三族共有） | 乐器 | 传统或舞台做法、一至三管、穗子、竹色 |
+| [水鼓](packages/assets/instruments/deang-water-drum/culture.md)（德昂族） | 乐器 | 大小、鼓长、抹黄泥、鼓槌 |
 | [象脚鼓](packages/assets/instruments/dai-elephant-drum/culture.md)（傣族） | 乐器 | 长鼓或中鼓、鼓长、漆色 |
 | [傣族竹楼](packages/assets/dwellings/dai-bamboo-house/culture.md)（傣族） | 居所 | 茅草顶或缅瓦顶、架空高度、晒台 |
 | [户撒刀](packages/assets/tools/achang-husa-knife/culture.md)（阿昌族） | 工具 | 银鞘或木鞘、入鞘或分开、全长 |

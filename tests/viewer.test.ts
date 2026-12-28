@@ -150,6 +150,8 @@ describe('collection', () => {
     ['hui-ewer', { form: 'chased' }, '壶颈收细', 'The neck is narrow'],
     ['hui-ewer', { lid: false }, '壶盖取下来', 'With the lid off'],
     ['lahu-gourd-sheng', { gourd: 'long' }, '这只葫芦的颈', 'This gourd has a long, slender neck'],
+    ['deang-water-drum', { size: 'small' }, '小水鼓系着布背带', 'A cloth strap hangs'],
+    ['deang-water-drum', { mud: false }, '还没抹黄泥', 'No clay has been spread'],
     ['tu-nadun-mask', { role: 'ox' }, '代表农民', 'stands for the farmers'],
     ['tu-nadun-mask', { role: 'tiger' }, '虎脸通红', 'red forehead'],
     ['tu-nadun-mask', { role: 'monkey' }, '猴脸橙红', 'orange-red face'],
