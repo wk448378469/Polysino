@@ -28,7 +28,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'miao-silver-horns',
-  version: '0.2.0',
+  version: '0.2.1',
   category: 'adornment',
   ethnicGroups: ['miao'],
   name: { zh: '苗族银角（西江式）', en: 'Miao silver horns (Xijiang style)' },
@@ -37,7 +37,7 @@ export const meta: AssetMeta = {
     en: 'The silver headpiece worn in full dress by Miao girls around Xijiang in Leishan, Guizhou. Sheet silver is hammered into a tall pair of spreading horns with two dragons and a pearl in relief, and white chicken feathers at the tips sway with every step. A fan of silver blades is often set between them. About 85 cm wide in the Xijiang style, the horns are pinned above a tall crown massed with silver flowers.',
   },
   tags: ['adornment', 'silver', 'headdress', 'festival', 'ich'],
-  dimensions: [0.831, 1.302, 0.297],
+  dimensions: [0.859, 1.302, 0.297],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -175,7 +175,8 @@ export function createAsset(input: Partial<MiaoSilverHornsParams> = {}) {
   // Center line of one horn: out from the middle, up, then slightly inward.
   const A = 1.95;
   const W0 = 0.08 * size;
-  const half = (t: number) => size * lerp(0.08, 0.012, t ** 0.75);
+  // The sheet stays broad most of the way up and only then runs out to a sharp tip.
+  const half = (t: number) => size * lerp(0.08, 0.004, t ** 2.6);
   const Yc = (H - W0) / (1 - Math.cos(A));
   const Xc = W / 2 - 0.034 * size;
   const line = (t: number): Point2 => [Xc * Math.sin(A * t), root + W0 + Yc * (1 - Math.cos(A * t))];
@@ -213,7 +214,7 @@ export function createAsset(input: Partial<MiaoSilverHornsParams> = {}) {
       return loft(Array.from({ length: m }, (_, i) => {
         const k = i / (m - 1), t = lerp(0.2, 0.76, k);
         const [x, y] = across(t, Math.sin(k * Math.PI * 4.5) * 0.42);
-        const r = size * lerp(0.0185, 0.004, k);
+        const r = size * lerp(0.021, 0.006, k);
         return { at: [s * x, y, front + 0.002] as Vector3Tuple, rx: 0.008, ry: r };
       }), { sides: 4, side: [0, 0, 1] });
     };

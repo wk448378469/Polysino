@@ -549,6 +549,19 @@ describe('Miao silver horns', () => {
     expect(touches(part(g, 'fan_pin'), part(g, 'fan_plate'))).toBe(true);
   });
 
+  it('keeps the sheet broad well up each horn before it comes to a point', () => {
+    const horns = only(make('miao-silver-horns'), 'horns'), size = new Box3().setFromObject(horns);
+    const across = (k: number) => {
+      const y = size.min.y + (size.max.y - size.min.y) * k;
+      let n = 0;
+      for (let x = 0; x < .45; x += .002) if (hits(horns, [x, y, 1], [0, 0, -1]).length) n++;
+      return n * .002 / (size.max.x - size.min.x);
+    };
+    expect(across(.65)).toBeGreaterThan(.07);
+    expect(across(.65)).toBeLessThan(.12);
+    expect(across(.985)).toBeLessThan(.03);
+  });
+
   it('keeps to the chosen size, and the fan inside the horns', () => {
     for (const [width, height] of [[85, 80], [45, 45]] as const) {
       const g = make('miao-silver-horns', { width, height }), horns = new Box3().setFromObject(part(g, 'horns')).getSize(new Vector3());
