@@ -66,6 +66,7 @@ import * as uyghurQalun from './instruments/uyghur-qalun/index.ts';
 import * as uyghurKhushtar from './instruments/uyghur-khushtar/index.ts';
 import * as hezhenFishSkinCoat from './clothing/hezhen-fish-skin-coat/index.ts';
 import * as sheBambooHat from './clothing/she-bamboo-hat/index.ts';
+import * as shePhoenixCrown from './clothing/she-phoenix-crown/index.ts';
 import * as liTubeSkirt from './clothing/li-tube-skirt/index.ts';
 import * as mongolianDeel from './clothing/mongolian-deel/index.ts';
 import * as uyghurDoppa from './clothing/uyghur-doppa/index.ts';
@@ -204,6 +205,7 @@ export const assets: readonly AssetModule[] = [
   yengisarPotteryJar,
   tibetanWoodenBowl,
   sheBambooHat,
+  shePhoenixCrown,
   liTubeSkirt,
   jingMonochord,
   waWoodenDrum,

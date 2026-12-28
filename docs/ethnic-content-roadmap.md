@@ -22,7 +22,7 @@
 - [x] 白族 · `bai-tie-dye-cloth`、`bai-coin-drum`
 - [x] 彝族 · `yi-four-string`、`yi-lacquer-dish`
 - [x] 哈萨克族 · `dombra`、`kazakh-kobyz`、`kazakh-syrmak-felt`
-- [x] 畲族 · `she-bamboo-hat`
+- [x] 畲族 · `she-bamboo-hat`、`she-phoenix-crown`
 - [x] 黎族 · `li-tube-skirt`、`li-boat-house`
 - [x] 京族 · `jing-monochord`
 - [x] 佤族 · `wa-wooden-drum`、`wa-silver-box`

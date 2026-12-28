@@ -2275,3 +2275,24 @@ describe('Jino pointed hood', () => {
     expect(all.max.y - all.min.y).toBeCloseTo(.3, 2);
   });
 });
+
+describe('She phoenix crown', () => {
+  it.each([{}, { tassels: false }, { peak: .18 }, { peak: .28 }])('holds together on %j', input => {
+    expect(floatingParts(make('she-phoenix-crown', input), .0016)).toEqual([]);
+  });
+  it('shows the core in front, the silver plate behind and cloth all round the back', () => {
+    const g = make('she-phoenix-crown');
+    const top = new Box3().setFromObject(g).max.y, z = new Box3().setFromObject(part(g, 'peak_top')).getCenter(new Vector3()).z;
+    const from = (deg: number, y: number) => {
+      const a = deg * Math.PI / 180, dir: [number, number, number] = [-Math.sin(a), 0, -Math.cos(a)];
+      return hits(make('she-phoenix-crown'), [Math.sin(a) + .0007, y, Math.cos(a) + z], dir)[0]!.object.name;
+    };
+    expect(from(0, top - .15)).toBe('core');
+    expect(from(180, top - .05)).toBe('back_plate');
+    for (const deg of [90, 130, 230, 270]) expect(from(deg, top - .1)).toBe('peak_cloth');
+  });
+  it('hangs both tassels clear of the stand and the table', () => {
+    const g = make('she-phoenix-crown');
+    for (const side of ['left', 'right']) expect(new Box3().setFromObject(part(g, side + '_tassel')).min.y).toBeGreaterThan(.01);
+  });
+});

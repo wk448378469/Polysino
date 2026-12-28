@@ -158,6 +158,10 @@ const labels: Record<string, Localized> = {
     zh: '两米多长的大弓吊在羊毛上方，拨子一勾一放，弓弦就把结块的毛震松。竹帘待会儿要连毛一起卷起来。',
     en: 'A bow over 2 m long hangs above the fleece. Each pluck of the string shakes the clumps apart. The bamboo mat beneath will soon be rolled up with the wool inside.',
   },
+  'she-phoenix-crown': {
+    zh: '红布裹着竹胎，高高收成尖顶，正面翻开，露出深色的里胎。帽檐挂着两层珠串，转到背面，银片下还垂着三条长珠串。',
+    en: 'Red cloth wraps a bamboo core and folds back in front to show it. Two rows of beads hang from the band. Turn it round to see the silver plate and three long strings of beads behind.',
+  },
   'jino-pointed-hood': {
     zh: '一条约六十厘米长的条纹布，对折，缝住后边，就是一顶帽子。条纹从肩头绕过头顶，再落到另一边。',
     en: 'A strip of striped cloth about 60 cm long, folded in half and sewn up the back, makes the whole hood. The stripes run from one shoulder over the head to the other.',
@@ -1040,6 +1044,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.front === 'square') return {
       zh: '宽锦边先横过胸前，再直角折下，压进腰带里。翻领向外折，红色圆扣两颗一组。',
       en: 'A broad brocade edge crosses the chest, turns a square corner and drops into the sash. The collar folds outward, and round red buttons sit in pairs.',
+    };
+    return undefined;
+  },
+  'she-phoenix-crown': p => {
+    if (p.tassels === false) return {
+      zh: '取下耳边的流苏，帽檐的弧线更清楚：额前高高拱起，到耳边落下来。',
+      en: 'Without the tassels the line of the band is easier to follow, arched over the brow and low at the ears.',
     };
     return undefined;
   },
