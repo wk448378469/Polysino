@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'bai-tie-dye-cloth', version: '0.2.0', category: 'household', ethnicGroups: ['bai'],
+  id: 'bai-tie-dye-cloth', version: '0.3.0', category: 'household', ethnicGroups: ['bai'],
   name: { zh: '白族扎染布', en: 'Bai tie-dye cloth' },
   summary: {
     zh: '大理周城的蓝白方巾，可以铺桌，也可以挂作门帘。先用针线把布一处处缝紧、扎牢，再下靛蓝染缸，扎住的地方染不透，拆线后就是白花。老手艺最早只有三种扎法：小蝴蝶、毛虫花和蜘蛛花。',
@@ -24,10 +24,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   pattern: {
-    type: 'choice', default: 'medallion', options: ['medallion', 'butterflies', 'spiders'], affects: 'geometry',
-    optionLabels: { medallion: { zh: '团花', en: 'Medallion' }, butterflies: { zh: '小蝴蝶', en: 'Little butterflies' }, spiders: { zh: '蜘蛛花', en: 'Spider flowers' } },
+    type: 'choice', default: 'medallion', options: ['medallion', 'rings', 'butterflies', 'spiders'], affects: 'geometry',
+    optionLabels: { medallion: { zh: '团花', en: 'Medallion' }, rings: { zh: '连环格', en: 'Interlocking rings' }, butterflies: { zh: '小蝴蝶', en: 'Little butterflies' }, spiders: { zh: '蜘蛛花', en: 'Spider flowers' } },
     label: { zh: '花样', en: 'Pattern' },
-    describe: { zh: '团花从中心一圈圈往外排；小蝴蝶和蜘蛛花是老扎法，一朵朵铺满布面。', en: 'The medallion spreads outward in rings. Butterflies and spider flowers are old ties, repeated all over the cloth.' },
+    describe: { zh: '团花从中心一圈圈往外排；连环格是一片片叶形交错成环，外面围着枝叶，四角各有一只蝴蝶；小蝴蝶和蜘蛛花是老扎法，一朵朵铺满布面。', en: 'The medallion spreads outward in rings. Interlocking rings are made of leaf shapes, with sprays round the edge and a butterfly at each corner. Butterflies and spider flowers are old ties, repeated all over the cloth.' },
   },
   size: {
     type: 'range', default: 1.15, min: .9, max: 1.6, step: .05, unit: 'm', affects: 'geometry', label: { zh: '边长', en: 'Side' },
@@ -45,11 +45,12 @@ export const params = defineParams({
 export type BaiTieDyeClothParams = ParamValues<typeof params>;
 export const presets = {
   medallion: {},
+  rings: { pattern: 'rings', indigoColor: '#17264a' },
   butterflies: { pattern: 'butterflies', indigoColor: '#24426f' },
   spiders: { pattern: 'spiders', indigoColor: '#18294d' },
 } satisfies Record<string, Partial<BaiTieDyeClothParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  medallion: { zh: '团花方巾', en: 'Medallion cover' }, butterflies: { zh: '满地蝴蝶', en: 'All-over butterflies' }, spiders: { zh: '满地蜘蛛花', en: 'All-over spider flowers' },
+  medallion: { zh: '团花方巾', en: 'Medallion cover' }, rings: { zh: '连环格方巾', en: 'Interlocking rings' }, butterflies: { zh: '满地蝴蝶', en: 'All-over butterflies' }, spiders: { zh: '满地蜘蛛花', en: 'All-over spider flowers' },
 };
 
 /** Convex polygons, counter-clockwise. `pale` is the half-dyed blue round a tie. */
@@ -95,6 +96,12 @@ const caterpillar = (d: Dye, a: Point2, b: Point2, w: number, n: number) => {
     d.white.push(bar([x - nx, y - ny], [x + nx, y + ny], l * .34));
   }
 };
+/** The leaf shape left where two rings of the same size cross. */
+const petal = (a: Point2, c: Point2, w: number): Point2[] => {
+  const dx = c[0] - a[0], dy = c[1] - a[1], l = Math.hypot(dx, dy);
+  const at = (t: number, k: number): Point2 => [a[0] + dx * t + dy / l * w * k, a[1] + dy * t - dx / l * w * k];
+  return [at(.04, 0), at(.28, .84), at(.72, .84), at(.96, 0), at(.72, -.84), at(.28, -.84)];
+};
 const circle = (r: number, w: number, n: number): Point2[][] => Array.from({ length: n }, (_, i) => {
   const [a, b] = [i / n * Math.PI * 2, (i + 1) / n * Math.PI * 2];
   return [polar(r - w / 2, a), polar(r + w / 2, a), polar(r + w / 2, b), polar(r - w / 2, b)];
@@ -124,6 +131,37 @@ function dyed(pattern: BaiTieDyeClothParams['pattern']): Dye {
       butterfly(d, out(.567, 0), .034, a - Math.PI / 2);
     }
     for (const [a, b] of sides) d.white.push(...seam(a, b, .005, 14));
+  } else if (pattern === 'rings') {
+    // Ten by ten leaf shapes, turned by quarter from one to the next, so that they close into rings.
+    const N = 10, c = .058, F = N * c / 2;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const [x, y] = [i * c - F, j * c - F], up = (i + j) % 2 === 0;
+      const [a, z]: [Point2, Point2] = up ? [[x, y], [x + c, y + c]] : [[x, y + c], [x + c, y]];
+      d.white.push(petal(a, z, c * .285));
+    }
+    // A half-dyed star in the middle of each ring.
+    for (let j = 1; j < N; j++) for (let i = 1; i < N; i++) if ((i + j) % 2) {
+      const [x, y] = [i * c - F, j * c - F], r = c * .4;
+      d.pale.push([[x + r, y], [x, y + r], [x - r, y], [x, y - r]]);
+    }
+    const G = F + .024;
+    for (const [a, z] of [[[-G, -G], [G, -G]], [[G, -G], [G, G]], [[G, G], [-G, G]], [[-G, G], [-G, -G]]] as [Point2, Point2][]) d.pale.push(...seam(a, z, .007, 12));
+    for (let q = 0; q < 4; q++) {
+      const [co, si] = [Math.cos(q * Math.PI / 2), Math.sin(q * Math.PI / 2)];
+      // `t` runs along the side, `s` out from the middle of the cloth.
+      const at = (t: number, s: number): Point2 => [t * co + s * si, t * si - s * co], turn = q * Math.PI / 2;
+      for (let i = 0; i < 6; i++) d.white.push(leaf(at(0, .402), turn + i * Math.PI / 3, .012, .042, .013));
+      d.pale.push(disc(at(0, .402), .011, 6));
+      for (const k of [-1, 1]) {
+        const stem = (u: number): Point2 => at(k * (.05 + u * .185), .402 + Math.sin(u * Math.PI * 1.6) * .014);
+        for (let i = 0; i < 4; i++) d.pale.push(bar(stem(i / 4), stem((i + 1) / 4), .005));
+        const ahead = turn + (k > 0 ? 0 : Math.PI);
+        for (let i = 0; i < 5; i++) for (const m of [-1, 1]) d.white.push(ray(stem(.08 + i * .2), ahead + m * .85, .005, .043, .009));
+      }
+      const a = q * Math.PI / 2 + Math.PI / 4, heart = polar(.578, a);
+      butterfly(d, heart, .088, a + Math.PI / 2);
+      for (const m of [-1, 1]) d.pale.push(bar(polar(.04, a + Math.PI + m * .08, heart), polar(.098, a + Math.PI + m * .24, heart), .005));
+    }
   } else {
     const n = pattern === 'butterflies' ? 6 : 7, step = .84 / n;
     for (let j = 0; j < n; j++) for (let i = 0; i < n - j % 2; i++) {

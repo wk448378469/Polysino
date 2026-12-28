@@ -1836,7 +1836,7 @@ describe('Medog stone pot', () => {
 
 describe('Bai tie-dye cloth', () => {
   it('shows the same dyed pattern on both faces, never buried in a fold', () => {
-    for (const pattern of ['medallion', 'butterflies', 'spiders']) for (const folds of [0, 2, 3]) {
+    for (const pattern of ['medallion', 'rings', 'butterflies', 'spiders']) for (const folds of [0, 2, 3]) {
       const g = make('bai-tie-dye-cloth', { pattern, folds });
       const seen = (x: number, y: number, s: number) => hits(g, [x, y, s], [0, 0, -s])[0]?.object.name;
       const p = part(g, 'resist_white').geometry.getAttribute('position');

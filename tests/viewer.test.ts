@@ -95,6 +95,7 @@ describe('collection', () => {
     ['birch-bark-vessel', { form: 'basket' }, '篓底是方的', 'square at the foot'],
     ['birch-bark-vessel', { pattern: 'none' }, '不压花', 'Left plain'],
     ['birch-bark-vessel', { pattern: 'bands' }, '一圈回纹', 'key fret'],
+    ['bai-tie-dye-cloth', { pattern: 'rings' }, '互相套着的圆环', 'interlocking rings'],
     ['uyghur-khushtar', { decoration: 'inlaid' }, '黑白尖齿', 'Black and white teeth'],
     ['uyghur-doppa', { style: 'wreath' }, '花环花帽', 'Wreath cap'],
     ['mongolian-knife', { chopsticks: false }, '插着一把刀', 'holds the knife'],
