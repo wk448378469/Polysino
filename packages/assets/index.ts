@@ -85,6 +85,7 @@ import * as tajikEagleFlute from './instruments/tajik-eagle-flute/index.ts';
 import * as kyrgyzFeltHat from './clothing/kyrgyz-felt-hat/index.ts';
 import * as jingpoFestivalPillars from './ritual/jingpo-festival-pillars/index.ts';
 import * as lahuGourdSheng from './instruments/lahu-gourd-sheng/index.ts';
+import * as lahuBambooBasket from './household/lahu-bamboo-basket/index.ts';
 import * as maonanFlowerHat from './clothing/maonan-flower-hat/index.ts';
 import * as baoanKnife from './tools/baoan-knife/index.ts';
 import * as lisuCrossbow from './tools/lisu-crossbow/index.ts';
@@ -215,6 +216,7 @@ export const assets: readonly AssetModule[] = [
   kyrgyzFeltHat,
   jingpoFestivalPillars,
   lahuGourdSheng,
+  lahuBambooBasket,
   maonanFlowerHat,
   baoanKnife,
   lisuCrossbow,

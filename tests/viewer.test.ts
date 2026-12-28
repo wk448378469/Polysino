@@ -151,6 +151,7 @@ describe('collection', () => {
     ['hui-ewer', { lid: false }, '壶盖取下来', 'With the lid off'],
     ['lahu-gourd-sheng', { gourd: 'long' }, '这只葫芦的颈', 'This gourd has a long, slender neck'],
     ['mongolian-deel', { front: 'square' }, '直角折下', 'square corner'],
+    ['lahu-bamboo-basket', { form: 'bag' }, '扁扁的竹挎包', 'A flat bamboo shoulder bag'],
     ['xibe-bow', { form: 'wood' }, '弯势平缓', 'curves gently'],
     ['tujia-reed-pipe', { pipes: 'double' }, '两支一样的小管', 'Two matching pipes'],
     ['blang-bee-drum', { finish: 'painted' }, '紫色绒球', 'Purple pompoms'],

@@ -2239,3 +2239,21 @@ describe('Xibe bow', () => {
     expect(new Box3().setFromObject(part(g, 'arrow_vanes')).max.x).toBeLessThan(-.21);
   });
 });
+
+describe('Lahu bamboo weaving', () => {
+  it.each([{}, { form: 'bag' }, { size: .8 }, { size: 1.6, form: 'bag' }])('holds together on %j', input => {
+    expect(floatingParts(make('lahu-bamboo-basket', input), .0016)).toEqual([]);
+  });
+  it('goes from a square foot to a round mouth and stands on its corners', () => {
+    const g = make('lahu-bamboo-basket');
+    const reach = (y: number, angle: number) => hits(only(make('lahu-bamboo-basket'), 'body', 'edge'), [Math.cos(angle), y, Math.sin(angle)], [-Math.cos(angle), 0, -Math.sin(angle)])[0]!.distance;
+    expect(reach(.012, 0) - reach(.012, Math.PI / 4)).toBeGreaterThan(.012);
+    expect(Math.abs(reach(.14, 0) - reach(.14, Math.PI / 4))).toBeLessThan(.002);
+    expect(new Box3().setFromObject(part(g, 'underside')).max.y).toBeGreaterThan(.006);
+  });
+  it('is open at the mouth and patterned on the outside', () => {
+    expect(hits(make('lahu-bamboo-basket'), [.01, 1, .01], [0, -1, 0])[0]!.object.name).toBe('floor');
+    const seen = new Set(Array.from({ length: 40 }, (_, i) => hits(make('lahu-bamboo-basket'), [(i - 20) * .001 + .0003, .06, 1], [0, 0, -1])[0]!.object.name));
+    expect(seen).toEqual(new Set(['body', 'pattern']));
+  });
+});

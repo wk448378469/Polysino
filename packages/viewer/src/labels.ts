@@ -158,6 +158,10 @@ const labels: Record<string, Localized> = {
     zh: '两米多长的大弓吊在羊毛上方，拨子一勾一放，弓弦就把结块的毛震松。竹帘待会儿要连毛一起卷起来。',
     en: 'A bow over 2 m long hangs above the fleece. Each pluck of the string shakes the clumps apart. The bamboo mat beneath will soon be rolled up with the wool inside.',
   },
+  'lahu-bamboo-basket': {
+    zh: '黑篾和本色篾交错，菱形一层套一层，正好绕着篓子的四个角转过去。底是方的，口是圆的，靠四个角立着。',
+    en: 'Black and plain splints form diamonds inside diamonds, and the pattern folds round each corner. The foot is square, the mouth is round, and the basket stands on its four corners.',
+  },
   'xibe-bow': {
     zh: '弦在下，弓身在上。先看两头翘起的木梢，弦要压过梢根的小弦枕，才挂到梢尖。弓臂朝弦的一面是黑色牛角。',
     en: 'The string runs below and the bow arches above. At each end a wooden tip turns up, and the string crosses a small bridge before reaching it. Black horn faces the string.',
@@ -1032,6 +1036,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.front === 'square') return {
       zh: '宽锦边先横过胸前，再直角折下，压进腰带里。翻领向外折，红色圆扣两颗一组。',
       en: 'A broad brocade edge crosses the chest, turns a square corner and drops into the sash. The collar folds outward, and round red buttons sit in pairs.',
+    };
+    return undefined;
+  },
+  'lahu-bamboo-basket': p => {
+    if (p.form === 'bag') return {
+      zh: '扁扁的竹挎包，斜纹在正中转了方向。背带也是竹篾编的，两头用绳扎在包口。',
+      en: 'A flat bamboo shoulder bag whose twill turns round at the middle. The strap is woven bamboo too, tied on at both ends of the mouth.',
     };
     return undefined;
   },

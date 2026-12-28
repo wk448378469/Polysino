@@ -33,7 +33,7 @@
 - [x] 塔吉克族 · `tajik-eagle-flute`
 - [x] 柯尔克孜族 · `kyrgyz-felt-hat`、`kyrgyz-komuz`
 - [x] 景颇族 · `jingpo-festival-pillars`、`jingpo-horn-oboe`
-- [x] 拉祜族 · `lahu-gourd-sheng`
+- [x] 拉祜族 · `lahu-gourd-sheng`、`lahu-bamboo-basket`
 - [x] 毛南族 · `maonan-flower-hat`
 - [x] 保安族 · `baoan-knife`
 - [x] 傈僳族 · `lisu-crossbow`、`lisu-waist-fiddle`
