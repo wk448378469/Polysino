@@ -40,7 +40,7 @@
 - [x] 满族 · `manchu-platform-shoes`、`manchu-octagonal-drum`
 - [x] 裕固族 · `yugur-tassel-hat`
 - [x] 回族 · `hui-ewer`、`hui-hanging-jar`
-- [x] 基诺族 · `jino-sun-drum`
+- [x] 基诺族 · `jino-sun-drum`、`jino-pointed-hood`
 - [x] 土族 · `tu-wheel-swing`、`tu-nadun-mask`
 - [x] 布依族 · `buyei-slab-house`、`buyei-applique-band`
 - [x] 水族 · `shui-baby-carrier`、`zhuang-bronze-drum`

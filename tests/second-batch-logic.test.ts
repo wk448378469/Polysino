@@ -2257,3 +2257,21 @@ describe('Lahu bamboo weaving', () => {
     expect(seen).toEqual(new Set(['body', 'pattern']));
   });
 });
+
+describe('Jino pointed hood', () => {
+  it.each([{}, { cuff: true }, { drop: .26 }, { drop: .36, cuff: true }])('holds together on %j', input => {
+    expect(floatingParts(make('jino-pointed-hood', input), .0016)).toEqual([]);
+  });
+  it('is open at the face, closed at the back and highest at the seam', () => {
+    const g = make('jino-pointed-hood');
+    // A look into the face meets the inside of the back, not a gap along the seam.
+    for (const x of [-.03, -.001, .0005, .03]) for (const y of [.04, .12, .19]) {
+      const first = hits(make('jino-pointed-hood'), [x, y, 1], [0, 0, -1])[0]!;
+      expect(['lining', 'seam']).toContain(first.object.name);
+      expect(first.point.z).toBeLessThan(-.05);
+    }
+    const seam = new Box3().setFromObject(part(g, 'seam')), all = new Box3().setFromObject(g);
+    expect(seam.max.y).toBeCloseTo(all.max.y, 3);
+    expect(all.max.y - all.min.y).toBeCloseTo(.3, 2);
+  });
+});

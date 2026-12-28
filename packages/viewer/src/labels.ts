@@ -158,6 +158,10 @@ const labels: Record<string, Localized> = {
     zh: '两米多长的大弓吊在羊毛上方，拨子一勾一放，弓弦就把结块的毛震松。竹帘待会儿要连毛一起卷起来。',
     en: 'A bow over 2 m long hangs above the fleece. Each pluck of the string shakes the clumps apart. The bamboo mat beneath will soon be rolled up with the wool inside.',
   },
+  'jino-pointed-hood': {
+    zh: '一条约六十厘米长的条纹布，对折，缝住后边，就是一顶帽子。条纹从肩头绕过头顶，再落到另一边。',
+    en: 'A strip of striped cloth about 60 cm long, folded in half and sewn up the back, makes the whole hood. The stripes run from one shoulder over the head to the other.',
+  },
   'lahu-bamboo-basket': {
     zh: '黑篾和本色篾交错，菱形一层套一层，正好绕着篓子的四个角转过去。底是方的，口是圆的，靠四个角立着。',
     en: 'Black and plain splints form diamonds inside diamonds, and the pattern folds round each corner. The foot is square, the mouth is round, and the basket stands on its four corners.',
@@ -1036,6 +1040,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.front === 'square') return {
       zh: '宽锦边先横过胸前，再直角折下，压进腰带里。翻领向外折，红色圆扣两颗一组。',
       en: 'A broad brocade edge crosses the chest, turns a square corner and drops into the sash. The collar folds outward, and round red buttons sit in pairs.',
+    };
+    return undefined;
+  },
+  'jino-pointed-hood': p => {
+    if (p.cuff === true) return {
+      zh: '戴时常把帽沿朝外折起一指来宽，脸边就多了一道素边。',
+      en: 'The edge is often folded outward by a finger’s width when worn, leaving a plain border round the face.',
     };
     return undefined;
   },
