@@ -9,6 +9,7 @@
 - 在斜织机上从背面挑织，经线贯通，彩色纬线按色块往返，叫通经断纬。
 - 花纹以菱形为骨架，讲究对称和连续。「四十八勾」在菱形外伸出层层弯钩。
 - 参考照片里的织锦下端常接几道横向花带，再留出流苏。模型照这个布局分成主花和横带两段。
+- 两张参考照片的横带都是三道，每道六格，格间有深色竖条，格里是阶梯状的箭头；中间一道箭头朝向与上下两道相反。模型照此排列，每道减为四格（2026-12-28 改）。
 
 - **被面**：明尼阿波利斯美术馆的说明写，西兰卡普多由三幅窄布拼缝，两头常有配套的花边，偶尔四边都有，常是嫁妆。它收藏的几件如下，单位为厘米：
 
@@ -52,4 +53,4 @@
 
 ## English summary
 
-Tujia brocade from western Hunan is woven from the back on an inclined loom with a continuous warp and discontinuous coloured wefts. Diamonds surrounded by hooks form the main field. The hook count is reduced here, and each woven step is far larger than on real cloth. The size and colours of the hanging are estimates. The bed cover follows pieces in the Minneapolis Institute of Art, usually three narrow panels sewn together. Its columns of six-sided medallions are based on a wedding cover of about 1900.
+Tujia brocade from western Hunan is woven from the back on an inclined loom with a continuous warp and discontinuous coloured wefts. Diamonds surrounded by hooks form the main field. The hook count is reduced here, and each woven step is far larger than on real cloth. Three bands of stepped arrowheads cross the lower end, the middle one pointing the other way, as on both photographed pieces; each has four units instead of six. The size and colours of the hanging are estimates. The bed cover follows pieces in the Minneapolis Institute of Art, usually three narrow panels sewn together. Its columns of six-sided medallions are based on a wedding cover of about 1900.

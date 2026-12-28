@@ -885,6 +885,19 @@ describe('Li long skirt', () => {
 });
 
 describe('Tujia bed cover', () => {
+  it('weaves three bands of arrowheads, the middle one reversed', () => {
+    const g = make('tujia-brocade', { drape: 0 }), cloth = new Box3().setFromObject(part(g, 'reverse')), cell = .0225;
+    const yarn = (x: number, y: number) => hits(g, [cloth.min.x + (x + .5) * cell, cloth.min.y + (y + .5) * cell, 1], [0, 0, -1])[0]!.object.name;
+    // The arrow tip sits in the middle row of each band, its tails in the outer rows.
+    for (const [band, tip, tail] of [[0, 5, 3], [1, 22, 24], [2, 5, 3]] as const) {
+      const row = 2 + band * 6;
+      expect(yarn(tip, row + 2)).toBe('weft_hook');
+      for (const r of [0, 4]) expect(yarn(tail, row + r)).toBe('weft_hook');
+      expect(yarn(tail, row + 2)).not.toBe('weft_hook');
+      expect(yarn(band === 1 ? 27 : 0, row + 2)).toBe('weft_ground');
+    }
+  });
+
   it.each([0, .3, 1])('sews three even panels with the twigs lying on the cloth at drape %f', drape => {
     const g = make('tujia-brocade', { form: 'cover', drape }), box = (n: string) => new Box3().setFromObject(part(g, n));
     expect(floatingParts(g, .0016)).toEqual([]);

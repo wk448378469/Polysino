@@ -5,14 +5,14 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'tujia-brocade', version: '0.2.0', category: 'household', ethnicGroups: ['tujia'],
+  id: 'tujia-brocade', version: '0.3.0', category: 'household', ethnicGroups: ['tujia'],
   name: { zh: '土家族织锦（西兰卡普）', en: 'Tujia brocade' },
   summary: {
     zh: '湘西酉水两岸的土家族妇女坐在斜织机前，从布的背面挑织花纹。经线贯通，彩色纬线只在自己的色块里来回，这叫「通经断纬」。西兰卡普原是铺盖的面子，一床被面常用三幅窄布拼缝。菱形套着菱形，边上生出一圈弯钩，织纹讲究对称和反复。',
     en: 'Along the You River in western Hunan, Tujia women weave at inclined looms and pick the pattern from the back. The warp runs through while each coloured weft turns back within its own block. The cloth once covered quilts, often sewn from three narrow widths. Diamonds sit inside diamonds and sprout rings of hooks in strict symmetry.',
   },
   tags: ['湖南', '湘西', '龙山', '永顺', '恩施', '织锦', '勾纹', '铺盖', 'Hunan', 'Xiangxi', 'weaving', 'textile', 'hooked diamond'],
-  dimensions: [0.69, 1.346, 0.032], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.69, 1.414, 0.032], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -52,14 +52,14 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   black: { zh: '黑地勾纹', en: 'Dark ground' }, cover: { zh: '三幅被面', en: 'Bed cover' }, red: { zh: '红地勾纹', en: 'Red ground' }, diamonds: { zh: '层层菱纹', en: 'Nested diamonds' },
 };
 
-const COLS = 28, ROWS = 54, CELL = .0225, BORDER = 5, BAND = 17;
+const COLS = 28, ROWS = 57, CELL = .0225, BORDER = 5, BAND = 20;
 /** The bed cover: three loom widths of 31 cm sewn side by side, each with a column of medallions. */
 const PANEL = 12, COVER_CELL = .026, MEDALLIONS = 4, PITCH = .205, HEM = .13;
 type Yarn = 'ground' | 'main' | 'hook' | 'accent';
 
 /** The weave as a chart: which yarn shows at column x, row y. */
 function chart(x: number, y: number, hooks: boolean): Yarn {
-  const edge = Math.min(y, ROWS - 1 - y);
+  const edge = ROWS - 1 - y;
   const ax = Math.abs(x - (COLS - 1) / 2) - .5;
   if (edge < BORDER) {
     if (edge === 0 || edge === 4) return 'main';
@@ -68,8 +68,13 @@ function chart(x: number, y: number, hooks: boolean): Yarn {
   }
   // The lower end is woven as three cross bands, the field above as diamonds.
   if (y < BAND) {
-    const r = (y - BORDER) % 6;
-    return r === 5 ? 'hook' : r === 4 ? 'main' : (ax + Math.abs(r - 1.5) + .5) % 5 < 2 ? 'accent' : (ax + Math.abs(r - 1.5) + .5) % 5 < 3 ? 'hook' : 'main';
+    if (y === 0) return 'main';
+    const band = Math.floor((y - 1) / 6), r = (y - 1) % 6 - 1;
+    if (r < 0) return 'hook';
+    // Each band is a row of stepped arrowheads between dark bars. The middle band points the other way.
+    const u = band === 1 ? COLS - 1 - x : x, k = u % 7, tip = 5 - Math.abs(r - 2), odd = Math.floor(u / 7) % 2 === 1;
+    if (k === 0) return 'ground';
+    return k === tip ? 'hook' : (k < tip) === odd ? 'main' : 'accent';
   }
   if (ax > 12) return 'main';
   if (ax > 11) return 'hook';
