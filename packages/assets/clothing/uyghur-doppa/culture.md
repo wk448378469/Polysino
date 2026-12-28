@@ -52,8 +52,18 @@
 - 吐鲁番市人民政府：《维吾尔族绣花帽技艺》
   <https://www.tlf.gov.cn/tlfs/c106441/200910/ebf26638e5694628b04415480acd0175.shtml>
 
-照片只用来核对形制，没有收入本库。Wikimedia Commons 有一张乌鲁木齐买到的方形花帽，还没有取到，授权未核对：
-<https://commons.wikimedia.org/wiki/File%3AUyghur_doppa_from_%C3%9Cr%C3%BCmqi.jpg>
+以上来源里的照片只用来核对形制，没有收入本库。
+
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-urumqi.jpg` | 在乌鲁木齐买到的绿绒金线花帽，店家说跳舞时戴 | Jasper Lee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uyghur_doppa_from_%C3%9Cr%C3%BCmqi.jpg) |
+| `refs/02-top.jpg` | 同一顶花帽，从上往下看 | Jasper Lee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uyghur_doppa_top-down_view.jpg) |
+
+这顶也是四片帽坯、方口、接缝起棱，和模型的结构一致。它每片绣一个花环，这种花样模型没有做。
 
 ## English summary
 

@@ -36,7 +36,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Lele cart](packages/assets/vehicles/lele-cart/culture.md) | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
 | [Ovoo](packages/assets/ritual/ovoo/culture.md) | Ritual (sacred) | tiers, pole and branches/single pole, khadags, prayer flag lines |
 | [Sülde](packages/assets/ritual/sulde/culture.md) | Ritual (sacred) | height, single spear/flame trident, base (pier/platform/none), straps, khadag; black/white presets |
-| [Mongolian deel](packages/assets/clothing/mongolian-deel/culture.md) | Clothing | robe length, hem width, trim style, side vents, sash |
+| [Mongolian deel](packages/assets/clothing/mongolian-deel/culture.md) | Clothing | slanted or square front, robe length, hem width, trim style, side vents, sash |
 
 ### Oroqen
 

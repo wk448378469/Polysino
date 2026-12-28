@@ -1,5 +1,5 @@
 /**
- * Kazakh syrmak felt carpet (哈萨克族花毡 / сырмақ): a flat wool carpet
+ * Kazakh syrmak felt carpet (哈萨克族花毡): a flat wool carpet
  * assembled from contrasting felt pieces, with a strong perimeter border,
  * mirrored central motifs, and stitched edge cords. Cultural notes and
  * sources: ./culture.md
@@ -25,7 +25,7 @@ export const meta: AssetMeta = {
   category: 'household',
   ethnicGroups: ['kazakh'],
   name: { zh: '哈萨克族花毡', en: 'Kazakh syrmak felt carpet' },
-  nativeName: 'сырмақ',
+  nativeName: 'سىرماق',
   summary: {
     zh: '哈萨克族花毡以羊毛毡为底，用两种对比色毡片剪裁、嵌合并沿边缝合，形成四边突出、左右对称的羊角纹、植物纹或几何纹样，可铺地、铺炕或作坐垫。',
     en: 'Kazakh syrmak is made from wool felt. Contrasting sheets are cut, joined, and stitched along the cut edge to form mirrored horn, floral, or geometric motifs for floors, platforms, and seating pads.',

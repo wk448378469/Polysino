@@ -150,6 +150,7 @@ describe('collection', () => {
     ['hui-ewer', { form: 'chased' }, '壶颈收细', 'The neck is narrow'],
     ['hui-ewer', { lid: false }, '壶盖取下来', 'With the lid off'],
     ['lahu-gourd-sheng', { gourd: 'long' }, '这只葫芦的颈', 'This gourd has a long, slender neck'],
+    ['mongolian-deel', { front: 'square' }, '直角折下', 'square corner'],
     ['xibe-bow', { form: 'wood' }, '弯势平缓', 'curves gently'],
     ['tujia-reed-pipe', { pipes: 'double' }, '两支一样的小管', 'Two matching pipes'],
     ['blang-bee-drum', { finish: 'painted' }, '紫色绒球', 'Purple pompoms'],
@@ -209,6 +210,13 @@ describe('collection', () => {
       expect(photo, meta.id).toBeDefined();
       expect(existsSync(new URL(photo!.file, folder))).toBe(true);
       expect(photo!.author && photo!.license && photo!.href).toBeTruthy();
+    }
+  });
+
+  it('writes no Cyrillic in names, labels or culture notes', () => {
+    for (const { meta, params, presetLabels } of assets) {
+      const note = readFileSync(new URL('../packages/assets/' + meta.category + '/' + meta.id + '/culture.md', import.meta.url), 'utf8');
+      expect(/\p{Script=Cyrillic}/u.test(JSON.stringify([meta, params, presetLabels]) + note), meta.id).toBe(false);
     }
   });
 

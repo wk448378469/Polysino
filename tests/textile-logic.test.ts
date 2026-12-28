@@ -114,7 +114,7 @@ describe('doppa construction', () => {
 });
 
 describe('deel construction', () => {
-  it.each([[.78, .42], [.92, .34], [1.08, .28]])('closes on the wearer’s right at length %s and half-width %s', (coatLength, hemWidth) => {
+  it.each([[1.06, .36], [1.24, .27], [1.34, .24]])('closes on the wearer’s right at length %s and half-width %s', (coatLength, hemWidth) => {
     const root = getAsset('mongolian-deel')!.createAsset({ coatLength, hemWidth });
     const lapel = bounds(root, 'right_lapel');
     expect(lapel.min.x).toBeLessThan(-.14);
@@ -134,6 +134,25 @@ describe('deel construction', () => {
     const knot = bounds(root, 'sash_knot');
     expect(knot.max.z).toBeLessThan(0);
     expect(belt.intersectsBox(knot) && knot.intersectsBox(bounds(root, 'sash_tail'))).toBe(true);
+  });
+
+  it('keeps the long, narrow proportions of the exhibited robe', () => {
+    const root = getAsset('mongolian-deel')!.createAsset();
+    const body = bounds(root, 'deel_body'), belt = bounds(root, 'waist_sash');
+    const length = 1.24, across = belt.max.x - belt.min.x;
+    expect(length / across).toBeGreaterThan(3);
+    expect(length / (body.max.x - body.min.x)).toBeGreaterThan(2.2);
+    expect((belt.min.y + belt.max.y) / 2 / length).toBeCloseTo(.67, 1);
+  });
+
+  it.each([true, false])('lays the square brocade edge on the robe with sash %s', sash => {
+    const root = getAsset('mongolian-deel')!.createAsset({ front: 'square', sash });
+    const away = distanceTo(root, 'deel_body');
+    for (const name of ['right_lapel', 'lapel_borders']) for (const v of vertices(root, name)) {
+      expect(away(v), name).toBeLessThan(.0095);
+    }
+    expect(bounds(root, 'right_lapel').min.x).toBeLessThan(-.14);
+    if (sash) expect(bounds(root, 'right_lapel').min.y).toBeLessThan(bounds(root, 'waist_sash').max.y);
   });
 
   it('opens real vents below the side seams and closes them on the unbelted preset', () => {

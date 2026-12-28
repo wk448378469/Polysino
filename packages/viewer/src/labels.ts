@@ -1028,6 +1028,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'The fleece has been beaten and spread on the mat. The bowstring above shakes apart the remaining clumps.',
     };
   },
+  'mongolian-deel': p => {
+    if (p.front === 'square') return {
+      zh: '宽锦边先横过胸前，再直角折下，压进腰带里。翻领向外折，红色圆扣两颗一组。',
+      en: 'A broad brocade edge crosses the chest, turns a square corner and drops into the sash. The collar folds outward, and round red buttons sit in pairs.',
+    };
+    return undefined;
+  },
   'xibe-bow': p => {
     if (p.form === 'wood') return {
       zh: '这张木弓弯势平缓，两头没有长梢，也没有弦枕，弦直接挂在弓尖上。',

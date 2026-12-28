@@ -12,7 +12,7 @@ export const meta: AssetMeta = {
     en: 'She craftspeople in Xiapu, Fujian, split bamboo into fine strips to weave these light hats. The Shanghai Museum example has over two hundred strips in the upper layer alone. Dark chevrons encircle the peak and a patterned binding protects the brim. The model groups strips into facets and shows the silk ties hanging freely.',
   },
   tags: ['福建', '霞浦', '竹编', '竹笠', '竹篾', '绸带', 'Fujian', 'Xiapu', 'bamboo', 'weaving', 'tassels'],
-  dimensions: [.4, .137, .4], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.4, 0.29, 0.4], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
