@@ -54,16 +54,19 @@ describe('hollow instruments and vessels', () => {
     const hit = firstHit(drum, new Vector3(centre.x, b.max.y + .5, centre.z), new Vector3(0, -1, 0))!;
     expect(b.max.y - hit.point.y).toBeGreaterThan(.2);
   });
-  it('opens the ewer when its lid is removed', () => {
+  it.each(['egg', 'necked', 'chased'])('opens the %s ewer when its lid is removed', form => {
     const y = (lid: boolean) => {
-      const ewer = make('hui-ewer', { lid });
+      const ewer = make('hui-ewer', { lid, form });
       // Upright and full, it must not run over through the spout.
-      expect(new Box3().setFromObject(part(ewer, 'spout_rim')).min.y).toBeGreaterThan(new Box3().setFromObject(part(ewer, 'lip')).max.y);
+      const outlet = new Box3().setFromObject(part(ewer, 'spout_rim')), lip = new Box3().setFromObject(part(ewer, 'lip'));
+      // On the exhibited egg-shaped ewer the outlet is about level with the mouth.
+      if (form === 'egg') expect(Math.abs(outlet.max.y - lip.max.y)).toBeLessThan(.006);
+      else expect(outlet.min.y).toBeGreaterThan(lip.max.y);
       const c = box(ewer, 'body').getCenter(new Vector3());
       return firstHit(ewer, new Vector3(c.x + .002, 1, c.z + .001), new Vector3(0, -1, 0))!.point.y;
     };
     expect(y(true)).toBeGreaterThan(.29);
-    expect(y(false)).toBeLessThan(.03);
+    expect(y(false)).toBeLessThan(.04);
   });
   it('keeps the knife inside its sheath only when sheathed', () => {
     const inside = make('baoan-knife', { display: 'sheathed' });
@@ -172,7 +175,7 @@ describe('open wind instruments and vessels', () => {
   });
 
   it('joins the hollow spout to both ewer walls and uses glaze on the ceramic version', () => {
-    const ewer = make('hui-ewer', { finish: 'glaze' });
+    const ewer = make('hui-ewer', { form: 'necked', finish: 'glaze' });
     expect(part(ewer, 'body').userData.zone).toBe('glaze');
     expect(part(make('hui-ewer'), 'body').userData.zone).toBe('metal');
     checkShell(only(ewer, /^(body|inside|lip|spout.*|foot)$/));

@@ -247,8 +247,8 @@ const labels: Record<string, Localized> = {
     en: 'Red threads hang all round the crown and part to show the white beneath. The brim is level in front and turns up behind. The hat shows that its wearer is married.',
   },
   'hui-ewer': {
-    zh: '壶嘴又细又弯，像鹅的脖子。水从这里缓缓流出，冲洗时用的始终是干净的活水。',
-    en: 'The slender spout curves like a goose’s neck. It pours a thin stream, so the water for washing is always fresh and running.',
+    zh: '壶身像一只鸡蛋，尖顶壶盖由一圈圈铜棱叠成。短弯嘴缓缓出水，冲洗时用的始终是干净的活水。',
+    en: 'The body is shaped like an egg, under a pointed lid of stacked copper rings. The short curved spout pours a thin stream, so the water for washing is always running.',
   },
   'jino-sun-drum': {
     zh: '两端各有一圈木楔，像太阳的光芒。鼓皮是带毛的黄牛皮，中间磨得发白。鼓身侧面开着方形音孔。',
@@ -1033,6 +1033,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '五间并排，外廊把楼上的房间连在一起。楼下石墙防潮，楼上篱笆墙轻巧。',
       en: 'A gallery links five bays across the upper floor. Stone guards against damp below and light wattle forms the walls above.',
     };
+  },
+  'hui-ewer': p => {
+    if (p.form === 'necked' || p.form === 'chased') return {
+      zh: '壶颈收细，壶嘴像鹅的脖子一样高高翘起，嘴口比壶口还高。壶里装满水，平放着也不会淌出来。',
+      en: 'The neck is narrow and the spout rises like a goose’s neck to end above the mouth. Even a full ewer does not drip while it stands.',
+    };
+    if (p.lid === false) return {
+      zh: '壶盖取下来，壶口比看上去宽，灌水很方便。把手上的小环就在壶口旁边。',
+      en: 'With the lid off, the mouth is wider than it looked and easy to fill. The small eye on the handle sits close to it.',
+    };
+    return undefined;
   },
   'salar-mouth-harp': p => {
     if (p.wire === 'straight') return {
