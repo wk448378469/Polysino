@@ -475,6 +475,18 @@ describe('Mongolian horse-head fiddle', () => {
     }
   });
 
+  it.each([{}, { ornament: false, taper: .62 }, { bow: true, taper: 1 }])('fits the painted skin form to its recorded sizes on %j', input => {
+    const g = make('morin-khuur', { soundboard: 'painted', length: 1.12, ...input });
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const size = (n: string) => new Box3().setFromObject(part(g, n)).getSize(new Vector3());
+    expect(size('box_lips').x).toBeCloseTo(.31, 2);
+    if ('bow' in input) expect(size('bow_stick').x).toBeCloseTo(.795, 2);
+    for (const string of ['string_thick', 'string_thin']) {
+      expect(touches(part(g, string), part(g, 'bridge'))).toBe(true);
+      expect(touches(part(g, string + '_lower'), part(g, 'soundboard'))).toBe(true);
+    }
+  });
+
   it('opens the sound holes of the wooden face into a hollow box', () => {
     const depthAt = (soundboard: string) => hits(make('morin-khuur', { soundboard }), [.0677, .2215, 1], [0, 0, -1])[0]!.point.z;
     expect(depthAt('wood')).toBeLessThan(-.03);

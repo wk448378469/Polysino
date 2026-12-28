@@ -543,6 +543,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '几个平面就削出了弯颈、马脸和一对竖起的耳朵。两根马尾弦从系弦板出发，越过码子，绕到弦轴上。',
       en: 'A few flat cuts give the arched neck, the long face and the pricked ears. Two horsehair strings run from the tailpiece over the bridge to the pegs.',
     };
+    if (p.soundboard === 'painted') return {
+      zh: '深色皮面正中画着团寿，四角爬满卷草，侧板上也有。两根弦越过码子，一直拉到琴箱下沿。',
+      en: 'A round longevity sign sits in the middle of the dark skin, with scrolling vines in the corners and along the sides. Both strings cross the bridge and run down to the lower edge of the box.',
+    };
     if (p.soundboard === 'skin') return {
       zh: '老式的琴在箱口绷一张皮，不开音孔。弯颈的马头下面，两只粗大的弦轴各管一根马尾弦。',
       en: 'Older fiddles have a skin stretched over the box and no sound holes. Below the arched horse’s head, each stout peg tunes one horsehair string.',

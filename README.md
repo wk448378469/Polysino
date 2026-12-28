@@ -24,7 +24,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [马头琴](packages/assets/instruments/morin-khuur/culture.md) | 乐器 | 全长、琴箱收分、马头样式、面板（木/皮）、装饰、琴弓 |
+| [马头琴](packages/assets/instruments/morin-khuur/culture.md) | 乐器 | 全长、琴箱收分、马头样式、面板（木/皮/彩绘皮）、装饰、琴弓 |
 | [托布秀尔](packages/assets/instruments/tovshuur/culture.md) | 乐器 | 全长、琴箱形状（酸奶壶形/椭圆/梨形/梯形）、琴头（展翼形/天鹅头/卷头/马头）、面板（木/皮）、面板花纹 |
 | [四胡](packages/assets/instruments/sihu/culture.md) | 乐器 | 类型（高音/中音/低音）、琴筒（八角/六角/圆筒）、琴头（弯月/平顶）、琴托、镶饰、琴弓 |
 | [蒙古包](packages/assets/dwellings/ger/culture.md) | 居所 | 哈那数（4–12）、围毡（放下/夏季掀起/冬季加厚）、天窗盖毡、烟囱、装饰带 |

@@ -17,6 +17,7 @@ import {
   lathe,
   lerp,
   loft,
+  quadMesh,
   resolveParams,
   rod,
   shapeFrom,
@@ -28,7 +29,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'morin-khuur',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'instruments',
   ethnicGroups: ['mongol'],
   name: { zh: '马头琴', en: 'Morin khuur (horse-head fiddle)' },
@@ -89,16 +90,17 @@ export const params = defineParams({
   soundboard: {
     type: 'choice',
     default: 'wood',
-    options: ['wood', 'skin'],
+    options: ['wood', 'skin', 'painted'],
     optionLabels: {
       wood: { zh: '木面板', en: 'Wooden face' },
       skin: { zh: '蒙皮', en: 'Skin face' },
+      painted: { zh: '蒙皮彩绘', en: 'Painted skin' },
     },
     affects: 'geometry',
     label: { zh: '面板', en: 'Soundboard' },
     describe: {
-      zh: '传统琴箱蒙皮；现代改良琴多用木面板并开音孔。',
-      en: 'Older instruments use a stretched skin; modern reformed ones use a wooden face with sound holes.',
+      zh: '传统琴箱蒙皮；现代改良琴多用木面板并开音孔。蒙皮彩绘照民族文化宫的一把做，琴箱更宽，弦直接拉到箱底。',
+      en: 'Older instruments use a stretched skin; modern reformed ones use a wooden face with sound holes. The painted skin follows a fiddle in the Cultural Palace of Nationalities, with a wider box and strings that run straight down to its lower edge.',
     },
   },
   ornament: {
@@ -170,6 +172,15 @@ export const presets = {
     headColor: '#6a4024',
     accentColor: '#2f6db5',
   },
+  painted: {
+    length: 1.12,
+    soundboard: 'painted',
+    soundboardColor: '#3a2620',
+    woodColor: '#96391f',
+    headColor: '#2b2220',
+    accentColor: '#c8a75c',
+    stringColor: '#2a2624',
+  },
   blueSky: {
     woodColor: '#5b3a24',
     soundboardColor: '#c79a63',
@@ -183,6 +194,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   classic: { zh: '经典', en: 'Classic' },
   ebony: { zh: '乌木', en: 'Ebony' },
   skinFace: { zh: '皮面', en: 'Skin face' },
+  painted: { zh: '蒙皮彩绘', en: 'Painted skin' },
   blueSky: { zh: '天蓝', en: 'Sky blue' },
   withBow: { zh: '带琴弓', en: 'With bow' },
 };
@@ -221,6 +233,37 @@ const trapezoid = (bottom: number, top: number, h: number, inset = 0): Point2[] 
   [-top / 2 + inset, h - inset],
 ];
 
+/** Flat painted line of constant half width, facing +Z. */
+function painted(line: readonly Point2[], w: number): Vector3Tuple[][] {
+  const edge = line.map(([x, y], i) => {
+    const a = line[Math.max(0, i - 1)]!, c = line[Math.min(line.length - 1, i + 1)]!;
+    const l = Math.hypot(c[0] - a[0], c[1] - a[1]);
+    const nx = (-(c[1] - a[1]) / l) * w, ny = ((c[0] - a[0]) / l) * w;
+    return [[x + nx, y + ny, 0], [x - nx, y - ny, 0]] as [Vector3Tuple, Vector3Tuple];
+  });
+  return edge.slice(1).map((e, i) => [edge[i]![0], edge[i]![1], e[1], e[0]]);
+}
+
+/** The round longevity roundel on the painted face, as strokes on a unit radius. */
+const ROUNDEL: readonly Point2[][] = [
+  Array.from({ length: 17 }, (_, i): Point2 => [Math.cos((i / 8) * Math.PI), Math.sin((i / 8) * Math.PI)]),
+  [[-0.94, 0.11], [0.94, 0.11]], [[-0.94, -0.11], [0.94, -0.11]],
+  ...[-1, 1].flatMap(v => [
+    [[0, v * 0.94], [0, v * 0.11]] as Point2[],
+    ...[-1, 1].flatMap(h => [
+      [[h * 0.24, v * 0.86], [h * 0.24, v * 0.36], [h * 0.84, v * 0.36]] as Point2[],
+      [[h * 0.48, v * 0.76], [h * 0.48, v * 0.6], [h * 0.7, v * 0.6]] as Point2[],
+    ]),
+  ]),
+];
+/** Scrolling vine of a corner, for the lower left; millimeters from the inner corner. */
+const VINE: readonly Point2[][] = [
+  [[14, 14], [22, 24], [20, 38], [10, 46], [8, 58], [14, 68], [10, 80]],
+  [[14, 14], [24, 22], [38, 20], [46, 10], [58, 8], [68, 14], [80, 10]],
+  [[20, 38], [30, 42], [36, 36], [31, 30]], [[38, 20], [42, 30], [36, 36]],
+  [[10, 46], [18, 52], [24, 60]], [[46, 10], [52, 18], [60, 24]],
+];
+
 export function createAsset(input: Partial<MorinKhuurParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id)
@@ -234,7 +277,9 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
   // Everything is laid out for a 1.15 m instrument, then scaled as a whole.
   const footH = 0.03;
   const boxH = 0.33;
-  const wBottom = 0.26;
+  const isPainted = p.soundboard === 'painted';
+  // The painted fiddle measures 31 cm at its widest and 112 cm in length.
+  const wBottom = isPainted ? 0.308 : 0.26;
   const wTop = wBottom * p.taper;
   const depth = 0.09;
   const boxTop = footH + boxH;
@@ -268,6 +313,31 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
   const face = extrudeShape(shapeFrom(trapezoid(wBottom, wTop, boxH), holes), faceT);
   face.translate(0, footH, front - faceT / 2);
   b.add('soundboard', face, 'soundboard');
+  if (isPainted) {
+    // Both faces of the box stand a little proud of its sides.
+    const lip = (z: number) => {
+      const outer = trapezoid(wBottom + 0.01, wTop + 0.01, boxH + 0.01), inner = trapezoid(wBottom + 0.01, wTop + 0.01, boxH + 0.01, 0.0055);
+      return extrudeShape(shapeFrom(outer, [inner]), 0.008).translate(0, footH - 0.005, z);
+    };
+    b.add('box_lips', combine([lip(front - 0.0045), lip(-depth / 2 + 0.004)]), 'wood', { shade: 0.8 });
+    if (p.ornament) {
+      const lines = ROUNDEL.flatMap(l => painted(l.map(([x, y]): Point2 => [x * 0.052, y * 0.052 + footH + boxH * 0.5]), 0.0019));
+      for (const [h, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+        const w = (v < 0 ? wBottom : wTop) / 2 - 0.02, y0 = v < 0 ? footH + 0.02 : boxTop - 0.02;
+        const lean = (wBottom - wTop) / 2 / boxH;
+        for (const l of VINE) {
+          const pts = l.map(([x, y]): Point2 => [h * (w - x / 1000 - (v < 0 ? 1 : -1) * lean * y / 1000), y0 - v * y / 1000]);
+          lines.push(...painted(h * v > 0 ? pts : pts.reverse(), 0.002));
+        }
+      }
+      b.add('face_painting', quadMesh(lines.map(q => q.map(([x, y]): Vector3Tuple => [x, y, front + 0.0007]))), 'accent');
+      // A running scroll up each side.
+      const wave = Array.from({ length: 29 }, (_, i): Point2 => [0.02 * Math.sin((i / 28) * Math.PI * 7), 0.025 + (i / 28) * (boxH - 0.05)]);
+      const tilt = Math.atan2((wBottom - wTop) / 2, boxH);
+      b.add('side_painting', combine([-1, 1].map(side => quadMesh(painted(wave, 0.0026)).rotateY(side * Math.PI / 2).rotateZ(side * tilt)
+        .translate(side * (wBottom / 2 + 0.0008), footH, 0))), 'accent');
+    }
+  }
   if (p.soundboard === 'skin') {
     // The skin is drawn over the edge and held on the sides by a narrow strip.
     const strip = extrudeShape(shapeFrom(trapezoid(wBottom + 0.005, wTop + 0.005, boxH + 0.005), [trapezoid(wBottom + 0.005, wTop + 0.005, boxH + 0.005, 0.003)]), 0.009);
@@ -286,8 +356,8 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
   b.add('neck', bar([
     [boxTop - 0.004, neckZ - 0.004, 0.03, 0.026], [boxTop + 0.012, neckZ - 0.002, 0.022, 0.02], [boxTop + 0.045, neckZ, 0.0175, 0.016],
     [nutY - 0.02, neckZ, 0.0145, 0.014], [slot[0], neckZ, 0.0185, 0.02],
-  ]), 'wood');
-  b.add('fingerboard', bar([[boxTop + 0.001, neckZ + 0.0185, 0.0165, 0.004], [nutY + 0.002, neckZ + 0.0165, 0.0135, 0.004]]), 'wood', { shade: 0.6 });
+  ]), isPainted ? 'head' : 'wood');
+  b.add('fingerboard', bar([[boxTop + 0.001, neckZ + 0.0185, 0.0165, 0.004], [nutY + 0.002, neckZ + 0.0165, 0.0135, 0.004]]), isPainted ? 'head' : 'wood', { shade: isPainted ? 0.85 : 0.6 });
 
   // Pegbox: two cheeks and a back, open in front so the strings reach the pegs.
   const [s0, s1] = slot;
@@ -296,7 +366,7 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
     cheek(-1), cheek(1),
     box([0.024, s1 - s0 + 0.004, 0.008], [0, (s0 + s1) / 2, neckZ - 0.0155]),
     bar([[s1 - 0.001, neckZ, 0.019, 0.02], [s1 + 0.024, neckZ, 0.018, 0.021]]),
-  ]), 'wood', { shade: 0.9 });
+  ]), isPainted ? 'head' : 'wood', { shade: 0.9 });
 
   // Pegs as thick as a thumb, tapering through both cheeks: the left one low, the right one high.
   const pegY = { l: s0 + 0.03, r: s0 + 0.068 };
@@ -356,13 +426,16 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
   b.add('bridge', bridge, 'accent', { shade: 0.9 });
 
   // A long wedge of a tailpiece, tied over the lower edge to the end pin.
-  const tailTop = footH + 0.122;
-  b.add('tailpiece', bar([
+  // The painted fiddle has none: its strings run on down to the edge of the box.
+  const tailTop = footH + (isPainted ? 0.012 : 0.122);
+  if (!isPainted) b.add('tailpiece', bar([
     [footH + 0.004, front + 0.004, 0.008, 0.003], [footH + 0.022, front + 0.005, 0.0095, 0.004], [footH + 0.045, front + 0.006, 0.0065, 0.004],
     [tailTop - 0.012, front + 0.012, 0.0165, 0.004], [tailTop, front + 0.013, 0.014, 0.003],
   ]), 'wood', { shade: 0.55 });
   b.add('tail_loop', combine([-1, 1].flatMap(side => {
-    const path: Vector3Tuple[] = [[side * 0.005, footH + 0.006, front + 0.003], [side * 0.006, footH - 0.003, front + 0.003], [side * 0.01, footH - 0.006, 0.008]];
+    const path: Vector3Tuple[] = isPainted
+      ? [[side * 0.009, tailTop - 0.006, front + 0.001], [side * 0.009, footH - 0.007, front + 0.001], [side * 0.01, footH - 0.007, 0.008]]
+      : [[side * 0.005, footH + 0.006, front + 0.003], [side * 0.006, footH - 0.003, front + 0.003], [side * 0.01, footH - 0.006, 0.008]];
     return [rod(path[0]!, path[1]!, 0.0018, 4), rod(path[1]!, path[2]!, 0.0018, 4)];
   })), 'strings', { shade: 0.85 });
 
@@ -371,7 +444,7 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
 
   // Two horsehair strings: thick on the left to the lower peg, thin on the right to the upper one.
   for (const [side, r] of [[-1, 0.0022], [1, 0.0016]] as const) {
-    const tail: Vector3Tuple = [side * 0.009, tailTop - 0.006, front + 0.016];
+    const tail: Vector3Tuple = [side * 0.009, tailTop - 0.006, front + (isPainted ? 0.001 : 0.016)];
     const top: Vector3Tuple = [side * 0.013, bridgeY, front + bridgeH + r * 0.5];
     const nut: Vector3Tuple = [side * 0.0075, nutY, nutZ + 0.01 + r * 0.5];
     const peg: Vector3Tuple = [side * 0.005, side < 0 ? pegY.l : pegY.r, pegZ + 0.005];
@@ -383,7 +456,7 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
 
   if (p.bow) {
     // Bow lying on the ground in front: the stick arches away from the slack hair and turns up at the tip.
-    const half = 0.37;
+    const half = 0.408; // 79.5 cm on the 112 cm fiddle
     const stick = Array.from({ length: 9 }, (_, i) => {
       const t = i / 8;
       return { at: [lerp(-half, half, t), 0.0065, 0.238 + 0.05 * Math.sin(Math.PI * Math.min(1, t * 1.02)) ** 0.8] as Vector3Tuple, rx: lerp(0.0065, 0.0045, t), ry: lerp(0.0065, 0.0045, t) };
