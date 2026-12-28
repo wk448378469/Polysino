@@ -24,7 +24,7 @@ for (const [id, ground, main, corners, fringe] of [
   const patterns = asset.params.pattern!;
   if (patterns.type !== 'choice') throw new Error(id);
   describe(id, () => {
-    it.each(patterns.options)('seats the %s pattern, four corners and frame on the felt', pattern => {
+    it.each(patterns.options.filter(o => o !== 'mosaic'))('seats the %s pattern, four corners and frame on the felt', pattern => {
       const root = asset.createAsset({ pattern, border: true, fringe: true });
       const base = bounds(root, ground);
       expect(base.min.y).toBeCloseTo(0, 6);
@@ -69,6 +69,37 @@ for (const [id, ground, main, corners, fringe] of [
     });
   });
 }
+
+describe('paired-panel syrmak', () => {
+  const at = (root: Object3D, x: number, z: number) => new Raycaster(new Vector3(x, 1, z), new Vector3(0, -1, 0)).intersectObjects(root.children)[0]!.object.name;
+  it('lies flat at museum size, with every layer a hair above the felt', () => {
+    const root = getAsset('kazakh-syrmak-felt')!.createAsset(), all = new Box3().setFromObject(root), ground = bounds(root, 'felt_ground');
+    expect(all.max.x - all.min.x).toBeCloseTo(2.02, 1);
+    expect(all.max.z - all.min.z).toBeCloseTo(1.3, 1);
+    for (const part of root.children) if (part.name !== 'felt_ground') {
+      const box = bounds(root, part.name);
+      expect(box.min.y - ground.max.y, part.name).toBeGreaterThan(0);
+      expect(box.max.y - ground.max.y, part.name).toBeLessThan(.0035);
+      expect(ground.max.x - box.max.x, part.name).toBeGreaterThan(-1e-6);
+      expect(ground.max.z - box.max.z, part.name).toBeGreaterThan(-1e-6);
+    }
+  });
+  it('exchanges figure and ground between the panels', () => {
+    const root = getAsset('kazakh-syrmak-felt')!.createAsset();
+    for (const [x, z] of [[0, .17], [0, -.17], [.17, 0], [-.17, 0]] as const) {
+      expect(at(root, -.36 + x, z)).toBe('dark_horns');
+      expect(at(root, .36 + x, z)).toBe('light_horns');
+    }
+    // Between the horns: white felt on the left, bare dark felt on the right.
+    expect(at(root, -.36 + .002, .34)).toBe('light_fields');
+    expect(at(root, .36 + .002, .34)).toBe('felt_ground');
+  });
+  it('drops only the hooked border when the frame is off', () => {
+    const root = getAsset('kazakh-syrmak-felt')!.createAsset({ border: false });
+    expect(root.getObjectByName('horn_border')).toBeUndefined();
+    expect(root.getObjectByName('bands')).toBeDefined();
+  });
+});
 
 it('follows every cut edge of the syrmak with raised cord', () => {
   for (const pattern of ['horn', 'floral', 'diamond']) {

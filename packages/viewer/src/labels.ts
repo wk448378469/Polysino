@@ -551,8 +551,8 @@ const labels: Record<string, Localized> = {
     en: 'The middle of the roof stands higher, with lattice windows on all four sides. Below it lies the hall. Lift the roof to see its four posts and the platforms in the corners.',
   },
   'kazakh-syrmak-felt': {
-    zh: '两种对比色羊毛毡相互剪嵌，沿剪口缝上装饰绳，四边和中心组成对称的羊角、植物或几何纹样。',
-    en: 'Contrasting wool felt sheets are cut into one another and stitched along the edges, building a mirrored composition of horn, floral, or geometric motifs.',
+    zh: '两块方格一阴一阳：左边白地黑角，右边黑地白角。每格四对羊角朝着中心，外圈的角纹也和深色毡互相咬住。',
+    en: 'The two panels trade colors: dark horns on white at the left, white horns on dark at the right. Four pairs of horns point to the center of each, and the hooked border locks into the dark felt.',
   },
 };
 
@@ -1051,6 +1051,21 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.front === 'square') return {
       zh: '宽锦边先横过胸前，再直角折下，压进腰带里。翻领向外折，红色圆扣两颗一组。',
       en: 'A broad brocade edge crosses the chest, turns a square corner and drops into the sash. The collar folds outward, and round red buttons sit in pairs.',
+    };
+    return undefined;
+  },
+  'kazakh-syrmak-felt': p => {
+    if (p.pattern === 'horn') return {
+      zh: '一组大卷角从中心向四面卷开，两侧各排三朵小花。',
+      en: 'Large horns curl out from the center in four directions, with three small motifs on each side.',
+    };
+    if (p.pattern === 'floral') return {
+      zh: '中间一朵八瓣大花，四角各配一朵小花，都用毡片剪成。',
+      en: 'A large flower with eight petals fills the center, with a smaller one in each corner, all cut from felt.',
+    };
+    if (p.pattern === 'diamond') return {
+      zh: '大大小小的菱形套在一起，缝边绳勾出每一道边。',
+      en: 'Diamonds sit inside diamonds, and stitched cord follows every edge.',
     };
     return undefined;
   },
