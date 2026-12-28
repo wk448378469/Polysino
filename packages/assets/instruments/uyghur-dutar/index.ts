@@ -19,7 +19,7 @@ export const meta: AssetMeta = {
     en: 'Its name simply means "two strings". The bowl is as deep as half a melon and built from thin wooden staves, and the slender neck brings it up to an adult\'s chest. People play it softly at home and at weddings while they sing.',
   },
   tags: ['新疆', '喀什', '弹拨', '木卡姆', '婚礼', 'Xinjiang', 'Kashgar', 'plucked', 'muqam', 'long-necked lute', 'two strings'],
-  dimensions: [0.27, 1.406, 0.276], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.269, 1.4, 0.275], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({

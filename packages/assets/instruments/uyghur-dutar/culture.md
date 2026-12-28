@@ -39,7 +39,17 @@
 - 百度百科《都塔尔》：用途，面板无出音孔（只读到摘要）
   <https://baike.baidu.com/item/%E9%83%BD%E5%A1%94%E5%B0%94/9371399>
 
-照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
+以上来源里的照片只用来核对形制，没有收入本库。
+
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-front.jpg` | 餐馆里陈设的都塔尔，正面 | Yuet Man Lee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dutar_inside_Muqam_Uyghur_Cuisine.jpg) |
+
+这把的琴箱约占全长 46%，比模型依据的馆藏那件（约三分之一）更长。两种比例都有实物，模型仍照有尺寸的馆藏件。琴颈接琴箱处的方形嵌饰，两把都有。
 
 ## English summary
 

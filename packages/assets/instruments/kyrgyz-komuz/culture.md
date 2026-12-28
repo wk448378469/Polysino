@@ -42,7 +42,18 @@
 - 百度百科《库姆孜》：谚语，长约一米（只读到摘要）
   <https://baike.baidu.com/item/%E5%BA%93%E5%A7%86%E5%AD%9C/5921371>
 
-照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
+以上来源里的照片只用来核对形制，没有收入本库。
+
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-workshop.jpg` | 一排考姆兹，可看清轮廓、琴码和拴弦处 | Mirzoulugʻbek | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Komuz2.jpg) |
+| `refs/02-front.jpg` | 一把考姆兹，三个弦轴在同一侧 | hux | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Komuz.jpg) |
+
+轮廓、同侧的三个弦轴和底端拴弦的做法都和模型一致。照片拍的不是新疆的琴，尺寸仍以馆藏那件为准。
 
 ## English summary
 

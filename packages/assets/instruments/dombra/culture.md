@@ -49,7 +49,18 @@
 - 乐器大全网《冬不拉》：选材、老琴品数、阿肯弹唱（已读原文，网友文章，只作参考）
   <https://www.yueqidaquan.com/archives/dong-bu-la>
 
-照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
+以上来源里的照片只用来核对形制，没有收入本库。
+
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-pear-body.jpg` | 水滴形琴身的冬不拉，正面和侧面 | Mizu basyo | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kazakh_Dombra.jpg) |
+| `refs/02-old-dombra.jpg` | 阿拉木图展出的十九世纪末冬不拉，琴身窄长、底端平 | Nurken | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC%D0%B1%D1%8B%D1%80%D0%B0_%D2%AF%D0%BB%D0%B3%D1%96%D1%81%D1%96._XIX_%D2%93%D0%B0%D1%81%D1%8B%D1%80%D0%B4%D1%8B%D2%A3_%D1%81%D0%BE%D2%A3%D1%8B._%D0%9D%D1%8B%D1%81%D0%B0%D0%BD%D0%B1%D0%B0%D0%B9_%D0%96%D0%BE%D0%BB%D0%BA%D0%B5%D0%B9.jpg) |
+
+水滴形那把和江布尔式模型一致。它拍的是哈萨克斯坦的琴，尺寸仍以新疆的记载为准。
 
 ## English summary
 

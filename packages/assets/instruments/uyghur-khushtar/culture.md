@@ -46,7 +46,15 @@
 - 百度百科《胡西它尔》：来历和试制年份（只读到摘要）
   <https://baike.baidu.com/item/%E8%83%A1%E8%A5%BF%E5%AE%83%E5%B0%94/7820614>
 
-暂未找到开放授权的照片。
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-museum-display.jpg` | 美国乐器博物馆的新疆乐器展柜，前面黄色的是胡西它尔 | ksblack99 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Northwest_Chinese_Instruments_-_MIM_PHX_%282014-02-09_13.51.13_by_ksblack99%29.jpg) |
+
+鸟形琴头、收腰和音孔的样子，都和模型一致。照片里的琴骨饰更密，模型从简。
 
 ## English summary
 

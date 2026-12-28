@@ -40,7 +40,17 @@
 - 百度百科《中音萨它尔》：T 形弦钮的位置和弦数范围（只读到搜索摘要）
   <https://baike.baidu.com/item/%E4%B8%AD%E9%9F%B3%E8%90%A8%E5%AE%83%E5%B0%94/15595360>
 
-照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
+以上来源里的照片只用来核对形制，没有收入本库。
+
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-played.jpg` | 演奏中的萨塔尔（视频截图，裁去演奏者） | Uyghur Television | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uyghur_satar_or_sataer_%28%D8%B3%D8%A7%D8%AA%D8%A7%D8%B1%29.jpg) |
+
+长颈、小琴箱和琴箱上端的深色尖角贴片，都和模型一致。
 
 ## English summary
 

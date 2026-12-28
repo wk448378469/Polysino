@@ -42,7 +42,18 @@
 - 中国非物质文化遗产网：哈萨克族库布孜（早先编写时读过，这次没有重读）
   <https://www.ihchina.cn/art/detail/id/12791.html>
 
-照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
+以上来源里的照片只用来核对形制，没有收入本库。
+
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-museum-kobyz.jpg` | 二十世纪的库布孜，心形敞口、下半蒙皮 | Muzaffar Turgunov | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:%D2%9A%D1%8B%D0%BB%D2%9B%D0%BE%D0%B1%D1%8B%D0%B7._%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B%D1%81%D1%82%D0%B0%D0%BD%2C_%D0%A5%D0%A5_%D2%93.jpg) |
+| `refs/02-guimet.jpg` | 巴黎吉美博物馆展出的库布孜，1980 年制，琴头满饰花纹 | Jean-Pierre Dalbéra | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kobyz_%28mus%C3%A9e_Guimet%29_%285365308326%29.jpg) |
+
+两张照片都和模型的心形敞口、下半蒙皮、两侧弦轴一致。它们拍的是哈萨克斯坦的琴，尺寸仍以伊犁那件为准。
 
 ## English summary
 
