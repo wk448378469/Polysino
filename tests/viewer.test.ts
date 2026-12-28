@@ -125,6 +125,7 @@ describe('collection', () => {
     ['tatar-embroidered-cap', { decoration: 'padded' }, '花瓣里填了棉花', 'Cotton stuffing lifts each petal above the velvet'],
     ['tatar-embroidered-cap', { style: 'men' }, '男帽比女帽矮', 'The men’s cap is lower'],
     ['naxi-star-cape', { sunMoon: false }, '黑呢上没有日月', 'The sun and moon are absent'],
+    ['shui-baby-carrier', { form: 'medallion' }, '六片花瓣连成一圈', 'a ring of six petals'],
     ['shui-baby-carrier', { coins: false }, '没有钉小铜片', 'no copper discs'],
     ['shui-baby-carrier', { tail: false }, '收起尾片', 'Without the tail'],
     ['zhuang-bronze-drum', { form: 'low' }, '鼓沿没有青蛙', 'no frogs on its rim'],

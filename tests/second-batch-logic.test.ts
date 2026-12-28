@@ -1176,6 +1176,21 @@ describe('Shui baby carrier', () => {
     const cloth = size(make('shui-baby-carrier'), 'panels');
     expect(cloth.x).toBeCloseTo(.57, 2);
     expect(cloth.y).toBeCloseTo(1.06, 2);
+    const plain = size(make('shui-baby-carrier', { form: 'medallion' }), 'panels');
+    expect(plain.x).toBeCloseTo(.438, 2);
+    expect(plain.y).toBeCloseTo(1.151, 2);
+  });
+
+  it.each([{}, { tail: false }, { coins: false }])('keeps the medallion form whole and its embroidery on the cloth on %j', input => {
+    const g = make('shui-baby-carrier', { form: 'medallion', ...input }), cloth = new Box3().setFromObject(part(g, 'panels'));
+    expect(floatingParts(g, .0016)).toEqual([]);
+    for (const n of ['fret_border', 'brocade_frame', 'silk_ground', 'silk_fill', 'horsetail_cords']) {
+      const b = new Box3().setFromObject(part(g, n));
+      expect(b.min.x, n).toBeGreaterThan(cloth.min.x); expect(b.max.x, n).toBeLessThan(cloth.max.x);
+      expect(b.min.y, n).toBeGreaterThan(cloth.min.y); expect(b.max.y, n).toBeLessThan(cloth.max.y);
+    }
+    expect(part(g, 'hanging_loops')).toBeTruthy();
+    expect(g.children.some(c => c.name === 'straps')).toBe(false);
   });
 
   it.each([{}, { tail: false }, { coins: false }])('keeps the embroidery on the cloth and the straps over the rail on %j', input => {

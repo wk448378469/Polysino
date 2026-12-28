@@ -13,6 +13,15 @@
 - 背带手和绣片边上是连续的螺蛳纹，取多子之意。绣面上钉小铜片，叫「金钱」。
 - 整件由 22 块小绣片拼成，做完要 52 道工序。
 
+## 团花回纹款
+
+依照美国明尼阿波利斯美术馆的一件水族背带（2007.97.85）。
+
+- 著录尺寸 115.09 × 43.82 厘米，材质为棉、丝、毛、丝绒、亮片、金属带和刺绣，没有写产地和年代。
+- 照片里分三段。上段是黑底上的一朵红边团花，两侧和顶上镶浅褐色花锦。
+- 中段是紫红底，六片花瓣连成一圈，四周有一道青绿色回纹。
+- 下段约占全长四成，是没有绣花的黑布，接缝处露出一行浅色线脚。
+
 ## 传说与礼俗
 
 相传一位母亲把孩子放在田埂上，孩子被烈日晒晕，一只大蝴蝶飞来张开翅膀遮住太阳，救了他。蝴蝶从此绣在背带上。女儿生头一个孩子时，外婆或舅母送来马尾绣背带。
@@ -22,6 +31,8 @@
 - 分区和尺寸依照馆藏，纹样另画，没有照抄。方绣片里的「寿」字没有写，用花形代替。
 - 馆方图片的宽高比和文中尺寸不一致，这里以文中尺寸为准。
 - 国际民间艺术博物馆的一件平铺为 102.9 × 169.5 厘米，可见大小差别不小。
+- 团花款的分段比例是按照片量的，花纹减少并另画。著录材质没有提马尾，照片上也看不出来，**待核实**；这一款的浅色线只当作轮廓线。
+- 团花款的照片里没有背带手，不清楚是拆掉了还是原来就没有，模型没有加。
 - 不带尾片的一种没有对照实物，只为看清上半截。架子为陈列用。
 
 ## 来源
@@ -33,7 +44,8 @@
 - [百度百科 · 水族马尾绣](https://baike.baidu.com/item/%E6%B0%B4%E6%97%8F%E9%A9%AC%E5%B0%BE%E7%BB%A3)，只读到搜索摘录，制作与纹样。
 
 - [民族文化宫 · 水族马尾绣背儿带](https://www.cpon.cn/cms/a/7099.html)，2026-12-23 读过原文并看过图片，尺寸、分区、纹样含义与工序。
+- [明尼阿波利斯美术馆 · Baby carrier，2007.97.85](https://collections.artsmia.org/art/61731)，2026-12-28 读过著录并看过照片，团花款的尺寸、材质与分段。
 
 ## English summary
 
-A baby carrier by Shui women of Sandu, Guizhou. Silk-wrapped horsetail is stitched down in raised outlines and filled with coloured silk. The layout and size follow a carrier from Sandu in the Cultural Palace of Nationalities: a T-shaped cloth 57 cm wide at the top and 106 cm long, with straps 60 cm long. Five squares and a long strip sit above a great butterfly. On the tail a sun holds the tree of life, with butterflies, eagles, gourds and thunder scrolls around it. The motifs are drawn afresh, and the character for long life is left out. The version without a tail is only for viewing the upper part.
+A baby carrier by Shui women of Sandu, Guizhou. Silk-wrapped horsetail is stitched down in raised outlines and filled with coloured silk. The layout and size follow a carrier from Sandu in the Cultural Palace of Nationalities: a T-shaped cloth 57 cm wide at the top and 106 cm long, with straps 60 cm long. Five squares and a long strip sit above a great butterfly. On the tail a sun holds the tree of life, with butterflies, eagles, gourds and thunder scrolls around it. The motifs are drawn afresh, and the character for long life is left out. A second form follows a Shui carrier in the Minneapolis Institute of Art, 115 × 43.8 cm: a red-edged medallion on black, a ring of petals framed by a green key fret, and a plain black tail. Its record does not mention horsetail, and its photograph shows no straps. The version without a tail is only for viewing the upper part.

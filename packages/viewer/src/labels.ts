@@ -962,6 +962,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'shui-baby-carrier': p => {
+    if (p.form === 'medallion') return {
+      zh: '上面一朵红边团花，下面六片花瓣连成一圈，外头绕着青绿色的回纹。',
+      en: 'A red-edged medallion sits above a ring of six petals, which is framed by a green key fret.',
+    };
     if (p.tail === false) return {
       zh: '收起尾片，只看上半截。五个方绣片排在顶上，底下的大蝴蝶张开翅膀。',
       en: 'Without the tail, the upper part stands alone. Five embroidered squares run along the top, and the great butterfly spreads its wings below.',
