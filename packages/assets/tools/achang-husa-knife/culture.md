@@ -8,10 +8,11 @@
 
 ## 看点与建模
 
-长刀又叫背刀，这里做了两种：
+这里做了三种，前两种是长刀，又叫背刀：
 
 - **银鞘佩刀**：有尖头和平头，配银柄、银鞘，系红缨背带，刀柄末端有平底和蒜头两种。造型参照民族文化宫的清代长刀：蒜头形柄头起棱收尖，柄上有缠丝，鞘上缠红绳、垂长穗。这里做尖头、蒜头柄。
 - **木鞘背刀**：刀叶宽，齐头，顶端燕尾形；木鞘只有一面，用藤篾箍住，越往下越宽。造型参照云南省博物馆的照片。
+- **錾花短刀**：依照云南民族博物馆的“阿昌族银鞘佩刀”，产地陇川县。刀柄末端宽而圆，中段绕丝，越靠近鞘口越细。鞘和柄都包银，錾着团花，鞘的下半截盘一条龙。
 
 民族文化宫的两件，一件长 93 厘米、宽 4 厘米，一件长 88 厘米、宽 4.5 厘米。云南民族博物馆的一件刀长 79.5 厘米、宽 5.5 厘米。
 
@@ -19,6 +20,7 @@
 
 - 刀身与刀柄的比例、鞘的厚度按照片估计。
 - 照片里背刀的刀叶和木鞘有刻字、刻花，没有照抄。
+- 錾花短刀的展牌没有尺寸，按展牌宽约 10 厘米推算，全长约 30 厘米。龙和花只取大意，背面照片看不到，按正面推想。
 - 银鞘上镶彩石、点珐琅的一种，没有做。
 
 ## 使用提示
@@ -33,6 +35,7 @@
 - [中新网 · 揭开「户撒刀」的神秘面纱](https://www.chinanews.com.cn/cul/2023/04-12/9988297.shtml)，读过原文，三把刀的习俗。
 - [大众网 · 久负盛名的阿昌户撒刀](https://www.dzwww.com/2011/dqmjzgh/cfzz/acz/hsd/201111/t20111122_6782102_1.htm)，读过原文，背刀的形制。
 - [云南民族博物馆 · 长刀](https://ynnmuseum.com/detail/4163.html)，只读到搜索摘录，尺寸。
+- [云南民族博物馆展品“阿昌族银鞘佩刀”](https://commons.wikimedia.org/wiki/File:Knife_-_Yunnan_Nationalities_Museum_-_DSC04073.JPG)，2026-12-28 看过照片和展牌，短刀的形制。
 
 ## 参考图片
 
@@ -41,7 +44,8 @@
 | 文件 | 内容 | 作者 | 许可证 | 来源 |
 |---|---|---|---|---|
 | `refs/01-yunnan-provincial-museum.jpg` | 云南省博物馆藏阿昌族刀：两把燕尾齐头刀、木鞘和一只镶彩的金属鞘 | Daderot | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Achang_swords_-_Yunnan_Provincial_Museum-_DSC02066.JPG) |
+| `refs/02-silver-sheath-dagger.jpg` | 阿昌族银鞘佩刀，陇川县，云南民族博物馆 | Daderot | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Knife_-_Yunnan_Nationalities_Museum_-_DSC04073.JPG) |
 
 ## English summary
 
-Achang smiths in Husa, Longchuan County, Yunnan, are said to have learned their craft from Ming garrisons. The forging technique joined the first national list of intangible heritage in 2006. By old custom a man owned three knives: a small copper one at his first birthday, a short sabre at marriage and a long knife in later life. The silver-mounted style follows Qing pieces in the Cultural Palace of Nationalities, 93 and 88 cm long. The other, with a swallow-tailed blade in a one-sided wooden sheath bound with rattan, follows a photo from the Yunnan Provincial Museum. Proportions of hilt and sheath are estimates from the photos. Please present it as a craft and a life-stage custom, not only as a weapon.
+Achang smiths in Husa, Longchuan County, Yunnan, are said to have learned their craft from Ming garrisons. The forging technique joined the first national list of intangible heritage in 2006. By old custom a man owned three knives: a small copper one at his first birthday, a short sabre at marriage and a long knife in later life. The silver-mounted style follows Qing pieces in the Cultural Palace of Nationalities, 93 and 88 cm long. The other, with a swallow-tailed blade in a one-sided wooden sheath bound with rattan, follows a photo from the Yunnan Provincial Museum. The dagger follows a silver-sheathed one from Longchuan in the Yunnan Nationalities Museum, embossed with rosettes and a dragon; its length of about 30 cm is estimated from the label in the photo. Proportions of hilt and sheath are estimates from the photos. Please present it as a craft and a life-stage custom, not only as a weapon.

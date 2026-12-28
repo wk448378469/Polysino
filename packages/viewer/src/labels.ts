@@ -859,6 +859,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     return undefined;
   },
   'achang-husa-knife': p => {
+    if (p.style === 'short') return p.display === 'beside' ? {
+      zh: '短刀出了鞘，刀叶尖而直。柄中段绕着银丝，往刀口方向收细，好让手握紧。',
+      en: 'The dagger is out of its sheath, its blade straight and pointed. Silver wire winds round the grip, which narrows toward the blade.',
+    } : {
+      zh: '短刀连柄带鞘都包着银。鞘口錾一朵团花，往下盘着一条龙，龙身弯弯曲曲一直绕到鞘底。',
+      en: 'Silver covers both hilt and sheath. A rosette sits near the mouth, and below it a dragon winds down to the end.',
+    };
     if (p.style === 'wooden') return p.display === 'beside' ? {
       zh: '宽刀叶到头是齐的，中间凹进去像燕尾。旁边的木鞘只有一面，靠藤箍兜住刀。',
       en: 'The broad blade ends square, notched like a swallow’s tail. The sheath beside it covers one side only, and rattan bands hold the blade in.',

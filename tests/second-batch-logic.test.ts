@@ -1071,7 +1071,21 @@ describe('Achang Husa knife', () => {
     expect(floatingParts(g, .001)).toEqual([]);
   });
 
-  it.each(['silver', 'wooden'])('stands the drawn %s knife clear of its sheath', style => {
+  it('keeps the dagger blade inside its sheath, with the embossing on both faces', () => {
+    const g = make('achang-husa-knife', { style: 'short' }), blade = bounds(g, 'blade'), sheath = bounds(g, 'sheath'), all = new Box3().setFromObject(g);
+    expect(all.max.y - all.min.y).toBeCloseTo(.3, 2);
+    expect(sheath.containsBox(blade.intersect(new Box3(new Vector3(-1, -1, -1), new Vector3(1, sheath.max.y, 1))))).toBe(true);
+    expect(touches(part(g, 'blade'), part(g, 'sheath'))).toBe(false);
+    const c = sheath.getCenter(new Vector3());
+    for (const k of [-1, 1]) {
+      const seen = Array.from({ length: 60 }, (_, i) => hits(make('achang-husa-knife', { style: 'short' }), [c.x + .0003, .02 + i * .003, k], [0, 0, -k])[0]!.object.name);
+      expect(seen).toContain('embossing');
+      expect(seen).toContain('sheath');
+    }
+    for (const display of ['sheathed', 'beside']) expect(floatingParts(make('achang-husa-knife', { style: 'short', display }), .001)).toEqual([]);
+  });
+
+  it.each(['silver', 'wooden', 'short'])('stands the drawn %s knife clear of its sheath', style => {
     const g = make('achang-husa-knife', { style, display: 'beside' });
     expect(bounds(g, 'blade').max.x).toBeLessThan(bounds(g, 'sheath').min.x);
     for (const n of ['blade', 'sheath']) expect(bounds(g, n).min.y, n).toBeCloseTo(0, 3);
