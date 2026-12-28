@@ -10,14 +10,14 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'zhuang-bronze-drum', version: '0.2.0', category: 'instruments', ethnicGroups: ['zhuang', 'dong', 'miao', 'shui'],
+  id: 'zhuang-bronze-drum', version: '0.3.0', category: 'instruments', ethnicGroups: ['zhuang', 'dong', 'miao', 'shui'],
   name: { zh: '壮族铜鼓', en: 'Zhuang bronze drum' },
   summary: {
     zh: '整面鼓用青铜铸成，底下敞着，敲的是正中那轮太阳。壮族先民在鼓沿铸上四只青蛙，相传与求雨有关。后来又有一种矮身铜鼓，壮、苗、水等民族过年过节至今还敲。',
     en: 'The whole drum is cast in bronze and open underneath. Players strike the sun at its centre. Ancestors of the Zhuang cast four frogs around the rim, which are linked to prayers for rain. A later, lower kind is still played at festivals by Zhuang, Miao, Shui and other peoples.',
   },
   tags: ['广西', '贵州', '青铜', '太阳纹', '蛙', '节庆', 'Guangxi', 'Guizhou', 'bronze', 'percussion', 'sun', 'frog'],
-  dimensions: [0.831, 0.579, 0.784], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.784, 0.591, 0.784], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -58,25 +58,25 @@ const FORMS: Record<'frog' | 'low', { height: number; body: Point2[]; bands: num
   frog: {
     height: .695,
     body: [[.945, 0], [.925, .05], [.868, .19], [.845, .23], [.81, .3], [.775, .46], [.785, .6], [.93, .67], [1.012, .76], [1.016, .88], [.985, .965], [1, .985], [1, 1]],
-    bands: [1, 4, 8], ear: [.75, .57, .985, .77],
+    bands: [1, 4, 8], ear: [.7, .55, .955, .783],
   },
   low: {
     height: .509,
     body: [[.975, 0], [.965, .06], [.9, .26], [.872, .43], [.888, .45], [.888, .48], [.868, .5], [.9, .62], [1.01, .72], [1.045, .82], [1.01, .93], [.965, .965], [1, .985], [1, 1]],
-    bands: [1, 6, 8], ear: [.88, .62, 1.01, .885],
+    bands: [1, 6, 8], ear: [.74, .53, 1.015, .875],
   },
 };
 
-/** A crouching frog, 10 cm long, facing +X with its feet on y = 0. */
+/** A frog 10 cm long standing on straight legs with its head raised, facing +X, feet on y = 0. */
 function frog(): BufferGeometry {
   const leg = (pts: Vector3Tuple[], r: number) => loft(pts.map((at, i) => ({ at, rx: r - i * .0008, ry: r - i * .0008 })), { sides: 4, side: [1, 0, 0] });
   return combine([
-    loft([[-.048, .012, .008, .006], [-.022, .022, .025, .017], [.014, .027, .023, .016], [.038, .027, .019, .012], [.053, .022, .008, .005]]
+    loft([[-.046, .025, .015, .011], [-.026, .032, .026, .016], [.008, .034, .024, .015], [.032, .038, .024, .013], [.052, .038, .012, .006]]
       .map(([x, y, rx, ry]) => ({ at: [x!, y!, 0] as Vector3Tuple, rx: rx!, ry: ry! })), { sides: 6, side: [0, 0, 1] }),
     ...[-1, 1].flatMap(k => [
-      leg([[.02, .023, k * .014], [.034, .003, k * .032]], .0068),
-      leg([[-.024, .02, k * .016], [0, .019, k * .036], [-.028, .003, k * .038]], .0084),
-      box([.009, .009, .009], [.035, .039, k * .01]),
+      leg([[.016, .03, k * .015], [.022, .002, k * .021]], .0095),
+      leg([[-.03, .032, k * .016], [-.022, .017, k * .027], [-.034, .003, k * .024]], .012),
+      box([.011, .011, .01], [.032, .05, k * .013]),
     ]),
   ]);
 }
@@ -126,12 +126,12 @@ export function createAsset(input: Partial<ZhuangBronzeDrumParams> = {}) {
   b.add('body_bands', quadMesh(strips), 'face', { shade: .86 });
   b.add('foot_leaves', triMesh(leaves), 'face', { shade: .86 });
 
-  // Two pairs of broad strap handles span the hollow between chest and waist.
-  const [ty, by, tr, br] = form.ear, low = p.form === 'low', sink = .012 * s, out = (low ? .06 : .05) * s;
+  // Two pairs of broad strap handles sit in the hollow under the chest, hardly wider than the drum.
+  const [ty, by, tr, br] = form.ear, low = p.form === 'low', sink = .012 * s, reach = (low ? 1.09 : 1.03) * R;
   b.add('handles', combine([-1, 1].flatMap(k => [-1, 1].map(j => {
-    const a = k * Math.PI / 2 + j * .33, mid = (ty + by) / 2 * H, reach = Math.max(tr, br) * R + out;
+    const a = k * Math.PI / 2 + j * .33, mid = (ty + by) / 2 * H;
     const at = ([r, h]: readonly [number, number]) => ({ at: [Math.sin(a) * r, h, Math.cos(a) * r] as Vector3Tuple, rx: .021 * s, ry: .003 * s });
-    return loft(([[tr * R - sink, ty * H], [reach - .018 * s, ty * H + .008 * s], [reach, mid + .012 * s], [reach - .014 * s, mid - .03 * s], [br * R - sink, by * H]] as const).map(at),
+    return loft(([[tr * R - sink, ty * H], [reach - .01 * s, ty * H - .008 * s], [reach, mid], [reach - .02 * s, by * H + .012 * s], [br * R - sink, by * H]] as const).map(at),
       { rect: true, side: [Math.cos(a), 0, -Math.sin(a)] });
   }))), 'ornament');
   if (!low) b.add('frogs', combine([0, 1, 2, 3].map(i => {

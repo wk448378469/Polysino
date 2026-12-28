@@ -455,8 +455,8 @@ const labels: Record<string, Localized> = {
     en: 'The face juts out like an eave over a slender body. Around the rim, frogs ride on one another and all head the same way. Each handle forks at the top and leaves a triangular hole.',
   },
   'zhuang-bronze-drum': {
-    zh: '四只青蛙蹲在鼓沿，都朝着同一个方向。转到底下看，鼓里是空的。',
-    en: 'Four frogs crouch around the rim, all facing the same way round. Look from below and the drum is hollow.',
+    zh: '四只青蛙站在鼓沿，都朝着同一个方向。转到底下看，鼓里是空的。',
+    en: 'Four frogs stand around the rim, all facing the same way round. Look from below and the drum is hollow.',
   },
   'miao-silver-bracelet': {
     zh: '从宽处的编纹顺着镯身看，两边的银丝逐渐收紧，一圈圈缠住背面那截光亮的银弧。',

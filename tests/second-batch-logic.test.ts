@@ -1311,6 +1311,10 @@ describe('Bronze drum', () => {
   it.each(['frog', 'low'])('joins the handles to the %s drum', form => {
     const g = make('zhuang-bronze-drum', { form });
     expect(touches(part(g, 'handles'), part(g, 'body'))).toBe(true);
+    // They stay in the hollow under the chest and hardly widen the drum.
+    const wide = (name: string) => new Box3().setFromObject(part(g, name)).getSize(new Vector3()).x;
+    expect(wide('handles')).toBeLessThan(wide('body') * 1.06);
+    expect(floatingParts(g, .0016)).toEqual([]);
   });
 });
 
