@@ -2230,6 +2230,17 @@ describe('the butter-tea churn', () => {
       const churn = make('tibetan-tea-churn', { material, plunger });
       expect(floatingParts(churn, .0016)).toEqual([]);
       for (const collar of ['collar_top', 'collar_bottom']) expect(touches(part(churn, 'collar_lobes'), part(churn, collar))).toBe(true);
+      // The chased curls face outward and lie on the brass.
+      const curls = part(churn, 'collar_curls').geometry.getAttribute('position');
+      for (let i = 0; i < curls.count; i += 3) {
+        const c = new Vector3(), foot = new Box3().setFromObject(part(churn, 'collar_bottom')).getCenter(new Vector3());
+        for (let k = 0; k < 3; k++) c.add(new Vector3().fromBufferAttribute(curls, i + k));
+        c.divideScalar(3);
+        const inward = new Vector3(foot.x - c.x, 0, foot.z - c.z).normalize(), from = c.clone().addScaledVector(inward, -.05);
+        const seen = hits(churn, from.toArray(), inward.toArray()).filter(h => !h.object.name.startsWith('strap'));
+        expect(seen[0]!.object.name).toBe('collar_curls');
+        expect(seen[1]!.distance - seen[0]!.distance).toBeLessThan(.002);
+      }
       expect(touches(part(churn, 'plunger_ferrule'), part(churn, 'plunger_stick'))).toBe(true);
     });
   }

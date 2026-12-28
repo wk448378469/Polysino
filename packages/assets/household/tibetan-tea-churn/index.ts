@@ -28,7 +28,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'tibetan-tea-churn',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'household',
   ethnicGroups: ['tibetan'],
   name: { zh: '酥油茶桶', en: 'Butter-tea churn' },
@@ -38,7 +38,7 @@ export const meta: AssetMeta = {
     en: 'The tall, slender churn in which Tibetan households make butter tea. Staves are bound with ribbed bands of brass, with a scalloped brass collar at each end; the plunger is a long stick ending in a round board with four holes. Tea, butter and salt are poured in and worked up and down until they blend.',
   },
   tags: ['household', 'tea', 'wood', 'brass', 'kitchen'],
-  dimensions: [0.169, 0.89, 0.138],
+  dimensions: [0.165, 0.89, 0.138],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -215,21 +215,28 @@ export function createAsset(input: Partial<TibetanTeaChurnParams> = {}) {
   const collar = Math.min(0.075, H * 0.11);
   b.add('collar_bottom', wrap([...ribbed(0, collar * 0.42, 2), [rAt(collar * 0.7) + 0.002, collar * 0.7]]), 'metal');
   b.add('collar_top', wrap([[rAt(H - collar * 0.7) + 0.002, H - collar * 0.7], ...ribbed(H - collar * 0.42, collar * 0.42, 2)]), 'metal');
-  // The edge toward the barrel is cut into lobes, one to a facet.
-  const lobes: Vector3Tuple[][] = [];
+  // The edge toward the barrel is cut into shallow cloud heads, each across two facets, with a pair of curls chased above it.
+  const lobes: Vector3Tuple[][] = [], curls: Vector3Tuple[][] = [];
   for (const [y, d] of [[collar * 0.69, 1], [H - collar * 0.69, -1]] as const) {
-    const h = collar * 0.36;
+    const h = collar * 0.24;
     for (let i = 0; i < N; i++) {
-      const point = (k: number, up: number): Vector3Tuple => {
-        const at = y + d * h * up, a = ((i + 0.5) / N) * Math.PI * 2, out = (rAt(at) + 0.002) * Math.cos(Math.PI / N), w = k * (rAt(at) + 0.002) * Math.sin(Math.PI / N);
+      // k runs across the facet, from the joint between two heads to the middle of one.
+      const m = i % 2 ? -1 : 1;
+      const point = (k: number, up: number, lift = 0): Vector3Tuple => {
+        const at = y + d * h * up, a = ((i + 0.5) / N) * Math.PI * 2, r = rAt(at) + 0.002, out = r * Math.cos(Math.PI / N) + lift, w = m * k * r * Math.sin(Math.PI / N);
         return [Math.sin(a) * out + Math.cos(a) * w, at, Math.cos(a) * out - Math.sin(a) * w];
       };
-      const q = [point(-1, 0), point(1, 0), point(0.78, 0.62), point(0, 1), point(-0.78, 0.62)];
-      if (d < 0) q.reverse();
-      lobes.push([q[0]!, q[1]!, q[2]!], [q[0]!, q[2]!, q[3]!], [q[0]!, q[3]!, q[4]!]);
+      const face = (out: Vector3Tuple[][], t: Vector3Tuple[]) => out.push(d * m > 0 ? t : t.reverse());
+      const q = [point(-1, 0), point(1, 0), point(1, 1), point(0.45, 0.62), point(-0.35, 0.72), point(-1, 0.12)];
+      for (const [e, n] of [[2, 3], [3, 4], [4, 5]] as const) face(lobes, [q[0]!, q[e]!, q[n]!]);
+      face(lobes, [q[0]!, q[1]!, q[2]!]);
+      const [low, back, high, hollow] = [point(0.5, -1.05, 0.0006), point(-0.6, -0.4, 0.0006), point(0.4, 0.4, 0.0006), point(-0.12, -0.38, 0.0006)];
+      face(curls, [high, back, hollow]);
+      face(curls, [back, low, hollow]);
     }
   }
   b.add('collar_lobes', triMesh(lobes), 'metal', { shade: 1.06 });
+  b.add('collar_curls', triMesh(curls), 'shadow');
   const band = Math.min(0.034, H * 0.05);
   b.add(
     'hoops',
@@ -250,31 +257,31 @@ export function createAsset(input: Partial<TibetanTeaChurnParams> = {}) {
     const z1 = R * 1.1;
     const holes: Point2[][] = [0, 1, 2, 3].map((i) => {
       const a = (i + 0.5) * (Math.PI / 2);
-      return Array.from({ length: 6 }, (_, k) => {
-        const t = -(k / 6) * Math.PI * 2;
+      return Array.from({ length: 5 }, (_, k) => {
+        const t = -(k / 5) * Math.PI * 2;
         return [Math.cos(a) * rb * 0.56 + Math.cos(t) * rb * 0.24, Math.sin(a) * rb * 0.56 + Math.sin(t) * rb * 0.24] as Point2;
       });
     });
-    const disc = Array.from({ length: 14 }, (_, k) => [Math.cos((k / 14) * Math.PI * 2 - Math.PI / 2) * rb, Math.sin((k / 14) * Math.PI * 2 - Math.PI / 2) * rb] as Point2);
+    const disc = Array.from({ length: 12 }, (_, k) => [Math.cos((k / 12) * Math.PI * 2 - Math.PI / 2) * rb, Math.sin((k / 12) * Math.PI * 2 - Math.PI / 2) * rb] as Point2);
     const g = extrudeShape(shapeFrom(disc, holes), 0.014);
     g.translate(x, y, z1);
     b.add('plunger_board', g, 'plunger');
     const far: Vector3Tuple = [x, rs, z1 - L];
-    b.add('plunger_stick', rod([x, y, z1 + 0.012], far, rs, 7), 'plunger');
+    b.add('plunger_stick', rod([x, y, z1 + 0.012], far, rs, 6), 'plunger');
     const at = (d: number): Vector3Tuple => [x, lerp(y, rs, d / L), z1 - d];
-    b.add('plunger_ferrule', combine([rod(at(L - extra * 0.6), at(L), rs * 1.15, 7), rod(at(L - 0.001), at(L + rs * 2.2), rs * 1.15, 7, rs * 0.15)]), 'metal');
+    b.add('plunger_ferrule', combine([rod(at(L - extra * 0.6), at(L), rs * 1.15, 6), rod(at(L - 0.001), at(L + rs * 2.2), rs * 1.15, 6, rs * 0.15)]), 'metal');
   } else {
     const lift = p.plunger === 'raised' ? H * 0.42 : 0;
     const top = L + lift;
     b.add('lid', lathe([[ri, H - 0.006], [rAt(H) * 0.99, H - 0.002], [rAt(H) * 0.97, H + 0.004], [rs * 1.9, H + 0.008], [rs * 0.9, H + 0.008]], N), 'plunger', { shade: 0.82 });
-    b.add('plunger_stick', rod([0, H * 0.5, 0], [0, top, 0], rs, 7), 'plunger');
-    b.add('plunger_ferrule', combine([rod([0, top - extra * 0.6, 0], [0, top, 0], rs * 1.15, 7), rod([0, top - 0.001, 0], [0, top + rs * 2.2, 0], rs * 1.15, 7, rs * 0.15)]), 'metal');
+    b.add('plunger_stick', rod([0, H * 0.5, 0], [0, top, 0], rs, 6), 'plunger');
+    b.add('plunger_ferrule', combine([rod([0, top - extra * 0.6, 0], [0, top, 0], rs * 1.15, 6), rod([0, top - 0.001, 0], [0, top + rs * 2.2, 0], rs * 1.15, 6, rs * 0.15)]), 'metal');
   }
 
   if (p.strap) {
     const x = (y: number, out: number): Vector3Tuple => [-(rAt(y) + out), y, 0];
     const [ya, yb] = [H - collar * 0.55, collar * 0.55];
-    const pts = [x(ya, 0.004), x(lerp(ya, yb, 0.08), 0.016), x(lerp(ya, yb, 0.55), 0.024), x(lerp(ya, yb, 0.93), 0.034), x(yb, 0.004)];
+    const pts = [x(ya, 0.004), x(lerp(ya, yb, 0.08), 0.016), x(lerp(ya, yb, 0.93), 0.03), x(yb, 0.004)];
     b.add('strap', loft(pts.map((at) => ({ at, rx: 0.011, ry: 0.0018 })), { side: [0, 0, 1], rect: true }), 'strap');
     b.add('strap_staples', combine([ya, yb].map((y) => box([0.008, 0.012, 0.032], x(y, 0.004)))), 'metal', { shade: 0.7 });
   }
