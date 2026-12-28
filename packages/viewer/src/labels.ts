@@ -262,6 +262,10 @@ const labels: Record<string, Localized> = {
     zh: '车轴竖起来，两只车轮一上一下。上轮绑着长梯，梯子转起来，绳圈便向外飞去。',
     en: 'A cart axle stands on end with a wheel above and another below. As the ladder on top spins, its rope loops fly outward.',
   },
+  'tujia-reed-pipe': {
+    zh: '一小节细竹，上端封着竹节。节下那片浅色的薄条就是簧，尖端微微翘起，嘴含住它吹。往下是三个方孔。',
+    en: 'A short joint of thin bamboo, closed at the top. The pale strip below the joint is the reed, its tip slightly raised; the player’s lips cover it. Three square holes follow.',
+  },
   'blang-bee-drum': {
     zh: '鼓像一只立着的蜂桶，两头翻下带毛的牛皮。绳子上下斜拉，两两成对。红布背带从皮耳上垂下来，鼓棒搁在鼓面上。',
     en: 'The drum stands like a bee barrel, hairy cowhide folded over both ends. Rope zigzags between the hoops in pairs. A red sash trails from its hide loops, and the stick rests on top.',
@@ -1069,6 +1073,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.gourd === 'long') return {
       zh: '这只葫芦的颈又细又长，平平伸出去，吹的人离竹管更远。五根竹管的下端露在葫芦底下。',
       en: 'This gourd has a long, slender neck that runs out level, so the player sits farther from the pipes. The lower ends of all five show beneath the gourd.',
+    };
+    return undefined;
+  },
+  'tujia-reed-pipe': p => {
+    if (p.pipes === 'double') return {
+      zh: '两支一样的小管并排放着。吹的时候左右手各拿一支，一起含在嘴里，同时吹响。',
+      en: 'Two matching pipes lie side by side. The player holds one in each hand and sounds both together.',
     };
     return undefined;
   },

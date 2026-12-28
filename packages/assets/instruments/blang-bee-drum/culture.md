@@ -37,7 +37,7 @@
 - 云南文化页面：布朗族蜂桶鼓舞（读过原文；两组尺寸、鼓棒、队形，照片用来看形制，没有收进本目录） — <https://yunnanvip-3.m.icoc.me/h-nd-418.html>
 - 南直村蜂桶鼓介绍（读过原文；尺寸、木料、蜜蜂传说） — <https://m.zydtrip.net/lcsjx/6614.html>
 - 双江县人民政府：蜂桶鼓：旷世的空灵回音（只读到搜索摘录；尺寸） — <https://www.shuangjiang.gov.cn/info/1020/3779.htm>
-- 中国非物质文化遗产网：布朗族蜂桶鼓舞（只读到搜索摘录；流传地） — <https://www.ihchina.cn/project_details/13064>
+- 中国非物质文化遗产网：布朗族蜂桶鼓舞（读过原文；流传地、舞蹈组成、男队背鼓） — <https://www.ihchina.cn/project_details/13064.html>
 
 ## 参考图片
 

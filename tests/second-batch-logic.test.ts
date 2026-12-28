@@ -2198,3 +2198,23 @@ describe('Blang bee-barrel drum', () => {
     expect(Math.abs(size.x - d)).toBeLessThan(.02);
   });
 });
+
+describe('Tujia bamboo reed pipe', () => {
+  it.each([{}, { length: .1 }, { length: .14, pipes: 'double' }])('opens three holes and a reed slot into the bore on %j', input => {
+    const g = make('tujia-reed-pipe', input);
+    expect(floatingParts(g, .0002)).toEqual([]);
+    const pipe = new Box3().setFromObject(part(make('tujia-reed-pipe', { ...input, pipes: 'single' }), 'pipe')), L = pipe.max.x - pipe.min.x;
+    const down = (t: number) => hits(make('tujia-reed-pipe', { ...input, pipes: 'single' }), [pipe.min.x + L * t, 1, .0003], [0, -1, 0])[0]!;
+    for (const t of [.43, .705, .845]) {
+      expect(down(t).object.name).toBe('bore');
+      expect(down(t).point.y).toBeLessThan(.003);
+    }
+    expect(down(.1).object.name).toBe('reed');
+    expect(down(.6).object.name).toBe('pipe');
+  });
+  it('stays closed at the joint and open at the foot', () => {
+    const g = make('tujia-reed-pipe');
+    expect(hits(g, [-1, .004, .0005], [1, 0, 0])[0]!.point.x).toBeCloseTo(-.06, 3);
+    expect(hits(g, [1, .004, .0005], [-1, 0, 0])[0]!.point.x).toBeLessThan(-.05);
+  });
+});

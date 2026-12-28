@@ -27,7 +27,7 @@
 - [x] 京族 · `jing-monochord`
 - [x] 佤族 · `wa-wooden-drum`、`wa-silver-box`
 - [x] 羌族 · `qiang-watchtower`、`qiang-flute`
-- [x] 土家族 · `tujia-brocade`
+- [x] 土家族 · `tujia-brocade`、`tujia-reed-pipe`
 - [x] 瑶族 · `yao-long-drum`、`yao-tasselled-comb`
 - [x] 高山族 · `tao-plank-boat`、`paiwan-linked-cup`
 - [x] 塔吉克族 · `tajik-eagle-flute`
