@@ -101,8 +101,11 @@ function crescents(b: AssetBuilder, count: number, bell: boolean, circumference:
   const marks: Vector3Tuple[][] = [];
   for (let k = 0; k < count; k++) {
     const r = edge(k, 0) + 8.7, z = depth(k, 0) + 2.75;
-    const petals = Array.from({ length: 12 }, (_, i): Vector3Tuple => { const q = i % 3 ? 4.2 : 1.1, t = i * Math.PI / 6; return [Math.sin(t) * q, -r - Math.cos(t) * q, z]; });
-    for (let i = 0; i < 12; i++) marks.push([[0, -r, z], petals[i]!, petals[(i + 1) % 12]!]);
+    for (let i = 0; i < 4; i++) {
+      const [c, d] = [Math.round(Math.cos(i * Math.PI / 2)), Math.round(Math.sin(i * Math.PI / 2))];
+      const petal = ([[.5, 0], [2.6, -1.7], [4.8, 0], [2.6, 1.7]] as const).map(([u, v]): Vector3Tuple => [u * c - v * d, -r + u * d + v * c, z]);
+      marks.push([petal[0]!, petal[1]!, petal[2]!], [petal[0]!, petal[2]!, petal[3]!]);
+    }
     // Laid on the row of vertices at each side, so that they follow the plate.
     for (const s of [-1, 1]) for (const deg of [46, 51]) {
       const lo = (v: number): Vector3Tuple => face(k, s * deg, v, .3), hi = (v: number): Vector3Tuple => face(k, s * deg + 1.2, v, .3);
