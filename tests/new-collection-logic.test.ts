@@ -116,11 +116,24 @@ describe('strings, supports and joints', () => {
       expect(box(house, 'stair_stringers').max.y).toBeGreaterThan(box(house, 'floor').min.y - .1);
     }
   });
-  it('rests the Li roof on its floor in both forms', () => {
-    for (const floor of ['ground', 'raised']) {
-      const house = make('li-boat-house', { floor });
-      expect(gap(box(house, 'vault_inside'), box(house, 'floor'))).toBeLessThan(.15);
+  it('holds the Li roof on three tall and six short posts in both forms', () => {
+    for (const floor of ['ground', 'raised']) for (const length of [7, 14]) {
+      const house = make('li-boat-house', { floor, length }), ground = box(house, 'floor').max.y, beams = box(house, 'roof_beams');
+      const tall = box(house, 'tall_posts'), short = box(house, 'short_posts');
+      for (const posts of [tall, short]) expect(posts.min.y).toBeCloseTo(ground, 3);
+      expect(tall.max.y).toBeGreaterThan(beams.max.y - .15);
+      expect(short.max.y).toBeLessThan(tall.max.y - .5);
+      expect(tall.max.x - tall.min.x).toBeLessThan(.2);
+      // The grass reaches well below the top of the side walls and past both gables.
+      const grass = box(house, 'thatch_courses');
+      expect(box(house, 'thatch_fringe').min.y).toBeLessThan(box(house, 'side_walls').max.y - .4);
+      expect(grass.max.z).toBeGreaterThan(box(house, 'gable_walls').max.z + .5);
+      // Both doors line up, so a level ray passes through the house.
+      expect(firstHit(house, new Vector3(1, ground + 1.2, length), new Vector3(0, 0, -1))).toBeUndefined();
+      // No daylight through the roof.
+      for (let i = -9; i <= 9; i++) expect(firstHit(house, new Vector3(i * .29, 9, .37), new Vector3(0, -1, 0))?.object.name).toMatch(/^thatch/);
     }
+    expect(make('li-boat-house', { openRoof: true }).children.some(c => /thatch|vault/.test(c.name))).toBe(false);
   });
 });
 

@@ -154,6 +154,7 @@ describe('collection', () => {
     ['lahu-gourd-sheng', { gourd: 'long' }, '这只葫芦的颈', 'This gourd has a long, slender neck'],
     ['mongolian-deel', { front: 'square' }, '直角折下', 'square corner'],
     ['yi-four-string', { board: 'carved' }, '满面雕花', 'Openwork carving'],
+    ['li-boat-house', { openRoof: true }, '茅草揭开了', 'grass gone'],
     ['kazakh-syrmak-felt', { pattern: 'horn' }, '一组大卷角', 'Large horns curl'],
     ['kazakh-syrmak-felt', { pattern: 'floral' }, '八瓣大花', 'eight petals'],
     ['kazakh-syrmak-felt', { pattern: 'diamond' }, '菱形套在一起', 'Diamonds sit inside'],

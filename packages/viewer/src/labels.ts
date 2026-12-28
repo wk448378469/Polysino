@@ -1446,6 +1446,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'li-boat-house': p => {
+    if (p.openRoof) return {
+      zh: '茅草揭开了。屋脊下立着三根高柱，两侧各有三根矮柱，拱架和横条用藤扎在一起。地上三块石头就是灶。',
+      en: 'With the grass gone, three tall posts stand under the ridge and three short ones along each side. Rattan ties the arches to the battens, and three stones on the floor make the hearth.',
+    };
     if (p.floor === 'raised') return {
       zh: '短柱把楼板抬离地面，几级木阶通到门前。上头仍是那道船底似的拱顶。',
       en: 'Short posts raise the floor and a few steps lead to the door. Above is the same vault, curved like a hull.',
