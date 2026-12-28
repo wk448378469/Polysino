@@ -33,7 +33,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'roe-deer-hat',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'adornment',
   ethnicGroups: ['oroqen'],
   name: { zh: '狍头皮帽', en: 'Roe-deer head hat' },
@@ -60,6 +60,21 @@ export const params = defineParams({
     describe: {
       zh: '只有公狍长角，角短、三叉、没有眉叉。成年男子多戴带角的，妇女和孩子多戴无角或小角的。',
       en: 'Only bucks grow antlers: short, three-pointed, with no brow tine. Grown men mostly wear antlered hats; women and children wear hats without antlers or with small ones.',
+    },
+  },
+  antlerMaterial: {
+    type: 'choice',
+    default: 'antler',
+    options: ['antler', 'fur'],
+    optionLabels: {
+      antler: { zh: '真狍角', en: 'Real antlers' },
+      fur: { zh: '毛皮软角', en: 'Soft fur horns' },
+    },
+    affects: 'geometry',
+    label: { zh: '角的做法', en: 'Antler material' },
+    describe: {
+      zh: '多数用真狍角；内蒙古博物院一件用毛皮包成两根短直的软角。关掉狍角时不起作用。',
+      en: 'Most hats carry real antlers. One in the Inner Mongolia Museum has two short, straight horns sewn from fur. No effect when antlers are off.',
     },
   },
   flaps: {
@@ -140,6 +155,7 @@ export type RoeDeerHatParams = ParamValues<typeof params>;
 export const presets = {
   winter: {},
   deepCold: { antlers: false, flaps: 'down', furColor: '#8b7660', brimColor: '#5c5146' },
+  softHorns: { antlerMaterial: 'fur', furColor: '#b58a55', brimColor: '#7b7d7a' },
   summer: { furColor: '#9c5c36', brimColor: '#d9d2c4' },
   child: { antlers: false, furColor: '#a06a42' },
 } satisfies Record<string, Partial<RoeDeerHatParams>>;
@@ -147,6 +163,7 @@ export const presets = {
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   winter: { zh: '冬毛', en: 'Winter coat' },
   deepCold: { zh: '严寒护耳', en: 'Flaps down' },
+  softHorns: { zh: '毛皮软角', en: 'Soft fur horns' },
   summer: { zh: '夏毛', en: 'Summer coat' },
   child: { zh: '儿童款', en: 'Child’s' },
 };
@@ -276,7 +293,12 @@ export function createAsset(input: Partial<RoeDeerHatParams> = {}) {
   }
 
   // Antlers: three points and no brow tine. They stand on the brow in front of the ears and spread like a lyre.
-  if (p.antlers) {
+  if (p.antlers && p.antlerMaterial === 'fur') {
+    // Two rolls of fur, close together and blunt at the tip.
+    for (const s of [-1, 1] as const) b.add(`fur_horn_${s < 0 ? 'l' : 'r'}`, loft(([[0.02, 0.104, 0.036, 0.0105], [0.023, 0.14, 0.03, 0.0115], [0.026, 0.185, 0.024, 0.011], [0.032, 0.222, 0.02, 0.0105], [0.034, 0.23, 0.019, 0.006]] as const).map(([x, y, z, r]) => ({
+      at: [s * x, HB + y, z] as Vector3Tuple, rx: r, ry: r,
+    })), { sides: 7 }), 'fur', { shade: 0.88 });
+  } else if (p.antlers) {
     for (const s of [-1, 1] as const) {
       const name = s < 0 ? 'l' : 'r';
       const at = (x: number, y: number, z: number): Vector3Tuple => [s * x, HB + y, z];

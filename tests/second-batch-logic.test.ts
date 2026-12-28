@@ -379,8 +379,16 @@ describe('Tibetan six-string lute', () => {
 });
 
 describe('roe-deer head hat', () => {
-  it.each([{}, { flaps: 'down' }, { antlers: false, stand: false }])('sews every piece to the hat on %j', input => {
+  it.each([{}, { antlerMaterial: 'fur' }, { flaps: 'down' }, { antlers: false, stand: false }])('sews every piece to the hat on %j', input => {
     expect(floatingParts(make('roe-deer-hat', { stand: false, ...input }), .0016)).toEqual([]);
+  });
+  it('swaps the antlers for two short fur horns, and drops both when antlers are off', () => {
+    const soft = make('roe-deer-hat', { antlerMaterial: 'fur' }), names = soft.children.map(c => c.name);
+    expect(names).toEqual(expect.arrayContaining(['fur_horn_l', 'fur_horn_r']));
+    expect(names.filter(n => n.startsWith('antler'))).toEqual([]);
+    const top = (g: Group, name: string) => new Box3().setFromObject(part(g, name)).max.y;
+    expect(top(soft, 'fur_horn_l')).toBeLessThan(top(make('roe-deer-hat'), 'antler_beam_l') - .08);
+    expect(make('roe-deer-hat', { antlers: false, antlerMaterial: 'fur' }).children.some(c => /horn|antler/.test(c.name))).toBe(false);
   });
 
   it('lays a blunt deer face on the crown instead of a long snout', () => {

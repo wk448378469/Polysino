@@ -715,7 +715,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     zh: '出门在外，刀总挂在腰间。吃肉时抽出来割，用完再插回鞘里。',
     en: 'On the road, the knife and its sheath travel at the waist. The blade comes out to carve meat, then slides back into place.',
   } : undefined,
-  'roe-deer-hat': p => p.flaps === 'down' ? {
+  'roe-deer-hat': p => p.antlerMaterial === 'fur' && p.antlers !== false && p.flaps !== 'down' ? {
+    zh: '头顶这两根短角是毛皮卷成的，软的，不是真狍角。蓬松的毛边翻上来，围住狍脸。',
+    en: 'The two short horns on top are rolled from fur, soft to the touch, not real antlers. A deep ruff is turned up around the face.',
+  } : p.flaps === 'down' ? {
     zh: '帽耳放下来，护住耳朵、两腮和后颈，只露出脸。' + (p.embroidery ? '额前那块黑皮上绣着一对云卷。' : ''),
     en: 'With the flaps down, only the face is left open to the cold.' + (p.embroidery ? ' A pair of cloud scrolls is stitched to the black hide above the brow.' : ''),
   } : undefined,

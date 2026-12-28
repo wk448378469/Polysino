@@ -101,6 +101,7 @@ describe('collection', () => {
     ['mongolian-knife', { chopsticks: false }, '插着一把刀', 'holds the knife'],
     ['mongolian-knife', { hanging: 'cord' }, '流苏', 'tassels'],
     ['mongolian-knife', { flintSteel: false }, '挂在腰间', 'at the waist'],
+    ['roe-deer-hat', { antlerMaterial: 'fur' }, '毛皮卷成的', 'rolled from fur'],
     ['roe-deer-hat', { flaps: 'down' }, '帽耳放下来', 'flaps down'],
     ['xianrenzhu', { cover: 'roeHide' }, '狍皮', 'roe-deer hides'],
     ['blang-ding', { body: 'peach' }, '桃形琴箱上端收窄', 'The peach-shaped body narrows toward the neck and swells below'],
