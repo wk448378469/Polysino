@@ -10,6 +10,19 @@
 - 两段缠丝在颈后以活扣相接。内周长按前半圈名义内径换算。销轴结构和缠丝节距为建模简化。可选小铃以挂环套住前半圈中段，作为搭配示意，未见于所引红河州馆藏说明。
 - 项圈可以和压领、银链、银锁等一起佩戴。模型只表现项圈，没有把服装或其他饰品混入同一资产。
 
+## 月牙排圈
+
+依照明尼阿波利斯美术馆的一件苗族项圈（105356），著录约 25.4 × 25.4 × 2.5 厘米，没有写产地和年代。
+
+- 照片里是几片月牙形的扁银片，由小到大一片套一片。银片在胸前最宽，往上收成细条，在颈侧聚到一起。
+- 颈后横着一根银条，上面立着三个螺旋小锥，两头钩住银片的末端，接头处有盘卷的银丝。
+- 银片面上錾着细花纹。模型只留一朵小花和两侧几道短线，盘卷的银丝简化成小圈。
+- 内周长约 48 厘米，是按照片比例量的。片数可调，少于五片的只是演示层数。
+- 同馆的 104101 也是多层银片，颈后同样有带小锥的横条，记录宽 24.3 厘米。
+- 小铃是搭配示意，这件原物没有。
+
+另一件项圈（79960）前半圈是盘卷的银环，后半圈密缠银丝，颈后用钩子相接。缠丝的做法和绞丝圈的后半圈一致。
+
 ## 使用与礼俗
 
 银饰常随盛装、节庆和婚嫁场合佩戴，支系之间的形制和组合有差异。这里不把一件馆藏项圈指定为所有苗族地区的标准。
@@ -19,9 +32,12 @@
 - [中国非物质文化遗产网《银饰锻制技艺（苗族银饰锻制技艺）》](https://www.ihchina.cn/Article/Index/detail?id=14336)，核对项圈在苗族银饰中的位置、地区类型和锻制工艺。
 - [红河州人民政府《红河典藏：苗族银项圈》](https://www.hh.gov.cn/info/11991/738442.htm)，核对馆藏项圈的内外周长、重量和三根银线交错结构。
 - [陈剑等《德榜苗族银饰锻制技艺的现状调查》](http://artanthropology.com/wap.aspx?nid=1306&p=1&cp=3&cid=39&sp=2)，绳项圈和扁项圈的做法、直径，已读所引页的原文。
+- 明尼阿波利斯美术馆 · [Torque，105356](https://collections.artsmia.org/art/105356)，2026-12-28 读过著录并看过照片，月牙排圈的尺寸与形制。
+- 明尼阿波利斯美术馆 · [Torque，104101](https://collections.artsmia.org/art/104101)，2026-12-28 读过著录并看过照片，另一件多层银片项圈。
+- 明尼阿波利斯美术馆 · [Necklace，79960](https://collections.artsmia.org/art/79960)，2026-12-28 读过著录并看过照片，后半圈缠丝与钩扣。
 
 2026-12-23 复核：红河州页面只读到文字，没有看到清楚的藏品照片。
 
 ## English summary
 
-This collar represents one family of Miao neck ornaments made from interlaced silver wire. A Red River Museum record gives an inner circumference of about 68 cm and describes three wires twisted at the front with wrapped silver wire and a clasp at the back. The two recorded circumferences, 68 and 87 cm, imply a band about 3 cm thick. The single-strand version follows a survey from Debang in Leishan, which describes a rope collar twisted from one nearly square bar. The pin and optional bell suspended at the front are illustrative. Regional forms and combinations with chest pieces vary, so the model keeps those choices explicit.
+This collar represents one family of Miao neck ornaments made from interlaced silver wire. A Red River Museum record gives an inner circumference of about 68 cm and describes three wires twisted at the front with wrapped silver wire and a clasp at the back. The two recorded circumferences, 68 and 87 cm, imply a band about 3 cm thick. The single-strand version follows a survey from Debang in Leishan, which describes a rope collar twisted from one nearly square bar. The pin and optional bell suspended at the front are illustrative. Regional forms and combinations with chest pieces vary, so the model keeps those choices explicit. The crescent form follows a torque of about 25.4 cm in the Minneapolis Institute of Art. Flat plates nest one outside the next, narrow toward the neck and close with a bar carrying three small spiral cones. The chasing is reduced to a flower and short bars.

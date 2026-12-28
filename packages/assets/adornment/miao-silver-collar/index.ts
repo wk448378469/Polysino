@@ -1,29 +1,38 @@
-/** Miao silver collar, modeled as interlaced wire hoops with a hinged clasp. */
+/**
+ * Miao silver collar: interlaced wire hoops with a hinged clasp, or a set of
+ * nested flat crescents closed by a bar. Sources: ./culture.md
+ */
 import { Mesh, type Vector3Tuple } from 'three';
 import { band, section } from '../silverwork.ts';
-import { AssetBuilder, combine, defineParams, lathe, resolveParams, ring, rod, type AssetMeta, type Localized, type ParamValues } from '@polysino/core';
+import { AssetBuilder, combine, defineParams, lathe, quadMesh, resolveParams, ring, rod, triMesh, type AssetMeta, type Localized, type ParamValues } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'miao-silver-collar', version: '0.3.0', category: 'adornment', ethnicGroups: ['miao'],
+  id: 'miao-silver-collar', version: '0.4.0', category: 'adornment', ethnicGroups: ['miao'],
   name: { zh: '苗族银项圈', en: 'Miao silver collar' },
   summary: {
-    zh: '苗族盛装中的颈饰。前半圈的银线交错旋扭，两侧逐渐收束成缠丝，在颈后用活扣相接。有的项圈还会和压领、银链、银锁一起佩戴。这里专门表现项圈本身，不把它做成一套服装。',
-    en: 'A neck ornament worn with Miao full dress. Twisted silver strands meet wrapped wire on either side and a clasp at the back. Collars may be worn with chest pieces, chains and locks, while this model keeps the collar itself in view.',
+    zh: '苗族盛装中的颈饰。前半圈的银线交错旋扭，两侧逐渐收束成缠丝，在颈后用活扣相接。有的项圈还会和压领、银链、银锁一起佩戴。另有一种是几片月牙形的银片，一片套一片，由小到大排开。这里专门表现项圈本身，不把它做成一套服装。',
+    en: 'A neck ornament worn with Miao full dress. Twisted silver strands meet wrapped wire on either side and a clasp at the back. Another kind sets flat silver crescents one outside the next. Collars may be worn with chest pieces, chains and locks, while this model keeps the collar itself in view.',
   },
   tags: ['adornment', 'silver', '银饰', 'neck', 'full dress', 'guizhou', 'yunnan'],
   dimensions: [0.278, 0.266, 0.031], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
+  form: {
+    type: 'choice', default: 'twisted', options: ['twisted', 'crescents'], affects: 'geometry',
+    label: { zh: '款式', en: 'Form' },
+    optionLabels: { twisted: { zh: '绞丝圈', en: 'Twisted wire' }, crescents: { zh: '月牙排圈', en: 'Nested crescents' } },
+    describe: { zh: '银线绞成的圆圈，或一片套一片的月牙银片。', en: 'A hoop of twisted wire, or flat crescents nested one outside the next.' },
+  },
   innerCircumference: {
-    type: 'range', default: 0.68, min: 0.58, max: 0.82, step: 0.01, unit: 'm', affects: 'geometry',
+    type: 'range', default: 0.68, min: 0.46, max: 0.82, step: 0.01, unit: 'm', affects: 'geometry',
     label: { zh: '内周长', en: 'Inner circumference' },
-    describe: { zh: '内圈周长；馆藏例约 68 厘米，实际佩戴因地区和层数而异。', en: 'Inner circumference; one museum example is about 68 cm, while wear varies by region and layers.' },
+    describe: { zh: '内圈周长；绞丝圈的馆藏例约 68 厘米，月牙排圈约 48 厘米，实际佩戴因地区和层数而异。', en: 'Inner circumference; about 68 cm on one twisted museum example and 48 cm on one with crescents, while wear varies by region and layers.' },
   },
   coils: {
     type: 'range', default: 3, min: 1, max: 5, step: 1, affects: 'geometry',
-    label: { zh: '银线股数', en: 'Wire strands' },
-    describe: { zh: '前半部交错的银线股数。只用一股时，是一根方银条自己绞成螺旋。', en: 'Interlaced wire strands in the front half. A single strand is one square bar twisted on itself.' },
+    label: { zh: '股数或片数', en: 'Strands or crescents' },
+    describe: { zh: '前半部交错的银线股数。只用一股时，是一根方银条自己绞成螺旋。月牙排圈则是银片的片数。', en: 'Interlaced wire strands in the front half. A single strand is one square bar twisted on itself. On the crescent form, the number of plates.' },
   },
   pendant: {
     type: 'choice', default: 'plain', options: ['plain', 'bell'], affects: 'geometry',
@@ -51,6 +60,7 @@ export const presets = {
   three: {},
   rope: { coils: 1, innerCircumference: 0.58 },
   five: { coils: 5, innerCircumference: 0.74 },
+  crescents: { form: 'crescents', coils: 5, innerCircumference: 0.48, silverColor: '#a9adae', shadowColor: '#5f6668' },
   bell: { pendant: 'bell', silverColor: '#c4ccd0' },
 } satisfies Record<string, Partial<MiaoSilverCollarParams>>;
 
@@ -58,12 +68,76 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   three: { zh: '三股', en: 'Three strands' },
   rope: { zh: '绳项圈', en: 'Twisted bar' },
   five: { zh: '五股', en: 'Five strands' },
+  crescents: { zh: '月牙排圈', en: 'Nested crescents' },
   bell: { zh: '小铃', en: 'Bell pendant' },
 };
+
+/** Flat crescents that meet at a stud on each side of the neck, drawn standing up in millimetres. */
+function crescents(b: AssetBuilder, count: number, bell: boolean, circumference: number) {
+  const END = 150, D = Math.PI / 180, STEPS = 20, smooth = (t: number) => t * t * (3 - 2 * t), mix = (a: number, c: number, t: number) => a + (c - a) * t;
+  // Distance of edge k from the centre: wide apart at the breast, together at the ends.
+  const edge = (k: number, deg: number) => {
+    const a = Math.abs(deg), side = 77 + 10 * k;
+    return a < 90 ? mix(67 + 16.6 * k, side, Math.sin(a * D) ** 2) : mix(side, 80, smooth((a - 90) / (END - 90)));
+  };
+  const width = (deg: number) => { const a = Math.abs(deg); return a < 90 ? mix(17.4, 10.2, Math.sin(a * D) ** 2) : mix(10.2, 3.4, Math.min(1, (a - 90) / 32) ** .7); };
+  const depth = (k: number, deg: number) => mix(-k, ((count - 1) / 2 - k) * 3, smooth(Math.max(0, Math.abs(deg) - 80) / (END - 80)));
+  const at = (deg: number, r: number, z: number): Vector3Tuple => [Math.sin(deg * D) * r, -Math.cos(deg * D) * r, z];
+  const face = (k: number, deg: number, v: number, lift = 0) => at(deg, edge(k, deg) + width(deg) * v, depth(k, deg) + mix(1.7, 2.6, width(deg) / 17.4) + lift);
+  for (const odd of [0, 1]) {
+    const plates = [];
+    for (let k = odd; k < count; k += 2) {
+      const rows = Array.from({ length: STEPS + 1 }, (_, i) => {
+        const deg = END * (2 * i / STEPS - 1), r = edge(k, deg), w = width(deg), z = depth(k, deg);
+        return [at(deg, r, z), face(k, deg, .22), face(k, deg, .78), at(deg, r + w, z), at(deg, r + w / 2, z - 1)];
+      });
+      const cap = (q: Vector3Tuple[]) => [1, 2, 3].map(j => [q[0]!, q[j]!, q[j + 1]!]);
+      plates.push(quadMesh(rows.slice(1).flatMap((next, i) => next.map((_, j) => { const m = (j + 1) % 5; return [rows[i]![j]!, rows[i]![m]!, next[m]!, next[j]!]; }))));
+      plates.push(triMesh([...cap(rows[STEPS]!), ...cap([...rows[0]!].reverse())]));
+    }
+    if (plates.length) b.add(odd ? 'crescents_alternate' : 'crescents', combine(plates), 'polished_silver', { shade: odd ? .92 : 1 });
+  }
+  // Chased marks: a small flower in the middle of each plate and a pair of bars on either side.
+  const marks: Vector3Tuple[][] = [];
+  for (let k = 0; k < count; k++) {
+    const r = edge(k, 0) + 8.7, z = depth(k, 0) + 2.75;
+    const star = Array.from({ length: 12 }, (_, i): Vector3Tuple => { const q = i % 2 ? 2 : 4; return [Math.sin(i * Math.PI / 6) * q, -r - Math.cos(i * Math.PI / 6) * q, z]; });
+    for (let i = 0; i < 12; i++) marks.push([[0, -r, z], star[i]!, star[(i + 1) % 12]!]);
+    // Laid on the row of vertices at each side, so that they follow the plate.
+    for (const s of [-1, 1]) for (const deg of [46, 51]) {
+      const lo = (v: number): Vector3Tuple => face(k, s * deg, v, .3), hi = (v: number): Vector3Tuple => face(k, s * deg + 1.2, v, .3);
+      marks.push([lo(.25), lo(.75), hi(.75)], [lo(.25), hi(.75), hi(.25)]);
+    }
+  }
+  b.add('chased_marks', triMesh(marks), 'shadow');
+
+  // A stud gathers the ends on each side; wire scrolls curl round it, and the bar hooks on between.
+  const [ex, ey] = at(END - 1.5, 81.7, 0), deep = count * 1.5 + 2.5;
+  b.add('end_studs', combine([-1, 1].map(s => rod([s * ex, ey, -deep], [s * ex, ey, deep], 2.6, 7))), 'polished_silver', { shade: .85 });
+  b.add('wire_scrolls', combine([-1, 1].flatMap(s => ([[7, 3.5, 1], [4, -6.5, -1]] as const).map(([x, y, z]) =>
+    ring(3.2, 5.8, -1.1, 1.1, 8).rotateX(Math.PI / 2).translate(s * (ex + x), ey + y, z * (deep - 1.2))))), 'polished_silver', { shade: .9 });
+  const bar: Vector3Tuple[] = [[-ex, ey, deep - 1], [-ex * .6, ey + 3.5, 0], [0, ey + 1.5, 0], [ex * .6, ey + 3.5, 0], [ex, ey, deep - 1]];
+  b.add('closing_bar', combine(bar.slice(1).map((q, i) => rod(bar[i]!, q, 1.7, 5))), 'polished_silver', { shade: .88 });
+  b.add('spiral_cones', combine([-1, 0, 1].map(k => lathe([[0, 0], [6.6, 0], [6.6, 2.6], [4.9, 3.4], [4.9, 6], [3.2, 6.8], [3.2, 9.4], [1.6, 10.2], [0, 15]], 7)
+    .translate(k * ex * .6, ey + (k ? 3 : 1), 0))), 'polished_silver');
+  if (bell) {
+    const y = -edge(count - 1, 0) - 17.4, z = depth(count - 1, 0);
+    b.add('bell_loop', ring(2.6, 4.6, -1.1, 1.1, 10).rotateZ(Math.PI / 2).translate(0, y - 1.2, z), 'polished_silver');
+    b.add('bell', lathe([[0, -23], [5, -22], [11, -16], [12, -10], [8, -4], [3, 0], [0, 0]], 8).translate(0, y - 5.2, z), 'bell');
+  }
+  let girth = 2 * ex;
+  for (let i = 0; i < 60; i++) { const [a, c] = [at(i * 5 - END, edge(0, i * 5 - END), 0), at(i * 5 + 5 - END, edge(0, i * 5 + 5 - END), 0)]; girth += Math.hypot(a[0] - c[0], a[1] - c[1]); }
+  b.scale(circumference / girth);
+}
 
 export function createAsset(input: Partial<MiaoSilverCollarParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('polished_silver', p.silverColor).zone('shadow', p.shadowColor).zone('bell', p.bellColor);
+  if (p.form === 'crescents') {
+    crescents(b, Math.round(p.coils), p.pendant === 'bell', p.innerCircumference);
+    b.centerOnGround();
+    return b.finish({ assetId: meta.id, params: p });
+  }
   // Work in the XZ plane, then stand the whole assembly up together.
   const strands = Math.round(p.coils);
   // Inner and outer circumferences of 68 and 87 cm leave a band 30 mm thick.

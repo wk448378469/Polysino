@@ -1338,6 +1338,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'miao-silver-collar': p => {
+    if (p.form === 'crescents') return {
+      zh: '月牙形的银片一片套着一片，胸前最宽，到颈侧收成细条。颈后的横条上立着三个螺旋小锥。',
+      en: 'Crescents of silver nest one outside the next, broad at the breast and thin at the neck. Three spiral cones stand on the bar behind.',
+    };
     if (p.pendant === 'bell') return {
       zh: '小铃挂在项圈最下方。转到侧面，可以看见一道银环怎样套过圈身，托住铃顶。',
       en: 'A small bell hangs at the lowest point. Turn the collar sideways to see the loop around the band and the top of the bell.',

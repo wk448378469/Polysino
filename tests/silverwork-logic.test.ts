@@ -112,3 +112,22 @@ describe('Miao silver collar', () => {
     expect(model.getObjectByName('bell_loop')).toBeUndefined();
   });
 });
+
+describe('Miao crescent collar', () => {
+  it.each([1, 2, 3, 4, 5])('gathers %i plates at the neck with nothing loose', coils => {
+    for (const innerCircumference of [.46, .82]) for (const pendant of ['plain', 'bell'] as const)
+      expect(floatingParts(collar({ form: 'crescents', coils, innerCircumference, pendant }), .0016)).toEqual([]);
+  });
+
+  it('matches the recorded size and faces outward', () => {
+    const model = collar({ form: 'crescents', coils: 5, innerCircumference: .48 });
+    const size = new Box3().setFromObject(model).getSize(new Vector3());
+    expect(Math.abs(size.x - .254)).toBeLessThan(.01);
+    expect(Math.abs(size.y - .254)).toBeLessThan(.015);
+    expect(size.z).toBeLessThan(.0254);
+    // From the front, each plate shows its face, and the flower lies on it.
+    const low = box(model, 'crescents').min.y, seen = new Set<string>();
+    for (let y = low + .001; y < low + .084; y += .0007) seen.add(new Raycaster(new Vector3(0, y, 1), new Vector3(0, 0, -1)).intersectObjects(model.children)[0]?.object.name ?? 'gap');
+    expect(seen).toEqual(new Set(['crescents', 'crescents_alternate', 'chased_marks']));
+  });
+});
