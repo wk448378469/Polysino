@@ -316,6 +316,23 @@ describe('visible surfaces and supports', () => {
 });
 
 describe('Wa log drum slot', () => {
+  it('shelters the drums under an open house at every drum size', () => {
+    for (const length of [1.5, 2]) {
+      const g = make('wa-wooden-drum', { house: true, length }), posts = box(g, 'house_posts'), roof = box(g, 'house_thatch');
+      expect(box(g, 'house_footings').min.y).toBeCloseTo(0, 5);
+      expect(touches(part(g, 'house_posts'), part(g, 'house_footings'))).toBe(true);
+      expect(touches(part(g, 'house_beams'), part(g, 'house_posts'))).toBe(true);
+      expect(touches(part(g, 'house_beams'), part(g, 'house_thatch_under'))).toBe(true);
+      for (const name of ['mother_log', 'father_log', 'support_beams', 'mallet_2']) {
+        const b = box(g, name);
+        expect(Math.max(-b.min.x, b.max.x)).toBeLessThan(posts.max.x - .3);
+        expect(Math.max(-b.min.z, b.max.z)).toBeLessThan(roof.max.z - 1);
+      }
+      // The timbers stay under the grass.
+      for (let x = -2.4; x <= 2.4; x += .24) for (const z of [-2.05, .1, 2.05])
+        expect(firstHit(g, new Vector3(x, 9, z), new Vector3(0, -1, 0))?.object.name).toMatch(/^house_thatch/);
+    }
+  });
   it.each(['plain', 'triangles'] as const)('follows the recorded slot and a chamber deepest in the middle (%s)', carving => {
     const drum = make('wa-wooden-drum', { set: 'father', mallets: false, carving });
     checkShell(only(make('wa-wooden-drum', { set: 'father', mallets: false, carving }), /^father_(log|triangles|slot_lips|chamber|cut_ends)$/));

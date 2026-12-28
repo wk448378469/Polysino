@@ -1,18 +1,18 @@
 import type { Vector3Tuple } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, loft, quadMesh, resolveParams, triMesh,
+  AssetBuilder, box, combine, defineParams, hash2, loft, quadMesh, resolveParams, triMesh,
   type AssetMeta, type Localized, type ParamValues,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'wa-wooden-drum', version: '0.2.0', category: 'instruments', ethnicGroups: ['wa'],
+  id: 'wa-wooden-drum', version: '0.3.0', category: 'instruments', ethnicGroups: ['wa'],
   name: { zh: '佤族木鼓', en: 'Wa log drums' },
   summary: {
     zh: '云南沧源、西盟的佤族村寨把木鼓看作通天的神器。人们进山砍下大树，全寨一同把树段拉回来，在中间开一道长槽，再从槽口向里掏空。木鼓成对供放，大的称母鼓，小的称公鼓。敲鼓的人手握两头粗、中间细的木槌，向鼓身两侧杵击。',
     en: 'In the Wa villages of Cangyuan and Ximeng, Yunnan, log drums are held sacred. The whole village hauls a tree trunk home from the forest, then carvers hollow it through one long slot. The drums are kept in pairs, a larger mother drum and a smaller father drum. Players strike the sides with dumbbell-shaped mallets.',
   },
   tags: ['云南', '沧源', '西盟', '木鼓房', '拉木鼓', '祭祀', 'Yunnan', 'Cangyuan', 'Ximeng', 'slit drum', 'percussion', 'sacred'],
-  dimensions: [1.75, 0.76, 2.115], triangleBudget: 2000, license: 'CC-BY-4.0', sacred: true,
+  dimensions: [1.75, 0.76, 2.115], triangleBudget: 3000, license: 'CC-BY-4.0', sacred: true,
   etiquette: {
     zh: '木鼓在佤族传统中是神圣的器物，供在木鼓房里，不随意敲击。请不要把它做成可破坏的道具或戏谑的摆设。',
     en: 'Log drums are sacred in Wa tradition. They are kept in a drum house and not struck casually. Please never use them as destructible or comic props.',
@@ -42,17 +42,23 @@ export const params = defineParams({
     label: { zh: '鼓槌', en: 'Mallets' },
     describe: { zh: '两头粗、中间细的一副木槌。', en: 'A pair of mallets, thick at both ends and thin in the middle.' },
   },
+  house: {
+    type: 'toggle', default: false, affects: 'geometry',
+    label: { zh: '木鼓房', en: 'Drum house' },
+    describe: { zh: '四面敞开的草顶小屋，木鼓平时就供在里面。', en: 'The open thatched shelter where the drums are kept.' },
+  },
   barkColor: { type: 'color', default: '#6b4128', label: { zh: '鼓身', en: 'Log' }, describe: { zh: '原木外表的颜色。', en: 'Outer surface of the log.' } },
   cutColor: { type: 'color', default: '#b98552', label: { zh: '木茬', en: 'Cut wood' }, describe: { zh: '两端断面和槽口的颜色。', en: 'Cut ends and lips of the slot.' } },
-  standColor: { type: 'color', default: '#8a7355', label: { zh: '垫木', en: 'Supports' }, describe: { zh: '托起鼓身的木料。', en: 'Timbers that lift the drums off the ground.' } },
+  thatchColor: { type: 'color', default: '#a4905f', label: { zh: '草顶', en: 'Thatch' }, describe: { zh: '木鼓房的茅草。', en: 'Grass roof of the drum house.' } },
+  standColor: { type: 'color', default: '#8a7355', label: { zh: '垫木', en: 'Supports' }, describe: { zh: '垫木和木鼓房的梁柱。', en: 'Timbers under the drums and the frame of the drum house.' } },
 });
 
 export type WaDrumParams = ParamValues<typeof params>;
 export const presets = {
-  pair: {}, mother: { set: 'mother' }, carved: { carving: 'triangles' }, weathered: { barkColor: '#5b5044', cutColor: '#94806a', standColor: '#6d6457' },
+  pair: {}, house: { house: true }, mother: { set: 'mother' }, carved: { carving: 'triangles' }, weathered: { barkColor: '#5b5044', cutColor: '#94806a', standColor: '#6d6457' },
 } satisfies Record<string, Partial<WaDrumParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  pair: { zh: '一对木鼓', en: 'Pair of drums' }, mother: { zh: '母鼓', en: 'Mother drum' }, carved: { zh: '三角刻纹', en: 'Carved triangles' }, weathered: { zh: '旧木色', en: 'Weathered' },
+  pair: { zh: '一对木鼓', en: 'Pair of drums' }, house: { zh: '木鼓房', en: 'In the drum house' }, mother: { zh: '母鼓', en: 'Mother drum' }, carved: { zh: '三角刻纹', en: 'Carved triangles' }, weathered: { zh: '旧木色', en: 'Weathered' },
 };
 
 const FACES = 14;
@@ -111,9 +117,53 @@ function log(b: AssetBuilder, name: string, x: number, y: number, R: number, L: 
   b.add(name + '_cut_ends', triMesh([...fan(outer[0]!, false), ...fan(outer[outer.length - 1]!, true)]), 'cut');
 }
 
+/** An open shelter: steep thatch over a gable at each end, with a skirt of eaves all round. */
+function drumHouse(b: AssetBuilder) {
+  const EAVE = [2.6, 2.95, 2.2] as const, KNEE = [1.55, 2.25, 3.05] as const, RIDGE = [0, 2.7, 4.75] as const, T = .17;
+  const top: Vector3Tuple[][] = [], under: Vector3Tuple[][] = [], edges: Vector3Tuple[][] = [], tips: Vector3Tuple[][] = [];
+  const down = ([x, y, z]: Vector3Tuple): Vector3Tuple => [x, y - T, z];
+  // Each corner list runs counterclockwise seen from outside, starting at the lower edge.
+  const slab = (q: Vector3Tuple[]) => { top.push(q); under.push(q.map(down).reverse()); };
+  const edge = (p: Vector3Tuple, q: Vector3Tuple) => edges.push([down(p), down(q), q, p]);
+  const tufts = (p: Vector3Tuple, q: Vector3Tuple, n: number, out: Vector3Tuple) => {
+    for (let i = 0; i < n; i++) {
+      const at = (t: number): Vector3Tuple => [p[0] + (q[0] - p[0]) * t, p[1], p[2] + (q[2] - p[2]) * t];
+      const a = at(i / n), c = at((i + 1) / n), m = at((i + .5) / n), tip: Vector3Tuple = [m[0] + out[0] * .05, m[1] - T - .08 - .07 * hash2(i, n, 3), m[2] + out[2] * .05];
+      tips.push([a, tip, c], [c, tip, a]);
+    }
+  };
+  for (const k of [1, -1]) {
+    const e = (x: number, z: number): Vector3Tuple => [k * x * EAVE[0], EAVE[2], k * z * EAVE[1]], n = (x: number, z: number): Vector3Tuple => [k * x * KNEE[0], KNEE[2], k * z * KNEE[1]];
+    const r = (z: number): Vector3Tuple => [0, RIDGE[2], k * z * RIDGE[1]];
+    slab([e(1, 1), e(1, -1), n(1, -1), n(1, 1)]);
+    slab([e(-1, 1), e(1, 1), n(1, 1), n(-1, 1)]);
+    slab([n(1, 1), n(1, -1), r(-1), r(1)]);
+    edge(e(1, 1), e(1, -1)); edge(e(-1, 1), e(1, 1));
+    edge(n(-1, 1), r(1)); edge(r(1), n(1, 1));
+    tufts(e(1, 1), e(1, -1), 26, [k, 0, 0]); tufts(e(-1, 1), e(1, 1), 22, [0, 0, k]);
+  }
+  b.add('house_thatch', quadMesh(top), 'thatch');
+  b.add('house_thatch_edges', quadMesh(edges), 'thatch', { shade: .72 });
+  b.add('house_thatch_tips', triMesh(tips), 'thatch', { shade: .85 });
+  b.add('house_thatch_under', quadMesh(under), 'thatch', { shade: .5 });
+  const X = 1.7, Z = 2, P = 2.62;
+  const spots = [-1, 1].flatMap(kx => [-Z, -Z + .62, Z - .62, Z].map((z): [number, number] => [kx * X, z]));
+  b.add('house_footings', combine(spots.map(([x, z]) => box([.3, .14, .3], [x, .07, z]))), 'stone');
+  b.add('house_posts', combine(spots.map(([x, z]) => box([.17, P - .1, .17], [x, .1 + (P - .1) / 2, z]))), 'stand', { shade: .75 });
+  const slope = (x: number) => RIDGE[2] - (RIDGE[2] - KNEE[2]) * Math.abs(x) / KNEE[0] - T;
+  const bars = [-1, 1].flatMap(k => [
+    box([2 * X + .5, .17, .13], [0, P - .05, k * Z]),
+    box([2 * KNEE[0] - .32, .12, .1], [0, KNEE[2] - .06, k * (KNEE[1] - .1)]),
+    box([1.5, .1, .09], [0, 3.62, k * (KNEE[1] - .1)]),
+    ...[-.95, -.32, .32, .95].map(x => box([.1, slope(x) - KNEE[2] + .1, .08], [x, (slope(x) + KNEE[2]) / 2 + .02, k * (KNEE[1] - .1)])),
+    box([.15, .16, 2 * Z + .6], [k * X, P + .06, 0]),
+  ]);
+  b.add('house_beams', combine([...bars, box([.13, .16, 2 * RIDGE[1] - .3], [0, RIDGE[2] - T - .1, 0])]), 'stand', { shade: .82 });
+}
+
 export function createAsset(input: Partial<WaDrumParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id).zone('bark', p.barkColor).zone('cut', p.cutColor).zone('stand', p.standColor);
+  const b = new AssetBuilder(meta.id).zone('bark', p.barkColor).zone('cut', p.cutColor).zone('stand', p.standColor).zone('thatch', p.thatchColor).zone('stone', '#8d8880');
   const drums: [string, number, number, number][] = [];
   if (p.set !== 'father') drums.push(['mother', p.set === 'pair' ? -.43 : 0, .33, 1.8]);
   if (p.set !== 'mother') drums.push(['father', p.set === 'pair' ? .43 : 0, .31, 1.5]);
@@ -133,6 +183,7 @@ export function createAsset(input: Partial<WaDrumParams> = {}) {
       .map(([dx, r]) => ({ at: [dx! + i * .05 - .025, .032, z + dx! * .12], rx: r!, ry: r! })), { sides: 7, side: [0, 0, 1] }), 'cut', { shade: .9 });
   }
   b.scale(p.length / 1.8);
+  if (p.house) drumHouse(b);
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }

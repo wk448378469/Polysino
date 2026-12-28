@@ -197,7 +197,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [佤族木鼓](packages/assets/instruments/wa-wooden-drum/culture.md) | 乐器 | 成对或单件、鼓长、三角刻纹、木槌 |
+| [佤族木鼓](packages/assets/instruments/wa-wooden-drum/culture.md) | 乐器 | 成对或单件、鼓长、三角刻纹、木槌、木鼓房 |
 | [佤族、傣族银盒](packages/assets/vessels/wa-silver-box/culture.md) | 饮食器具 | 合上或拆开、盖面、直径、高宽比 |
 
 ### 羌族

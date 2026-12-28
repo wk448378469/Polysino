@@ -1323,7 +1323,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     : p.style === 'scattered'
       ? { zh: '小花撒满四片帽坯', en: 'Small flowers scattered over all four panels' }
       : { zh: '巴旦木花帽，长尾扫过每片帽坯', en: 'Badam cap, a long-tailed almond on each panel' },
-  'wa-wooden-drum': p => p.carving === 'triangles' ? {
+  'wa-wooden-drum': p => p.house ? {
+    zh: '木鼓供在草顶小屋里，四面没有墙。抬头看，陡草顶的两头露着木架，檐口的茅草参差地垂下来。',
+    en: 'The drums rest in a thatched shelter without walls. Look up to the timber frame at each gable and the ragged grass along the eaves.',
+  } : p.carving === 'triangles' ? {
     zh: '鼓身两端各刻了两圈三角纹，尖角对着尖角。中间仍是那道长槽，两头宽、中间窄。',
     en: 'Two rows of triangles ring each end of the log, point to point. Between them runs the long slot, wide at its ends and narrow in the middle.',
   } : undefined,

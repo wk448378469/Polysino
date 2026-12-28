@@ -197,7 +197,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Wa log drum](packages/assets/instruments/wa-wooden-drum/culture.md) | Instruments | pair or single drum, length, triangle carving, mallets |
+| [Wa log drum](packages/assets/instruments/wa-wooden-drum/culture.md) | Instruments | pair or single drum, length, triangle carving, mallets, drum house |
 | [Wa and Dai silver box](packages/assets/vessels/wa-silver-box/culture.md) | Vessels | closed or taken apart, lid, diameter, proportion |
 
 ### Qiang
