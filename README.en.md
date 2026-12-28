@@ -364,7 +364,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Derung striped blanket](packages/assets/household/derung-blanket/culture.md) | Household | length, weaving tools, fringe, stripes |
+| [Derung striped blanket](packages/assets/household/derung-blanket/culture.md) | Household | stripes, length, weaving tools, fringe |
 | [Derung bamboo shoulder basket](packages/assets/household/derung-bamboo-bag/culture.md) | Household | resting or hung, stripes, height |
 | [Kyrgyz komuz](packages/assets/instruments/kyrgyz-komuz/culture.md) | Instruments | length, neck front |
 

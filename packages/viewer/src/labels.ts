@@ -151,8 +151,8 @@ const labels: Record<string, Localized> = {
     en: 'The raised white outlines are horsetail wrapped in silk. A great butterfly above and a sun below both wish the child a safe life.',
   },
   'derung-blanket': {
-    zh: '彩条顺着经线从头通到尾，两幅窄布拼成一条宽毯。前面的竹箩和木刀，就是织它的家什。',
-    en: 'Stripes follow the warp from end to end. Two narrow lengths make one wide blanket. The basket and wooden beater are part of the weaver’s kit.',
+    zh: '细密的彩条顺着经线从头通到尾，两幅窄布拼成一条宽毯。前面的竹箩和木刀，就是织它的家什。',
+    en: 'Close, bright stripes follow the warp from end to end. Two narrow lengths make one wide blanket. The basket and wooden beater are part of the weaver’s kit.',
   },
   'dongxiang-felt-bow': {
     zh: '两米多长的大弓吊在羊毛上方，拨子一勾一放，弓弦就把结块的毛震松。竹帘待会儿要连毛一起卷起来。',
@@ -1032,6 +1032,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     return undefined;
   },
   'derung-blanket': p => {
+    if (p.stripes === 'hemp') return {
+      zh: '宽窄不一的彩条之间露着本色的麻线。两幅窄布拼成一条宽毯，花色左右重复。',
+      en: 'Undyed hemp shows between stripes of uneven width. Two narrow lengths are joined, so the pattern repeats side by side.',
+    };
     if (p.tools === false) return {
       zh: '长毯对折搭在竹竿上，前后都是一样的彩条。白天披上身，夜里铺开当被子。',
       en: 'The long blanket folds over a bamboo pole, striped on both sides. It is worn by day and spread as bedding at night.',

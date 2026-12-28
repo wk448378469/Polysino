@@ -139,6 +139,7 @@ describe('collection', () => {
     ['hani-mushroom-house', { openRoof: true }, '屋顶揭开了', 'With the roof off'],
     ['hani-mushroom-house', { roof: 'two' }, '只在前后两面铺草', 'thatched only at front and back'],
     ['hani-mushroom-house', { roof: 'flat' }, '没有草顶', 'Without the thatch'],
+    ['derung-blanket', { stripes: 'hemp' }, '露着本色的麻线', 'Undyed hemp shows'],
     ['derung-blanket', { tools: false }, '长毯对折搭在竹竿上', 'The long blanket folds over a bamboo pole'],
     ['derung-blanket', { fringe: false }, '毯边收得平整', 'The ends are finished straight'],
     ['dongxiang-felt-bow', { stage: 'rolling' }, '羊毛已经卷进竹帘', 'The wool is rolled inside the mat and tied with six ropes'],

@@ -12,7 +12,8 @@
 
 ## 模型取舍
 
-- 条纹宽窄与配色为示意，拼幅数量按两幅处理。
+- 默认的彩线密条照本目录照片里右边那件排色：蓝、玫红、绿、浅色、紫、墨绿夹橙线，约 25 厘米一个循环，宽窄按照片估计（2026-12-28 改）。照片里的是缝成坎肩的彩条布，颜色是现代毛线。
+- 麻白宽条的宽窄与配色为示意，拼幅数量按两幅处理。
 - 只展示几件主要织具，没有补齐九件。竹架是陈设。
 
 ## 来源
@@ -33,4 +34,4 @@
 
 ## English summary
 
-A striped blanket woven on a backstrap loom by Derung women in Gongshan, Yunnan. It serves as a cloak by day and bedding by night. Common pieces are about 1 m wide and over 2 m long. Stripe widths and two joined strips are illustrative. The tools shown are only part of a full weaving set.
+A striped blanket woven on a backstrap loom by Derung women in Gongshan, Yunnan. It serves as a cloak by day and bedding by night. Common pieces are about 1 m wide and over 2 m long. The close, bright stripes follow a garment of the same cloth in the photograph. The broad stripes on hemp and the two joined strips are illustrative. The tools shown are only part of a full weaving set.

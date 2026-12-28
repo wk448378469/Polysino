@@ -364,7 +364,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [独龙族独龙毯](packages/assets/household/derung-blanket/culture.md) | 生活器具 | 毯长、织具、流苏、彩条 |
+| [独龙族独龙毯](packages/assets/household/derung-blanket/culture.md) | 生活器具 | 条纹、毯长、织具、流苏 |
 | [独龙族竹挎包](packages/assets/household/derung-bamboo-bag/culture.md) | 生活器具 | 平放或挂起、条纹、包高 |
 | [柯尔克孜族库姆孜](packages/assets/instruments/kyrgyz-komuz/culture.md) | 乐器 | 全长、琴杆正面 |
 
