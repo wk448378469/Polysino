@@ -262,6 +262,10 @@ const labels: Record<string, Localized> = {
     zh: '车轴竖起来，两只车轮一上一下。上轮绑着长梯，梯子转起来，绳圈便向外飞去。',
     en: 'A cart axle stands on end with a wheel above and another below. As the ladder on top spins, its rope loops fly outward.',
   },
+  'tu-nadun-mask': {
+    zh: '杀虎将黑脸金眉，头上一对长角比脸还高。红鼻子下面是咧开的大嘴，两排牙都露在外面。',
+    en: 'The Tiger Slayer has a black face, golden brows and a pair of horns taller than the face itself. Below the red nose, a wide grin bares both rows of teeth.',
+  },
   'dai-bamboo-house': {
     zh: '一根根柱子把家托离湿地，楼下留给牲畜和农具。沿楼梯走上去，先到前廊，再到露天的晒台。门里就是火塘。',
     en: 'Posts lift the home above damp ground, leaving room below for animals and tools. The stairs lead to a shaded porch, then an open drying deck. The hearth is just inside the door.',
@@ -1057,6 +1061,21 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.gourd === 'long') return {
       zh: '这只葫芦的颈又细又长，平平伸出去，吹的人离竹管更远。五根竹管的下端露在葫芦底下。',
       en: 'This gourd has a long, slender neck that runs out level, so the player sits farther from the pipes. The lower ends of all five show beneath the gourd.',
+    };
+    return undefined;
+  },
+  'tu-nadun-mask': p => {
+    if (p.role === 'ox') return {
+      zh: '黑牛长着短短的黄角，嘴头也是黄的。它在舞里代表农民，会被虎和猴打倒在地。',
+      en: 'The black ox has short yellow horns and a yellow muzzle. It stands for the farmers, and in the dance the tiger and monkey beat it to the ground.',
+    };
+    if (p.role === 'tiger') return {
+      zh: '虎脸通红，额头和两颊用黑笔画出毛纹。须垫下面张着大嘴，獠牙露在外面。',
+      en: 'Black brushwork marks the fur on the tiger’s red forehead and cheeks. Its mouth gapes below the whisker pads, fangs showing.',
+    };
+    if (p.role === 'monkey') return {
+      zh: '猴脸橙红，两只大耳朵向外张开。眉毛是一根根短线画成的，嘴弯成一道弧。',
+      en: 'The monkey has an orange-red face and large ears that stand out. Short strokes make up its brows, and its mouth is one long curve.',
     };
     return undefined;
   },

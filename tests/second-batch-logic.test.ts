@@ -2150,3 +2150,17 @@ describe('Hui hanging jar', () => {
     expect(through(false)).toBe(0);
   });
 });
+
+describe('Tu Nadun masks', () => {
+  it.each([['slayer', .71, .4], ['ox', .33, .3], ['tiger', .32, .33], ['monkey', .33, .34]] as const)('gives the %s its recorded size, whole and hollow', (role, h, w) => {
+    const g = make('tu-nadun-mask', { role });
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const size = new Box3().setFromObject(g).getSize(new Vector3());
+    expect(Math.abs(size.y - h)).toBeLessThan(.012);
+    expect(Math.abs(size.x - w)).toBeLessThan(.02);
+    // From behind, a wearer's face meets the lining well inside the mask.
+    const back = hits(g, [.004, .19, -1], [0, 0, 1])[0]!;
+    expect(back.object.name).toBe('inside');
+    expect(back.point.z - new Box3().setFromObject(part(g, 'rim')).min.z).toBeGreaterThan(.09);
+  });
+});

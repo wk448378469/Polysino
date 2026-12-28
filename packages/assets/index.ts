@@ -92,6 +92,7 @@ import * as huiEwer from './household/hui-ewer/index.ts';
 import * as huiHangingJar from './household/hui-hanging-jar/index.ts';
 import * as jinoSunDrum from './instruments/jino-sun-drum/index.ts';
 import * as tuWheelSwing from './games/tu-wheel-swing/index.ts';
+import * as tuNadunMask from './ritual/tu-nadun-mask/index.ts';
 import * as daiBambooHouse from './dwellings/dai-bamboo-house/index.ts';
 import * as liBoatHouse from './dwellings/li-boat-house/index.ts';
 import * as blangDing from './instruments/blang-ding/index.ts';
@@ -217,6 +218,7 @@ export const assets: readonly AssetModule[] = [
   huiHangingJar,
   jinoSunDrum,
   tuWheelSwing,
+  tuNadunMask,
   daiBambooHouse,
   liBoatHouse,
   blangDing,
