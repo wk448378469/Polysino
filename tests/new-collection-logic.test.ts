@@ -316,6 +316,15 @@ describe('visible surfaces and supports', () => {
 });
 
 describe('Wa log drum slot', () => {
+  it('lays each log in two grounded trestles', () => {
+    const g = make('wa-wooden-drum', { mallets: false });
+    for (const name of ['mother', 'father']) {
+      expect(box(g, name + '_trestles').min.y).toBeCloseTo(0, 5);
+      expect(touches(part(g, name + '_trestles'), part(g, name + '_log'))).toBe(true);
+      expect(box(g, name + '_log').min.y).toBeGreaterThan(.3);
+    }
+    expect(box(g, 'mother_trestles').max.x).toBeLessThan(box(g, 'father_trestles').min.x);
+  });
   it('shelters the drums under an open house at every drum size', () => {
     for (const length of [1.5, 2]) {
       const g = make('wa-wooden-drum', { house: true, length }), posts = box(g, 'house_posts'), roof = box(g, 'house_thatch');
@@ -323,7 +332,7 @@ describe('Wa log drum slot', () => {
       expect(touches(part(g, 'house_posts'), part(g, 'house_footings'))).toBe(true);
       expect(touches(part(g, 'house_beams'), part(g, 'house_posts'))).toBe(true);
       expect(touches(part(g, 'house_beams'), part(g, 'house_thatch_under'))).toBe(true);
-      for (const name of ['mother_log', 'father_log', 'support_beams', 'mallet_2']) {
+      for (const name of ['mother_log', 'father_log', 'mother_trestles', 'mallet_2']) {
         const b = box(g, name);
         expect(Math.max(-b.min.x, b.max.x)).toBeLessThan(posts.max.x - .3);
         expect(Math.max(-b.min.z, b.max.z)).toBeLessThan(roof.max.z - 1);

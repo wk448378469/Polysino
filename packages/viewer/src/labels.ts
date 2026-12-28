@@ -203,8 +203,8 @@ const labels: Record<string, Localized> = {
     en: 'One string climbs from the tail to a slender rod. Bend the rod and the pitch slides with the changing tension.',
   },
   'wa-wooden-drum': {
-    zh: '从上方往下看，鼓身开着一道长槽，两头宽、中间窄。木匠就从这道槽伸进工具，把整段树干掏空。',
-    en: 'Look down to find the long slot in each drum, wide at the ends and narrow in the middle. Carvers worked through it to hollow the entire log.',
+    zh: '从上方往下看，鼓身开着一道长槽，两头各剜一对小三角，像燕尾。木匠就从这道槽伸进工具，把整段树干掏空。',
+    en: 'Look down to find the long slot in each drum, with a pair of small triangles cut at either end like a swallowtail. Carvers worked through it to hollow the entire log.',
   },
   'qiang-watchtower': {
     zh: '墙面往上慢慢收窄，窗缝小得只容一瞥。底层没有门，真正的入口在独木梯上头。碉顶后墙高出一截，角上立着白石。',
