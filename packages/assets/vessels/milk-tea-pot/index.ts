@@ -28,7 +28,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'milk-tea-pot',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'vessels',
   ethnicGroups: ['mongol'],
   name: { zh: '铜奶茶壶', en: 'Copper milk-tea pot' },
@@ -98,6 +98,21 @@ export const params = defineParams({
     label: { zh: '饰带数', en: 'Bands' },
     describe: { zh: '壶身中段的金属箍条数，不算底箍和口箍。', en: 'Metal bands round the middle, besides those at the foot and rim.' },
   },
+  handle: {
+    type: 'choice',
+    default: 'strap',
+    options: ['strap', 'chain'],
+    optionLabels: {
+      strap: { zh: '带状把手', en: 'Strap handle' },
+      chain: { zh: '环链', en: 'Chain' },
+    },
+    affects: 'geometry',
+    label: { zh: '提把', en: 'Handle' },
+    describe: {
+      zh: '只对东布壶有效。常见的是铆在壶侧的把手；内蒙古博物院一把用长链，从口箍一直垂到下腹。',
+      en: 'For the tall jug only. Most have a riveted handle at the side. One in the Inner Mongolia Museum has a long chain hanging from the rim band to the lower body.',
+    },
+  },
   spout: {
     type: 'choice',
     default: 'curved',
@@ -134,6 +149,7 @@ export const presets = {
   copper: {},
   brass: { bodyColor: '#c9a24a', bandColor: '#e6dcc0' },
   silverBands: { bandColor: '#cfd2d6' },
+  chained: { handle: 'chain', bodyColor: '#3f8f93', bandColor: '#9c8a5e' },
   patina: { bodyColor: '#7a4a2c', bandColor: '#b89a5a' },
   lidded: { mouth: 'lid', spout: 'none', bands: 3, bodyColor: '#8a4f33', bandColor: '#a98a58' },
 } satisfies Record<string, Partial<MilkTeaPotParams>>;
@@ -142,6 +158,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   copper: { zh: '红铜', en: 'Copper' },
   brass: { zh: '黄铜', en: 'Brass' },
   silverBands: { zh: '银饰带', en: 'Silver bands' },
+  chained: { zh: '链提把', en: 'Chain handle' },
   patina: { zh: '旧铜', en: 'Patina' },
   lidded: { zh: '扁盖无嘴壶', en: 'Lidded, no spout' },
 };
@@ -241,16 +258,24 @@ export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
       b.add('collar', quadMesh(q), 'copper', { shade: 1.06 });
       b.add('collar_inside', quadMesh(inner), 'copper', { shade: 0.72 });
       const edge = Array.from({ length: N }, (_, i) => new Vector3(...at(i, r - wall / 2, top + h(i / N * Math.PI * 2))));
-      b.add('collar_edge', new TubeGeometry(new CatmullRomCurve3(edge, true), 24, 0.0032, 4, true), 'fitting');
+      b.add('collar_edge', new TubeGeometry(new CatmullRomCurve3(edge, true), 18, 0.0036, 3, true), 'fitting');
     } else {
       const r = rAt(top);
       b.add('lid', lathe([[0, top + 0.0005], [r + 0.007, top + 0.0005], [r + 0.008, top + 0.006], [r * 0.8, top + 0.015], [0, top + 0.02]], N), 'copper', { shade: 1.08 });
       b.add('lid_loop', ring(0.006, 0.0105, -0.002, 0.002, 8).rotateX(Math.PI / 2).translate(0, top + 0.026, 0), 'fitting');
     }
-    // A strap handle hangs from two riveted lugs behind.
-    const [hi, lo] = [0.262, 0.125], bh = -rAt(hi), bl = -rAt(lo);
+    // A strap handle hangs from two riveted lugs behind, or a chain falls from the rim band to the lower body.
+    const chain = p.handle === 'chain';
+    const [hi, lo] = chain ? [0.27, 0.06] : [0.262, 0.125], bh = -rAt(hi), bl = -rAt(lo);
     const handle: [number, number][] = [[hi, bh - 0.008], [hi + 0.012, bh - 0.028], [hi - 0.006, bh - 0.05], [0.2, bl - 0.05], [0.15, bl - 0.036], [lo, bl - 0.008]];
-    b.add('handle', loft(handle.map(([y, z]) => ({ at: [0, y, z], rx: 0.0095, ry: 0.0022 })), { rect: true, side: [1, 0, 0] }), 'fitting', { shade: 0.9 });
+    if (chain) {
+      const n = 13, link = (hi - lo) / (n - 1);
+      b.add('handle_chain', combine(Array.from({ length: n }, (_, i) => {
+        // The chain is a little longer than the drop, so it stands off the body between the lugs.
+        const t = i / (n - 1), z = lerp(bh, bl, t) - 0.0105 - 0.012 * Math.sin(Math.PI * t);
+        return box(i % 2 ? [0.0026, link * 1.3, 0.008] : [0.008, link * 1.3, 0.0026], [0, lerp(hi, lo, t), z]);
+      })), 'fitting', { shade: 0.85 });
+    } else b.add('handle', loft(handle.map(([y, z]) => ({ at: [0, y, z], rx: 0.0095, ry: 0.0022 })), { rect: true, side: [1, 0, 0] }), 'fitting', { shade: 0.9 });
     const lugs: BufferGeometry[] = [[hi, bh], [lo, bl]].map(([y, z]) => box([0.024, 0.02, 0.014], [0, y!, z! - 0.0035]));
     b.add('handle_lugs', combine(lugs), 'fitting', { shade: 0.8 });
   } else {

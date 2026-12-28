@@ -751,6 +751,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '壶身上细下粗，像一截圆锥，口上压着扁圆的盖子。许多这样的壶没有嘴，揭开盖直接倒。',
       en: 'The body narrows upward beneath a flat round lid. Many jugs like this have no spout and pour straight from the mouth.',
     };
+    if (p.handle === 'chain') return {
+      zh: '壶侧没有把手，一条长链从口箍垂到下腹，提起来就能走。壶口朝前高高翘起，对着链子的一侧最低。',
+      en: 'Instead of a handle, a long chain hangs from the rim band to the lower body. The collar sweeps up in front and is lowest on the side of the chain.',
+    };
     if (p.spout === 'none') return {
       zh: '这把壶没有嘴，奶茶就从高高翘起的壶口倒出来。把手在另一侧，正对着壶口的低处。',
       en: 'With no spout, the tea pours over the high side of the collar. The handle sits behind, where the rim is lowest.',

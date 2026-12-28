@@ -246,8 +246,15 @@ describe('Mongolian tea jug', () => {
     for (const name of ['spout', 'handle_lugs', 'rim_band']) expect(touches(part(g, name), part(g, 'body')), name).toBe(true);
   });
 
-  it.each([{ mouth: 'crest' }, { mouth: 'lid', spout: 'none' }, { shape: 'kettle' }])('holds every fitting on %j', input => {
+  it.each([{ mouth: 'crest' }, { mouth: 'lid', spout: 'none' }, { shape: 'kettle' }, { handle: 'chain', bands: 0 }, { handle: 'chain', bands: 4 }, { handle: 'chain', mouth: 'lid', bands: 4 }])('holds every fitting on %j', input => {
     expect(floatingParts(make('milk-tea-pot', input), .0016)).toEqual([]);
+  });
+
+  it.each(['crest', 'lid'])('hangs the chain from both lugs, clear of the body and hoops, with the %s mouth', mouth => {
+    const g = make('milk-tea-pot', { handle: 'chain', mouth, bands: 4 });
+    expect(touches(part(g, 'handle_chain'), part(g, 'handle_lugs'))).toBe(true);
+    for (const c of g.children) if (/^(body|band_|foot_band)/.test(c.name)) expect(touches(part(g, 'handle_chain'), part(g, c.name)), c.name).toBe(false);
+    expect(g.getObjectByName('handle')).toBeUndefined();
   });
 
   for (const input of [{ mouth: 'crest' }, { mouth: 'lid' }, { shape: 'kettle' }]) {
