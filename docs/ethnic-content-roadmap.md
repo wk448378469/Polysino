@@ -53,7 +53,7 @@
 - [x] 独龙族 · `derung-blanket`、`derung-bamboo-bag`
 - [x] 东乡族 · `dongxiang-felt-bow`
 - [x] 撒拉族 · `salar-wattle-house`、`salar-mouth-harp`
-- [x] 锡伯族 · `xibe-xili-mama`
+- [x] 锡伯族 · `xibe-xili-mama`、`xibe-bow`
 - [x] 塔塔尔族 · `tatar-embroidered-cap`
 - [x] 乌孜别克族 · `sapayi`
 - [x] 俄罗斯族 · `russian-log-house`

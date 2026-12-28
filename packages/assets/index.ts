@@ -121,6 +121,7 @@ import * as shuiBabyCarrier from './household/shui-baby-carrier/index.ts';
 import * as derungBlanket from './household/derung-blanket/index.ts';
 import * as dongxiangFeltBow from './tools/dongxiang-felt-bow/index.ts';
 import * as xibeXiliMama from './ritual/xibe-xili-mama/index.ts';
+import * as xibeBow from './tools/xibe-bow/index.ts';
 import * as buyeiSlabHouse from './dwellings/buyei-slab-house/index.ts';
 import * as buyeiAppliqueBand from './adornment/buyei-applique-band/index.ts';
 import * as salarWattleHouse from './dwellings/salar-wattle-house/index.ts';
@@ -252,6 +253,7 @@ export const assets: readonly AssetModule[] = [
   derungBlanket,
   dongxiangFeltBow,
   xibeXiliMama,
+  xibeBow,
   buyeiSlabHouse,
   buyeiAppliqueBand,
   salarWattleHouse,

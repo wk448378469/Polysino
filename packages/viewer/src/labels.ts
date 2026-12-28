@@ -158,6 +158,10 @@ const labels: Record<string, Localized> = {
     zh: '两米多长的大弓吊在羊毛上方，拨子一勾一放，弓弦就把结块的毛震松。竹帘待会儿要连毛一起卷起来。',
     en: 'A bow over 2 m long hangs above the fleece. Each pluck of the string shakes the clumps apart. The bamboo mat beneath will soon be rolled up with the wool inside.',
   },
+  'xibe-bow': {
+    zh: '弦在下，弓身在上。先看两头翘起的木梢，弦要压过梢根的小弦枕，才挂到梢尖。弓臂朝弦的一面是黑色牛角。',
+    en: 'The string runs below and the bow arches above. At each end a wooden tip turns up, and the string crosses a small bridge before reaching it. Black horn faces the string.',
+  },
   'xibe-xili-mama': {
     zh: '顺着绳子慢慢看：小弓是男孩，布条是女孩，摇篮是娶进门的媳妇。每遇到一块羊拐骨，就换了一辈人。',
     en: 'Read along the cord. A bow is a boy, a strip of cloth a girl and a cradle a bride. Every knucklebone begins another generation.',
@@ -1023,6 +1027,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '羊毛已经抽打过，松松地铺在竹帘上。弓弦从上方把剩下的毛团震开。',
       en: 'The fleece has been beaten and spread on the mat. The bowstring above shakes apart the remaining clumps.',
     };
+  },
+  'xibe-bow': p => {
+    if (p.form === 'wood') return {
+      zh: '这张木弓弯势平缓，两头没有长梢，也没有弦枕，弦直接挂在弓尖上。',
+      en: 'This wooden bow curves gently. It has no long tips or bridges, so the string runs straight from end to end.',
+    };
+    return undefined;
   },
   'xibe-xili-mama': p => {
     if (p.pouch === false) return {

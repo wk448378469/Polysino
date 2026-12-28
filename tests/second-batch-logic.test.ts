@@ -2218,3 +2218,24 @@ describe('Tujia bamboo reed pipe', () => {
     expect(hits(g, [1, .004, .0005], [-1, 0, 0])[0]!.point.x).toBeLessThan(-.05);
   });
 });
+
+describe('Xibe bow', () => {
+  it.each([{}, { form: 'wood' }, { length: 1.3, arrows: 6 }, { length: 1.72, arrows: 0 }])('rests on the stand with nothing loose on %j', input => {
+    expect(floatingParts(make('xibe-bow', input), .0016)).toEqual([]);
+  });
+  it.each([1.3, 1.6, 1.72])('runs the string over both bridges and clear of the limbs and arrows at %s m', length => {
+    const g = make('xibe-bow', { length, arrows: 6 });
+    const box = (name: string) => new Box3().setFromObject(part(g, name));
+    const string = box('string'), bridges = box('string_bridges');
+    expect(string.min.y).toBeCloseTo(bridges.min.y, 2);
+    expect(string.min.y).toBeGreaterThan(box('arrow_vanes').max.y + .03);
+    expect(box('limbs').min.y).toBeGreaterThan(string.min.y);
+    expect(box('nocks').min.y).toBeGreaterThan(bridges.max.y);
+  });
+  it('faces the string with horn and lays the arrows clear of the posts', () => {
+    const g = make('xibe-bow', { arrows: 6 });
+    const horn = new Box3().setFromObject(part(g, 'belly_horn')), z = (horn.min.z + horn.max.z) / 2;
+    expect(hits(only(make('xibe-bow'), 'limbs', 'belly_horn'), [.35, 0, z], [0, 1, 0])[0]!.object.name).toBe('belly_horn');
+    expect(new Box3().setFromObject(part(g, 'arrow_vanes')).max.x).toBeLessThan(-.21);
+  });
+});
