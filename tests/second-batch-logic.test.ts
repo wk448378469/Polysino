@@ -1075,6 +1075,37 @@ describe('Buyei slab house', () => {
   });
 });
 
+describe('Ximeng bronze drum', () => {
+  const bounds = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it.each([1, 2, 3])('keeps every piece attached with %i frogs in a stack', frogs => {
+    expect(floatingParts(make('ximeng-drum', { frogs, elephants: true }), .0016)).toEqual([]);
+  });
+  it('matches the Palace Museum drum and lets the face overhang body and handles', () => {
+    const g = make('ximeng-drum'), all = new Box3().setFromObject(g), foot = bounds(g, 'body_bands');
+    expect(all.max.y - all.min.y).toBeCloseTo(.481, 1);
+    expect(Math.abs(all.max.y - all.min.y - .481)).toBeLessThan(.006);
+    expect(all.max.x - all.min.x).toBeCloseTo(.643, 2);
+    expect(foot.max.x).toBeLessThan(all.max.x * .92);
+    expect(bounds(g, 'handles').max.x).toBeLessThan(all.max.x);
+  });
+  it('keeps its lining inside the wall from foot to rim', () => {
+    const g = only(make('ximeng-drum'), 'body');
+    for (let y = .01; y < .41; y += .02) {
+      const [outer, inner] = hits(g, [Math.sin(.1) * 2, y, Math.cos(.1) * 2], [-Math.sin(.1), 0, -Math.cos(.1)]);
+      expect(outer!.face!.normal.z, `height ${y}`).toBeGreaterThan(0);
+      expect(inner!.face!.normal.z, `height ${y}`).toBeLessThan(0);
+      expect(inner!.distance - outer!.distance).toBeGreaterThan(.002);
+    }
+  });
+  it('stacks each frog on a larger one', () => {
+    const top = (frogs: number) => bounds(make('ximeng-drum', { frogs }), 'frogs').max.y;
+    const [a, b, c] = [top(1), top(2), top(3)];
+    expect(b - a).toBeGreaterThan(.01);
+    expect(c - b).toBeGreaterThan(.01);
+    expect(c - b).toBeLessThan(b - a);
+  });
+});
+
 describe('Achang Husa knife', () => {
   const bounds = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
   it.each(['silver', 'wooden'])('keeps the %s blade inside its sheath and ties the cords on', style => {

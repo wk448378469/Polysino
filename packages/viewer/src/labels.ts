@@ -450,6 +450,10 @@ const labels: Record<string, Localized> = {
     zh: '十二片绣瓣，十二个月的祝福。靖西的绣娘把布瓣一片片填实，叶尖对叶尖，缝出一颗圆球。',
     en: 'Twelve panels carry good wishes for the twelve months. Embroiderers in Jingxi fill each leaf of cloth and stitch the tips together.',
   },
+  'ximeng-drum': {
+    zh: '鼓面像屋檐一样伸出去，底下的鼓身细高。绕着鼓沿看，青蛙一只背着一只，都朝同一个方向走。鼓耳上端分成两叉，留出三角形的孔。',
+    en: 'The face juts out like an eave over a slender body. Around the rim, frogs ride on one another and all head the same way. Each handle forks at the top and leaves a triangular hole.',
+  },
   'zhuang-bronze-drum': {
     zh: '四只青蛙蹲在鼓沿，都朝着同一个方向。转到底下看，鼓里是空的。',
     en: 'Four frogs crouch around the rim, all facing the same way round. Look from below and the drum is hollow.',
@@ -1272,6 +1276,21 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '七道箍从鞘口一直排到鞘尾。上海博物馆的一把，就是铜鞘包着七道银箍。',
       en: 'Seven bands run from the mouth to the foot of the sheath. One in the Shanghai Museum has seven silver bands on copper.',
     };
+  },
+  'ximeng-drum': p => {
+    if (p.elephants) return {
+      zh: '鼓身一侧有三只小象，头朝下，排成一列往鼓足走。',
+      en: 'Three small elephants walk head first down one side of the drum, towards its foot.',
+    };
+    if (p.frogs === 2) return {
+      zh: '鼓沿四处各有两只青蛙，大的在下，小的趴在它背上。',
+      en: 'At four points of the rim a large frog carries a small one on its back.',
+    };
+    if (p.frogs === 1) return {
+      zh: '鼓沿四处各蹲着一只青蛙，没有相叠，都绕着鼓心的太阳朝同一个方向。',
+      en: 'A single frog crouches at each of four points on the rim, all circling the sun the same way.',
+    };
+    return undefined;
   },
   'zhuang-bronze-drum': p => {
     if (p.form === 'low') return {

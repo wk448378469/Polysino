@@ -10,7 +10,7 @@ const angles: Record<string, [number, number]> = {
   'morin-khuur': [26, 9], 'miao-silver-horns': [16, 9], 'ordos-headdress': [18, 11],
   'lele-cart': [62, 24], 'hezhen-sled': [58, 23], 'evenki-cradle': [48, 32], 'milk-tea-pot': [69, 17],
   'birch-bark-canoe': [32, 26], gayageum: [28, 36], dap: [28, 15],
-  'dai-elephant-drum': [28, 19], 'zhuang-bronze-drum': [26, 24], 'miao-silver-collar': [19, 12], 'miao-silver-bracelet': [28, 38], 'tibetan-tea-churn': [26, 18],
+  'dai-elephant-drum': [28, 19], 'ximeng-drum': [25, 22], 'zhuang-bronze-drum': [26, 24], 'miao-silver-collar': [19, 12], 'miao-silver-bracelet': [28, 38], 'tibetan-tea-churn': [26, 18],
   'hani-mushroom-house': [34, 24], 'bai-tie-dye-cloth': [18, 12], 'yi-four-string': [24, 14], 'mongolian-deel': [-19, 14],
   'jing-monochord': [28, 20], 'wa-wooden-drum': [34, 38], 'wa-silver-box': [20, 30], 'hani-cowrie-belt': [12, 48], 'buyei-applique-band': [10, 58], 'yao-tasselled-comb': [8, 62], 'qiang-watchtower': [32, 12], 'tujia-brocade': [-14, 6],
   'tao-plank-boat': [26, 20], 'tajik-eagle-flute': [24, 38], 'kyrgyz-felt-hat': [30, 14], 'jingpo-festival-pillars': [20, 7],

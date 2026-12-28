@@ -39,6 +39,7 @@ import * as miaoStiltHouse from './dwellings/miao-stilt-house/index.ts';
 import * as dongDrumTower from './architecture/dong-drum-tower/index.ts';
 import * as dongWindRainBridge from './architecture/dong-wind-rain-bridge/index.ts';
 import * as dongPipa from './instruments/dong-pipa/index.ts';
+import * as ximengDrum from './instruments/ximeng-drum/index.ts';
 import * as zhuangBronzeDrum from './instruments/zhuang-bronze-drum/index.ts';
 import * as miaoSilverBracelet from './adornment/miao-silver-bracelet/index.ts';
 import * as miaoSilverCollar from './adornment/miao-silver-collar/index.ts';
@@ -176,6 +177,7 @@ export const assets: readonly AssetModule[] = [
   dongWindRainBridge,
   dongPipa,
   zhuangBronzeDrum,
+  ximengDrum,
   miaoSilverCollar,
   miaoSilverBracelet,
   hulusi,
