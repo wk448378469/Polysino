@@ -170,6 +170,10 @@ const labels: Record<string, Localized> = {
     zh: '走近看二楼的墙，枝条一层压着一层。板梯从廊下斜着上去，正好通到雕花栏杆后面。',
     en: 'Look closely at the upper walls to see branches woven row over row. A plank stair rises under the gallery to the carved balustrade.',
   },
+  'salar-mouth-harp': {
+    zh: '整件乐器比拇指还短。黄铜丝卡在圆头，从两股红铜中间穿出来，拨的就是折起的那一头。',
+    en: 'The whole instrument is shorter than a thumb. A brass wire is gripped at the round end and runs out between two copper arms. The upturned end is the part you pluck.',
+  },
   'russian-log-house': {
     zh: '墙角的原木一层横、一层竖，互相咬住。再看那几扇窗，白框、蓝板，尖顶上还刻着花。',
     en: 'Logs cross and lock at every corner. Then look at the windows, with white frames, painted shutters and carved peaks.',
@@ -1029,6 +1033,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '五间并排，外廊把楼上的房间连在一起。楼下石墙防潮，楼上篱笆墙轻巧。',
       en: 'A gallery links five bays across the upper floor. Stone guards against damp below and light wattle forms the walls above.',
     };
+  },
+  'salar-mouth-harp': p => {
+    if (p.wire === 'straight') return {
+      zh: '铜丝刚装好，还是直的。匠人接着会在框口把它折起来，末端再弯一个小钩。',
+      en: 'The wire has just been set and is still straight. Next the maker turns it up at the mouth of the frame and bends a small hook at its end.',
+    };
+    return undefined;
   },
   'russian-log-house': p => {
     if (p.shutters === 'closed') return {

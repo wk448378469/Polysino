@@ -146,6 +146,7 @@ describe('collection', () => {
     ['salar-wattle-house', { daub: 'plastered' }, '草泥把篱笆严严实实盖住', 'Mud covers the wattle and leaves a smooth wall'],
     ['salar-wattle-house', { carving: false }, '檐下没有雕花板', 'Without carved boards'],
     ['salar-wattle-house', { bays: 'five' }, '五间并排', 'A gallery links five bays across the upper floor'],
+    ['salar-mouth-harp', { wire: 'straight' }, '铜丝刚装好', 'The wire has just been set'],
     ['russian-log-house', { shutters: 'closed' }, '窗板合上了', 'The shutters are closed for the night'],
     ['russian-log-house', { porch: false }, '没有门斗', 'Without a porch'],
     ['medog-rattan-bridge', { deck: 'slats' }, '桥底横铺着竹片', 'Bamboo slats give a flatter footing than cane'],

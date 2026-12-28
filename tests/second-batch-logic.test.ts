@@ -2095,3 +2095,22 @@ describe('Yao tasselled comb', () => {
     if (input.display === 'upright') expect(box(g, 'tassels').min.y).toBeGreaterThan(.012);
   });
 });
+
+describe('Salar mouth harp', () => {
+  const box = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
+  it.each([{}, { length: .024 }, { length: .033 }, { wireHeight: .011 }, { wireHeight: .018 }, { wire: 'straight' }])('stays under one cun with the wire held only at the round end on %j', input => {
+    const g = make('salar-mouth-harp', input);
+    expect(floatingParts(g, .0002)).toEqual([]);
+    const frame = box(g, 'frame'), wire = box(g, 'wire');
+    expect(frame.max.x - frame.min.x).toBeLessThanOrEqual(.0334);
+    // Halfway along and at the mouth the wire swings free between the arms.
+    for (const f of [.5, .97]) {
+      const x = frame.min.x + (frame.max.x - frame.min.x) * f;
+      const arms = hits(only(make('salar-mouth-harp', input), 'frame'), [x, (wire.min.y + .0002), 0], [0, 0, 1]);
+      expect(arms.length).toBeGreaterThan(0);
+      expect(arms[0]!.distance - wire.max.z).toBeGreaterThan(.0001);
+    }
+    if ('wire' in input) expect(wire.max.x - frame.max.x).toBeGreaterThan(.01);
+    else expect(wire.max.y).toBeGreaterThan(.01);
+  });
+});
