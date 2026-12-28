@@ -299,8 +299,8 @@ const labels: Record<string, Localized> = {
     en: 'Posts lift the home above damp ground, leaving room below for animals and tools. The stairs lead to a shaded porch, then an open drying deck. The hearth is just inside the door.',
   },
   'li-boat-house': {
-    zh: '茅草从屋脊一直盖到近地处，像一条翻过来的船。门开在一头，泥墙躲在草檐后面。',
-    en: 'Thatch falls from the ridge almost to the ground, like an upturned boat. The door is at one end, in a mud wall sheltered by the roof.',
+    zh: '草顶又低又宽，像一条翻过来的船。两头都开着门，从前门能一眼望到屋后，矮泥墙躲在草檐下面。',
+    en: 'The thatched roof is low and wide, like an upturned boat. Doors at both ends line up, so you can see straight through, and the low mud walls sit back under the grass.',
   },
   'ordos-headdress': {
     zh: '一圈银箍压着珊瑚珠，额前的珠帘像鹰展开的翅膀，两鬓长串缀着银花和小铃。转到背面，珊瑚串成的后帘上窄下宽。',
