@@ -1311,6 +1311,14 @@ describe('Uyghur aywan house', () => {
 });
 
 describe('Hani mushroom house', () => {
+  it.each(['four', 'two'])('crosses the ridge poles above the %s-sided thatch and rests them on it', roof => {
+    const g = make('hani-mushroom-house', { roof }), poles = part(g, 'ridge_poles'), thatch = part(g, 'thatch');
+    expect(copiesOf(poles, 4)).toHaveLength(4);
+    expect(touches(poles, thatch)).toBe(true);
+    const a = new Box3().setFromObject(poles), t = new Box3().setFromObject(thatch);
+    expect(a.max.y).toBeGreaterThan(t.max.y + .3);
+    expect(a.min.y).toBeLessThan(t.max.y - 1);
+  });
   it('stands the thatch clear above the earthen loft and covers its corners', () => {
     const g = make('hani-mushroom-house', { grain: false }), loft = part(g, 'earth_loft'), thatch = part(g, 'thatch');
     const l = new Box3().setFromObject(loft), c = l.getCenter(new Vector3());

@@ -13,14 +13,14 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'hani-mushroom-house', version: '0.2.0', category: 'dwellings', ethnicGroups: ['hani'],
+  id: 'hani-mushroom-house', version: '0.3.0', category: 'dwellings', ethnicGroups: ['hani'],
   name: { zh: '哈尼族蘑菇房', en: 'Hani mushroom house' },
   summary: {
     zh: '哈尼古歌里说，先祖见大地上的蘑菇不怕风雨，就比着样子盖起了房子。底层关牲口，中层围着火塘住人，顶上先封一层泥，再架起厚厚的草顶，中间存粮，也能防火。矮处的平顶便是晒谷的场子。',
     en: 'An old Hani song says that the ancestors saw mushrooms stand up to wind and rain, and built their houses in the same shape. Animals stay below and the family lives around the hearth above them. A layer of earth seals that floor against fire, and grain is kept between it and the thick thatch. The low flat roofs serve as drying grounds.',
   },
   tags: ['云南', '红河', '元阳', '茅草顶', '土基墙', '火塘', '晒台', 'Yunnan', 'Honghe', 'Yuanyang', 'thatch', 'adobe', 'hearth', 'terrace'],
-  dimensions: [10.837, 8.5, 9.482], triangleBudget: 3500, license: 'CC-BY-4.0',
+  dimensions: [10.837, 9.105, 9.482], triangleBudget: 3500, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -40,7 +40,7 @@ export const params = defineParams({
     label: { zh: '晒谷', en: 'Drying grain' },
     describe: { zh: '摊在平顶上晾晒的谷子。', en: 'Grain spread out to dry on the flat roofs.' },
   },
-  wallColor: { type: 'color', default: '#b77a4c', label: { zh: '土墙', en: 'Adobe' }, describe: { zh: '土基砌的墙和泥封的平顶。', en: 'Adobe walls and earthen roofs.' } },
+  wallColor: { type: 'color', default: '#c08d55', label: { zh: '土墙', en: 'Adobe' }, describe: { zh: '土基砌的墙和泥封的平顶。', en: 'Adobe walls and earthen roofs.' } },
   roofColor: { type: 'color', default: '#8b7a60', label: { zh: '草顶', en: 'Thatch' }, describe: { zh: '茅草，新的发黄，旧的发灰。', en: 'Thatch, golden when new and grey with age.' } },
   woodColor: { type: 'color', default: '#5f4430', label: { zh: '木构', en: 'Timber' }, describe: { zh: '门、柱、梁和木梯。', en: 'Doors, posts, beams and ladder.' } },
 });
@@ -156,6 +156,10 @@ export function createAsset(input: Partial<HaniMushroomHouseParams> = {}) {
         for (const k of [-1, 1]) poles.push(rod([CX + k * 3.1, R - .02, CZ], [CX + k * 3.1, R + 3.35, CZ], .08, 6), rod([CX + k * 3.1, R + 1.2, CZ - 2.2], [CX + k * 3.1, R + 1.2, CZ + 2.2], .06, 5));
       }
       b.add('loft_poles', combine(poles), 'wood');
+      // Two pairs of long poles hold the thatch down. Each pair crosses above the ridge.
+      const [top, fall, foot] = p.roof === 'four' ? [3.75, .77, 2.1] : [3.95, .935, 1.75];
+      b.add('ridge_poles', combine([-.38, .38].flatMap(x => [-1, 1].map(k =>
+        rod([CX + x + k * .035, R + top - fall * foot, CZ + k * foot], [CX + x + k * .035, R + top + fall * .42, CZ - k * .42], .04, 5)))), 'wood', { shade: 1.5 });
     }
   }
   if (p.grain) {
