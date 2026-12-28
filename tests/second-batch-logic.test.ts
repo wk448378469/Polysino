@@ -1702,6 +1702,11 @@ describe('Yi four-string lute', () => {
     expect(at(11.25, 0.143)).toBe('mirrors');
     expect(part(g, 'pompons')).toBeDefined();
     expect(make('yi-four-string', { board: 'carved', head: 'plain' }).getObjectByName('pompons')).toBeUndefined();
+    // The wool hangs clear of the strings and pegs, and only on the painted lute.
+    for (const name of ['wool_balls_pink', 'wool_balls_yellow', 'wool_ball_green', 'yarn_tails_pink', 'yarn_tail_yellow']) {
+      for (const played of ['string_1', 'string_4', 'tuning_pegs']) expect(touches(part(g, name), part(g, played)), name + played).toBe(false);
+      expect(make('yi-four-string').getObjectByName(name)).toBeUndefined();
+    }
   });
   it('turns the dragon forward and holds every piece', () => {
     const d = size(make('yi-four-string'), 'dragon_head'), box = size(make('yi-four-string'), 'pegbox');

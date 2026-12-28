@@ -1372,8 +1372,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     ? (p.carving === false ? { zh: '十八组弦，素面', en: 'Eighteen pairs, plain' } : { zh: '十八组弦，花纹前板', en: 'Eighteen pairs, decorated' })
     : (p.carving === false ? { zh: '十六组弦，素面', en: 'Sixteen pairs, plain' } : { zh: '十六组弦，花纹前板', en: 'Sixteen pairs, decorated' }),
   'yi-four-string': p => p.board === 'carved' ? {
-    zh: '满面雕花的琴箱，正中嵌一面圆镜，镂空一格格向外散开，边上绕着花朵和小方镜。',
-    en: 'Openwork carving covers the board. It spreads from a round mirror, and flowers and small square mirrors circle the rim.',
+    zh: '满面雕花的琴箱，正中嵌一面圆镜，镂空一格格向外散开，边上绕着花朵和小方镜。琴颈旁挂着一串毛线彩球。',
+    en: 'Openwork carving covers the board. It spreads from a round mirror, and flowers and small square mirrors circle the rim. A bunch of woollen balls hangs beside the neck.',
   } : p.head === 'plain'
     ? (p.body === 'octagonal' ? { zh: '小平头，八角琴箱', en: 'Plain head, octagonal body' } : { zh: '小平头，圆琴箱', en: 'Plain head, round body' })
     : (p.body === 'octagonal' ? { zh: '龙头，八角琴箱', en: 'Dragon head, octagonal body' } : { zh: '龙头，圆琴箱', en: 'Dragon head, round body' }),

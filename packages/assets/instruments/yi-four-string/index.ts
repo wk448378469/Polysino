@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'yi-four-string', version: '0.3.0', category: 'instruments', ethnicGroups: ['yi'],
+  id: 'yi-four-string', version: '0.4.0', category: 'instruments', ethnicGroups: ['yi'],
   name: { zh: '彝族龙头四弦', en: 'Yi dragon-head four-string lute' },
   summary: {
     zh: '云南彝族跳舞时弹的琴，也叫月琴：又圆又扁的琴箱，短短的琴颈，顶上一只张着嘴的龙头。新平一带有句话，「听见四弦响，心慌脚板痒」，琴声一起，男女老少就聚拢来跳四弦舞。',
@@ -101,6 +101,18 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
     b.add('mirrors', triMesh([...disc([0, R], .029, 10, .002), ...rim(16, 11.25).flatMap(a => flat([polar(a - 1.8, .149), polar(a + 1.8, .149), polar(a + 2, .137), polar(a - 2, .137)]))]), 'mirror');
   }
 
+  if (carved) {
+    // Woollen balls hang in a bunch beside the neck, two larger ones under the jaw, and yarn tails from the lower rim.
+    const ball = (x: number, y: number, z: number, d: number) => new IcosahedronGeometry(d, 0).translate(x, y, z);
+    b.add('wool_balls_pink', combine([ball(-.028, .478, -.004, .013), ball(.027, .655, .014, .017)]), 'pompon');
+    b.add('wool_balls_yellow', combine([ball(-.033, .457, .001, .0125), ball(-.027, .652, .016, .018)]), 'dragon');
+    b.add('wool_ball_green', ball(-.027, .437, -.003, .0125), 'face', { shade: 1.4 });
+    const [kx, ky] = polar(320, .178);
+    const tail = (dx: number, dz: number) => rod([kx, ky, -.028], [kx + dx, .006, -.028 + dz], .0035, 3, .006);
+    b.add('yarn_tails_pink', combine([tail(.034, .008), tail(.012, -.006)]), 'pompon');
+    b.add('yarn_tail_yellow', tail(.023, .014), 'dragon');
+  }
+
   b.add('neck', loft([{ at: [0, .35, -.011], rx: .0175, ry: .015 }, { at: [0, .53, -.009], rx: .0155, ry: .013 }], { rect: true }), 'wood', { shade: 1.05 });
   b.add('fingerboard', plate([[-.018, .3], [.018, .3], [.0175, .372], [-.0175, .372]], -.0004, F + .0004), 'wood', { shade: 1.05 });
 
@@ -153,7 +165,7 @@ export function createAsset(input: Partial<YiFourStringParams> = {}) {
   b.add('bridge', loft([{ at: [0, BR, -.0004], rx: .034, ry: .0105 }, { at: [0, BR, .007], rx: .03, ry: .0085 }, { at: [0, BR, TOPZ], rx: .026, ry: .003 }], { rect: true }), 'dark', { shade: 1.6 });
   ([[-.0195, -.0105], [-.0135, -.0065], [.0135, .0065], [.0195, .0105]] as const).forEach(([x, n], i) => {
     const peg = pegs[i]!, path: Vector3Tuple[] = [[x, BR, TOPZ + r * .5], [n, NUT, F + .0116 + r * .5], [n, peg[1], PZ + .0042]];
-    b.add(`string_${i + 1}`, combine(path.slice(1).map((v, j) => rod(path[j]!, v, r, 4))), 'bone', { shade: 1.05 });
+    b.add(`string_${i + 1}`, loft(path.map(at => ({ at, rx: r, ry: r })), { sides: 4 }), 'bone', { shade: 1.05 });
   });
 
   b.centerOnGround();
