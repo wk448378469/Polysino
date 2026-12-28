@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-doppa', version: '0.4.0', category: 'clothing', ethnicGroups: ['uyghur'],
+  id: 'uyghur-doppa', version: '0.5.0', category: 'clothing', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族花帽', en: 'Uyghur doppa cap' },
   nativeName: 'دوپپا',
   summary: {
@@ -25,10 +25,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   style: {
-    type: 'choice', default: 'badam', options: ['badam', 'tent', 'pearl', 'scattered'], affects: 'geometry',
-    optionLabels: { badam: { zh: '巴旦木花帽', en: 'Badam (almond)' }, tent: { zh: '塔什干花帽', en: 'Tent-stitched rose' }, pearl: { zh: '串珠花帽', en: 'Pearl-beaded' }, scattered: { zh: '满地散花', en: 'Scattered flowers' } },
+    type: 'choice', default: 'badam', options: ['badam', 'tent', 'wreath', 'pearl', 'scattered'], affects: 'geometry',
+    optionLabels: { badam: { zh: '巴旦木花帽', en: 'Badam (almond)' }, tent: { zh: '塔什干花帽', en: 'Tent-stitched rose' }, wreath: { zh: '花环花帽', en: 'Wreath' }, pearl: { zh: '串珠花帽', en: 'Pearl-beaded' }, scattered: { zh: '满地散花', en: 'Scattered flowers' } },
     label: { zh: '款式', en: 'Style' },
-    describe: { zh: '巴旦木花帽和塔什干花帽四壁直立，后者用斜针满绣几何花朵。串珠花帽从帽口往上收圆。满地散花的四角突起，小花布满帽面。', en: 'The badam and tent-stitched caps have upright walls; the second is covered in geometric roses. The pearl cap rounds inward from the mouth. Scattered flowers cover the whole of a square-cornered cap.' },
+    describe: { zh: '巴旦木花帽和塔什干花帽四壁直立，后者用斜针满绣几何花朵。花环花帽每片一圈枝叶，围着一朵四瓣花。串珠花帽从帽口往上收圆。满地散花的四角突起，小花布满帽面。', en: 'The badam and tent-stitched caps have upright walls; the second is covered in geometric roses. The wreath cap has a ring of leaves round a four-lobed flower on each panel. The pearl cap rounds inward from the mouth. Scattered flowers cover the whole of a square-cornered cap.' },
   },
   height: {
     type: 'range', default: .1, min: .084, max: .112, step: .004, unit: 'm', affects: 'geometry', label: { zh: '帽高', en: 'Height' },
@@ -36,7 +36,7 @@ export const params = defineParams({
   },
   velvetColor: { type: 'color', default: '#1d1d22', label: { zh: '帽面', en: 'Ground' }, describe: { zh: '帽面的绸缎或绒布。', en: 'Silk or velvet of the panels.' } },
   embroideryColor: { type: 'color', default: '#ece8dc', label: { zh: '绣线或米珠', en: 'Thread or beads' }, describe: { zh: '主要花纹的颜色。', en: 'Colour of the main pattern.' } },
-  accentColor: { type: 'color', default: '#c8434f', label: { zh: '配色', en: 'Second colour' }, describe: { zh: '塔什干花帽的花朵、散花的第二种绣线，或串珠帽上的金线。', en: 'The tent-stitched rose, the second thread of the scattered flowers, or the gold thread of the pearl cap.' } },
+  accentColor: { type: 'color', default: '#c8434f', label: { zh: '配色', en: 'Second colour' }, describe: { zh: '塔什干花帽的花朵、花环帽的小花、散花的第二种绣线，或串珠帽上的金线。', en: 'The tent-stitched rose, the small blossoms of the wreath cap, the second thread of the scattered flowers, or the gold thread of the pearl cap.' } },
   edgeColor: { type: 'color', default: '#26262c', label: { zh: '帽口边', en: 'Mouth band' }, describe: { zh: '帽口的绒布镶边。', en: 'The velvet band round the mouth.' } },
 });
 
@@ -45,11 +45,12 @@ export const presets = {
   badam: {},
   tent: { style: 'tent', velvetColor: '#2f7257', embroideryColor: '#efe9d2', accentColor: '#c9203a', edgeColor: '#17171a' },
   gold: { velvetColor: '#1b4537', embroideryColor: '#d8b566', edgeColor: '#141a18' },
+  wreath: { style: 'wreath', velvetColor: '#123c33', embroideryColor: '#dcc48a', accentColor: '#c9a45c', edgeColor: '#1b1c1e' },
   pearl: { style: 'pearl', velvetColor: '#7e2724', embroideryColor: '#f0e2c6', accentColor: '#b58a3c', edgeColor: '#17171a' },
   scattered: { style: 'scattered', velvetColor: '#1f4a40', embroideryColor: '#f0c667', accentColor: '#d6536a', edgeColor: '#17171a' },
 } satisfies Record<string, Partial<UyghurDoppaParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  badam: { zh: '黑白巴旦木', en: 'Black and white badam' }, tent: { zh: '绿地红花', en: 'Red roses on green' }, gold: { zh: '绿绒金珠', en: 'Gold on green velvet' }, pearl: { zh: '米珠花叶', en: 'Pearl flowers' }, scattered: { zh: '绿地散花', en: 'Flowers on green' },
+  badam: { zh: '黑白巴旦木', en: 'Black and white badam' }, tent: { zh: '绿地红花', en: 'Red roses on green' }, gold: { zh: '绿绒金珠', en: 'Gold on green velvet' }, wreath: { zh: '绿绒金线花环', en: 'Gold wreaths on green' }, pearl: { zh: '米珠花叶', en: 'Pearl flowers' }, scattered: { zh: '绿地散花', en: 'Flowers on green' },
 };
 
 type V = Vector3Tuple;
@@ -212,6 +213,41 @@ export function createAsset(input: Partial<UyghurDoppaParams> = {}) {
     bud(B(.0445, .5), .0076);
     // A pale line marks the fold between wall and crown.
     main.push(...across(T + .0013, .0014));
+  } else if (p.style === 'wreath') {
+    // An open ring of leaves round a four-lobed flower, over a running border of long leaves and rosettes.
+    const u = top - T, c: Point2 = [0, T + u * .32];
+    const leaf = (out: V[][], [a, d]: Point2, q: number, l: number, w: number) => {
+      const [x, y] = [Math.cos(q), Math.sin(q)];
+      out.push(...patch([[a, d], [a + x * l * .45 + y * w, d + y * l * .45 - x * w], [a + x * l, d + y * l], [a + x * l * .45 - y * w, d + y * l * .45 + x * w]], .001));
+    };
+    const polar = (q: number, r: number): Point2 => [c[0] + Math.cos(q) * r, c[1] + Math.sin(q) * r];
+    const disc = (out: V[][], [a, d]: Point2, r: number) => out.push(...patch(Array.from({ length: 6 }, (_, i): Point2 => [a + Math.cos(i * 1.0472) * r, d + Math.sin(i * 1.0472) * r]), .001));
+    // Two sprays start below the flower and climb toward the crown without meeting.
+    for (const k of [-1, 1]) for (let i = 0; i < 8; i++) {
+      const q = -Math.PI / 2 + k * (.1 + i * .335), foot = polar(q, .0245), ahead = q + k * Math.PI / 2;
+      leaf(main, foot, ahead - k * .75, .0098, .0023);
+      leaf(main, foot, ahead + k * .75, .0084, .002);
+    }
+    // Four round lobes, drawn as one line inside another.
+    for (const r of [.0125, .0082]) main.push(...thread(closed(Array.from({ length: 16 }, (_, i): Point2 => {
+      const lobe = Math.PI / 4 + Math.floor(i / 4) * Math.PI / 2, q = lobe + (i % 4 - 1.5) * .95, m = polar(lobe, r * .56);
+      return [m[0] + Math.cos(q) * r * .46, m[1] + Math.sin(q) * r * .46];
+    })), .0016, .001));
+    for (let i = 0; i < 4; i++) {
+      const q = i * Math.PI / 2;
+      leaf(main, polar(q + Math.PI / 4, .0006), q + Math.PI / 4, .005, .0016);
+      leaf(main, polar(q, .0112), q, .0062, .0017);
+      disc(second, polar(q + Math.PI / 4, .0165), .002);
+    }
+    const y0 = hem + .003, h = Math.min(.02, T - y0 - .006);
+    main.push(...across(y0, .0014));
+    for (let i = 0; i < 5; i++) {
+      const x = (i - 2) * .0228 - .0015;
+      leaf(second, [x - .0125, y0 + .0012], .62, h * 1.25, .0024);
+      leaf(main, [x + .0095, y0 + .0014], 2.72, h * .85, .0021);
+      disc(second, [x - .0062, y0 + h * .78], .0028);
+      for (const q of [.7, 1.57, 2.44]) leaf(main, [x + .0085, y0 + h * .55], q, h * .42, .0014);
+    }
   } else if (pearl) {
     // A spray from one node: two ribbed leaves below, stems, solid leaves and blossoms above.
     const n: Point2 = [0, .03];

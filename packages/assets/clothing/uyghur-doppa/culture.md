@@ -14,6 +14,7 @@
 | 帽形 | 方口，不戴时可以折平；有接缝起棱和不起棱两类 | 接缝起棱 |
 | 巴旦木花帽 | 黑底白纹，四个巴旦木纹，每片一个，像带弯尾的水滴；素雅，男子多戴。V&A 三顶的照片里，圆头靠近一角，长尾横扫到另一角，墙边每片四个拱形纹 | 默认款式；圆头里绣两个同心圆，每片四个套叠的拱形。「绿绒金珠」的配色取自 FE.16-1983 |
 | 塔什干花帽 | 斜针满绣，绿地上每片一朵几何化的红花，黑绒帽口，棱用黑线；名称来自乌兹别克斯坦的塔什干，如今泛指这类几何花满绣帽，年轻女子戴 | 款式之一，墙上是半朵花，两旁配花苞和阶梯状的叶 |
+| 花环花帽 | 本目录两张照片里的绿绒金线花帽：每片一圈开口的枝叶，围着层层相套的四瓣花，帽口上方一道长叶和小圆花组成的花边，黑布帽口 | 款式之一，枝叶和花边按照片排列，针脚简化 |
 | 串珠花帽 | 图案全用珍珠串成，过去富裕人家女子喜欢戴 | 款式之一，花叶用米珠，枝条用金线 |
 | 满地散花 | 和田一带的塔什干花帽，四角突起，状如升斗，用大地散花图案 | 款式之一，小花布满帽面 |
 | 帽口 | 镶黑绒布边，里子用花布 | 深色宽边，浅色帽里 |
@@ -63,8 +64,8 @@
 | `refs/01-urumqi.jpg` | 在乌鲁木齐买到的绿绒金线花帽，店家说跳舞时戴 | Jasper Lee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uyghur_doppa_from_%C3%9Cr%C3%BCmqi.jpg) |
 | `refs/02-top.jpg` | 同一顶花帽，从上往下看 | Jasper Lee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uyghur_doppa_top-down_view.jpg) |
 
-这顶也是四片帽坯、方口、接缝起棱，和模型的结构一致。它每片绣一个花环，这种花样模型没有做。
+这顶也是四片帽坯、方口、接缝起棱，和模型的结构一致。花环款式照它的花样做（2026-12-28 补）。
 
 ## English summary
 
-A doppa is a square-mouthed skullcap sewn from four matching panels. Raised seams run from the corners to the crown, and the cap folds flat along them. The default badam cap follows the layout of two in the V&A: black silk with one large almond in white on each panel, its tail sweeping from corner to corner, above four arches a side. The tent-stitched cap, known as a tashkent doppa, has a geometric red rose on green. The pearl cap follows one at Minzu University of China, with leaves and blossoms in small beads. The scattered-flower cap rests on written descriptions only. Two women's caps in the V&A measure 14 cm square and 10 cm high; the model uses this size for the other styles as well. The patterns were newly arranged.
+A doppa is a square-mouthed skullcap sewn from four matching panels. Raised seams run from the corners to the crown, and the cap folds flat along them. The default badam cap follows the layout of two in the V&A: black silk with one large almond in white on each panel, its tail sweeping from corner to corner, above four arches a side. The tent-stitched cap, known as a tashkent doppa, has a geometric red rose on green. The wreath cap follows the green velvet one in the photographs, bought in Urumqi. The pearl cap follows one at Minzu University of China, with leaves and blossoms in small beads. The scattered-flower cap rests on written descriptions only. Two women's caps in the V&A measure 14 cm square and 10 cm high; the model uses this size for the other styles as well. The patterns were newly arranged.

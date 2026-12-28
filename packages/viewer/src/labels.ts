@@ -1343,6 +1343,7 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   'uyghur-doppa': p => p.style === 'pearl'
     ? { zh: '串珠花帽，帽口宽、帽身圆', en: 'Pearl-beaded cap, wide at the mouth and rounded above' }
     : p.style === 'tent' ? { zh: '塔什干花帽，每片一朵几何花', en: 'Tent-stitched cap with a geometric rose on each panel' }
+    : p.style === 'wreath' ? { zh: '花环花帽，每片一圈枝叶围着四瓣花', en: 'Wreath cap, leaves ringing a four-lobed flower on each panel' }
     : p.style === 'scattered'
       ? { zh: '小花撒满四片帽坯', en: 'Small flowers scattered over all four panels' }
       : { zh: '巴旦木花帽，长尾扫过每片帽坯', en: 'Badam cap, a long-tailed almond on each panel' },

@@ -127,7 +127,7 @@ function distanceTo(root: Object3D, name: string) {
 
 describe('doppa construction', () => {
   it.each([.084, .1, .112])('keeps the pattern on four panels round a head-sized mouth at height %s', height => {
-    for (const style of ['badam', 'tent', 'pearl', 'scattered']) {
+    for (const style of ['badam', 'tent', 'wreath', 'pearl', 'scattered']) {
       const root = getAsset('uyghur-doppa')!.createAsset({ height, style });
       for (const side of ['front', 'back', 'left', 'right']) {
         const cloth = distanceTo(root, 'panel_' + side), d = vertices(root, 'embroidery_' + side).map(cloth);
@@ -142,6 +142,17 @@ describe('doppa construction', () => {
       expect(up[0]!.point.y).toBeGreaterThan(height * .75);
     }
   });
+});
+
+it('opens each doppa wreath toward the crown and centers a flower in it', () => {
+  const root = getAsset('uyghur-doppa')!.createAsset({ style: 'wreath' });
+  const front = vertices(root, 'embroidery_front').filter(v => v.y > .055), box = new Box3().setFromPoints(front);
+  const gap = (keep: (v: Vector3) => boolean) => Math.min(...front.filter(keep).map(v => Math.abs(v.x)));
+  // The two sprays start side by side below the flower and stay well apart above it.
+  expect(gap(v => v.y < box.min.y + .006)).toBeLessThan(.004);
+  expect(gap(v => v.y > box.max.y - .002)).toBeGreaterThan(.006);
+  expect(box.max.x + box.min.x).toBeCloseTo(0, 3);
+  expect(box.max.x - box.min.x).toBeGreaterThan(.045);
 });
 
 describe('deel construction', () => {
