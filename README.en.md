@@ -248,7 +248,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Lahu gourd mouth organ](packages/assets/instruments/lahu-gourd-sheng/culture.md) | Instruments | height, tassel, colours |
+| [Lahu gourd mouth organ](packages/assets/instruments/lahu-gourd-sheng/culture.md) | Instruments | round or long-necked gourd, height, colours |
 
 ### Maonan
 

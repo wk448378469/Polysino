@@ -148,6 +148,7 @@ describe('collection', () => {
     ['salar-wattle-house', { bays: 'five' }, '五间并排', 'A gallery links five bays across the upper floor'],
     ['hui-ewer', { form: 'chased' }, '壶颈收细', 'The neck is narrow'],
     ['hui-ewer', { lid: false }, '壶盖取下来', 'With the lid off'],
+    ['lahu-gourd-sheng', { gourd: 'long' }, '这只葫芦的颈', 'This gourd has a long, slender neck'],
     ['hui-hanging-jar', { form: 'jar' }, '陶罐肚子大', 'The earthen jar has a big belly'],
     ['hui-hanging-jar', { stopper: false }, '木塞拔掉了', 'The plug is out'],
     ['hui-hanging-jar', { rope: false }, '没有吊绳', 'Without the rope'],

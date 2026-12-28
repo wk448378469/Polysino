@@ -219,8 +219,8 @@ const labels: Record<string, Localized> = {
     en: 'Suns top the tall boards and moons the lower pair. Follow the fern scrolls upward. They recall an ancestral journey and guide the dancers.',
   },
   'lahu-gourd-sheng': {
-    zh: '葫芦的细颈平伸出来，正好作吹口。五根竹管从葫芦里穿过，翻到底下看，能看见露出的管口。',
-    en: 'The long neck of the gourd makes a ready mouthpiece. Five bamboo pipes go right through the gourd. Tilt it to see their open ends underneath.',
+    zh: '葫芦滚圆，短嘴斜着朝下，正好作吹口。五根竹管从葫芦里穿过，翻到底下看，能看见蜡封里的管口。',
+    en: 'The short neck of the round gourd slants down to make a mouthpiece. Five bamboo pipes go right through. Tilt it to see their open ends in the wax underneath.',
   },
   'maonan-flower-hat': {
     zh: '最细密的花藏在帽沿底下。黑黄两色的菱形排成圈，戴帽的人一抬头，旁人才看得见。',
@@ -1046,6 +1046,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.lid === false) return {
       zh: '壶盖取下来，壶口比看上去宽，灌水很方便。把手上的小环就在壶口旁边。',
       en: 'With the lid off, the mouth is wider than it looked and easy to fill. The small eye on the handle sits close to it.',
+    };
+    return undefined;
+  },
+  'lahu-gourd-sheng': p => {
+    if (p.gourd === 'long') return {
+      zh: '这只葫芦的颈又细又长，平平伸出去，吹的人离竹管更远。五根竹管的下端露在葫芦底下。',
+      en: 'This gourd has a long, slender neck that runs out level, so the player sits farther from the pipes. The lower ends of all five show beneath the gourd.',
     };
     return undefined;
   },

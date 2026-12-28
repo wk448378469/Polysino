@@ -248,7 +248,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [拉祜族葫芦笙](packages/assets/instruments/lahu-gourd-sheng/culture.md) | 乐器 | 全高、彩穗、配色 |
+| [拉祜族葫芦笙](packages/assets/instruments/lahu-gourd-sheng/culture.md) | 乐器 | 圆葫芦或长颈葫芦、全高、配色 |
 
 ### 毛南族
 

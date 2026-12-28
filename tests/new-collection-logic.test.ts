@@ -159,8 +159,8 @@ describe('open wind instruments and vessels', () => {
 
   it('joins tone hole walls to both sides of each pipe', () => {
     checkShell(only(make('tajik-eagle-flute', { set: 'single' }), /^single_(flute|finger_holes)$/));
-    checkShell(only(make('lahu-gourd-sheng'), /^(bamboo_pipes|finger_holes)$/));
-    const organ = make('lahu-gourd-sheng');
+    for (const gourd of ['round', 'long']) checkShell(only(make('lahu-gourd-sheng', { gourd }), /^(bamboo_pipes|finger_holes)$/));
+    const organ = make('lahu-gourd-sheng', { gourd: 'long', height: .43 });
     // The ring of pipes stands 35 mm in from the back of the gourd.
     const ringX = box(organ, 'gourd').min.x + .035;
     for (let i = 0; i < 5; i++) {

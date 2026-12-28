@@ -2002,20 +2002,27 @@ describe('Tajik eagle-bone flute', () => {
 });
 
 describe('Lahu gourd mouth organ', () => {
-  it('keeps the proportions of the photographed instrument', () => {
-    const organ = make('lahu-gourd-sheng'), size = new Box3().setFromObject(organ).getSize(new Vector3());
+  it('keeps the round gourd in proportion to the pipes', () => {
+    const organ = make('lahu-gourd-sheng'), h = new Box3().setFromObject(organ).getSize(new Vector3()).y;
+    expect(h).toBeCloseTo(.38, 3);
+    // Measured on the middle one of the three gifts: gourd about .24 of the height.
+    const gourd = new Box3().setFromObject(part(organ, 'gourd')).getSize(new Vector3());
+    expect(Math.abs(gourd.z / h - .237)).toBeLessThan(.01);
+  });
+  it('keeps the proportions of the photographed long-necked instrument', () => {
+    const organ = make('lahu-gourd-sheng', { gourd: 'long', height: .43 }), size = new Box3().setFromObject(organ).getSize(new Vector3());
     expect(size.x).toBeCloseTo(.215, 2);
     expect(size.y).toBeCloseTo(.43, 3);
     expect(size.z).toBeCloseTo(.075, 2);
   });
-  it('passes every pipe through the gourd', () => {
-    const organ = make('lahu-gourd-sheng'), gourd = part(organ, 'gourd'), shell = new Box3().setFromObject(gourd);
+  it.each(['round', 'long'])('passes every pipe through the %s gourd', form => {
+    const organ = make('lahu-gourd-sheng', { gourd: form }), gourd = part(organ, 'gourd'), shell = new Box3().setFromObject(gourd);
     for (const seals of ['wax_seals', 'lower_seals']) for (const seal of copiesOf(part(organ, seals), 5)) {
       expect(touches(seal, gourd)).toBe(true);
       expect(touches(seal, part(organ, 'bamboo_pipes'))).toBe(true);
     }
     expect(new Box3().setFromObject(part(organ, 'bamboo_pipes')).min.y).toBeLessThan(shell.min.y - .002);
-    expect(floatingParts(make('lahu-gourd-sheng', { tassel: true }), .0016)).toEqual([]);
+    expect(floatingParts(make('lahu-gourd-sheng', { gourd: form }), .0016)).toEqual([]);
   });
 });
 
