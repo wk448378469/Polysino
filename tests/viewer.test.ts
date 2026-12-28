@@ -170,6 +170,7 @@ describe('collection', () => {
     ['tibetan-wooden-bowl', { silver: 'rim' }, '银边', 'silver'],
     ['tibetan-wooden-bowl', { silver: 'lined' }, '鎏金小钮', 'gilt boss'],
     ['tibetan-wooden-bowl', { grain: false }, '浅凹', 'recess'],
+    ['miao-silver-bracelet', { weave: 'dragon' }, '两只龙头张着嘴', 'Two dragon heads gape'],
     ['miao-silver-bracelet', { weave: 'plain' }, '素面', 'smooth'],
     ['miao-silver-collar', { coils: 1 }, '一根', 'single'],
     ['miao-silver-collar', { pendant: 'bell' }, '小铃', 'bell'],

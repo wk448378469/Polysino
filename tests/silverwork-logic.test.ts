@@ -2,7 +2,7 @@ import { Box3, Mesh, Raycaster, Vector3, type Group } from 'three';
 import { describe, expect, it } from 'vitest';
 import { createAsset as bracelet } from '../packages/assets/adornment/miao-silver-bracelet/index.ts';
 import { createAsset as collar } from '../packages/assets/adornment/miao-silver-collar/index.ts';
-import { checkShell } from './mesh-assertions.ts';
+import { checkShell, floatingParts } from './mesh-assertions.ts';
 
 describe('Miao silver bracelet', () => {
   it.each(['fine', 'broad', 'plain'] as const)('forms one unbroken %s band around the wrist', weave => {
@@ -26,6 +26,21 @@ describe('Miao silver bracelet', () => {
       }
       expect(hits).toEqual(new Set(model.children.map(m => m.name)));
     }
+  });
+});
+
+describe('Miao dragon bracelet', () => {
+  it('has the recorded size, an open front and every piece attached', () => {
+    for (const diameter of [.05, .069, .07]) expect(floatingParts(bracelet({ weave: 'dragon', diameter }), .0005)).toEqual([]);
+    const model = bracelet({ weave: 'dragon', diameter: .069 });
+    const size = new Box3().setFromObject(model).getSize(new Vector3());
+    expect(Math.abs(size.x - .0953)).toBeLessThan(.003);
+    expect(Math.abs(size.z - .0953)).toBeLessThan(.006);
+    expect(Math.abs(size.y - .0191)).toBeLessThan(.001);
+    // The gap lies to the front; the band is closed behind.
+    const mid = new Vector3(0, size.y / 2, 0);
+    expect(new Raycaster(mid, new Vector3(0, 0, 1)).intersectObjects(model.children)).toHaveLength(0);
+    expect(new Raycaster(mid, new Vector3(0, 0, -1)).intersectObjects(model.children).length).toBeGreaterThan(0);
   });
 });
 

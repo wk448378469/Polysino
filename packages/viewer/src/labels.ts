@@ -1328,6 +1328,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'miao-silver-bracelet': p => {
+    if (p.weave === 'dragon') return {
+      zh: '两只龙头张着嘴，隔着缺口相望。鳞片铺满镯子外侧，贴手腕的一面却是光滑的。',
+      en: 'Two dragon heads gape at each other across the opening. Scales cover the outside, while the face against the wrist is smooth.',
+    };
     if (p.weave === 'plain') return {
       zh: '这款素面银镯通体圆润，粗细均匀。慢慢转动时，一道亮光会沿着银弧移动。',
       en: 'The smooth band has an even, rounded section. Rotate the bracelet to follow a highlight along its curve.',

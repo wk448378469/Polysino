@@ -117,7 +117,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [苗族银角](packages/assets/adornment/miao-silver-horns/culture.md) | 饰品 | 宽、高、二龙戏珠、银扇片、白鸡羽、银帽 |
 | [苗族吊脚楼](packages/assets/dwellings/miao-stilt-house/culture.md) | 民居 | 开间、坡地/平地、底层围栏、青瓦/杉木皮、晾挂收成 |
 | [苗族银项圈](packages/assets/adornment/miao-silver-collar/culture.md) | 饰品 | 内周长、银线股数、前坠、银色 |
-| [苗族编丝银手镯](packages/assets/adornment/miao-silver-bracelet/culture.md) | 饰品 | 内径、镯面编纹、银面与凹纹色 |
+| [苗族银手镯](packages/assets/adornment/miao-silver-bracelet/culture.md) | 饰品 | 内径、镯式（细编、宽编、素面、龙头）、银面与凹纹色 |
 
 ### 侗族
 
