@@ -1,9 +1,9 @@
 import type { BufferGeometry, Vector3Tuple } from 'three';
-import { AssetBuilder, combine, defineParams, loft, quadMesh, resolveParams, rod, triMesh, type AssetMeta, type Localized, type ParamValues } from '@polysino/core';
+import { AssetBuilder, combine, defineParams, loft, quadMesh, resolveParams, rod, surfaceDisc, surfaceRibbon, triMesh, type AssetMeta, type Localized, type ParamValues } from '@polysino/core';
 import { band, section } from '../silverwork.ts';
 
 export const meta: AssetMeta = {
-  id: 'miao-silver-bracelet', version: '0.2.0', category: 'adornment', ethnicGroups: ['miao'],
+  id: 'miao-silver-bracelet', version: '0.3.0', category: 'adornment', ethnicGroups: ['miao'],
   name: { zh: '苗族银手镯', en: 'Miao silver bracelet' },
   summary: {
     zh: '贵州台江施洞的苗族盛装里，手镯有素面的，也有用细银丝编出的。中国民族博物馆收藏的一对编丝银手镯，宽处的纹路斜斜相接，收细处换成一圈圈缠丝，最后露出一小段光亮的镯身。这里单独展示一只，用起伏的折面表现编丝的走向。另有一种开口的龙头镯，两只龙头张着嘴遥遥相对。',
@@ -20,12 +20,13 @@ export const params = defineParams({
     describe: { zh: '按镯身最宽处的内径等比缩放，尺寸为展示估值。', en: 'Scale from the opening at the widest part of the band. Dimensions are illustrative.' },
   },
   weave: {
-    type: 'choice', default: 'fine', options: ['fine', 'broad', 'plain', 'dragon'], affects: 'geometry',
+    type: 'choice', default: 'fine', options: ['fine', 'broad', 'plain', 'dragon', 'pierced'], affects: 'geometry',
     label: { zh: '镯式', en: 'Style' },
     optionLabels: {
       fine: { zh: '细编', en: 'Fine weave' }, broad: { zh: '宽编', en: 'Broad weave' }, plain: { zh: '素面', en: 'Smooth' }, dragon: { zh: '龙头', en: 'Dragon heads' },
+      pierced: { zh: '镂空刻花', en: 'Pierced flowers' },
     },
-    describe: { zh: '编纹有疏有密，也可以换成光素的镯面，或两端作龙头的开口镯。', en: 'A fine or broad weave, a smooth band, or an open bracelet ending in dragon heads.' },
+    describe: { zh: '编纹有疏有密，也可以换成光素的镯面，或两端作龙头的开口镯，或外面鼓起、镂空刻花的方圆镯。', en: 'A fine or broad weave, a smooth band, an open bracelet ending in dragon heads, or a squarish bracelet whose swelling outside is pierced with flowers.' },
   },
   silverColor: {
     type: 'color', default: '#eae7df', label: { zh: '银面', en: 'Silver' },
@@ -41,10 +42,11 @@ export type BraceletParams = ParamValues<typeof params>;
 export const presets = {
   fine: {}, broad: { weave: 'broad', silverColor: '#edeff0', recessColor: '#818b95' }, plain: { weave: 'plain' },
   dragon: { weave: 'dragon', diameter: .069, silverColor: '#c9c6bd', recessColor: '#96928a' },
+  pierced: { weave: 'pierced', diameter: .058, silverColor: '#cfc9b8', recessColor: '#4f493f' },
 } satisfies Record<string, Partial<BraceletParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   fine: { zh: '细编银丝', en: 'Fine weave' }, broad: { zh: '宽纹冷银', en: 'Broad weave' }, plain: { zh: '光素银镯', en: 'Smooth silver' },
-  dragon: { zh: '龙头镯', en: 'Dragon heads' },
+  dragon: { zh: '龙头镯', en: 'Dragon heads' }, pierced: { zh: '镂空刻花镯', en: 'Pierced flowers' },
 };
 
 /** An open bracelet of oval section whose ends are two gaping dragon heads, the gap toward the viewer. Millimetres. */
@@ -91,12 +93,84 @@ function dragons(b: AssetBuilder) {
   b.add('horns_and_whiskers', combine(horns), 'polished_silver', { shade: .92 });
 }
 
+/** A squarish bracelet: smooth inside, roped at both rims, with a swelling outside of pierced flowers. Millimetres. */
+function pierced(b: AssetBuilder) {
+  const N = 40, D = Math.PI / 180;
+  // Four flattened sides, a little wider than deep.
+  const inside = (a: number) => (Math.abs(Math.sin(a) / 27.5) ** 2.7 + Math.abs(Math.cos(a) / 24.5) ** 2.7) ** (-1 / 2.7);
+  const at = (i: number, out: number, y: number): Vector3Tuple => {
+    const a = i * 2 * Math.PI / N, r = inside(a) + out;
+    return [r * Math.sin(a), y, r * Math.cos(a)];
+  };
+  type Row = (i: number) => readonly [number, number];
+  const strip = (lower: Row, upper: Row, pick: (i: number) => boolean = () => true) => Array.from({ length: N }, (_, i) => i).filter(pick)
+    .map(i => [at(i, ...lower(i)), at(i + 1, ...lower(i + 1)), at(i + 1, ...upper(i + 1)), at(i, ...upper(i))]);
+  // Section from the top of the inner wall over the rope to the swelling side.
+  const wall: Row = () => [0, 11.6], lip: Row = () => [1.2, 11.8], step: Row = () => [3.8, 10.8], edge: Row = () => [4.8, 9.8];
+  const rope: Row = i => [2.5, i % 2 ? 12.1 : 12.6];
+  const down = (row: Row): Row => i => [row(i)[0], -row(i)[1]];
+  const both = (lower: Row, upper: Row, pick?: (i: number) => boolean) => [...strip(lower, upper, pick), ...strip(down(upper), down(lower), pick)];
+  b.add('inner_wall', quadMesh([...strip(wall, down(wall)), ...both(lip, wall)]), 'polished_silver', { shade: .85 });
+  b.add('rope_edges', quadMesh([...both(rope, lip), ...both(step, rope, i => i % 2 === 0), ...both(edge, step)]), 'polished_silver');
+  b.add('rope_shadows', quadMesh(both(step, rope, i => i % 2 === 1)), 'recess', { shade: 1.4 });
+
+  // The side is built from flat strips, and the ornament is laid on the same strips.
+  const levels: (readonly [number, number])[] = [[4.8, -9.8], [8.5, -6.4], [9.8, 0], [8.5, 6.4], [4.8, 9.8]];
+  const plate = (i: number) => { const a = Math.abs((i + .5 + N / 2) % N - N / 2) * 360 / N; return a > 63 && a < 90; };
+  const sides = (pick: (i: number) => boolean) => quadMesh(levels.slice(1).flatMap((up, k) => strip(() => levels[k]!, () => up, pick)));
+  b.add('ground', sides(i => !plate(i)), 'recess');
+  b.add('plates', sides(plate), 'polished_silver');
+  const surface = (deg: number, v: number): Vector3Tuple => {
+    const t = (Math.min(.9999, Math.max(-.9999, v)) + 1) * 2, k = Math.floor(t), f = t - k, p0 = levels[k]!, p1 = levels[k + 1]!;
+    return at(deg * N / 360, p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f);
+  };
+  type Path = [number, number][];
+  const line = (path: Path, width: number, lift = .4) => surfaceRibbon(surface, path, width, lift);
+  const silver: BufferGeometry[] = [], fret: BufferGeometry[] = [], joints: BufferGeometry[] = [];
+  const border = (from: number, to: number) => {
+    const n = Math.round((to - from) / 9);
+    for (const v of [-.87, .87]) silver.push(line(Array.from({ length: n + 1 }, (_, i) => [from + (to - from) * i / n, v]), 2.4));
+  };
+  border(-63, 63); border(90, 270);
+  // A winding stem and a curl in each of its hollows. Eleven millimetres of side make one unit of v.
+  const vine = (from: number, to: number, waves: number) => {
+    const span = to - from;
+    const m = waves * 6;
+    silver.push(line(Array.from({ length: m + 1 }, (_, i) => [from + span * i / m, .5 * Math.sin(i / 6 * Math.PI)]), 2.5));
+    for (let w = 0; w < waves; w++) {
+      const c = from + span * (w + .5) / waves, s = w % 2 ? 1 : -1;
+      silver.push(line(Array.from({ length: 9 }, (_, i) => {
+        const turn = i / 8 * 1.35 * 2 * Math.PI, r = 3.7 - 2.5 * i / 8;
+        return [c + s * r * Math.sin(turn) / .62, s * (.22 - r * Math.cos(turn) / 11)];
+      }), 1.9));
+      for (const k of [-1, 1]) silver.push(surfaceDisc(surface, c + k * 6.6, s * .6, 2.3, .45, 5));
+    }
+  };
+  vine(9, 62, 3); vine(-62, -9, 3); vine(91, 180, 4); vine(-180, -91, 4);
+  // One open flower faces front.
+  for (let i = 0; i < 7; i++) silver.push(surfaceDisc(surface, Math.sin(i / 7 * 2 * Math.PI) * 4.5 / .62, Math.cos(i / 7 * 2 * Math.PI) * 4.5 / 11, 2.5, .5, 6));
+  silver.push(surfaceDisc(surface, 0, 0, 2, .8, 7));
+  for (const s of [-1, 1]) {
+    // Squares inside squares fill the plates; a fine joint runs down each side of them.
+    for (const [w, h] of [[10.5, .72], [7.2, .48], [3.9, .24]] as const) {
+      const c = s * 76.5;
+      fret.push(line([[c - w, -h], [c, -h], [c + w, -h], [c + w, 0], [c + w, h], [c, h], [c - w, h], [c - w, 0], [c - w, -h]], .8, .55));
+    }
+    for (const a of [63, 90]) joints.push(line([-.98, -.5, 0, .5, .98].map(v => [s * a, v]), .8, .45));
+  }
+  b.add('flowers', combine(silver), 'polished_silver', { shade: 1.05 });
+  b.add('fret', combine(fret), 'recess');
+  b.add('joints', combine(joints), 'recess', { shade: .5 });
+}
+
 export function createAsset(input: Partial<BraceletParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('polished_silver', p.silverColor).zone('recess', p.recessColor);
   const row = (a: number, r: number) => section(35, a, r, 10);
   if (p.weave === 'dragon') {
     dragons(b);
+  } else if (p.weave === 'pierced') {
+    pierced(b);
   } else if (p.weave === 'plain') {
     b.add('smooth_band', band(...Array.from({ length: 49 }, (_, i) => row(i * Math.PI / 24, 7.5))), 'polished_silver');
   } else {

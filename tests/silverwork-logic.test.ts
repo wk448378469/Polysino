@@ -29,6 +29,27 @@ describe('Miao silver bracelet', () => {
   });
 });
 
+describe('Miao pierced bracelet', () => {
+  it('is squarish, smooth inside, closed all round and in one piece', () => {
+    for (const diameter of [.05, .058, .07]) expect(floatingParts(bracelet({ weave: 'pierced', diameter }), .001)).toEqual([]);
+    const model = bracelet({ weave: 'pierced', diameter: .058 });
+    const size = new Box3().setFromObject(model).getSize(new Vector3());
+    const mid = new Vector3(0, size.y / 2, 0);
+    const inner = Array.from({ length: 72 }, (_, i) => {
+      const a = (i + .3) * Math.PI / 36;
+      const hit = new Raycaster(mid, new Vector3(Math.sin(a), 0, Math.cos(a))).intersectObjects(model.children)[0]!;
+      expect(hit.object.name).toBe('inner_wall');
+      return hit.distance;
+    });
+    // The corners reach farther out than those of an ellipse with the same width and depth.
+    const ellipse = Math.SQRT2 / Math.hypot(1 / inner[0]!, 1 / inner[18]!);
+    for (const i of [9, 27, 45, 63]) expect(inner[i]!).toBeGreaterThan(ellipse * 1.05);
+    // Silver, not the dark ground, fills most of the pierced side.
+    const seen = Array.from({ length: 400 }, (_, i) => new Raycaster(new Vector3((i % 20 - 9.5) * .0022, size.y / 2 + (Math.floor(i / 20) - 9.5) * .0009, 1), new Vector3(0, 0, -1)).intersectObjects(model.children)[0]!.object.name);
+    expect(seen.filter(name => name === 'ground').length).toBeLessThan(200);
+  });
+});
+
 describe('Miao dragon bracelet', () => {
   it('has the recorded size, an open front and every piece attached', () => {
     for (const diameter of [.05, .069, .07]) expect(floatingParts(bracelet({ weave: 'dragon', diameter }), .0005)).toEqual([]);

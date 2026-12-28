@@ -1480,6 +1480,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'miao-silver-bracelet': p => {
+    if (p.weave === 'pierced') return {
+      zh: '镯圈四边略平，里面光滑，外面鼓起一圈镂空的卷草和花叶。侧面的方片上，一个方框套着一个方框。',
+      en: 'The ring is slightly squared and smooth inside. Pierced scrolls and flowers fill its swelling side, and the plate at the side holds squares within squares.',
+    };
     if (p.weave === 'dragon') return {
       zh: '两只龙头张着嘴，隔着缺口相望。鳞片铺满镯子外侧，贴手腕的一面却是光滑的。',
       en: 'Two dragon heads gape at each other across the opening. Scales cover the outside, while the face against the wrist is smooth.',

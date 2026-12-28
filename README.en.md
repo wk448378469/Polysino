@@ -117,7 +117,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Miao silver horns](packages/assets/adornment/miao-silver-horns/culture.md) | Adornment | width, height, dragons, silver fan, feathers, crown |
 | [Miao stilt house](packages/assets/dwellings/miao-stilt-house/culture.md) | Dwellings | bays, slope/level, pen below, tile/bark roof, harvest |
 | [Miao silver collar](packages/assets/adornment/miao-silver-collar/culture.md) | Adornment | form (twisted wire or crescents), inner circumference, wire strands, pendant, silver tone |
-| [Miao silver bracelet](packages/assets/adornment/miao-silver-bracelet/culture.md) | Adornment | inside diameter, style (fine or broad weave, smooth, dragon heads), silver and recess tones |
+| [Miao silver bracelet](packages/assets/adornment/miao-silver-bracelet/culture.md) | Adornment | inside diameter, style (fine or broad weave, smooth, dragon heads, pierced flowers), silver and recess tones |
 
 ### Dong
 
