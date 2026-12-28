@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'kyrgyz-felt-hat', version: '0.2.0', category: 'clothing', ethnicGroups: ['kyrgyz'],
+  id: 'kyrgyz-felt-hat', version: '0.3.0', category: 'clothing', ethnicGroups: ['kyrgyz'],
   name: { zh: '柯尔克孜族白毡帽', en: 'Kyrgyz white felt hat' },
   summary: {
     zh: '帕米尔和天山之间的柯尔克孜族男子常戴这种高顶白毡帽，史诗《玛纳斯》里也有它的身影。四片羊毛毡缝成方圆相间的帽顶，像一座积雪的山峰。帽檐里子镶黑布，翻起来是一圈黑边，日晒时也可以放下来遮阳。',
@@ -83,8 +83,8 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
     if (dark.length) b.add(name + '_seams', quadMesh(dark), seam);
     last = next;
   };
-  strip('lining_peak', row(60, 20 + 182 * tall, .06), 'felt', .6);
-  strip('lining_wall', row(85, 20 + 78 * tall, .02), 'felt', .66);
+  strip('lining_peak', row(55, 20 + 182 * tall, .06), 'felt', .6);
+  strip('lining_wall', row(84, 20 + 60 * tall, .02), 'felt', .66);
   strip('lining_base', row(86, 20), 'felt', .72);
   if (p.brim === 'up') {
     // The brim rolls outward as it rises. A black facing is slit at the two side seams, so the edge dips there.
@@ -109,7 +109,7 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
     strip('brim_binding', row(118, 13), 'trim');
     strip('brim_top', row(104, 42, .01), 'felt', 1, 'trim');
   }
-  const crown: [number, number, number][] = [[94, 27, 0], [96, 70, .02], [94, 125, .05], [86, 182, .08], [70, 216, .09], [38, 234, .08], [0, 239, 0]];
+  const crown: [number, number, number][] = [[94, 27, 0], [93, 70, .02], [87, 125, .05], [77, 182, .08], [61, 216, .09], [33, 234, .08], [0, 239, 0]];
   crown.slice(p.brim === 'up' ? 0 : 1).forEach(([r, y, sq], i) => strip('crown_' + (i + 1), row(r, 20 + (y - 20) * tall, sq), 'felt', 1, 'trim'));
 
   if (p.embroidery) {
@@ -125,15 +125,14 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
     };
     for (let q = 0; q < 4; q++) {
       const s = panel(q);
-      const stitch = (path: readonly Point2[], width: number, lift: number) => [1, -1].flatMap(m => [1, -1].map(n => {
-        const line = path.map(([x, y]) => [45 + m * x / 1.62, 122 + n * y] as const);
-        return surfaceRibbon(s, line, width, lift);
-      }));
+      const stitch = (path: readonly Point2[], width: number, lift: number) => [1, -1].map(m =>
+        surfaceRibbon(s, path.map(([x, y]) => [45 + m * x / 1.62, 122 + y] as const), width, lift));
       b.add('embroidery_' + (q + 1), combine([
-        ...stitch([[1, 11], [3, 21], [9, 28], [16, 26], [18, 19], [13, 15], [9, 19]], 3.2, 1.2),
-        ...stitch([[8, 1], [13, 7], [21, 10], [27, 6], [25, 1.5], [21, 3]], 3.2, 1.35),
-        ...stitch([[.8, 27], [2, 36], [7, 41], [11, 37], [8, 33]], 3, 1.5),
-        ...stitch([[0, 8.5], [7, 0]], 2.4, 1.65),
+        // A pair of ram's horns curl out from one stem, with a bud above and below.
+        ...stitch([[0, -31], [6, -23], [3, -15], [2, -5], [5, 6], [13, 13], [23, 12], [30, 4], [30, -7], [23, -14], [14, -12], [11, -4], [16, 2], [22, -1], [20, -6]], 4, 1.2),
+        ...stitch([[0, 31], [6, 24], [3, 17], [5, 6]], 4, 1.4),
+        ...stitch([[13, 13], [17, 20], [24, 20]], 3.2, 1.3),
+        ...stitch([[14, -12], [16, -20], [23, -21]], 3.2, 1.3),
       ]), 'thread');
     }
   }

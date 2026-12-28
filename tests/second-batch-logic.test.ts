@@ -513,6 +513,14 @@ describe('Kyrgyz felt hat', () => {
     expect(floatingParts(g, .0016)).toEqual([]);
   });
 
+  it.each(['up', 'down'])('narrows the crown towards the top with the brim %s', brim => {
+    const g = make('kyrgyz-felt-hat', { brim, embroidery: false });
+    const half = (y: number) => 1 - hits(g, [1, y, .02], [-1, 0, 0])[0]!.distance;
+    const [low, middle, high] = [half(.1), half(.16), half(.21)];
+    expect(middle).toBeLessThan(low - .004);
+    expect(high).toBeLessThan(middle - .008);
+  });
+
   it('slits only the black-faced brim, at the sides', () => {
     const edge = (facing: string, x: number, z: number) => {
       const g = make('kyrgyz-felt-hat', { facing });
