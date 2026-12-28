@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 123 models across 55 ethnic groups. The viewer lists shared traditions under each relevant group.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 124 models across 55 ethnic groups. The viewer lists shared traditions under each relevant group.
 
 ## Features
 
@@ -287,6 +287,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Hui ablution ewer](packages/assets/household/hui-ewer/culture.md) | Household | form (egg-shaped, narrow neck, chased petals), height, finish, lid, body colour |
+| [Hui hanging jar](packages/assets/household/hui-hanging-jar/culture.md) | Household | copper cylinder or earthen jar, height, rope, stopper |
 
 ### Jino
 

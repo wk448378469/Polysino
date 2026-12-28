@@ -250,6 +250,10 @@ const labels: Record<string, Localized> = {
     zh: '壶身像一只鸡蛋，尖顶壶盖由一圈圈铜棱叠成。短弯嘴缓缓出水，冲洗时用的始终是干净的活水。',
     en: 'The body is shaped like an egg, under a pointed lid of stacked copper rings. The short curved spout pours a thin stream, so the water for washing is always running.',
   },
+  'hui-hanging-jar': {
+    zh: '洗大净时，水从筒底的短管流下来，用过的水不再回到罐里。两边的耳朵套着绳子，挂上铁钩就能悬在头顶。',
+    en: 'For the full ablution, water runs from the short pipe near the foot and never returns to the jar. Rope nooses round the two ears hang it overhead from an iron hook.',
+  },
   'jino-sun-drum': {
     zh: '两端各有一圈木楔，像太阳的光芒。鼓皮是带毛的黄牛皮，中间磨得发白。鼓身侧面开着方形音孔。',
     en: 'A ring of pegs surrounds each end like rays of the sun. The cowhide still has its hair, worn pale in the middle. Square sound holes open on the sides.',
@@ -1042,6 +1046,21 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.lid === false) return {
       zh: '壶盖取下来，壶口比看上去宽，灌水很方便。把手上的小环就在壶口旁边。',
       en: 'With the lid off, the mouth is wider than it looked and easy to fill. The small eye on the handle sits close to it.',
+    };
+    return undefined;
+  },
+  'hui-hanging-jar': p => {
+    if (p.form === 'jar') return {
+      zh: '陶罐肚子大、底子小，水孔开在罐底正中。转到下面看，孔里塞着木塞，沐浴时才拔掉。',
+      en: 'The earthen jar has a big belly and a small base with a hole in its middle. Look from below to see the wooden plug that is pulled out for washing.',
+    };
+    if (p.stopper === false) return {
+      zh: '木塞拔掉了，短管敞着口。罐里装满水，挂起来就能冲洗。',
+      en: 'The plug is out and the short pipe is open. Filled and hung up, the jar is ready for washing.',
+    };
+    if (p.rope === false) return {
+      zh: '没有吊绳，铜筒上窄下宽的样子更清楚，口沿有两道棱。',
+      en: 'Without the rope, it is easier to see how the copper cylinder widens toward the foot. Two ridges run round its rim.',
     };
     return undefined;
   },

@@ -2114,3 +2114,20 @@ describe('Salar mouth harp', () => {
     else expect(wire.max.y).toBeGreaterThan(.01);
   });
 });
+
+describe('Hui hanging jar', () => {
+  const box = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
+  it.each([{}, { form: 'jar' }, { height: .22 }, { height: .36 }, { form: 'jar', height: .36 }, { stopper: false }, { rope: false }, { form: 'jar', rope: false }])('holds water and hangs by its ears on %j', input => {
+    const g = make('hui-hanging-jar', input);
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const body = box(g, 'body'), h = body.max.y - body.min.y;
+    // Open at the top, with the floor near the foot.
+    const inside = hits(only(make('hui-hanging-jar', input), 'body'), [.04, 1, .003], [0, -1, 0]);
+    expect(inside[0]!.point.y).toBeLessThan(body.min.y + h * .12);
+  });
+  it('plugs the hole in the base of the earthen jar', () => {
+    const through = (stopper: boolean) => hits(make('hui-hanging-jar', { form: 'jar', rope: false, stopper }), [.001, -.1, .001], [0, 1, 0]).length;
+    expect(through(true)).toBeGreaterThan(0);
+    expect(through(false)).toBe(0);
+  });
+});

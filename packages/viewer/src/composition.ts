@@ -15,7 +15,7 @@ const angles: Record<string, [number, number]> = {
   'jing-monochord': [28, 20], 'wa-wooden-drum': [34, 38], 'wa-silver-box': [20, 30], 'hani-cowrie-belt': [12, 48], 'buyei-applique-band': [10, 58], 'yao-tasselled-comb': [8, 62], 'qiang-watchtower': [32, 12], 'tujia-brocade': [-14, 6],
   'tao-plank-boat': [26, 20], 'tajik-eagle-flute': [24, 38], 'kyrgyz-felt-hat': [30, 14], 'jingpo-festival-pillars': [20, 7],
   'lahu-gourd-sheng': [24, 12], 'maonan-flower-hat': [-18, 8], 'baoan-knife': [18, 6], 'lisu-crossbow': [30, 40],
-  'manchu-platform-shoes': [46, 20], 'yugur-tassel-hat': [22, 14], 'hui-ewer': [18, 14], 'jino-sun-drum': [28, 14],
+  'manchu-platform-shoes': [46, 20], 'yugur-tassel-hat': [22, 14], 'hui-ewer': [18, 14], 'hui-hanging-jar': [22, 14], 'jino-sun-drum': [28, 14],
   'tu-wheel-swing': [28, 16], 'dai-bamboo-house': [27, 14], 'li-boat-house': [34, 18],
   'blang-ding': [24, 10], 'pumi-goat-lute': [24, 9], 'kyrgyz-komuz': [-24, 10], 'uyghur-satar': [27, 11], 'uyghur-khushtar': [31, 13], 'uyghur-qalun': [30, 19], 'dombra': [28, 11], 'nu-dabiya': [26, 10], 'nu-bamboo-cup': [24, 28], 'bai-coin-drum': [131, 23], 'lisu-waist-fiddle': [26, 14], 'naxi-hand-drum': [28, 42], 'jingpo-horn-oboe': [32, 26], 'achang-husa-knife': [34, 15], 'derung-bamboo-bag': [26, 26], 'qiang-flute': [28, 34],
   'manchu-octagonal-drum': [44, 19], 'sapayi': [24, 16], 'gelao-bamboo-ball': [24, 20], 'mulao-coal-pot': [26, 18],

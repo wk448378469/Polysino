@@ -39,7 +39,7 @@
 - [x] 傈僳族 · `lisu-crossbow`、`lisu-waist-fiddle`
 - [x] 满族 · `manchu-platform-shoes`、`manchu-octagonal-drum`
 - [x] 裕固族 · `yugur-tassel-hat`
-- [x] 回族 · `hui-ewer`
+- [x] 回族 · `hui-ewer`、`hui-hanging-jar`
 - [x] 基诺族 · `jino-sun-drum`
 - [x] 土族 · `tu-wheel-swing`
 - [x] 布依族 · `buyei-slab-house`、`buyei-applique-band`

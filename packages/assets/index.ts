@@ -89,6 +89,7 @@ import * as lisuCrossbow from './tools/lisu-crossbow/index.ts';
 import * as manchuPlatformShoes from './clothing/manchu-platform-shoes/index.ts';
 import * as yugurTasselHat from './clothing/yugur-tassel-hat/index.ts';
 import * as huiEwer from './household/hui-ewer/index.ts';
+import * as huiHangingJar from './household/hui-hanging-jar/index.ts';
 import * as jinoSunDrum from './instruments/jino-sun-drum/index.ts';
 import * as tuWheelSwing from './games/tu-wheel-swing/index.ts';
 import * as daiBambooHouse from './dwellings/dai-bamboo-house/index.ts';
@@ -213,6 +214,7 @@ export const assets: readonly AssetModule[] = [
   manchuPlatformShoes,
   yugurTasselHat,
   huiEwer,
+  huiHangingJar,
   jinoSunDrum,
   tuWheelSwing,
   daiBambooHouse,
