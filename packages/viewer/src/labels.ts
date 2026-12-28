@@ -1396,7 +1396,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   'uyghur-aijieke': p => p.form === 'hami'
     ? { zh: '哈密艾捷克，十根共鸣弦', en: 'Hami form, ten sympathetic strings' }
     : { zh: '四弦艾捷克', en: 'Four-string form' },
-  'uyghur-khushtar': p => p.sympathetic === false
+  'uyghur-khushtar': p => p.decoration === 'inlaid'
+    ? { zh: '面板边缘嵌着一圈黑白尖齿，指板上一串菱形，百灵鸟翘着尾巴', en: 'Black and white teeth edge the board, diamonds climb the fingerboard, and the skylark lifts its tail' }
+    : p.sympathetic === false
     ? { zh: '四根主弦', en: 'Four strings' }
     : { zh: '四根主弦，七根共鸣弦', en: 'Four strings and seven sympathetic' },
   'jing-monochord': p => {

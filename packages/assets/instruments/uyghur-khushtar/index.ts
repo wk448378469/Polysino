@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-khushtar', version: '0.2.0', category: 'instruments', ethnicGroups: ['uyghur'],
+  id: 'uyghur-khushtar', version: '0.3.0', category: 'instruments', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族胡西塔尔', en: 'Uyghur khushtar' },
   summary: {
     zh: '琴头雕着一只昂首的百灵鸟。二十世纪七十年代，制琴师吐尔逊江照着石窟壁画和文物图像，把失传的古琴重新做了出来。四根弦用弓拉，指板旁还有七根细弦跟着轻轻共鸣。',
@@ -23,6 +23,11 @@ export const meta: AssetMeta = {
 };
 
 export const params = defineParams({
+  decoration: {
+    type: 'choice', default: 'plain', options: ['plain', 'inlaid'], affects: 'geometry', label: { zh: '装饰', en: 'Decoration' },
+    optionLabels: { plain: { zh: '素面', en: 'Plain' }, inlaid: { zh: '骨饰', en: 'Inlaid' } },
+    describe: { zh: '骨饰款沿面板边缘嵌一圈黑白尖齿，指板嵌一串菱形，百灵鸟翘着尾巴。', en: 'The inlaid fiddle has black and white teeth round the soundboard and a chain of diamonds on the fingerboard. Its skylark holds up its tail.' },
+  },
   sympathetic: {
     type: 'toggle', default: true, affects: 'geometry', label: { zh: '共鸣弦', en: 'Sympathetic strings' },
     describe: { zh: '七根不用弓拉的细钢弦，会随主弦共振。合奏时嫌余音杂，也有不装的。', en: 'Seven thin steel strings that are never bowed but ring with the others. Some fiddles leave them out for ensemble playing.' },
@@ -40,10 +45,11 @@ export type UyghurKhushtarParams = ParamValues<typeof params>;
 export const presets = {
   chestnut: {},
   pale: { woodColor: '#b0743f', topColor: '#d9a865' },
+  inlaid: { decoration: 'inlaid', woodColor: '#a5632f', topColor: '#dfa22e', darkColor: '#b06f30' },
   fourStrings: { sympathetic: false },
 } satisfies Record<string, Partial<UyghurKhushtarParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  chestnut: { zh: '棕漆', en: 'Brown varnish' }, pale: { zh: '浅漆', en: 'Pale varnish' }, fourStrings: { zh: '只有四根主弦', en: 'Four strings only' },
+  chestnut: { zh: '棕漆', en: 'Brown varnish' }, pale: { zh: '浅漆', en: 'Pale varnish' }, inlaid: { zh: '黄面骨饰', en: 'Yellow, inlaid' }, fourStrings: { zh: '只有四根主弦', en: 'Four strings only' },
 };
 
 /** Bowl sections: height, half-width, depth behind the board, scoop cut into the edge. */
@@ -73,7 +79,9 @@ const lid = (ring: Vector3Tuple[], up: boolean) => ring.slice(2).map((_, i) => u
 export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('wood', p.woodColor).zone('top', p.topColor).zone('dark', p.darkColor)
-    .zone('bone', '#e4d6b4').zone('string', '#cfc9b8').zone('hair', '#ece5d4');
+    .zone('bone', '#e4d6b4').zone('ink', '#1f1a18').zone('string', '#cfc9b8').zone('hair', '#ece5d4');
+  const inlaid = p.decoration === 'inlaid';
+  const wire = (path: Vector3Tuple[], r: number) => loft(path.map(at => ({ at, rx: r, ry: r })), { sides: 3 });
   const TOP = .345, NUT = .475, BOX = .56;
 
   const outer = BOWL.map(s => section(s, 0));
@@ -115,6 +123,36 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
   b.add('fingerboard', loft([{ at: [0, .243, .0053], rx: half(.243), ry: .0027 }, { at: [0, NUT - .001, .0053], rx: .0125, ry: .0027 }], { rect: true }), 'dark');
   b.add('nut', box([.025, .004, .0075], [0, NUT + .001, .0065]), 'bone');
 
+  if (inlaid) {
+    // White strips with black teeth follow the edge of the board; diamonds run up the fingerboard.
+    const run = [[.0425, .024], ...edge.filter(([, y]) => y > .03 && y < .32), [.0265, .33]] as Point2[];
+    const leg = run.slice(1).map((q, i) => Math.hypot(q[0] - run[i]![0], q[1] - run[i]![1])), all = leg.reduce((a, c) => a + c, 0), N = 15;
+    const on = (t: number): Point2 => {
+      let s = t * all, i = 0;
+      while (i < leg.length - 1 && s > leg[i]!) s -= leg[i++]!;
+      return [0, 1].map(k => run[i]![k]! + (run[i + 1]![k]! - run[i]![k]!) * s / leg[i]!) as unknown as Point2;
+    };
+    const lift = ([x, y]: Point2, k: number, up: number): Vector3Tuple => [k * x, y, drop(x) + up];
+    // Outer and inner edge of the strip at each step, square to the outline.
+    const step = Array.from({ length: N + 1 }, (_, i) => {
+      const [m, n, q] = [on(Math.max(0, (i - .5) / N)), on(Math.min(1, (i + .5) / N)), on(i / N)], l = Math.hypot(n[0] - m[0], n[1] - m[1]);
+      return [q, [q[0] - (n[1] - m[1]) / l * .0085, q[1] + (n[0] - m[0]) / l * .0085]] as [Point2, Point2];
+    });
+    const strips: Vector3Tuple[][] = [], teeth: Vector3Tuple[][] = [];
+    for (const k of [1, -1]) for (let i = 0; i < N; i++) {
+      const [[a, c], [e, f]] = [step[i]!, step[i + 1]!], q = [lift(a, k, .0004), lift(e, k, .0004), lift(f, k, .0004), lift(c, k, .0004)];
+      const mid: Point2 = [(c[0] + f[0]) / 2, (c[1] + f[1]) / 2], t = [lift(a, k, .0008), lift(e, k, .0008), lift(mid, k, .0008)];
+      strips.push(k > 0 ? q : q.reverse()); teeth.push(k > 0 ? t : t.reverse());
+    }
+    const face = .0083;
+    b.add('edge_inlay', quadMesh(strips), 'bone');
+    b.add('edge_teeth', triMesh(teeth), 'ink');
+    b.add('fingerboard_inlay', quadMesh([
+      ...[.275, .315, .355, .395, .435].map((y): Vector3Tuple[] => [[0, y - .017, face], [half(y) * .62, y, face], [0, y + .017, face], [-half(y) * .62, y, face]]),
+      ...[1, -1].map((k): Vector3Tuple[] => { const q = [[.243, 1], [NUT - .001, 1], [NUT - .001, .86], [.243, .86]].map(([y, s]): Vector3Tuple => [k * half(y!) * s!, y!, face]); return k > 0 ? q : q.reverse(); }),
+    ]), 'bone');
+  }
+
   // Peg box, open front and back, and the skylark that crowns it.
   const pz = -.0085;
   b.add('peg_box', extrudeShape(shapeFrom([[-.0125, NUT], [.0125, NUT], [.0112, BOX], [-.0112, BOX]],
@@ -124,6 +162,7 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
     { at: [0, BOX + .04, pz + .003], rx: .0078, ry: .008 }, { at: [0, BOX + .049, pz + .005], rx: .0088, ry: .0098 }, { at: [0, BOX + .058, pz + .009], rx: .0056, ry: .0062 },
     { at: [0, BOX + .065, pz + .018], rx: .0012, ry: .0012 },
   ], { sides: 8 }), 'wood', { shade: 1.05 });
+  if (inlaid) b.add('skylark_tail', loft([{ at: [0, BOX + .014, pz - .01], rx: .005, ry: .002 }, { at: [0, BOX + .05, pz - .029], rx: .013, ry: .0014 }], { rect: true }), 'wood', { shade: .92 });
   b.add('skylark_eyes', combine([-1, 1].map(k => box([.0022, .0026, .0026], [k * .0074, BOX + .053, pz + .011]))), 'dark');
 
   // Outer strings go to the lower pegs, so no two strings cross.
@@ -136,11 +175,11 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
   const BR = .172, crown = .022, sr = .0006;
   b.add('bridge', loft([{ at: [0, BR, -.0018], rx: .03, ry: .0035 }, { at: [0, BR, crown], rx: .024, ry: .0012 }], { rect: true }), 'bone');
   b.add('tailpiece', loft([{ at: [0, .032, .0055], rx: .006, ry: .0012 }, { at: [0, .125, .0145], rx: .021, ry: .0014 }], { rect: true }), 'dark');
-  b.add('tail_loop', combine([rod([0, .034, .0055], [0, -.0005, .0005], .0012, 4), rod([0, .0005, .0008], [0, -.007, -.004], .0012, 4)]), 'dark');
+  b.add('tail_loop', wire([[0, .034, .0055], [0, 0, .0006], [0, -.007, -.004]], .0013), 'dark');
   b.add('main_strings', combine(pegs.flatMap(([k, y], i) => {
     const s = i - 1.5;
     const path: Vector3Tuple[] = [[s * .0095, .123, .016], [s * .011, BR, crown + sr * .5], [s * .0056, NUT + .001, .0102 + sr * .5], [k * (y < .04 ? .0054 : .003), NUT + y, pz + .0032]];
-    return path.slice(1).map((q, j) => rod(path[j]!, q, sr, 3));
+    return [wire(path, sr)];
   })), 'string');
 
   if (p.sympathetic) {
@@ -150,7 +189,7 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
     b.add('sympathetic_strings', combine(row.flatMap(({ x, y }) => {
       const e = -half(y) + .0035;
       const path: Vector3Tuple[] = [[x * .8, -.0003, .0004], [x, BR, .0098], [e, y, .0085], [e, y, -.003]];
-      return path.slice(1).map((q, j) => rod(path[j]!, q, .00045, 3));
+      return [wire(path.slice(0, 3), .00045), rod(path[2]!, path[3]!, .00045, 3)];
     })), 'string', { shade: .9 });
   }
 
@@ -165,7 +204,7 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
     const y = .208, z = crown + sr * 1.5 - (crown - .0102) * (y - BR) / (NUT + .001 - BR), h = .33;
     const place = (g: BufferGeometry) => g.rotateZ(.7).translate(0, y, z);
     b.add('bow_hair', place(box([h * 2, .009, .0008], [0, 0, .0003])), 'hair');
-    b.add('bow_stick', place(loft([[-h - .025, .02], [-h * .4, .0155], [h * .4, .0155], [h, .02]].map(([x, d]) => ({ at: [x!, 0, d!] as Vector3Tuple, rx: .0035, ry: .0035 })), { sides: 6, side: [0, 1, 0] })), 'wood', { shade: .7 });
+    b.add('bow_stick', place(loft([[-h - .025, .02], [-h * .4, .0155], [h * .4, .0155], [h, .02]].map(([x, d]) => ({ at: [x!, 0, d!] as Vector3Tuple, rx: .0035, ry: .0035 })), { sides: 4, side: [0, 1, 0] })), 'wood', { shade: .7 });
     b.add('bow_ends', place(combine([box([.045, .011, .0185], [-h + .012, 0, .0095]), box([.014, .01, .0205], [h - .004, 0, .0105])])), 'dark');
   }
   b.centerOnGround();

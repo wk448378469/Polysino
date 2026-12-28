@@ -1441,6 +1441,21 @@ describe('atlas silk drops', () => {
 });
 
 describe('khushtar', () => {
+  it('lays the bone inlay on the board and fingerboard', () => {
+    const g = make('uyghur-khushtar', { decoration: 'inlaid', bow: false });
+    expect(floatingParts(g, .0016)).toEqual([]);
+    for (const [name, base] of [['edge_inlay', 'soundboard'], ['edge_teeth', 'soundboard'], ['fingerboard_inlay', 'fingerboard']] as const) {
+      const pos = part(g, name).geometry.getAttribute('position'), under = only(make('uyghur-khushtar', { decoration: 'inlaid', bow: false }), base);
+      for (let i = 0; i < pos.count; i += 3) {
+        const c = [0, 1, 2].map(k => (pos.getComponent(i, k) + pos.getComponent(i + 1, k) + pos.getComponent(i + 2, k)) / 3) as [number, number, number];
+        const hit = hits(under, [c[0], c[1], 1], [0, 0, -1])[0];
+        expect(hit, name).toBeDefined();
+        const gap = c[2] - hit!.point.z;
+        expect(gap, name).toBeGreaterThan(.0001);
+        expect(gap, name).toBeLessThan(.0012);
+      }
+    }
+  });
   const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
   it('has the published sizes', () => {
     const g = make('uyghur-khushtar', { bow: false });
