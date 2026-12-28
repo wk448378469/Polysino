@@ -5,14 +5,14 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'buyei-slab-house', version: '0.1.0', category: 'dwellings', ethnicGroups: ['buyei'],
+  id: 'buyei-slab-house', version: '0.2.0', category: 'dwellings', ethnicGroups: ['buyei'],
   name: { zh: '布依族石板房', en: 'Buyei stone-slab house' },
   summary: {
     zh: '贵州镇宁一带的山石能一层层揭开，厚的砌墙，薄的当瓦。布依族人用它盖房，从屋基到屋顶都是石头，里面却立着一副木架，真正承重的是木柱。两侧房间底下关牛养猪，中间堂屋踩着实地，要登石阶才进得了门。',
     en: 'The rock around Zhenning in Guizhou splits into sheets, thick ones for walls and thin ones for roofs. A Buyei house looks like solid stone from footing to ridge, yet a timber frame inside carries the load. Cattle and pigs live under the side rooms. The central hall stands on firm ground, up a flight of stone steps.',
   },
   tags: ['贵州', '镇宁', '安顺', '石头寨', '高荡', '喀斯特', '片石', '石板瓦', 'Guizhou', 'Zhenning', 'Anshun', 'stone', 'slate roof', 'karst', 'house'],
-  dimensions: [10.3, 6.35, 9.384], triangleBudget: 5000, license: 'CC-BY-4.0',
+  dimensions: [9.926, 6.642, 9.37], triangleBudget: 5000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -23,26 +23,26 @@ export const params = defineParams({
     describe: { zh: '三间或五间一幢。', en: 'Three or five bays.' },
   },
   roof: {
-    type: 'choice', options: ['diamond', 'scale'], default: 'diamond', affects: 'geometry',
+    type: 'choice', options: ['scale', 'diamond'], default: 'scale', affects: 'geometry',
     label: { zh: '铺顶', en: 'Roof pattern' },
     optionLabels: { diamond: { zh: '菱形', en: 'Diamond' }, scale: { zh: '鳞纹', en: 'Fish scale' } },
     describe: { zh: '石板铺成菱形，或随料铺成鳞纹。', en: 'Slabs laid as diamonds or in fish-scale courses.' },
   },
   pen: { type: 'toggle', default: true, affects: 'geometry', label: { zh: '畜圈门', en: 'Pen doors' }, describe: { zh: '两侧房间下面关牲口的矮门。', en: 'Low doors to the animal pens beneath the side rooms.' } },
-  wallColor: { type: 'color', default: '#b3a88f', label: { zh: '墙石', en: 'Wall stone' }, describe: { zh: '浅灰到土黄的石块。', en: 'Pale grey to buff blocks.' } },
-  slabColor: { type: 'color', default: '#8b8c86', label: { zh: '石板瓦', en: 'Roof slabs' }, describe: { zh: '薄石板屋顶。', en: 'Thin stone roof slabs.' } },
+  wallColor: { type: 'color', default: '#aaa69b', label: { zh: '墙石', en: 'Wall stone' }, describe: { zh: '灰白的扁薄石块，夹着少许黄褐。', en: 'Thin, pale gray blocks, some of them buff.' } },
+  slabColor: { type: 'color', default: '#a3a49f', label: { zh: '石板瓦', en: 'Roof slabs' }, describe: { zh: '薄石板屋顶。', en: 'Thin stone roof slabs.' } },
   woodColor: { type: 'color', default: '#6d4a30', label: { zh: '木件', en: 'Timber' }, describe: { zh: '门窗、檩条和椽子。', en: 'Doors, windows, purlins and rafters.' } },
 });
 
 export type BuyeiSlabHouseParams = ParamValues<typeof params>;
 export const presets = {
   three: {},
-  scale: { roof: 'scale', wallColor: '#9a9689', slabColor: '#74797a' },
-  five: { bays: 'five', wallColor: '#beb08e' },
+  diamond: { roof: 'diamond' },
+  five: { bays: 'five', wallColor: '#beb08e', slabColor: '#8b8c86' },
 } satisfies Record<string, Partial<BuyeiSlabHouseParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  three: { zh: '三间菱纹', en: 'Three bays, diamonds' },
-  scale: { zh: '鳞纹顶', en: 'Fish-scale roof' },
+  three: { zh: '三间鳞纹', en: 'Three bays, fish scale' },
+  diamond: { zh: '菱纹顶', en: 'Diamond roof' },
   five: { zh: '五间大屋', en: 'Five bays' },
 };
 
@@ -66,8 +66,8 @@ export function createAsset(input: Partial<BuyeiSlabHouseParams> = {}) {
   }
   piles.forEach((g, i) => b.add('wall_stones_' + ['light', 'middle', 'dark'][i]!, combine(g), 'wall', { shade: [1.08, .94, .8][i]! }));
   // Roof deck, then loose slabs lapped down each slope.
-  const over = .5, gx = hx + .35, R = Math.hypot(1, slope), run = (hz + over) * R;
-  const up = (x: number, s: number, k: number, o: number): Vector3Tuple => { const z = s / R; return [x * k, ridge + .16 - z * slope + o / R, (z + o * slope / R) * k]; };
+  const over = .5, gx = hx + .13, R = Math.hypot(1, slope), run = (hz + over) * R;
+  const up = (x: number, s: number, k: number, o: number): Vector3Tuple => { const z = s / R; return [x * k, ridge + .11 - z * slope + o / R, (z + o * slope / R) * k]; };
   b.add('roof_deck', combine([-1, 1].map(k => quadMesh([
     [up(-gx, 0, k, 0), up(-gx, run, k, 0), up(gx, run, k, 0), up(gx, 0, k, 0)], [up(gx, 0, k, -.12), up(gx, run, k, -.12), up(-gx, run, k, -.12), up(-gx, 0, k, -.12)],
     [up(-gx, run, k, -.12), up(gx, run, k, -.12), up(gx, run, k, 0), up(-gx, run, k, 0)],
@@ -95,15 +95,18 @@ export function createAsset(input: Partial<BuyeiSlabHouseParams> = {}) {
     }
   }
   lots.forEach((q, i) => b.add('roof_slabs_' + ['light', 'middle', 'dark'][i]!, quadMesh(q), 'slab', { shade: [1.12, .97, .84][i]! }));
-  const caps = Math.round(2 * gx / 1.05);
-  b.add('ridge_slabs', combine(Array.from({ length: caps }, (_, i) => [-1, 1].map(k => box([2 * gx / caps - .03, .07, .42], [0, 0, 0]).rotateX(k * Math.atan(slope)).translate(-gx + (i + .5) * 2 * gx / caps, ridge + .15 + (i % 2) * .015, k * .17))).flat()), 'slab', { shade: 1.05 });
-  b.add('purlin_ends', combine([-1, 1].flatMap(k => [0, 1, 2, 3].map(i => { const z = hz * i / 3.2; return [z, -z].slice(0, i ? 2 : 1).map(q => rod([k * hx, ridge - .06 - Math.abs(q) * slope, q], [k * (gx - .02), ridge - .06 - Math.abs(q) * slope, q], .085, 6)); }).flat())), 'wood');
-  // Openings. One long stone spans the head of each.
+  // Small slabs stand along the ridge, each leaning on the next, and climb at both ends.
+  const caps = Math.round(gx / .3);
+  b.add('ridge_slabs', combine([box([2 * gx - .3, .2, .26], [0, ridge + .09, 0]), ...[-1, 1].flatMap(k => Array.from({ length: caps }, (_, i) => {
+    const d = Math.max(0, i - caps + 4), x = (i + .5) * (gx - .06) / caps;
+    return box([.52, .12, .24], [0, 0, 0]).rotateZ(k * (.36 + d * .09)).translate(k * x, ridge + .2 + d * d * .02 + .015 * hash2(i, k, 5), 0);
+  }))]), 'slab', { shade: .62 });
+  // Openings. A broad timber spans the door and long stones span the rest.
   const f = hz + .001, dark: BufferGeometry[] = [], wood: BufferGeometry[] = [], heads: BufferGeometry[] = [], leaves: BufferGeometry[] = [];
   dark.push(box([1.25, 2.05, .04], [0, sill + 1.025, f + .01]));
-  wood.push(...[-1, 1].map(k => box([.12, 2.05, .14], [k * .63, sill + 1.025, f + .03])), box([1.5, .12, .16], [0, sill + 2.08, f + .04]), box([1.5, .12, .2], [0, sill + .06, f + .05]));
+  wood.push(...[-1, 1].map(k => box([.12, 2.05, .14], [k * .63, sill + 1.025, f + .03])), box([2.05, .24, .18], [0, sill + 2.15, f + .02]), box([1.5, .12, .2], [0, sill + .06, f + .05]));
   leaves.push(...[-1, 1].map(k => box([.53, 1.9, .05], [k * .285, sill + 1.07, f + .04])));
-  heads.push(box([1.95, .24, .18], [0, sill + 2.27, f + .02]));
+  dark.push(box([.34, .36, .04], [0, eave - .3, f + .01]));
   const wins = five ? [-5.6, -2.9, 2.9, 5.6] : [-3.1, 3.1];
   for (const x of wins) {
     dark.push(box([.8, .8, .04], [x, 2.75, f + .01]));

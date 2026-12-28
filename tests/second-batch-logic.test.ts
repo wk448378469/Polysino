@@ -1059,6 +1059,22 @@ describe('Jingpo horn-bell oboe', () => {
   });
 });
 
+describe('Buyei slab house', () => {
+  const bounds = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+  it.each(['three', 'five'])('leans the ridge slabs in one unbroken row on the roof of %s bays', bays => {
+    for (const roof of ['scale', 'diamond']) {
+      const g = make('buyei-slab-house', { bays, roof }), ridge = bounds(g, 'ridge_slabs'), deck = bounds(g, 'roof_deck');
+      expect(touches(part(g, 'ridge_slabs'), part(g, 'roof_deck'))).toBe(true);
+      expect(ridge.max.x - ridge.min.x).toBeGreaterThan((deck.max.x - deck.min.x) * .95);
+      const top = (x: number) => hits(g, [x, 9, (ridge.min.z + ridge.max.z) / 2 + .02], [0, -1, 0])[0]!;
+      for (let x = ridge.min.x + .4; x < ridge.max.x - .4; x += .11) expect(top(x).object.name).toBe('ridge_slabs');
+      expect(top(ridge.max.x - .1).point.y).toBeGreaterThan(top(.02).point.y + .15);
+      // The roof ends almost flush with the gables.
+      expect(deck.max.x - bounds(g, 'wall_stones_middle').max.x).toBeLessThan(.15);
+    }
+  });
+});
+
 describe('Achang Husa knife', () => {
   const bounds = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
   it.each(['silver', 'wooden'])('keeps the %s blade inside its sheath and ties the cords on', style => {

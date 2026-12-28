@@ -179,8 +179,8 @@ const labels: Record<string, Localized> = {
     en: 'Read along the cord. A bow is a boy, a strip of cloth a girl and a cradle a bride. Every knucklebone begins another generation.',
   },
   'buyei-slab-house': {
-    zh: '屋顶的石板斜着相叠，拼成一片菱形。石阶通向中间的堂屋，两侧矮门里关着牲口。',
-    en: 'Roof slabs overlap at an angle to form diamonds. Steps lead to the central hall, while low doors on each side open to animal pens.',
+    zh: '石板大小不一，一排压着一排，像鱼鳞盖住屋顶。屋脊上立着一排小石板，一块靠着一块，两头翘起。',
+    en: 'Slabs of different widths overlap in rows like fish scales. Along the ridge small slabs stand leaning on one another, rising at both ends.',
   },
   'salar-wattle-house': {
     zh: '走近看二楼的墙，枝条一层压着一层。板梯从廊下斜着上去，正好通到雕花栏杆后面。',
@@ -1104,13 +1104,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'buyei-slab-house': p => {
-    if (p.roof === 'scale') return {
-      zh: '石板大小不一，一排压着一排，像鱼鳞盖住屋顶。窗洞上方各横着一整条石头。',
-      en: 'Slabs of different widths overlap in rows like fish scales. A single long stone spans each window.',
+    if (p.roof === 'diamond') return {
+      zh: '屋顶的石板斜着相叠，拼成一片菱形。石阶通向中间的堂屋，两侧矮门里关着牲口。',
+      en: 'Roof slabs overlap at an angle to form diamonds. Steps lead to the central hall, while low doors on each side open to animal pens.',
     };
     if (p.pen === false) return {
-      zh: '两侧底层没有开门，墙面更完整。石阶仍通向中间，屋顶铺成一片菱形。',
-      en: 'The lower side walls have no pen doors. Steps still lead to the centre beneath a diamond-patterned roof.',
+      zh: '两侧底层没有开门，墙面更完整。石阶仍通向中间，屋顶的石板一排压着一排。',
+      en: 'The lower side walls have no pen doors. Steps still lead to the center beneath rows of overlapping slabs.',
     };
     if (p.bays === 'five') return {
       zh: '五间一字排开，堂屋在正中。左右各两间，楼上有小窗，楼下关牲口。',

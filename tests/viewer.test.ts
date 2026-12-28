@@ -143,7 +143,7 @@ describe('collection', () => {
     ['xibe-xili-mama', { pouch: false }, '绳子已经请出来', 'The cord has been brought out and its pouch is absent'],
     ['yao-tasselled-comb', { display: 'upright' }, '梳齿插在软垫里', 'With the teeth set in a cushion'],
     ['yao-tasselled-comb', { dots: false }, '去掉圆点', 'Without the dots'],
-    ['buyei-slab-house', { roof: 'scale' }, '石板大小不一', 'Slabs of different widths overlap in rows like fish scales'],
+    ['buyei-slab-house', { roof: 'diamond' }, '拼成一片菱形', 'overlap at an angle to form diamonds'],
     ['buyei-slab-house', { pen: false }, '两侧底层没有开门', 'The lower side walls have no pen doors'],
     ['buyei-slab-house', { bays: 'five' }, '五间一字排开', 'Five bays stand in a row with the hall at the centre'],
     ['salar-wattle-house', { daub: 'plastered' }, '草泥把篱笆严严实实盖住', 'Mud covers the wattle and leaves a smooth wall'],
