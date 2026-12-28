@@ -231,8 +231,8 @@ const labels: Record<string, Localized> = {
     en: 'Four white panels meet at the peak, each with a scrolling medallion. The brim rolls up to show its black facing, with a small slit at either side.',
   },
   'jingpo-festival-pillars': {
-    zh: '高牌上有太阳，矮牌上有月亮。沿着回旋的蕨叶纹往上看，那是祖先走过的路，也是舞队的路线。',
-    en: 'Suns top the tall boards and moons the lower pair. Follow the fern scrolls upward. They recall an ancestral journey and guide the dancers.',
+    zh: '高牌上有太阳，矮牌上有月亮。顺着交缠的波纹往上看，那是祖先走过的路，也是舞队的路线。横牌像一只犀鸟，右边是弯下来的喙。',
+    en: 'Suns top the tall boards and moons the lower pair. Follow the braided waves upward. They recall an ancestral journey and guide the dancers. The crosspiece is shaped like a hornbill, its beak curving down at the right.',
   },
   'lahu-gourd-sheng': {
     zh: '葫芦滚圆，短嘴斜着朝下，正好作吹口。五根竹管从葫芦里穿过，翻到底下看，能看见蜡封里的管口。',

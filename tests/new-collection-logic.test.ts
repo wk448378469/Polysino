@@ -273,6 +273,26 @@ describe('visible surfaces and supports', () => {
     }
   });
 
+  it('raises the sun boards above the moon boards, over one long hornbill crosspiece', () => {
+    const g = make('jingpo-festival-pillars'), beam = box(g, 'crosspiece');
+    for (const side of ['left', 'right']) {
+      const tall = box(g, `inner_${side}_board`), low = box(g, `outer_${side}_board`);
+      expect(tall.max.y - low.max.y).toBeGreaterThan(.5);
+      for (const post of [tall, low]) {
+        expect(post.max.x - post.min.x).toBeLessThan(1);
+        expect(beam.min.x).toBeLessThan(post.min.x - 2);
+        expect(beam.max.x).toBeGreaterThan(post.max.x + 2);
+      }
+      // The blades cross, so each hilt rests against the board opposite its tip.
+      const hilt = part(g, side + '_sword_hilt'), other = side === 'left' ? 'inner_right_board' : 'inner_left_board';
+      expect(touches(hilt, part(g, other))).toBe(true);
+    }
+    expect(new Box3().setFromObject(g).max.y).toBeCloseTo(13, 1);
+    expect(g.children.some(c => c.name === 'hornbill')).toBe(false);
+    const carved = make('jingpo-festival-pillars', { birds: true });
+    for (const bird of ['hornbill', 'peacock']) expect(touches(part(carved, bird), part(carved, 'crosspiece'))).toBe(true);
+  });
+
   it('keeps the blade clear of the sheath wall when seated', () => {
     const knife = make('baoan-knife', { display: 'sheathed' });
     const blade = part(knife, 'blade'), sheath = part(knife, 'sheath');
