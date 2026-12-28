@@ -34,7 +34,7 @@ export const meta: AssetMeta = {
     en: 'The timber house of the Miao villages around Mount Leigong in southeastern Guizhou. Built on steep slopes, its back half sits on a stone terrace and its front half on posts, while the outermost posts hang free of the ground. Animals and tools are kept below, the family lives in the middle and grain is stored on top; the bench with a curved back along the balcony is the place to rest, embroider and look out over the valley.',
   },
   tags: ['dwelling', 'house', 'wood', 'stilts', 'guizhou', 'ich'],
-  dimensions: [12.6, 10.6, 9.6],
+  dimensions: [12.396, 10.049, 8.985],
   triangleBudget: 5000,
   license: 'CC-BY-4.0',
 };

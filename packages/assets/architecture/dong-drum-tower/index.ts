@@ -31,7 +31,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'dong-drum-tower',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'architecture',
   ethnicGroups: ['dong'],
   name: { zh: '侗族鼓楼', en: 'Dong drum tower' },
@@ -40,7 +40,7 @@ export const meta: AssetMeta = {
     en: 'In southeastern Guizhou, the eaves of a Dong drum tower draw closer together as they rise. Zhaoxing village in Liping has five drum towers. Villagers meet and sing around the hearth. In this model, a long waisted drum hangs from a beam in the upper loft. Its sound once called people together. Plans, tiers and drum fittings vary by locality.',
   },
   tags: ['贵州', '肇兴', '密檐', '牛皮鼓', '木构', 'architecture', 'tower', 'wood', 'village', 'guizhou', 'guangxi', 'ich'],
-  dimensions: [11, 20, 11],
+  dimensions: [11.276, 18.35, 11.938],
   triangleBudget: 5000,
   license: 'CC-BY-4.0',
 };
@@ -157,10 +157,11 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
   const step = (i: number) => lerp(0.98, 0.8, i / Math.max(1, body - 1));
   const ys: number[] = [yFirst];
   for (let i = 1; i <= body; i++) ys.push(ys[i - 1]! + step(i - 1));
-  const crownA = 1.35;
+  // The crown is narrower than the eave below it: about two fifths of the lowest eave.
+  const crownA = 1.1;
   const outer = (i: number) => {
     const t = i / Math.max(1, body - 1);
-    const a = lerp(5.1, crownA + 0.9, t ** 0.9);
+    const a = lerp(5.1, 2.5, t ** 0.9);
     return (sidesOf(i) === 4 ? 0.86 : 1) * a;
   };
   const wallA = (i: number) => (i + 1 < body ? outer(i + 1) - 0.55 : crownA);
@@ -273,41 +274,42 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
   const beamZ = (crownA - .04) * Math.tan(Math.PI / 8);
   const beamY = loftTop - .18;
   const drumY = yc + .735;
+  const K = .8; // the drum hangs clear of the posts
   b.add('drum_beam', box([2 * crownA, .14, .16], [0, beamY, beamZ]), 'wood');
-  const horizontal = (g: BufferGeometry) => g.rotateZ(-Math.PI / 2).translate(0, drumY, beamZ);
+  const horizontal = (g: BufferGeometry) => g.scale(K, K, K).rotateZ(-Math.PI / 2).translate(0, drumY, beamZ);
   b.add('drum', horizontal(lathe([[.32, -.82], [.26, -.49], [.19, 0], [.26, .49], [.32, .82]], 10)), 'drum');
   for (const side of [-1, 1]) {
     const key = side < 0 ? 'left_' : 'right_';
     const skin = lathe([[.32, .82], [.33, .86], [0, .86]], 10);
     if (side < 0) skin.rotateX(Math.PI);
     b.add(key + 'drumhead', horizontal(skin), 'drum_hide');
-    const x = side * .49;
+    const x = side * .49, drop = beamY - drumY - .25 * K;
     b.add(key + 'drum_band', horizontal(ring(.247, .282, x - .04, x + .04, 10)), 'sling');
-    b.add(key + 'drum_strap', box([.07, beamY - drumY - .25, .05],
-      [x, (beamY + drumY + .25) / 2, beamZ]), 'sling');
+    b.add(key + 'drum_strap', box([.06, drop, .05],
+      [x * K, beamY - drop / 2, beamZ]), 'sling');
   }
   let yr = loftTop;
   let roofA = crownA + 0.2;
   if (p.honeycomb) {
     const bands: BufferGeometry[][] = [[], []];
     for (let k = 0; k < 3; k++) {
-      const [a0, a1] = [crownA + k * .28, crownA + (k + 1) * .28];
+      const [a0, a1] = [crownA + k * .2, crownA + (k + 1) * .2];
       bands[k % 2]!.push(polygonWall(8, a0, a1, yr, yr + 0.3), polygonWall(8, a1, a1 - 0.06, yr + 0.3, yr + 0.3));
       yr += 0.3;
     }
     b.add('honeycomb_a', combine(bands[0]!), 'trim', { shade: 0.88 });
     b.add('honeycomb_b', combine(bands[1]!), 'paint_red', { shade: 0.95 });
-    roofA = crownA + 0.95;
+    roofA = crownA + .7;
   }
-  const seat = p.honeycomb ? crownA + .84 : crownA;
-  b.add('roof_seat', combine([polygonWall(8, seat, seat, yr, yr + .45), polygonCap(8, seat, yr, true)]), 'wood');
-  const cr = polygonEave({ sides: 8, outer: roofA + 0.75, inner: 0.55, y0: yr + 0.15, y1: yr + 1.55, lift: 0.32, board: 0.14, ridge: 0.06 });
-  const tip = polygonEave({ sides: 8, outer: 0.55, inner: 0.02, y0: yr + 1.55, y1: yr + 2.55, board: 0 });
+  const seat = p.honeycomb ? crownA + .6 : crownA;
+  b.add('roof_seat', combine([polygonWall(8, seat, seat, yr, yr + (p.honeycomb ? .37 : .45)), polygonCap(8, seat, yr, true)]), 'wood');
+  const cr = polygonEave({ sides: 8, outer: roofA + .4, inner: .42, y0: yr + .15, y1: yr + 1.15, lift: .26, board: 0.14, ridge: 0.06 });
+  const tip = polygonEave({ sides: 8, outer: .42, inner: .02, y0: yr + 1.15, y1: yr + 1.85, board: 0 });
   b.add('crown_roof', combine([cr.tiles, tip.tiles]), 'roof', { shade: 1.05 });
   b.add('crown_board', cr.board!, 'trim');
   b.add('crown_soffit', cr.soffit, 'wood', { shade: 0.62 });
   b.add('crown_ridges', combine(cr.ridges), 'trim', { shade: 1.05 });
-  const yt = yr + 2.45;
+  const yt = yr + 1.76;
   b.add('finial', combine([
     lathe([[0, yt], [0.16, yt + 0.08], [0.18, yt + 0.22], [0.1, yt + 0.34], [0.14, yt + 0.44], [0.13, yt + 0.58], [0.04, yt + 0.68], [0, yt + 0.7]], 8),
     loft([{ at: [0, yt + 0.66, 0], rx: 0.03, ry: 0.03 }, { at: [0, yt + 1.5, 0], rx: 0.004, ry: 0.004 }], { sides: 4, capStart: false }),

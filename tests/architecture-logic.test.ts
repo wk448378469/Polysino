@@ -45,6 +45,19 @@ describe('Dong drum loft', () => {
   });
 });
 
+describe('Dong drum tower crown', () => {
+  it.each([5, 11, 15])('stays narrower than the eave below it with %i tiers', eaves => {
+    for (const honeycomb of [true, false]) {
+      const g = tower({ eaves, honeycomb }), width = (part: string) => bounds(g, part).getSize(new Vector3()).x;
+      expect(width('crown_roof')).toBeLessThan(width('eave_tiles') * .45);
+      // The seat stays hidden under the crown roof.
+      const seat = bounds(g, 'roof_seat'), c = seat.getCenter(new Vector3());
+      const top = new Raycaster(new Vector3(c.x + .05, 40, seat.max.z - .001), new Vector3(0, -1, 0)).intersectObjects(g.children)[0]!;
+      expect(top.object.name).toBe('crown_roof');
+      expect(top.point.y).toBeGreaterThan(seat.max.y);
+    }
+  });
+});
 describe('Dong tower and bridge eaves', () => {
   it.each([4, 6, 8])('joins the fascia to the soffit under all %s lifted corners', sides => {
     const { board, soffit } = polygonEave({ sides, outer: 3, inner: 2, y0: 1, y1: 1.5, lift: .26, board: .14 });
