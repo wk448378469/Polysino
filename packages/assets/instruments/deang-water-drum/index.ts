@@ -5,9 +5,9 @@
  *
  * Meters, Y up, origin at bottom-center; the large skin faces +Z.
  */
-import { Vector3, type BufferGeometry, type Vector3Tuple } from 'three';
+import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
-  AssetBuilder, combine, defineParams, lathe, lerp, loft, quadMesh, resolveParams, rod,
+  AssetBuilder, clothBand, combine, defineParams, lathe, lerp, loft, quadMesh, resolveParams, rod,
   type AssetMeta, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
@@ -66,19 +66,6 @@ function post4(foot: Vector3Tuple, tip: Vector3Tuple, hx: number, hz: number) {
   const ring = ([x, y, z]: Vector3Tuple): Vector3Tuple[] => [[x - hx, y, z + hz], [x + hx, y, z + hz], [x + hx, y, z - hz], [x - hx, y, z - hz]];
   const a = ring(foot), c = ring(tip);
   return quadMesh([[...a].reverse(), c, ...a.map((q, i) => [q, a[(i + 1) % 4]!, c[(i + 1) % 4]!, c[i]!])]);
-}
-
-/** A cloth band through points, each with the direction of its width. */
-function band(pts: readonly (readonly [Vector3Tuple, Vector3Tuple])[], half: number, thick: number) {
-  const rings = pts.map(([q, d], i) => {
-    const [u] = pts[Math.max(0, i - 1)]!, [v] = pts[Math.min(pts.length - 1, i + 1)]!;
-    const along = new Vector3(v[0] - u[0], v[1] - u[1], v[2] - u[2]).normalize();
-    const side = new Vector3(...d).addScaledVector(along, -along.dot(new Vector3(...d))).normalize();
-    const up = new Vector3().crossVectors(along, side), c = new Vector3(...q);
-    return ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([k, l]) => c.clone().addScaledVector(side, k * half).addScaledVector(up, l * thick).toArray() as Vector3Tuple);
-  });
-  const last = rings[rings.length - 1]!;
-  return quadMesh([[...rings[0]!].reverse(), last, ...rings.slice(1).flatMap((n, i) => n.map((_, k) => [rings[i]![k]!, rings[i]![(k + 1) % 4]!, n[(k + 1) % 4]!, n[k]!]))]);
 }
 
 export function createAsset(input: Partial<WaterDrumParams> = {}) {
@@ -198,7 +185,7 @@ export function createAsset(input: Partial<WaterDrumParams> = {}) {
     const zh = (t1 - .5) * L, zt = (t0 - .5) * L, y = (z: number) => cy + z * Math.sin(tilt);
     const wide: Vector3Tuple[] = [[-.5, 0, .8], [-1, 0, .5], [-1, 0, 0], [-1, 0, -.5], [-.5, 0, -.8]];
     const line: Vector3Tuple[] = [[R1 + .008, y(zh) + .01, zh], [R1 + .03, y(zh) * .55, zh * .98], [R1 + .06, .012, zh * .9], [R1 + .13, .003, zh * .62], [R1 + .165, .003, zh * .1], [R1 + .13, .003, zt * .5], [R1 + .04, .008, zt * .82], [R0 + .035, y(zt) * .55, zt * .97], [R0 + .008, y(zt) + .005, zt]];
-    b.add('strap', band(line.map((v, i): [Vector3Tuple, Vector3Tuple] => [v, i < 2 ? [0, 0, 1] : i > 6 ? [0, 0, -1] : wide[i - 2]!]), .015, .0025), 'cloth', { shade: .9 });
+    b.add('strap', clothBand(line.map((v, i): [Vector3Tuple, Vector3Tuple] => [v, i < 2 ? [0, 0, 1] : i > 6 ? [0, 0, -1] : wide[i - 2]!]), .015, .0025), 'cloth', { shade: .9 });
   }
   if (p.mallet) {
     const x = large ? .5 : -(R1 + .1), r = large ? .042 : .03, m = large ? .4 : .3, z = m * .5;

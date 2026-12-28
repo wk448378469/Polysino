@@ -1,5 +1,6 @@
 import { BufferAttribute, BufferGeometry, Vector3, type Vector3Tuple } from 'three';
 import { combine, loft, type LoftOptions, type LoftSection } from './geometry2.ts';
+import { quadMesh } from './roofs.ts';
 
 /** A parametric surface. Its outside is the side of cross(d/du, d/dv). */
 export type SurfacePoint = (u: number, v: number) => Vector3Tuple;
@@ -158,4 +159,17 @@ export function spiral(cx: number, cy: number, r0: number, r1: number, start: nu
     const r = r0 + (r1 - r0) * t;
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   });
+}
+
+/** A flat cloth band through points, each with the direction of its width. */
+export function clothBand(pts: readonly (readonly [Vector3Tuple, Vector3Tuple])[], half: number, thick: number) {
+  const rings = pts.map(([q, d], i) => {
+    const [u] = pts[Math.max(0, i - 1)]!, [v] = pts[Math.min(pts.length - 1, i + 1)]!;
+    const along = new Vector3(v[0] - u[0], v[1] - u[1], v[2] - u[2]).normalize();
+    const side = new Vector3(...d).addScaledVector(along, -along.dot(new Vector3(...d))).normalize();
+    const up = new Vector3().crossVectors(along, side), c = new Vector3(...q);
+    return ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([k, l]) => c.clone().addScaledVector(side, k * half).addScaledVector(up, l * thick).toArray() as Vector3Tuple);
+  });
+  const last = rings[rings.length - 1]!;
+  return quadMesh([[...rings[0]!].reverse(), last, ...rings.slice(1).flatMap((n, i) => n.map((_, k) => [rings[i]![k]!, rings[i]![(k + 1) % 4]!, n[(k + 1) % 4]!, n[k]!]))]);
 }

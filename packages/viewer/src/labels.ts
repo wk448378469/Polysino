@@ -262,6 +262,10 @@ const labels: Record<string, Localized> = {
     zh: '车轴竖起来，两只车轮一上一下。上轮绑着长梯，梯子转起来，绳圈便向外飞去。',
     en: 'A cart axle stands on end with a wheel above and another below. As the ladder on top spins, its rope loops fly outward.',
   },
+  'blang-bee-drum': {
+    zh: '鼓像一只立着的蜂桶，两头翻下带毛的牛皮。绳子上下斜拉，两两成对。红布背带从皮耳上垂下来，鼓棒搁在鼓面上。',
+    en: 'The drum stands like a bee barrel, hairy cowhide folded over both ends. Rope zigzags between the hoops in pairs. A red sash trails from its hide loops, and the stick rests on top.',
+  },
   'deang-water-drum': {
     zh: '大鼓卡在两副交叉的木架上，大头朝前，鼓面抹着黄泥。鼓身上面有个小圆孔，水就从那里灌进去。',
     en: 'The large drum rests in two pairs of crossed posts, its big end forward and yellow clay on the skin. Water goes in through the small round hole on top.',
@@ -1065,6 +1069,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.gourd === 'long') return {
       zh: '这只葫芦的颈又细又长，平平伸出去，吹的人离竹管更远。五根竹管的下端露在葫芦底下。',
       en: 'This gourd has a long, slender neck that runs out level, so the player sits farther from the pipes. The lower ends of all five show beneath the gourd.',
+    };
+    return undefined;
+  },
+  'blang-bee-drum': p => {
+    if (p.finish === 'painted') return {
+      zh: '鼓身中段涂红，两头各画一圈蓝、一圈黄，箍上挂着紫色绒球。',
+      en: 'The middle is painted red, with a blue and a yellow ring at each end. Purple pompoms hang from the hoops.',
+    };
+    if (p.strap === false) return {
+      zh: '解下背带，绷鼓的绳子看得更清楚：两道箍之间来回斜拉，靠近两头还有一圈横绳系住。',
+      en: 'With the sash off, the lacing is easier to see. It slants back and forth between the hoops, tied by a cross rope near each end.',
     };
     return undefined;
   },

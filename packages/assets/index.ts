@@ -97,6 +97,7 @@ import * as tuNadunMask from './ritual/tu-nadun-mask/index.ts';
 import * as daiBambooHouse from './dwellings/dai-bamboo-house/index.ts';
 import * as liBoatHouse from './dwellings/li-boat-house/index.ts';
 import * as blangDing from './instruments/blang-ding/index.ts';
+import * as blangBeeDrum from './instruments/blang-bee-drum/index.ts';
 import * as pumiGoatLute from './instruments/pumi-goat-lute/index.ts';
 import * as lisuWaistFiddle from './instruments/lisu-waist-fiddle/index.ts';
 import * as naxiHandDrum from './instruments/naxi-hand-drum/index.ts';
@@ -224,6 +225,7 @@ export const assets: readonly AssetModule[] = [
   daiBambooHouse,
   liBoatHouse,
   blangDing,
+  blangBeeDrum,
   pumiGoatLute,
   nuDabiya,
   nuBambooCup,

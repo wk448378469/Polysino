@@ -2185,3 +2185,16 @@ describe('De’ang water drum', () => {
     expect(c.y - down.point.y).toBeGreaterThan(.15);
   });
 });
+
+describe('Blang bee-barrel drum', () => {
+  it.each([{}, { finish: 'painted' }, { length: .8, finish: 'painted' }, { length: .6, strap: false, mallet: false }])('joins every rope, sash and stick on %j', input => {
+    const g = make('blang-bee-drum', input);
+    expect(floatingParts(g, .0016)).toEqual([]);
+    expect(new Box3().setFromObject(g).min.y).toBeCloseTo(0, 4);
+  });
+  it.each([[.45, .25], [.75, .28]])('stands %d m tall with skins about %d m across', (length, d) => {
+    const size = new Box3().setFromObject(part(make('blang-bee-drum', { length }), 'hide')).getSize(new Vector3());
+    expect(size.y).toBeCloseTo(length, 2);
+    expect(Math.abs(size.x - d)).toBeLessThan(.02);
+  });
+});
