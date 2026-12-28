@@ -241,6 +241,20 @@ describe('visible surfaces and supports', () => {
     }
   });
 
+  it.each(['four', 'six', 'eight'])('fixes the balcony, raised back and white stones to the %s corner tower', corners => {
+    for (const height of [12, 20, 30]) {
+      const tower = make('qiang-watchtower', { corners, height }), rim = part(tower, 'parapet_top');
+      const walls = ['stone_light', 'stone_mid', 'stone_dark'].map(name => part(tower, name));
+      expect(walls.some(wall => touches(part(tower, 'balcony'), wall))).toBe(true);
+      expect(touches(part(tower, 'balcony_roof'), part(tower, 'balcony'))).toBe(true);
+      expect(touches(part(tower, 'raised_back'), rim)).toBe(true);
+      expect(touches(part(tower, 'raised_back_roof'), part(tower, 'raised_back_lintel'))).toBe(true);
+      // The raised part covers only the rear half of the terrace.
+      expect(box(tower, 'raised_back').max.z).toBeLessThan(.001);
+      expect(box(tower, 'balcony').min.y).toBeGreaterThan(box(tower, 'door_frame').max.y - .5);
+    }
+  });
+
   it.each(['large', 'small'])('rests the oars and projects the eyes on the %s hull', size => {
     const boat = make('tao-plank-boat', { size });
     const rail = part(boat, 'gunwales'), oars = part(boat, 'oars');

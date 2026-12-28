@@ -204,7 +204,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Qiang stone watchtower](packages/assets/architecture/qiang-watchtower/culture.md) | Architecture | corners, wall height, crown, log ladder |
+| [Qiang stone watchtower](packages/assets/architecture/qiang-watchtower/culture.md) | Architecture | corners, wall height, crown, balcony, log ladder |
 | [Qiang flute](packages/assets/instruments/qiang-flute/culture.md) | Instruments | pipe length, finger holes, tassel |
 
 ### Tujia

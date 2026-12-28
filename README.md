@@ -204,7 +204,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [羌族碉楼](packages/assets/architecture/qiang-watchtower/culture.md) | 建筑 | 棱角数、墙高、楼顶、独木梯 |
+| [羌族碉楼](packages/assets/architecture/qiang-watchtower/culture.md) | 建筑 | 棱角数、墙高、楼顶、木挑台、独木梯 |
 | [羌笛](packages/assets/instruments/qiang-flute/culture.md) | 乐器 | 管长、音孔数、线穗 |
 
 ### 土家族

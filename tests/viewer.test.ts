@@ -178,6 +178,7 @@ describe('collection', () => {
     ['russian-log-house', { porch: false }, '没有门斗', 'Without a porch'],
     ['medog-rattan-bridge', { deck: 'slats' }, '桥底横铺着竹片', 'Bamboo slats give a flatter footing than cane'],
     ['qiang-watchtower', { ladder: false }, '二层', 'second level'],
+    ['qiang-watchtower', { crown: 'flat' }, '一圈矮墙', 'A low parapet'],
     ['tajik-eagle-flute', { set: 'single' }, '一支', 'single flute'],
     ['tao-plank-boat', { painted: false }, '白船', 'plain white'],
     ['tujia-brocade', { pattern: 'diamonds' }, '菱纹', 'Nested diamonds'],

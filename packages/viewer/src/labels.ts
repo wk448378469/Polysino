@@ -207,8 +207,8 @@ const labels: Record<string, Localized> = {
     en: 'Look down to find the long slot in each drum, wide at the ends and narrow in the middle. Carvers worked through it to hollow the entire log.',
   },
   'qiang-watchtower': {
-    zh: '墙面往上慢慢收窄，窗缝小得只容一瞥。底层没有门，真正的入口在独木梯上头。',
-    en: 'The walls lean in as they rise and the windows are mere slits. There is no door at ground level. The way in is at the top of the log ladder.',
+    zh: '墙面往上慢慢收窄，窗缝小得只容一瞥。底层没有门，真正的入口在独木梯上头。碉顶后墙高出一截，角上立着白石。',
+    en: 'The walls lean in as they rise and the windows are mere slits. There is no door at ground level. The way in is at the top of the log ladder. At the summit the back wall rises higher, and white stones stand on the corners.',
   },
   'tujia-brocade': {
     zh: '菱形里套着菱形，边上伸出一排排弯钩。织的时候花纹朝下，织工从背面数着纱线挑出图案。',
@@ -1235,6 +1235,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     if (p.ladder === false) return {
       zh: '独木梯撤走了。沿着向上收窄的石墙找一找，入口开在二层，门槛高出地面一大截。',
       en: 'With the ladder removed, look up the tapering stone wall. The entrance sits on the second level, high above the ground.',
+    };
+    if (p.crown === 'flat') return {
+      zh: '碉顶是一圈矮墙，压着深色薄石板，每个角上立一块白石。',
+      en: 'A low parapet capped with dark slate rings the top, with a white stone on every corner.',
     };
   },
   'tajik-eagle-flute': p => {
