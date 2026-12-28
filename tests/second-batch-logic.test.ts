@@ -1295,7 +1295,7 @@ describe('Hani mushroom house', () => {
 
 describe('atlas silk', () => {
   const dyed = ['silk_ground', 'dyed_main', 'dyed_second', 'dyed_core'];
-  it.each(['almond', 'comb', 'lute', 'lattice'])('covers the whole 40 cm width on both faces with the %s pattern', pattern => {
+  it.each(['almond', 'comb', 'lute', 'lattice', 'drop'])('covers the whole 40 cm width on both faces with the %s pattern', pattern => {
     const g = make('uyghur-atlas-silk', { pattern });
     const box = new Box3();
     for (const n of dyed) box.expandByObject(part(g, n));
@@ -1312,6 +1312,25 @@ describe('atlas silk', () => {
         expect(hit.length, `${x} ${y} ${z}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('atlas silk drops', () => {
+  it('runs three across, each wide below and narrow above', () => {
+    const g = make('uyghur-atlas-silk', { pattern: 'drop', folds: 0, fringe: false }), silk = new Box3().setFromObject(part(g, 'silk_ground'));
+    const meshes = ['silk_ground', 'dyed_main', 'dyed_second', 'dyed_core'].map(n => part(g, n));
+    const repeat = (silk.max.y - silk.min.y) / 3;
+    const row = (k: number) => {
+      const runs: number[] = []; let run = 0;
+      for (let x = -.19; x < .19; x += .0011) {
+        const name = new Raycaster(new Vector3(x, silk.min.y + repeat * k, 1), new Vector3(0, 0, -1)).intersectObjects(meshes)[0]!.object.name;
+        if (name === 'dyed_main' || name === 'dyed_core') run++; else if (run) { runs.push(run); run = 0; }
+      }
+      return run ? [...runs, run] : runs;
+    };
+    const low = row(1.28), high = row(1.75);
+    expect(low).toHaveLength(3); expect(high).toHaveLength(3);
+    expect(Math.min(...low)).toBeGreaterThan(Math.max(...high) * 1.8);
   });
 });
 

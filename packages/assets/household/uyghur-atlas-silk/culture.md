@@ -11,8 +11,8 @@
 |---|---|---|
 | 幅宽 | 一般只有 40 厘米；传统织机织一匹，长约 6 米 | `width` 默认 40 厘米，可调到 30；只展示其中垂下的 1 至 1.7 米 |
 | 染法 | 先把经线扎结、分层染色，再上机织；染液渗润，花纹边缘自然形成参差的色晕 | 布面分成 22 条经线带，颜色只顺着经线走，每条的断口高低不一 |
-| 排列 | 图案呈长条形，有的两个一排，有的三个一排交错排列 | 做成两个一排，上下重复三次 |
-| 题材 | 巴旦木、木梳、流苏、耳坠、锯子、镰刀、热瓦普琴等，抽象变形而来 | 可选巴旦木、木梳、热瓦普琴，以及方格与菱形交替的几何纹 |
+| 排列 | 图案呈长条形，有的两个一排，有的三个一排交错排列 | 多数纹样两个一排，上下重复三次；水滴纹三个一排 |
+| 题材 | 巴旦木、木梳、流苏、耳坠、锯子、镰刀、热瓦普琴等，抽象变形而来 | 可选巴旦木、木梳、热瓦普琴，方格与菱形交替的几何纹，以及水滴纹 |
 | 颜色 | 常分黑、红、黄和多色几类；和田、洛浦多用黑白，喀什、莎车色彩更艳 | 预设有黄、黑、红和蓝底 |
 
 ## 容易做错的地方
@@ -23,15 +23,16 @@
 
 ## 馆藏对照
 
-2026-12-26 读了英国 V&A 博物馆三匹扎经绸的著录，并看了照片：
+英国 V&A 博物馆的四匹扎经绸，都读过著录并看过照片（前三匹 2026-12-26，第四匹 2026-12-28）：
 
 | 藏品 | 来历 | 长 × 宽 | 花纹 |
 |---|---|---|---|
 | 2106(IS) | 和田织造，1875 年 4 月购于莎车 | 254 × 30.5 厘米 | 白底，绛红方格与蓝、绿菱形交替，方格里有小菱形 |
 | 2113(IS) | 著录产地为中亚，1875 年以前 | 323 × 39.5 厘米 | 黄底石榴纹 |
 | IS.1366-1883 | 著录产地为中亚，1883 年购于莎车 | 127.5 × 41.4 厘米 | 绿底，两行花朵错开排列 |
+| 2098A/1 | 和田织造，约 1873 年得自莎车 | 没有记录 | 红底，上尖下圆的水滴三个一排，中间夹黄色人字条 |
 
-三匹的材质都写作丝、棉，经线扎染。后两匹的宽度和“幅宽 40 厘米”相符，和田那匹更窄。方格菱花纹和「和田方格」预设取第一匹的格局，每组方格加菱形约长 33 厘米，按照片比例量得；菱形只用一种配色，没有照搬。
+前三匹的材质都写作丝、棉，经线扎染。第二、三匹的宽度和“幅宽 40 厘米”相符，和田那匹更窄。方格菱花纹和「和田方格」预设取第一匹的格局，每组方格加菱形约长 33 厘米，按照片比例量得；菱形只用一种配色，没有照搬。水滴纹和「和田水滴」预设取第四匹的格局：灰蓝的水滴，红色的芯。照片只拍到一截，上下重复的间距是估计的，芯里的白色小纹和零散的绿点没有做。这匹的纹样叫什么，著录没有写，“水滴”是按形状起的名字。
 
 ## 推测和简化
 
@@ -53,6 +54,8 @@
   <https://collections.vam.ac.uk/item/O143523/>
 - 英国 V&A 博物馆：扎经绸 IS.1366-1883（已读著录，已看图）
   <https://collections.vam.ac.uk/item/O143508/>
+- 英国 V&A 博物馆：扎经绸 2098A/1（已读著录，已看图）
+  <https://collections.vam.ac.uk/item/O263246/>
 - 中国非物质文化遗产网：新疆维吾尔族艾德莱斯绸织染技艺
   <https://www.ihchina.cn/project_details/14499.html>
 
@@ -60,4 +63,4 @@
 
 ## English summary
 
-Atlas silk is woven in Hotan, Lop, Kashgar and Yarkand in southern Xinjiang. The warp is tied and dyed in several baths before weaving, so colour runs along the threads and every motif ends in feathery edges. A bolt is only about 40 cm wide and about 6 m long. Motifs are drawn from almonds, combs, tassels, tools and lutes, usually set two or three across. Black, red, yellow and many-coloured cloths are the usual groups. Three nineteenth-century lengths in the V&A measure 30.5, 39.5 and 41.4 cm across; the narrowest was woven in Hotan and is the source for the pattern of squares and diamonds. The model shows a length about 40 cm wide by default over a display stand. Its motifs are new drawings on traditional subjects, not a copy of one cloth.
+Atlas silk is woven in Hotan, Lop, Kashgar and Yarkand in southern Xinjiang. The warp is tied and dyed in several baths before weaving, so colour runs along the threads and every motif ends in feathery edges. A bolt is only about 40 cm wide and about 6 m long. Motifs are drawn from almonds, combs, tassels, tools and lutes, usually set two or three across. Black, red, yellow and many-coloured cloths are the usual groups. Three nineteenth-century lengths in the V&A measure 30.5, 39.5 and 41.4 cm across; the narrowest was woven in Hotan and is the source for the pattern of squares and diamonds. A fourth piece, also woven in Hotan and brought from Yarkand about 1873, suggested the drops set three across with chevrons between. The model shows a length about 40 cm wide by default over a display stand. Its motifs are new drawings on traditional subjects, not a copy of one cloth.
