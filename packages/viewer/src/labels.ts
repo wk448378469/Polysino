@@ -665,6 +665,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '琴箱口绷着一张山羊皮，正面不开孔。转到背后，可以看到底板上的四个圆音孔。',
       en: 'Goatskin is stretched over the front, with no opening in it. Turn the lute around to find four round sound holes in the back.',
     };
+    if (p.body === 'waisted') return {
+      zh: '圆圆的琴箱往上收出一道腰，到琴杆跟前又挑出一对尖肩。面板中间一个小圆孔，四道弧形的孔围着它。',
+      en: 'The round body draws in to a waist, then flicks out into two pointed shoulders below the neck. Four curved slots surround a small round hole in the face.',
+    };
     if (p.body !== undefined && p.body !== 'jar') return {
       zh: '托布秀尔的琴箱没有定式，各地各家做法不同。相同的是两根弦和一根没有品的细长琴杆。',
       en: 'No two makers shape the body quite alike. What they share is a pair of strings and a slender neck without frets.',

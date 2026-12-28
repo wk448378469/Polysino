@@ -31,7 +31,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'tovshuur',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'instruments',
   ethnicGroups: ['mongol'],
   name: { zh: '托布秀尔', en: 'Tovshuur' },
@@ -61,12 +61,13 @@ export const params = defineParams({
   body: {
     type: 'choice',
     default: 'jar',
-    options: ['jar', 'oval', 'pear', 'trapezoid'],
+    options: ['jar', 'oval', 'pear', 'trapezoid', 'waisted'],
     optionLabels: {
       jar: { zh: '酸奶壶形', en: 'Yogurt jar' },
       oval: { zh: '椭圆', en: 'Oval' },
       pear: { zh: '梨形', en: 'Pear' },
       trapezoid: { zh: '梯形', en: 'Trapezoid' },
+      waisted: { zh: '收腰尖肩', en: 'Waisted' },
     },
     affects: 'geometry',
     label: { zh: '琴箱形状', en: 'Body shape' },
@@ -146,6 +147,7 @@ export const presets = {
   classic: {},
   goatskin: { body: 'oval', head: 'swan', soundboard: 'skin', soundboardColor: '#d8c6a0', accentColor: '#b8402c' },
   darkWood: { body: 'pear', head: 'horse', woodColor: '#4a2c1a', soundboardColor: '#cdb78f', accentColor: '#c9a227' },
+  waisted: { body: 'waisted', head: 'horse', ornament: false, woodColor: '#5a3620', soundboardColor: '#6b4a30', accentColor: '#d8c49a' },
   painted: { body: 'trapezoid', head: 'scroll', woodColor: '#9a3a26', accentColor: '#2f5fa8', soundboardColor: '#e2d3b0' },
 } satisfies Record<string, Partial<TovshuurParams>>;
 
@@ -153,6 +155,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   classic: { zh: '博尔塔拉式', en: 'Bortala style' },
   goatskin: { zh: '蒙皮天鹅头', en: 'Goatskin and swan' },
   darkWood: { zh: '深色木', en: 'Dark wood' },
+  waisted: { zh: '收腰尖肩', en: 'Waisted, dark' },
   painted: { zh: '彩漆', en: 'Painted' },
 };
 
@@ -161,6 +164,8 @@ const PROFILES: Record<TovshuurParams['body'], readonly Point2[]> = {
   jar: [[0.31, 0], [0.281, 0.12], [0.252, 0.3], [0.236, 0.5], [0.232, 0.67], [0.206, 0.78], [0.146, 0.87], [0.082, 0.935], [0.046, 1]],
   oval: [[0.07, 0], [0.18, 0.05], [0.262, 0.17], [0.3, 0.33], [0.3, 0.52], [0.264, 0.7], [0.186, 0.86], [0.1, 0.95], [0.046, 1]],
   pear: [[0.07, 0], [0.2, 0.04], [0.292, 0.15], [0.322, 0.3], [0.292, 0.46], [0.222, 0.62], [0.145, 0.77], [0.082, 0.9], [0.046, 1]],
+  // A round base drawn in to a waist, with a pair of pointed shoulders below the neck.
+  waisted: [[0.07, 0], [0.22, 0.04], [0.325, 0.15], [0.36, 0.32], [0.325, 0.5], [0.25, 0.66], [0.213, 0.76], [0.226, 0.865], [0.12, 0.93], [0.075, 0.97], [0.046, 1]],
   trapezoid: [[0.27, 0], [0.295, 0.035], [0.215, 0.85], [0.07, 0.985], [0.046, 1]],
 };
 const mirrored = (half: readonly Point2[]): Point2[] => [...half, ...half.map(([x, y]) => [-x, y] as Point2).reverse()];
@@ -209,12 +214,19 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
   // Hollow body. A wooden face is pierced in front, a goatskin body through its back.
   const holeY = BH * (p.body === 'jar' ? 0.7 : 0.55);
   const holeR = 0.013 * k;
+  // The waisted lute has a small round hole with four curved slots about it.
+  const cluster = p.body === 'waisted';
+  const slot4 = (i: number): Point2[] => {
+    const a = (i * Math.PI) / 2, at = (r: number, q: number): Point2 => [Math.cos(a + q) * r * k, holeY + Math.sin(a + q) * r * k];
+    return [at(0.0135, -0.32), at(0.0185, -0.5), at(0.0225, 0), at(0.0185, 0.5), at(0.0135, 0.32)];
+  };
+  const faceHoles = !wood ? [] : cluster ? [circle(0, holeY, 0.0062 * k, 8), ...[0, 1, 2, 3].map(slot4)] : [circle(0, holeY, holeR, 10)];
   const backHoles = wood ? [] : [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => circle(x! * 0.034 * k, BH * 0.45 + y! * 0.034 * k, 0.011 * k, 7));
   b.add('body', combine([
     extrudeShape(shapeFrom(pts, [inner]), depth - 2 * ft),
     extrudeShape(shapeFrom(pts, backHoles), ft).translate(0, 0, -F + ft / 2),
   ]), 'wood');
-  b.add('soundboard', extrudeShape(shapeFrom(pts, wood ? [circle(0, holeY, holeR, 10)] : []), ft).translate(0, 0, F - ft / 2), 'soundboard');
+  b.add('soundboard', extrudeShape(shapeFrom(pts, faceHoles), ft).translate(0, 0, F - ft / 2), 'soundboard');
   if (!wood) {
     // The hide is drawn over the rim.
     const lap = mirrored(half.map(([x, y], i) => [x + 0.0014, i === 0 ? 0 : y] as Point2));
@@ -222,7 +234,7 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
   }
 
   const face: SurfacePoint = (x, y) => [x, y, F];
-  if (wood) {
+  if (wood && !cluster) {
     // A wheel is drawn around the open sound hole.
     const R = (p.body === 'jar' ? 0.05 : 0.04) * k;
     const ringLine = (r: number) => surfaceRibbon(face, [...circle(0, holeY, r, 16), [r, holeY] as Point2], 0.0028 * k, 0.0006);

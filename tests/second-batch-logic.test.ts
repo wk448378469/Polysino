@@ -624,6 +624,10 @@ describe('Tovshuur', () => {
     const first = (g: ReturnType<typeof make>, x: number, y: number, dir: number) => hits(g, [x, y, dir], [0, 0, -dir])[0]!.point.z;
     // A ray through each hole lands on the far inner wall, not on the near one.
     expect(first(only(make('tovshuur'), 'soundboard', 'body'), .003, .281, 1)).toBeLessThan(-.03);
+    // The waisted body has one hole in the middle and four slots round it, all open to the inside.
+    const waisted = only(make('tovshuur', { body: 'waisted' }), 'soundboard', 'body');
+    for (const [x, y] of [[0, 0], [.018, 0], [-.018, 0], [0, .018], [0, -.018]] as const) expect(first(waisted, x + .0003, .22 + y, 1)).toBeLessThan(-.03);
+    expect(floatingParts(make('tovshuur', { body: 'waisted' }), .0012)).toEqual([]);
     const skin = only(make('tovshuur', { soundboard: 'skin' }), 'soundboard', 'body');
     expect(first(skin, .003, .281, 1)).toBeGreaterThan(.03);
     for (const x of [-.034, .034]) for (const y of [.146, .214]) expect(first(skin, x, y, -1)).toBeGreaterThan(.03);

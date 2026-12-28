@@ -88,6 +88,7 @@ describe('collection', () => {
     ['sihu', { size: 'bass' }, '说书艺人', 'storyteller'],
     ['sihu', { bow: false }, '一圈线绳', 'loop of cord'],
     ['tovshuur', { soundboard: 'skin' }, '四个圆音孔', 'four round sound holes'],
+    ['tovshuur', { body: 'waisted' }, '一对尖肩', 'two pointed shoulders'],
     ['tovshuur', { body: 'pear' }, '没有定式', 'No two makers'],
     ['tulga', { style: 'openwork' }, '叶形的孔', 'leaf-shaped openings'],
     ['tulga', { cauldron: false }, '锅取下来了', 'pot lifted off'],
