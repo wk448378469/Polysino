@@ -135,7 +135,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Water drum](packages/assets/instruments/deang-water-drum/culture.md) (De’ang) | Instruments | size, length, clay on the skin, mallet |
 | [Elephant-foot drum](packages/assets/instruments/dai-elephant-drum/culture.md) (Dai) | Instruments | long or middle drum, length, lacquer colors |
 | [Stilt house](packages/assets/dwellings/dai-bamboo-house/culture.md) (Dai) | Homes | thatch or tile roof, floor height, drying deck |
-| [Husa knife](packages/assets/tools/achang-husa-knife/culture.md) (Achang) | Tools | silver or wooden sheath or embossed dagger, sheathed or drawn, length |
+| [Husa knife](packages/assets/tools/achang-husa-knife/culture.md) (Achang, Jingpo) | Tools | silver, enamelled or wooden sheath, or embossed dagger, sheathed or drawn, length |
 
 ### Zhuang
 

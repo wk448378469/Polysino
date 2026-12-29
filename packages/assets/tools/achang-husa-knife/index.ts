@@ -8,12 +8,12 @@
  */
 import type { BufferGeometry } from 'three';
 import {
-  AssetBuilder, bladeOutline, box, combine, defineParams, extrudeFront, lathe, loft, pipe, quadMesh, resolveParams, surfaceDisc, surfaceRibbon,
+  AssetBuilder, bladeOutline, box, combine, defineParams, extrudeFront, lathe, loft, pipe, quadMesh, resolveParams, surfaceDisc, surfaceRibbon, triMesh,
   type AssetMeta, type Localized, type LoftSection, type ParamValues, type Point2, type SurfacePoint,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'achang-husa-knife', version: '0.2.0', category: 'tools', ethnicGroups: ['achang'],
+  id: 'achang-husa-knife', version: '0.3.0', category: 'tools', ethnicGroups: ['achang', 'jingpo'],
   name: { zh: '阿昌族户撒刀', en: 'Achang Husa knife' },
   summary: {
     zh: '出自云南陇川的户撒乡，相传明代驻军在这里设过兵工厂，手艺由此传下来。按旧俗，阿昌族男子一生要有三把刀：周岁佩小铜刀，成婚后换小军刀，中老年再换长刀。长刀有的配银柄银鞘、系红缨，有的只用木鞘藤箍背在身上。',
@@ -25,10 +25,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   style: {
-    type: 'choice', options: ['silver', 'wooden', 'short'], default: 'silver', affects: 'geometry',
+    type: 'choice', options: ['silver', 'enamel', 'wooden', 'short'], default: 'silver', affects: 'geometry',
     label: { zh: '形制', en: 'Style' },
-    optionLabels: { silver: { zh: '银鞘佩刀', en: 'Silver-mounted' }, wooden: { zh: '木鞘背刀', en: 'Wooden sheath' }, short: { zh: '錾花短刀', en: 'Embossed dagger' } },
-    describe: { zh: '佩带用的银柄银鞘刀，背在身上的宽叶齐头刀，或满身錾花的银鞘短刀。', en: 'A dress knife in silver, a broad, square-ended one carried on the back, or a short one with embossed silver all over.' },
+    optionLabels: { silver: { zh: '银鞘佩刀', en: 'Silver-mounted' }, enamel: { zh: '点彩长刀（景颇族）', en: 'Enamelled (Jingpo)' }, wooden: { zh: '木鞘背刀', en: 'Wooden sheath' }, short: { zh: '錾花短刀', en: 'Embossed dagger' } },
+    describe: { zh: '佩带用的银柄银鞘刀，景颇族佩用、鞘面点彩并挂绒球红带的长刀，背在身上的宽叶齐头刀，或满身錾花的银鞘短刀。', en: 'A dress knife in silver, a Jingpo one with enamel dots and a red sling hung with pompons, a broad, square-ended one carried on the back, or a short one with embossed silver all over.' },
   },
   display: {
     type: 'choice', options: ['sheathed', 'beside'], default: 'sheathed', affects: 'geometry',
@@ -50,6 +50,7 @@ export type AchangHusaKnifeParams = ParamValues<typeof params>;
 export const presets = {
   silver: {},
   drawn: { display: 'beside' },
+  enamel: { style: 'enamel', silverColor: '#b9a06a' },
   wooden: { style: 'wooden', length: 0.8 },
   short: { style: 'short', silverColor: '#a39c8c' },
   gilt: { silverColor: '#c49a4a', length: 0.93 },
@@ -57,6 +58,7 @@ export const presets = {
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   silver: { zh: '银鞘佩刀', en: 'Silver-mounted' },
   drawn: { zh: '出鞘', en: 'Drawn' },
+  enamel: { zh: '景颇长刀', en: 'Jingpo long knife' },
   wooden: { zh: '木鞘背刀', en: 'Wooden sheath' },
   short: { zh: '錾花短刀', en: 'Embossed dagger' },
   gilt: { zh: '黄铜色', en: 'Brass-coloured' },
@@ -67,8 +69,9 @@ type Move = (g: BufferGeometry) => BufferGeometry;
 export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('silver', p.silverColor).zone('wood', p.woodColor).zone('cord', p.cordColor)
-    .zone('steel', '#bcc3c8').zone('grip', '#93896b').zone('rattan', '#4a3426');
-  const beside = p.display === 'beside', silver = p.style === 'silver', short = p.style === 'short';
+    .zone('steel', '#bcc3c8').zone('grip', '#93896b').zone('rattan', '#4a3426')
+    .zone('gilt', '#c9a24a').zone('pink', '#dc3f8c').zone('yellow', '#ddb52f').zone('green', '#4f9a5c').zone('white', '#ddd6c4').zone('blue', '#2c2f74');
+  const beside = p.display === 'beside', enamel = p.style === 'enamel', silver = enamel || p.style === 'silver', short = p.style === 'short';
   // Millimetres. Drawn, the knife stands on its point next to the sheath.
   const tip = 12;
   let lowest = tip; // the bevel carries the point a little below its outline
@@ -139,8 +142,12 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
       loft([sec(mouth, 17, 12.5), sec(mouth + 4, 18.5, 14), sec(mouth + 9, 14, 11), sec(mouth + 74, 12.2, 10.6), sec(mouth + 78, 13.5, 11.8)], { sides: 12 }),
       loft([sec(mouth + 77, 17, 15), sec(mouth + 80, 18, 16), sec(mouth + 83, 17, 15)], { sides: 12 }),
     ])), 'silver');
-    b.add('grip', knife(wound(mouth + 82, mouth + 152, (t) => [11.6 - t, 10.2 - t * 0.7], 5, 0.7)), 'grip');
-    b.add('grip_wire', knife(wound(mouth + 151, mouth + 202, (t) => [10.2 - t * 0.6, 9.2 - t * 0.4], 5, 1)), 'grip', { shade: 0.72 });
+    // The wire on the Jingpo knife is too fine to model turn by turn.
+    if (enamel) b.add('grip', knife(loft([sec(mouth + 82, 11.6, 10.2), sec(mouth + 152, 10.6, 9.5), sec(mouth + 202, 9.6, 8.8)], { sides: 12 })), 'grip');
+    else {
+      b.add('grip', knife(wound(mouth + 82, mouth + 152, (t) => [11.6 - t, 10.2 - t * 0.7], 5, 0.7)), 'grip');
+      b.add('grip_wire', knife(wound(mouth + 151, mouth + 202, (t) => [10.2 - t * 0.6, 9.2 - t * 0.4], 5, 1)), 'grip', { shade: 0.72 });
+    }
     // The ribbed pommel, called garlic-shaped, rises to a point.
     const rows = ([[892, 8, 0], [897, 15, 1.5], [906, 19.5, 3], [914, 18, 3], [923, 9, 1.4], [930, 0.6, 0]] as const)
       .map(([y, r, dip]) => Array.from({ length: 20 }, (_, i): [number, number, number] => {
@@ -158,15 +165,58 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
     const band = (y0: number, y1: number) => loft([[y0, -0.2], [y0 + 1, 1.6], [y1 - 1, 1.6], [y1, -0.2]].map(([y, e]) => sec(y!, w(y!) + e!, d(y!) + e!)), { sides: 12, capStart: false, capEnd: false });
     b.add('sheath_bands', sheath(combine([band(26, 32), band(160, 170), band(440, 446), band(676, mouth)])), 'silver', { shade: 1.15 });
     const [c0, c1] = [505, 610];
-    b.add('cord_binding', sheath(wound(c0, c1, (t) => [w(c0 + (c1 - c0) * t) + 0.8, d(c0 + (c1 - c0) * t) + 0.8], 6, 3.4)), 'cord');
-    // A carrying loop above, and two knots and a long tassel below.
-    const x = w(c0) + 2;
-    b.add('cord_loop', sheath(loft([[x, 600], [x + 14, 618], [x + 25, 606], [x + 24, 570], [x + 12, 540], [x, 528]].map(([q, y]) => ({ at: [q!, y!, 0], rx: 2.4, ry: 2.4 })), { sides: 5, side: [0, 0, 1] })), 'cord', { shade: 0.88 });
-    const tx = x + 9;
-    b.add('tassel_cord', sheath(loft([[x - 1, 512], [x + 6, 508], [tx, 494], [tx, 404]].map(([q, y]) => ({ at: [q!, y!, 0], rx: 2.2, ry: 2.2 })), { sides: 5, side: [0, 0, 1] })), 'cord', { shade: 0.88 });
-    const bead = (y: number) => lathe([[0, -8], [6.5, -3], [6.5, 3], [0, 8]], 6).translate(tx, y, 0);
-    b.add('tassel_knots', sheath(combine([bead(470), bead(446)])), 'cord', { shade: 1.1 });
-    b.add('tassel', sheath(lathe([[0, 196], [8, 196], [9.5, 290], [8, 380], [4.5, 392], [6, 398], [3, 408], [0, 410]], 9).translate(tx, 0, 0)), 'cord');
+    if (enamel) {
+      // Red cloth wrapped round the upper sheath and knotted at the side, with a broad woven sling.
+      const wrap = (y0: number, y1: number, e: number) => loft([sec(y0, w(y0) + 0.5, d(y0) + 0.5), sec(y0 + 3, w(y0) + e, d(y0) + e), sec(y1 - 3, w(y1) + e, d(y1) + e), sec(y1, w(y1) + 0.5, d(y1) + 0.5)], { sides: 12, capStart: false, capEnd: false });
+      b.add('cord_binding', sheath(combine([wrap(560, 628, 3.4), wrap(628, 648, 5)])), 'cord');
+      const x = w(600) + 3, low: [number, number] = [94, 318];
+      const strap = (path: number[][]) => loft(path.map(([q, y, z]) => ({ at: [q!, y!, z!], rx: 1.7, ry: 6 })), { rect: true, side: [0, 0, 1] });
+      b.add('sling', sheath(combine([
+        strap([[x - 2, 612, 3], [x + 22, 622, 4], [x + 46, 604, 5], [x + 60, 540, 5], [low[0] + 6, 400, 4], [low[0], low[1], 2]]),
+        strap([[x - 2, 590, -3], [x + 14, 566, -4], [x + 26, 500, -5], [low[0] - 20, 392, -4], [low[0], low[1], -2]]),
+      ])), 'cord', { shade: 0.9 });
+      b.add('sling_knot', sheath(combine([box([12, 26, 16], [x, 602, 0]), box([15, 18, 15], [low[0], low[1] - 2, 0])])), 'cord', { shade: 0.75 });
+      // Loose twisted strands below both knots.
+      const strand = (x0: number, y0: number, z0: number, dx: number, dz: number, len: number) => loft([0, 0.45, 1].map(t => ({
+        at: [x0 + dx * t ** 0.7, y0 - len * t, z0 + dz * t] as [number, number, number], rx: 2.4 - t * 0.5, ry: 2.4 - t * 0.5 })), { sides: 3, side: [0, 0, 1] });
+      b.add('tassel', sheath(combine([
+        ...Array.from({ length: 9 }, (_, i) => strand(low[0] + (i % 4 - 1.5) * 3, low[1] - 8, (i % 3 - 1) * 4, (i - 4) * 4.4, (i % 3 - 1) * 8, 168 + (i * 37 % 5) * 9)),
+        ...Array.from({ length: 4 }, (_, i) => strand(x + (i - 1.5) * 2, 592, (i % 3 - 1) * 4, (i - 1) * 4, (i % 3 - 1) * 5, 74 + (i * 3 % 4) * 7)),
+      ])), 'cord');
+      // Pompons threaded on two strings of small gilt beads.
+      const string = (k: number, t: number): [number, number, number] => [low[0] + k * (7 + 15 * t), low[1] - 6 - 205 * t, 10 + 3 * Math.sin(t * 6)];
+      b.add('bead_strings', sheath(combine([-1, 1].map(k => loft([0, 0.35, 0.7, 1].map(t => ({ at: string(k, t), rx: 1.2, ry: 1.2 })), { sides: 3, side: [0, 0, 1] })))), 'gilt');
+      const pom = (list: [number, number][]) => combine(list.map(([k, t]) => { const [q, y, z] = string(k, t); return lathe([[0, -8], [7.8, -3.4], [7.8, 3.4], [0, 8]], 6).translate(q, y, z); }));
+      b.add('pompons_pink', sheath(pom([[1, 0.12], [1, 0.6], [-1, 0.72]])), 'pink');
+      b.add('pompons_yellow', sheath(pom([[1, 0.34], [1, 1]])), 'yellow');
+      b.add('pompons_green', sheath(pom([[-1, 0.36]])), 'green');
+      b.add('pompons_white', sheath(pom([[-1, 1], [1, 0.8]])), 'white');
+      b.add('pompons_blue', sheath(pom([[-1, 0.12], [-1, 0.54]])), 'blue');
+      // Drops and dots of enamel between the bands, on the outer face.
+      const at = (u: number, y: number, e: number): [number, number, number] => [u, y, d(y) * Math.sqrt(1 - (u / w(y)) ** 2) + e];
+      /** A low bead of enamel, longer along its own axis. */
+      const drop = (u: number, y: number, wide: number, long: number, turn = 0) => {
+        const [c, q] = [Math.cos(turn), Math.sin(turn)], rim = [[wide, 0], [0, long], [-wide, 0], [0, -long]].map(([m, n]) => at(u + m! * c - n! * q, y + m! * q + n! * c, -0.4));
+        return triMesh(rim.map((v, i) => [v, rim[(i + 1) % 4]!, at(u, y, 1.2)]));
+      };
+      const dots: BufferGeometry[][] = [[], [], []];
+      for (const [y0, k, step] of [[188, 1, 14], [460, -1, 6.6]] as const) for (let i = 0; i < 15; i++) dots[i % 3]!.push(drop(k * 6 * Math.sin(i / 14 * Math.PI * 3), y0 + i * step, 3.2, 4));
+      // A four-petalled flower near the foot.
+      const petal = (dx: number, dy: number) => drop(dx * 4.6, 96 + dy * 13, 4, 14, -dx * dy * 0.3);
+      dots[0]!.push(petal(-1, 1), petal(1, -1));
+      dots[1]!.push(petal(1, 1), petal(-1, -1));
+      (['pink', 'green', 'white'] as const).forEach((zone, i) => b.add(`enamel_${zone}`, sheath(combine(dots[i]!)), zone, { shade: 0.72 }));
+    } else {
+      b.add('cord_binding', sheath(wound(c0, c1, (t) => [w(c0 + (c1 - c0) * t) + 0.8, d(c0 + (c1 - c0) * t) + 0.8], 6, 3.4)), 'cord');
+      // A carrying loop above, and two knots and a long tassel below.
+      const x = w(c0) + 2;
+      b.add('cord_loop', sheath(loft([[x, 600], [x + 14, 618], [x + 25, 606], [x + 24, 570], [x + 12, 540], [x, 528]].map(([q, y]) => ({ at: [q!, y!, 0], rx: 2.4, ry: 2.4 })), { sides: 5, side: [0, 0, 1] })), 'cord', { shade: 0.88 });
+      const tx = x + 9;
+      b.add('tassel_cord', sheath(loft([[x - 1, 512], [x + 6, 508], [tx, 494], [tx, 404]].map(([q, y]) => ({ at: [q!, y!, 0], rx: 2.2, ry: 2.2 })), { sides: 5, side: [0, 0, 1] })), 'cord', { shade: 0.88 });
+      const bead = (y: number) => lathe([[0, -8], [6.5, -3], [6.5, 3], [0, 8]], 6).translate(tx, y, 0);
+      b.add('tassel_knots', sheath(combine([bead(470), bead(446)])), 'cord', { shade: 1.1 });
+      b.add('tassel', sheath(lathe([[0, 196], [8, 196], [9.5, 290], [8, 380], [4.5, 392], [6, 398], [3, 408], [0, 410]], 9).translate(tx, 0, 0)), 'cord');
+    }
   } else {
     const mouth = 560;
     const half = (y: number) => 24 + 8 * (1 - y / mouth); // the sheath widens toward the end

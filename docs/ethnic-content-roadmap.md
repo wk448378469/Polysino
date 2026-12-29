@@ -32,7 +32,7 @@
 - [x] 高山族 · `tao-plank-boat`、`paiwan-linked-cup`
 - [x] 塔吉克族 · `tajik-eagle-flute`
 - [x] 柯尔克孜族 · `kyrgyz-felt-hat`、`kyrgyz-komuz`
-- [x] 景颇族 · `jingpo-festival-pillars`、`jingpo-horn-oboe`
+- [x] 景颇族 · `jingpo-festival-pillars`、`jingpo-horn-oboe`、`achang-husa-knife`
 - [x] 拉祜族 · `lahu-gourd-sheng`、`lahu-bamboo-basket`
 - [x] 毛南族 · `maonan-flower-hat`、`maonan-wood-mask`
 - [x] 保安族 · `baoan-knife`

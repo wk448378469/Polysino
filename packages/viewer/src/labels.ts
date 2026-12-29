@@ -886,6 +886,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     return undefined;
   },
   'achang-husa-knife': p => {
+    if (p.style === 'enamel') return p.display === 'beside' ? {
+      zh: '景颇长刀出了鞘。鞘面点着一串串彩点，红织带和绒球垂在鞘边。',
+      en: 'The Jingpo long knife is drawn. Strings of enamel dots run down its sheath, and the red sling and pompons hang beside it.',
+    } : {
+      zh: '景颇长刀的鞘面点着红、绿、白的彩点，上半截裹着红布。宽宽的红织带下面垂着线穗，还有两串彩色绒球。',
+      en: 'Red, green and white dots run down the sheath of this Jingpo long knife, and red cloth wraps its upper part. A tassel and two strings of bright pompons hang from the broad red sling.',
+    };
     if (p.style === 'short') return p.display === 'beside' ? {
       zh: '短刀出了鞘，刀叶尖而直。柄中段绕着银丝，往刀口方向收细，好让手握紧。',
       en: 'The dagger is out of its sheath, its blade straight and pointed. Silver wire winds round the grip, which narrows toward the blade.',

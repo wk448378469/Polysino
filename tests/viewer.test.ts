@@ -69,6 +69,8 @@ describe('collection', () => {
     ['tibetan-lute', { head: 'plain', ornament: false }, '素面琴头', 'plain head'],
     ['tibetan-lute', { ornament: false }, '去掉彩绘', 'Without painted trim'],
     ['achang-husa-knife', { silverColor: '#c49a4a' }, '黄铜色', 'brass tone'],
+    ['achang-husa-knife', { style: 'enamel' }, '两串彩色绒球', 'strings of bright pompons'],
+    ['achang-husa-knife', { style: 'enamel', display: 'beside' }, '景颇长刀出了鞘', 'long knife is drawn'],
     ['achang-husa-knife', { style: 'short' }, '盘着一条龙', 'a dragon winds'],
     ['achang-husa-knife', { style: 'short', display: 'beside' }, '短刀出了鞘', 'out of its sheath'],
     ['achang-husa-knife', { style: 'wooden' }, '只护住刀的一面', 'covers one side only'],

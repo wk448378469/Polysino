@@ -135,7 +135,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [水鼓](packages/assets/instruments/deang-water-drum/culture.md)（德昂族） | 乐器 | 大小、鼓长、抹黄泥、鼓槌 |
 | [象脚鼓](packages/assets/instruments/dai-elephant-drum/culture.md)（傣族） | 乐器 | 长鼓或中鼓、鼓长、漆色 |
 | [傣族竹楼](packages/assets/dwellings/dai-bamboo-house/culture.md)（傣族） | 居所 | 茅草顶或缅瓦顶、架空高度、晒台 |
-| [户撒刀](packages/assets/tools/achang-husa-knife/culture.md)（阿昌族） | 工具 | 银鞘、木鞘或錾花短刀、入鞘或分开、全长 |
+| [户撒刀](packages/assets/tools/achang-husa-knife/culture.md)（阿昌族、景颇族） | 工具 | 银鞘、点彩、木鞘或錾花短刀、入鞘或分开、全长 |
 
 ### 壮族
 
