@@ -974,6 +974,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '左边是带内筒的盒底，中间是浅屉，右边是盖子。浅屉坐在内筒里，盖子再从外面套下来。',
       en: 'On the left is the base with its inner cylinder, then the shallow tray, then the cover. The tray sits inside the cylinder and the cover slides down over it.',
     };
+    if (p.lid === 'bosses') return {
+      zh: '西双版纳傣族的槟榔盒，矮而宽。盖面正中一个大圆泡，外面绕着断开的凸环，再外面是三颗一簇的小珠。',
+      en: 'A low, wide betel box of the Dai in Xishuangbanna. A large boss marks the middle of the lid, with a broken ring around it and beads in threes outside.',
+    };
     if (p.lid === 'dome') return {
       zh: '傣族大银盒的盖面隆起，没有钮，盒壁分成一格一格的花纹。',
       en: 'The large Dai box has a domed lid without a knob, and its walls are divided into panels.',

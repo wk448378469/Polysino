@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'wa-silver-box', version: '0.1.0', category: 'vessels', ethnicGroups: ['wa', 'dai'],
+  id: 'wa-silver-box', version: '0.2.0', category: 'vessels', ethnicGroups: ['wa', 'dai'],
   name: { zh: '佤族、傣族银盒', en: 'Wa and Dai silver box' },
   summary: {
     zh: '云南产银，佤族、傣族人家用银打成小圆盒，装上槟榔之类的零食带在身边。盒子上下都撇出一圈光边，深深的盖子一直罩到盒脚；掀开来，里面还坐着一只浅屉。盖面和盒壁满是敲出来的花纹。',
@@ -30,10 +30,10 @@ export const params = defineParams({
     describe: { zh: '合上，或把盒底、内屉和盖子并排放开。', en: 'Closed, or with base, tray and cover set side by side.' },
   },
   lid: {
-    type: 'choice', default: 'knob', options: ['knob', 'dome'], affects: 'geometry',
+    type: 'choice', default: 'knob', options: ['knob', 'dome', 'bosses'], affects: 'geometry',
     label: { zh: '盖面', en: 'Lid' },
-    optionLabels: { knob: { zh: '带钮（佤族）', en: 'With knob (Wa)' }, dome: { zh: '隆起（傣族）', en: 'Domed (Dai)' } },
-    describe: { zh: '佤族那件盖面较平，中间立一只小钮；傣族那件隆起，没有钮。', en: 'The Wa lid is nearly flat with a small knob; the Dai lid is domed and has none.' },
+    optionLabels: { knob: { zh: '带钮（佤族）', en: 'With knob (Wa)' }, dome: { zh: '隆起（傣族）', en: 'Domed (Dai)' }, bosses: { zh: '珠纹（傣族）', en: 'Bosses (Dai)' } },
+    describe: { zh: '佤族那件盖面较平，中间立一只小钮；傣族那件隆起，没有钮；珠纹照西双版纳的槟榔盒做，正中一个大圆泡，外面绕着断开的凸环和一簇簇小珠。', en: 'The Wa lid is nearly flat with a small knob; the Dai lid is domed and has none. The one with bosses follows betel boxes in Xishuangbanna: a large round boss, a broken ring and clusters of small beads.' },
   },
   diameter: {
     type: 'range', default: 0.075, min: 0.07, max: 0.13, step: 0.001, unit: 'm', affects: 'geometry',
@@ -41,9 +41,9 @@ export const params = defineParams({
     describe: { zh: '佤族那件 7.5 厘米，傣族那件 12.8 厘米。', en: '7.5 cm on the Wa box, 12.8 cm on the Dai one.' },
   },
   proportion: {
-    type: 'range', default: 0.87, min: 0.8, max: 1.15, step: 0.01, affects: 'geometry',
+    type: 'range', default: 0.87, min: 0.65, max: 1.15, step: 0.01, affects: 'geometry',
     label: { zh: '高宽比', en: 'Height to width' },
-    describe: { zh: '合上时的高与直径之比。佤族那件约 0.87，傣族那件照片上约 1.1。', en: 'Closed height over diameter: about 0.87 on the Wa box and, by its photograph, 1.1 on the Dai one.' },
+    describe: { zh: '合上时的高与直径之比。佤族那件约 0.87，傣族那件照片上约 1.1，西双版纳的几件约 0.7 到 0.8。', en: 'Closed height over diameter: about 0.87 on the Wa box and, by its photograph, 1.1 on the Dai one. The boxes in Xishuangbanna are about 0.7 to 0.8.' },
   },
   silverColor: { type: 'color', default: '#c9c4b8', label: { zh: '银面', en: 'Silver' }, describe: { zh: '光边和凸起花纹的颜色。', en: 'The smooth rims and raised ornament.' } },
   recessColor: { type: 'color', default: '#8d877b', label: { zh: '底子', en: 'Ground' }, describe: { zh: '花纹之间发暗的银面。', en: 'Tarnished silver between the ornament.' } },
@@ -54,12 +54,14 @@ export const presets = {
   wa: {},
   dai: { lid: 'dome', diameter: 0.128, proportion: 1.1 },
   open: { display: 'open', lid: 'dome', diameter: 0.128, proportion: 1.1 },
+  betel: { lid: 'bosses', diameter: 0.12, proportion: 0.74, silverColor: '#a9a297', recessColor: '#6f685d' },
   bright: { silverColor: '#eceae4', recessColor: '#aaa79f' },
 } satisfies Record<string, Partial<WaSilverBoxParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   wa: { zh: '佤族小银盒', en: 'Small Wa box' },
   dai: { zh: '傣族大银盒', en: 'Large Dai box' },
   open: { zh: '底、屉、盖', en: 'Base, tray, cover' },
+  betel: { zh: '珠纹槟榔盒', en: 'Betel box with bosses' },
   bright: { zh: '新银', en: 'Bright silver' },
 };
 
@@ -70,14 +72,15 @@ export function createAsset(input: Partial<WaSilverBoxParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('silver', p.silverColor).zone('ground', p.recessColor);
   const R = p.diameter / 2, H = p.diameter * p.proportion, k = R / 0.0375;
-  const open = p.display === 'open', dome = p.lid === 'dome';
+  const open = p.display === 'open', dome = p.lid !== 'knob', bosses = p.lid === 'bosses';
   const t = 0.0011 * k; // sheet thickness
   const seam = 0.31 * H; // the cover ends here
-  const crown = dome ? H : H - 0.0075 * k; // top of the lid itself
-  const rimY = crown - (dome ? 0.24 : 0.09) * R;
+  const crown = bosses ? H - 0.0034 * k : dome ? H : H - 0.0075 * k; // top of the lid itself
+  const rimY = crown - (bosses ? 0.13 : dome ? 0.24 : 0.09) * R;
 
   // Radius of the wall and of the lid, for seating ornament.
-  const wall: Point2[] = [[0.94 * R, 0], [0.95 * R, 0.012 * H], [0.86 * R, 0.07 * H], [0.825 * R, 0.13 * H], [0.81 * R, seam],
+  const wall: Point2[] = bosses ? [[0.88 * R, 0], [0.89 * R, 0.012 * H], [0.84 * R, 0.08 * H], [0.805 * R, 0.13 * H], [0.79 * R, seam],
+    [0.805 * R, seam], [0.79 * R, lerp(seam, rimY, 0.5)], [0.835 * R, lerp(seam, rimY, 0.84)], [0.985 * R, rimY - 0.02 * R], [R, rimY]] : [[0.94 * R, 0], [0.95 * R, 0.012 * H], [0.86 * R, 0.07 * H], [0.825 * R, 0.13 * H], [0.81 * R, seam],
     [0.825 * R, seam], [0.81 * R, lerp(seam, rimY, 0.5)], [0.84 * R, lerp(seam, rimY, 0.84)], [0.985 * R, rimY - 0.02 * R], [R, rimY]];
   const top: Point2[] = [[R, rimY], [0.86 * R, rimY + 0.018 * R], ...[0.6, 0.3].map((r): Point2 =>
     [r * R, lerp(rimY + 0.018 * R, crown, 1 - (r / 0.86) ** 2)]), [0, crown]];
@@ -135,18 +138,25 @@ export function createAsset(input: Partial<WaSilverBoxParams> = {}) {
   const wallTrim = [ridge(y1, 0.007 * H, 5), ridge(seam + 0.014 * H, 0.013 * H, 4)];
   const wallBand = around(20, (a) => onWall(a, yb, 0.1, 0.03 * H, 0.0007 * k, 5));
 
-  const lidOrnament: BufferGeometry[] = [
+  const lidOrnament: BufferGeometry[] = bosses ? [
+    ...around(15, (a) => onLid(a, 0.84 * R, 0.035 * R, 0.0005 * k)),
+    ...around(8, (a) => combine([[-0.075, 0.68], [0.075, 0.68], [0, 0.755]].map(([d, r]) => onLid(a + d!, r! * R, 0.05 * R, 0.0014 * k, 5)))),
+    ...around(8, (a) => onLid(a + TAU / 16, 0.7 * R, 0.05 * R, 0.0014 * k, 5)),
+    ...around(8, (a) => combine([-0.05, 0.05].map((d) => onLid(a + TAU / 16 + d, 0.52 * R, 0.032 * R, 0.001 * k)))),
+  ] : [
     ...around(26, (a) => onLid(a, 0.79 * R, 0.06 * R, 0.0005 * k)),
     ...around(12, (a) => combine([onLid(a, 0.62 * R, 0.1 * R, 0.0009 * k, 6), onLid(a + TAU / 24, 0.57 * R, 0.06 * R, 0.0007 * k, 4)])),
     ...around(12, (a) => onLid(a, 0.29 * R, 0.06 * R, 0.0006 * k)),
   ];
   // A smooth raised ring, broken in four places by small curls.
-  const arcs = around(4, (a) => loft(Array.from({ length: 4 }, (_, i) => {
-    const q = a + lerp(-0.62, 0.62, i / 3), r = 0.43 * R;
+  const arcs = around(bosses ? 8 : 4, (a) => loft(Array.from({ length: bosses ? 3 : 4 }, (_, i) => {
+    const q = a + (bosses ? lerp(-0.27, 0.27, i / 2) : lerp(-0.62, 0.62, i / 3)), r = (bosses ? 0.52 : 0.43) * R;
     return { at: [Math.sin(q) * r, lidAt(r) + 0.0002 * k, Math.cos(q) * r] as Vector3Tuple, rx: 0.0012 * k, ry: 0.0012 * k };
   }), { sides: 3, side: [0, 1, 0] }));
   // The Wa lid carries a small worn figure; here only its two rounded masses.
-  const knob = dome
+  const knob = bosses
+    ? lathe([[0.17 * R, crown - 0.0022 * k], [0.15 * R, crown + 0.0012 * k], [0.09 * R, crown + 0.0028 * k], [0, H]], 10)
+    : dome
     ? onLid(0, 0, 0.17 * R, 0.0006 * k, 10)
     : lathe([[0.15 * R, crown - 0.0005 * k], [0.13 * R, crown + 0.0022 * k], [0.075 * R, crown + 0.0036 * k], [0.105 * R, crown + 0.0052 * k], [0.07 * R, crown + 0.007 * k], [0, H]], 7);
 

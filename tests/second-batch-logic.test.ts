@@ -1045,7 +1045,7 @@ describe('Hani cowrie belt', () => {
 });
 
 describe('Wa and Dai silver box', () => {
-  it.each([{}, { lid: 'dome', diameter: .128, proportion: 1.1 }, { diameter: .07, proportion: .8 }, { diameter: .13, proportion: 1.15 }])('keeps its ornament on the silver on %j', input => {
+  it.each([{}, { lid: 'dome', diameter: .128, proportion: 1.1 }, { diameter: .07, proportion: .8 }, { diameter: .13, proportion: 1.15 }, { lid: 'bosses', diameter: .12, proportion: .74 }, { lid: 'bosses', diameter: .07, proportion: .65 }])('keeps its ornament on the silver on %j', input => {
     const g = make('wa-silver-box', input);
     expect(floatingParts(g, .0016)).toEqual([]);
     const size = new Box3().setFromObject(g).getSize(new Vector3());
@@ -1054,7 +1054,7 @@ describe('Wa and Dai silver box', () => {
   });
 
   it('nests the tray in the cylinder and the cylinder in the cover', () => {
-    for (const lid of ['knob', 'dome']) for (const proportion of [.8, 1.15]) {
+    for (const lid of ['knob', 'dome', 'bosses']) for (const proportion of [.65, .8, 1.15]) {
       const g = make('wa-silver-box', { display: 'open', lid, proportion });
       const size = (n: string) => new Box3().setFromObject(part(g, n)).getSize(new Vector3());
       expect(size('tray').x).toBeLessThan(size('inner_cylinder').x);
