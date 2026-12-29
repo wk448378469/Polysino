@@ -515,8 +515,8 @@ const labels: Record<string, Localized> = {
     en: 'Look at the neck: not a single fret, so the fingers must find every note. All three pegs are on one side of the head. Turn it edge-on and the whole instrument is only three centimetres thick.',
   },
   'uyghur-qalun': {
-    zh: '从上往下看，左边是一道弯弯的曲边，弦就从前到后越来越短。绕到左侧，能看到上下两排弦轴，一根弦一个。数一数，默认是 32 根弦，两根一组。',
-    en: 'Look from above: the left side curves, so the strings grow shorter from front to back. Go round to the left and you will find two rows of pegs, one for every string. There are 32 by default, in pairs.',
+    zh: '从上往下看，左边是一道弯弯的曲边，弦就从前到后越来越短。绕到左侧，能看到上下两排弦轴，一根弦一个。数一数，默认是 32 根弦，两根一组。换成「铁钉轴」，弦绕在竖着的小铁钉上，一根弯铁条架在七个小木墩上，托住所有的弦。',
+    en: 'Look from above: the left side curves, so the strings grow shorter from front to back. Go round to the left and you will find two rows of pegs, one for every string. There are 32 by default, in pairs. Switch to iron pins and the strings wind on small upright pins, all carried by one bent iron strip on seven little feet.',
   },
   dombra: {
     zh: '换一换琴身：江布尔式是梨形，背面圆鼓；阿拜式圆肩平底，背面是平的。转到琴头背后，能看到两个弦轴的把手，弦绕在从正面露出来的那一头。',
@@ -1393,7 +1393,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'This is the eastern form, broad and flat like a top hat. The red threads fall from beneath a black rim.',
     };
   },
-  'uyghur-qalun': p => p.courses === 'eighteen'
+  'uyghur-qalun': p => p.form === 'pins'
+    ? (p.courses === 'eighteen' ? { zh: '铁钉轴，十八组弦', en: 'Iron pins, eighteen pairs' } : { zh: '铁钉轴，弯铁条琴码', en: 'Iron pins, bent iron bridge' })
+    : p.courses === 'eighteen'
     ? (p.carving === false ? { zh: '十八组弦，素面', en: 'Eighteen pairs, plain' } : { zh: '十八组弦，花纹前板', en: 'Eighteen pairs, decorated' })
     : (p.carving === false ? { zh: '十六组弦，素面', en: 'Sixteen pairs, plain' } : { zh: '十六组弦，花纹前板', en: 'Sixteen pairs, decorated' }),
   'yi-four-string': p => p.board === 'carved' ? {

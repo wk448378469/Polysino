@@ -102,7 +102,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Uyghur satar](packages/assets/instruments/uyghur-satar/culture.md) | Instruments | bone inlay, bow |
 | [Uyghur tanbur](packages/assets/instruments/uyghur-tanbur/culture.md) | Instruments | regional form, bone inlay |
 | [Uyghur aijieke (gijak)](packages/assets/instruments/uyghur-aijieke/culture.md) | Instruments | form, bow |
-| [Uyghur qalun](packages/assets/instruments/uyghur-qalun/culture.md) | Instruments | string pairs, front ornament |
+| [Uyghur qalun](packages/assets/instruments/uyghur-qalun/culture.md) | Instruments | tuning, string pairs, box ornament |
 | [Uyghur khushtar](packages/assets/instruments/uyghur-khushtar/culture.md) | Instruments | plain or inlaid, sympathetic strings, bow |
 | [Uyghur doppa cap](packages/assets/clothing/uyghur-doppa/culture.md) | Clothing | style (badam/tent-stitched rose/wreath/pearl/scattered flowers), height |
 | [Uyghur flower felt](packages/assets/household/uyghur-flower-felt/culture.md) | Household | main pattern, dark border, fringe |

@@ -1850,6 +1850,25 @@ describe('qalun', () => {
       for (const name of ['tuning_pegs', 'curved_rail', 'movable_bridges', 'bridge', 'right_rail']) expect(touches(part(g, 'strings'), part(g, name), 0.001), name).toBe(true);
     }
   });
+  it('winds the strings on upright iron pins and rests them on one bent strip', () => {
+    for (const [courses, n] of [['sixteen', 16], ['eighteen', 18]] as const) for (const carving of [true, false]) {
+      const g = make('uyghur-qalun', { form: 'pins', courses, carving });
+      expect(floatingParts(g, 0.0016)).toEqual([]);
+      copiesOf(part(g, 'strings'), n * 2);
+      copiesOf(part(g, 'tuning_pegs'), n * 2);
+      copiesOf(part(g, 'bridge_feet'), 7);
+      for (const name of ['tuning_pegs', 'bridge', 'right_rail']) expect(touches(part(g, 'strings'), part(g, name), 0.001), name).toBe(true);
+      expect(touches(part(g, 'strings'), part(g, 'curved_rail'))).toBe(false);
+      expect(g.children.some(c => c.name === 'movable_bridges')).toBe(false);
+    }
+  });
+  it('keeps the curve smooth to its back corner', () => {
+    // The last pegs once swung round because the curve was measured from its first segment.
+    const p = part(make('uyghur-qalun'), 'tuning_pegs').geometry.getAttribute('position'), per = p.count / 32;
+    const last = new Box3();
+    for (let i = p.count - per; i < p.count; i++) last.expandByPoint(new Vector3().fromBufferAttribute(p, i));
+    expect(last.max.x - last.min.x).toBeGreaterThan(2 * (last.max.z - last.min.z)); // it points left, out of the curve
+  });
   it('shortens the strings from front to back and opens the flower in the board', () => {
     const g = make('uyghur-qalun'), pegs = size(g, 'tuning_pegs'), top = size(g, 'soundboard').max.y;
     expect(pegs.max.x - pegs.min.x).toBeGreaterThan(0.28);

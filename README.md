@@ -102,7 +102,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | [维吾尔族萨塔尔](packages/assets/instruments/uyghur-satar/culture.md) | 乐器 | 骨饰、琴弓 |
 | [维吾尔族弹布尔](packages/assets/instruments/uyghur-tanbur/culture.md) | 乐器 | 地方形制、骨饰 |
 | [维吾尔族艾捷克](packages/assets/instruments/uyghur-aijieke/culture.md) | 乐器 | 形制、琴弓 |
-| [维吾尔族卡龙琴](packages/assets/instruments/uyghur-qalun/culture.md) | 乐器 | 弦组、前板花纹 |
+| [维吾尔族卡龙琴](packages/assets/instruments/uyghur-qalun/culture.md) | 乐器 | 弦轴、弦组、琴箱花纹 |
 | [维吾尔族胡西塔尔](packages/assets/instruments/uyghur-khushtar/culture.md) | 乐器 | 素面或骨饰、共鸣弦、琴弓 |
 | [维吾尔族花帽](packages/assets/clothing/uyghur-doppa/culture.md) | 服饰 | 款式（巴旦木/塔什干/花环/串珠/满地散花）、帽高 |
 | [维吾尔族花毡](packages/assets/household/uyghur-flower-felt/culture.md) | 生活器具 | 中心纹样、深色边框、穗边 |
