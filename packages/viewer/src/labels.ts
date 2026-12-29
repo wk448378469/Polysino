@@ -142,6 +142,10 @@ const labels: Record<string, Localized> = {
     zh: '杯子、横梁和握把出自同一块木头。梁上那串深色菱形是百步蛇的花纹，蛇身就是横梁，蛇头在两边的握把上。',
     en: 'Cups, bar and grips come from one piece of wood. The chain of dark diamonds marks a hundred-pacer snake. The bar is its body, and each grip is a head.',
   },
+  'tatar-pouch-cap': {
+    zh: '帽箍上开着一排白花，花外勾着橙线。绒布从头顶往后折，像一只口袋垂到颈后，兜边的流苏松松散开。',
+    en: 'White flowers outlined in orange run along the band. The velvet folds over the head and hangs behind like a bag, with loose fringe along its edge.',
+  },
   'tatar-embroidered-cap': {
     zh: '绣线勾出一朵朵三瓣花，两旁的卷草向外打着弯，绕着帽身重复六次。平平的帽顶留着素净的绒面。',
     en: 'Thread outlines a three-petalled flower with a scroll curling out on each side, six times round the cap. The flat crown is left as plain velvet.',
@@ -1033,6 +1037,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'This bar is solid, with snake markings carved on both sides. Follow the body outward and each grip becomes a snake’s head.',
     };
   },
+  'tatar-pouch-cap': p => p.fringe === false ? {
+    zh: '去掉流苏，兜身的裁法就露出来了：上宽下窄，两边收成一道圆弧，到兜尖合拢。',
+    en: 'Without the fringe, the cut of the pouch shows: wide at the top, with curved sides that meet at the tip.',
+  } : undefined,
   'tatar-embroidered-cap': p => {
     if (p.scarf === true) return {
       zh: '白色长巾从帽后垂下，盖住后颈。帽身的花仍露在前面和两侧。',

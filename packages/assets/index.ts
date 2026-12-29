@@ -122,6 +122,7 @@ import * as mulaoCoalPot from './vessels/mulao-coal-pot/index.ts';
 import * as medogStonePot from './vessels/medog-stone-pot/index.ts';
 import * as paiwanLinkedCup from './vessels/paiwan-linked-cup/index.ts';
 import * as tatarEmbroideredCap from './clothing/tatar-embroidered-cap/index.ts';
+import * as tatarPouchCap from './clothing/tatar-pouch-cap/index.ts';
 import * as naxiStarCape from './clothing/naxi-star-cape/index.ts';
 import * as shuiBabyCarrier from './household/shui-baby-carrier/index.ts';
 import * as derungBlanket from './household/derung-blanket/index.ts';
@@ -260,6 +261,7 @@ export const assets: readonly AssetModule[] = [
   medogStonePot,
   paiwanLinkedCup,
   tatarEmbroideredCap,
+  tatarPouchCap,
   naxiStarCape,
   shuiBabyCarrier,
   derungBlanket,

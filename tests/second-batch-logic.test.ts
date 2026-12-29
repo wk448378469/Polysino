@@ -2652,6 +2652,27 @@ describe('Lahu bamboo weaving', () => {
   });
 });
 
+describe('Tatar pouch cap', () => {
+  const bounds = (g: Group, n: string) => new Box3().setFromObject(part(g, n));
+  it.each([{}, { fringe: false }, { drop: .12 }, { drop: .22 }])('holds together on %j', input => {
+    expect(floatingParts(make('tatar-pouch-cap', input), .0016)).toEqual([]);
+  });
+  it.each([.12, .17, .22])('hangs a pouch of %s m behind the band and clear of the ground', drop => {
+    const g = make('tatar-pouch-cap', { drop }), pouch = bounds(g, 'pouch'), band = bounds(g, 'band');
+    expect(pouch.max.y - pouch.min.y).toBeGreaterThan(drop * .95); expect(pouch.max.y - pouch.min.y).toBeLessThan(drop + .06);
+    expect(pouch.min.z).toBeLessThan(band.min.z - .04);
+    expect(bounds(g, 'fringe').min.y).toBeGreaterThan(.005);
+  });
+  it('is open underneath, and its band sits higher on the brow than at the nape', () => {
+    const g = only(make('tatar-pouch-cap'), 'band', 'pouch', 'lining'), band = bounds(g, 'band'), z = band.getCenter(new Vector3()).z;
+    expect(hits(g, [.03, 0, z], [0, 1, 0])[0]!.object.name).toBe('lining');
+    const low = (dz: number) => hits(g, [.001, 0, z + dz], [0, 1, 0])[0]!.point.y;
+    const front = hits(g, [.001, band.min.y + .02, 1], [0, 0, -1])[0]!, back = band.min.y;
+    expect(low(.05)).toBeGreaterThan(back);
+    expect(front.point.z).toBeLessThan(band.max.z - .01); // looks under the raised brow to the inside of the back
+  });
+});
+
 describe('Jino pointed hood', () => {
   it.each([{}, { cuff: true }, { drop: .26 }, { drop: .36, cuff: true }])('holds together on %j', input => {
     expect(floatingParts(make('jino-pointed-hood', input), .0016)).toEqual([]);

@@ -136,6 +136,7 @@ describe('collection', () => {
     ['medog-stone-pot', { hearth: false }, '离开灶石', 'Away from the hearth'],
     ['paiwan-linked-cup', { carving: 'plain' }, '没有蛇纹', 'Without the snake'],
     ['paiwan-linked-cup', { bar: 'solid' }, '这根横梁是实心的', 'This bar is solid'],
+    ['tatar-pouch-cap', { fringe: false }, '两边收成一道圆弧', 'curved sides that meet at the tip'],
     ['tatar-embroidered-cap', { scarf: true }, '白色长巾从帽后垂下', 'A white veil falls from the back of the cap'],
     ['tatar-embroidered-cap', { decoration: 'beads' }, '三颗聚成一簇', 'some in clusters of three'],
     ['tatar-embroidered-cap', { decoration: 'padded' }, '花瓣里填了棉花', 'Cotton stuffing lifts each petal above the velvet'],

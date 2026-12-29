@@ -54,7 +54,7 @@
 - [x] 东乡族 · `dongxiang-felt-bow`
 - [x] 撒拉族 · `salar-wattle-house`、`salar-mouth-harp`
 - [x] 锡伯族 · `xibe-xili-mama`、`xibe-bow`
-- [x] 塔塔尔族 · `tatar-embroidered-cap`
+- [x] 塔塔尔族 · `tatar-embroidered-cap`、`tatar-pouch-cap`
 - [x] 乌孜别克族 · `sapayi`
 - [x] 俄罗斯族 · `russian-log-house`
 - [x] 门巴族 · `medog-stone-pot`、`medog-rattan-bridge`
