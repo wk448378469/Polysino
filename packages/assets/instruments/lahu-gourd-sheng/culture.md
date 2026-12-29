@@ -10,6 +10,7 @@
 - 默认的圆葫芦照民族文化宫收藏的三把做，是拉祜族敬献的礼品：笙斗滚圆、深褐色，短嘴斜着朝下，竹管偏在靠嘴的一侧，下端几乎不外露。三把都能看见三根管，左边一根短，中间一根最长，指孔开在中间那根上。
 - 长颈的一种照上海音乐学院东方乐器博物馆的一件做：细颈平伸很长，竹管下端露出一小截，指孔在葫芦上方约 6 厘米处。
 - 澜沧的低音葫芦笙最长一管约 90 厘米，高音的只有十几厘米。模型可在 30 至 92 厘米之间调整。
+- `refs/02` 是普洱市博物馆的两把，标牌写“芦笙”，征集地景东，没有写民族，也没有尺寸，只用来核对形制（2026-12-29 看过）。竹管从葫芦底下露出短短一截，周围糊着黑色封料；一把细颈平伸较长，一把颈粗短。这几处和模型的做法相符。
 
 ## 尺寸怎么定
 
@@ -43,7 +44,8 @@
 | 文件 | 内容 | 作者 | 许可证 | 来源 |
 |---|---|---|---|---|
 | `refs/01-puer-1935.jpg` | 云南普洱的拉祜族男子吹葫芦笙，管顶套着小葫芦，约 1935 年 | 史语所 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Lahu_man_playing_a_flute_(1935).jpg) |
+| `refs/02-jingdong-pair.jpg` | 征集自云南景东的两把葫芦笙，普洱市博物馆藏，标牌未写民族 | 瑞丽江的河水 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E6%99%AE%E6%B4%B1%E5%B8%82%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%B0%91%E6%97%8F%E5%B1%95%E5%8E%85-%E8%8A%A6%E7%AC%99.jpg) |
 
 ## English summary
 
-A mouth organ played for Lahu dances in Lancang, Yunnan. Bamboo pipes pass right through a gourd whose level neck serves as the mouthpiece. The default round gourd with a short, down-turned neck follows three instruments given by Lahu people and kept in the Cultural Palace of Nationalities. The long-necked form follows one in the Museum of Oriental Musical Instruments, Shanghai Conservatory of Music, which has six pipes and five reeds. The model keeps the five pipes recorded for the Lahu dance. The three gifts have no published size, so the default height is estimated from the usual thickness of the pipes. For the long-necked one, the published height of 35 cm seems to cover only the pipes above the gourd, so its overall height is taken as 43 cm. Two rear pipes and most finger holes cannot be seen in the photographs and are estimated. A photograph taken in Pu’er about 1935 shows a small waisted gourd set over the end of the longest pipe and a thin band round the pipes; both can be switched on.
+A mouth organ played for Lahu dances in Lancang, Yunnan. Bamboo pipes pass right through a gourd whose level neck serves as the mouthpiece. The default round gourd with a short, down-turned neck follows three instruments given by Lahu people and kept in the Cultural Palace of Nationalities. The long-necked form follows one in the Museum of Oriental Musical Instruments, Shanghai Conservatory of Music, which has six pipes and five reeds. The model keeps the five pipes recorded for the Lahu dance. The three gifts have no published size, so the default height is estimated from the usual thickness of the pipes. For the long-necked one, the published height of 35 cm seems to cover only the pipes above the gourd, so its overall height is taken as 43 cm. Two rear pipes and most finger holes cannot be seen in the photographs and are estimated. A photograph taken in Pu’er about 1935 shows a small waisted gourd set over the end of the longest pipe and a thin band round the pipes; both can be switched on. A second photograph shows two gourd mouth organs collected in Jingdong. Their museum label names no ethnic group, so they serve only to check the form: short pipe ends show under the gourd, set in black sealant.
