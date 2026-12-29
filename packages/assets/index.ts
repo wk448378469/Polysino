@@ -117,6 +117,7 @@ import * as qiangFlute from './instruments/qiang-flute/index.ts';
 import * as manchuOctagonalDrum from './instruments/manchu-octagonal-drum/index.ts';
 import * as sapayi from './instruments/sapayi/index.ts';
 import * as gelaoBambooBall from './games/gelao-bamboo-ball/index.ts';
+import * as mulaoTieDyeCloth from './household/mulao-tie-dye-cloth/index.ts';
 import * as mulaoCoalPot from './vessels/mulao-coal-pot/index.ts';
 import * as medogStonePot from './vessels/medog-stone-pot/index.ts';
 import * as paiwanLinkedCup from './vessels/paiwan-linked-cup/index.ts';
@@ -255,6 +256,7 @@ export const assets: readonly AssetModule[] = [
   sapayi,
   gelaoBambooBall,
   mulaoCoalPot,
+  mulaoTieDyeCloth,
   medogStonePot,
   paiwanLinkedCup,
   tatarEmbroideredCap,

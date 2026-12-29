@@ -2015,6 +2015,24 @@ describe('Bai tie-dye cloth', () => {
   });
 });
 
+describe('Mulao tie-dye cloth', () => {
+  it.each([[0, .75], [1, .5], [2, .75], [2, 1.1]])('shows its flowers and seams on both faces with %d folds at %d m', (folds, size) => {
+    const g = make('mulao-tie-dye-cloth', { folds, size });
+    expect(floatingParts(g, .004)).toEqual([]);
+    const p = part(g, 'resist').geometry.getAttribute('position');
+    let front = 0, back = 0, n = 0;
+    for (let i = 0; i < p.count / 2; i += 3 * 5, n++) {
+      const seen = (o: number, s: number) => {
+        const at = (f: 'getX' | 'getY') => (p[f](o) + p[f](o + 1) + p[f](o + 2)) / 3;
+        return +['resist', 'join', 'pegs'].includes(hits(g, [at('getX'), at('getY'), s], [0, 0, -s])[0]?.object.name ?? '');
+      };
+      front += seen(i, 1); back += seen(i + p.count / 2, -1);
+    }
+    expect(front / n).toBeGreaterThan(.97);
+    expect(back / n).toBeGreaterThan(.97);
+  });
+});
+
 describe('Dong pipa head', () => {
   const inputs = (['large', 'medium', 'small'] as const).flatMap(size => (['three', 'four', 'five'] as const).map(strings => ({ size, strings })));
   it.each(inputs)('winds every string on its own peg inside an open slot %o', input => {

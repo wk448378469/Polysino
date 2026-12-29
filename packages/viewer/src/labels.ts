@@ -82,6 +82,10 @@ const labels: Record<string, Localized> = {
     zh: '篾条一条压着一条，把球缠得密不透缝。里面藏着石子和铜钱，看不见，滚起来却听得到。',
     en: 'Bamboo strips pass over and under one another until the ball is closed. The pebbles and coins inside stay out of sight, but they rattle as it rolls.',
   },
+  'mulao-tie-dye-cloth': {
+    zh: '一道道斜线由两排白点夹着深线，那是折边缝过的痕迹。线排成菱形网，中间围着一个深色的圆，格子里开满小花。',
+    en: 'Each slanting line is two rows of pale dots with a dark crease between, the trace of a sewn fold. The lines make a net of lozenges around a dark ring, with small flowers in every space.',
+  },
   'mulao-coal-pot': {
     zh: '黑亮的表面是松烟熏出来的。颈下两道弦纹夹着一圈水波，是罐坯还软的时候随手划上去的。',
     en: 'Pine smoke gave the pot its dark shine. Below the neck a wave runs between two lines, scratched while the clay was still soft.',

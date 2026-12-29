@@ -5,9 +5,9 @@
  *
  * Meters, Y up, front +Z. Patterns are laid out on a unit square centred on 0.
  */
-import { Color, type Vector3Tuple } from 'three';
+import { Color } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, quadMesh, rack, resolveParams, triMesh,
+  AssetBuilder, box, combine, defineParams, peggedCloth, rack, resolveParams,
   type AssetMeta, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
@@ -178,26 +178,10 @@ export function createAsset(input: Partial<BaiTieDyeClothParams> = {}) {
   const pale = new Color(p.indigoColor).lerp(new Color('#9cc4e4'), .62);
   const b = new AssetBuilder(meta.id).zone('indigo', p.indigoColor).zone('white', p.whiteColor).zone('pale', '#' + pale.getHexString()).zone('wood', p.woodColor);
 
-  // The top edge is pegged flat to the rail; folds open out below it.
-  const on = (u: number, v: number, side: 1 | -1, lift = 0): Vector3Tuple =>
-    [u * S, BAR + (v - .5) * S, r + THICK / 2 + (p.folds ? Math.sin((u + .5) * Math.PI * 2 * p.folds) * .024 / (1 + p.folds * .5) * (.5 - v) : 0) + side * (THICK / 2 + lift)];
-  const cols = p.folds ? 30 : 2, rows = p.folds ? 2 : 1, cloth: Vector3Tuple[][] = [];
-  const U = (i: number) => i / cols - .5, W = (j: number) => j / rows - .5;
-  for (let i = 0; i < cols; i++) {
-    for (let j = 0; j < rows; j++) for (const s of [1, -1] as const) {
-      const q = [on(U(i), W(j), s), on(U(i + 1), W(j), s), on(U(i + 1), W(j + 1), s), on(U(i), W(j + 1), s)];
-      cloth.push(s > 0 ? q : q.reverse());
-    }
-    cloth.push([on(U(i), -.5, -1), on(U(i + 1), -.5, -1), on(U(i + 1), -.5, 1), on(U(i), -.5, 1)], [on(U(i), .5, 1), on(U(i + 1), .5, 1), on(U(i + 1), .5, -1), on(U(i), .5, -1)]);
-  }
-  for (let j = 0; j < rows; j++) cloth.push([on(.5, W(j), 1), on(.5, W(j), -1), on(.5, W(j + 1), -1), on(.5, W(j + 1), 1)], [on(-.5, W(j), -1), on(-.5, W(j), 1), on(-.5, W(j + 1), 1), on(-.5, W(j + 1), -1)]);
-  b.add('cloth', quadMesh(cloth), 'indigo');
+  const { cloth, print } = peggedCloth(S, BAR, r + THICK / 2, p.folds, .024, THICK);
+  b.add('cloth', cloth, 'indigo');
 
   const d = dyed(p.pattern);
-  const print = (list: readonly Point2[][], lift: number) => triMesh(([1, -1] as const).flatMap(s => list.flatMap(q => {
-    const v = q.map(([x, y]) => on(x, y, s, lift));
-    return v.slice(2).map((c, i) => s > 0 ? [v[0]!, v[i + 1]!, c] : [v[0]!, c, v[i + 1]!]);
-  })));
   b.add('half_dyed', print(d.pale, .0012), 'pale');
   b.add('resist_white', print(d.white, .0025), 'white');
 

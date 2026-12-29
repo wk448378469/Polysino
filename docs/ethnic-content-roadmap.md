@@ -45,7 +45,7 @@
 - [x] 布依族 · `buyei-slab-house`、`buyei-applique-band`
 - [x] 水族 · `shui-baby-carrier`、`zhuang-bronze-drum`
 - [x] 仡佬族 · `gelao-bamboo-ball`
-- [x] 仫佬族 · `mulao-coal-pot`
+- [x] 仫佬族 · `mulao-coal-pot`、`mulao-tie-dye-cloth`
 - [x] 纳西族 · `naxi-star-cape`、`naxi-hand-drum`
 - [x] 布朗族 · `blang-ding`、`blang-bee-drum`
 - [x] 普米族 · `pumi-goat-lute`
