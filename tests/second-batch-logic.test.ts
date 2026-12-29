@@ -2413,6 +2413,18 @@ describe('Xibe bow', () => {
     expect(box('limbs').min.y).toBeGreaterThan(string.min.y);
     expect(box('nocks').min.y).toBeGreaterThan(bridges.max.y);
   });
+  it.each(['felt', 'leather'].flatMap(quiver => [0, 5, 6].map(arrows => ({ quiver, arrows }))))('seats the quiver on the lower arms with the feathers outside on %j', input => {
+    const g = make('xibe-bow', input), box = (n: string) => new Box3().setFromObject(part(g, n));
+    expect(floatingParts(g, .0016)).toEqual([]);
+    expect(touches(part(g, 'quiver'), part(g, 'stand'))).toBe(true);
+    expect(box('quiver').max.y).toBeLessThan(box('string').min.y);
+    expect(g.getObjectByName('arrowheads')).toBeUndefined();
+    if (input.arrows) {
+      expect(box('arrow_vanes').max.x).toBeLessThan(box('quiver').min.x);
+      expect(box('arrow_shafts').max.x).toBeLessThan(box('quiver').max.x);
+      expect(touches(part(g, 'arrow_vanes'), part(g, 'stand'))).toBe(false);
+    }
+  });
   it('faces the string with horn and lays the arrows clear of the posts', () => {
     const g = make('xibe-bow', { arrows: 6 });
     const horn = new Box3().setFromObject(part(g, 'belly_horn')), z = (horn.min.z + horn.max.z) / 2;

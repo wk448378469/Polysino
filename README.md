@@ -386,7 +386,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [锡伯族喜利妈妈](packages/assets/ritual/xibe-xili-mama/culture.md) | 礼俗 | 辈数、收存袋 |
-| [锡伯族弓箭](packages/assets/tools/xibe-bow/culture.md) | 工具 | 角弓或木弓、弓长、箭数 |
+| [锡伯族弓箭](packages/assets/tools/xibe-bow/culture.md) | 工具 | 角弓或木弓、弓长、箭数、箭袋（无/白毡/皮） |
 
 ### 塔塔尔族
 

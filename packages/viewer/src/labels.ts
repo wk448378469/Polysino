@@ -1114,6 +1114,14 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     return undefined;
   },
   'xibe-bow': p => {
+    if (p.quiver === 'felt') return {
+      zh: '箭插在白毡箭袋里，只露出尾羽。袋面用黑线绣着两个相套的菱形，角上是卷草，边上留一圈绒穗。',
+      en: 'The arrows sit in a white felt quiver with only their feathers showing. Black stitching draws two linked diamonds and scrolls in the corners.',
+    };
+    if (p.quiver === 'leather') return {
+      zh: '皮箭袋上钉着一圈圈铜泡，外面缝了个带盖的小包，下面垂着肩带。',
+      en: 'Brass studs ring the leather quiver. A small pocket with a flap is sewn on the front, and the shoulder strap hangs below.',
+    };
     if (p.form === 'wood') return {
       zh: '这张木弓弯势平缓，两头没有长梢，也没有弦枕，弦直接挂在弓尖上。',
       en: 'This wooden bow curves gently. It has no long tips or bridges, so the string runs straight from end to end.',

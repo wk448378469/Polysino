@@ -8,12 +8,12 @@
  */
 import { CatmullRomCurve3, Vector3, type BufferGeometry, type Vector3Tuple } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, lerp, loft, quadMesh, resolveParams, rod,
-  type AssetMeta, type Localized, type ParamValues,
+  AssetBuilder, box, combine, defineParams, lathe, lerp, loft, quadMesh, resolveParams, rod, triMesh,
+  type AssetMeta, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'xibe-bow', version: '0.1.0', category: 'tools', ethnicGroups: ['xibe'],
+  id: 'xibe-bow', version: '0.2.0', category: 'tools', ethnicGroups: ['xibe'],
   name: { zh: '锡伯族弓箭', en: 'Xibe bow and arrows' },
   nativeName: 'ᠪᡝᡵᡳ',
   summary: {
@@ -41,6 +41,12 @@ export const params = defineParams({
     label: { zh: '箭数', en: 'Arrows' },
     describe: { zh: '架上的箭，箭头有宽有窄，也有圆钝的。', en: 'Arrows on the stand, with broad, narrow and blunt heads.' },
   },
+  quiver: {
+    type: 'choice', options: ['none', 'felt', 'leather'], default: 'none', affects: 'geometry',
+    label: { zh: '箭袋', en: 'Quiver' },
+    optionLabels: { none: { zh: '不用，箭放架上', en: 'None' }, felt: { zh: '白毡绣花', en: 'Embroidered felt' }, leather: { zh: '皮，钉铜泡', en: 'Studded leather' } },
+    describe: { zh: '箭直接放在架上，或插在箭袋里。毡袋绣黑色菱纹和卷草，皮袋钉铜泡，外面还有个小包。', en: 'Arrows lie on the stand or sit in a quiver: white felt stitched with black diamonds and scrolls, or leather with brass studs and a small pocket.' },
+  },
   limbColor: { type: 'color', default: '#6d6a60', label: { zh: '弓臂', en: 'Limbs' }, describe: { zh: '弓臂外面的包层；木弓则是木色。', en: 'Outer covering of the limbs, or the wood of a wooden bow.' } },
   tipColor: { type: 'color', default: '#c08a48', label: { zh: '弓梢', en: 'Tips' }, describe: { zh: '两端的硬木弓梢。', en: 'Hardwood tips.' } },
   gripColor: { type: 'color', default: '#d6c08e', label: { zh: '弓把', en: 'Grip' }, describe: { zh: '手握的中段。', en: 'The part held in the hand.' } },
@@ -50,9 +56,11 @@ export const params = defineParams({
 export type XibeBowParams = ParamValues<typeof params>;
 export const presets = {
   horn: {}, wood: { form: 'wood', limbColor: '#c08f4e', tipColor: '#b98343', gripColor: '#8d4a35' }, bow: { arrows: 0, limbColor: '#8a4a26', gripColor: '#7a3d22' },
+  felt: { quiver: 'felt' }, leather: { quiver: 'leather', form: 'wood', limbColor: '#9a5a30', tipColor: '#b98343', gripColor: '#6d3a24' },
 } satisfies Record<string, Partial<XibeBowParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   horn: { zh: '角弓', en: 'Horn bow' }, wood: { zh: '木弓', en: 'Wooden bow' }, bow: { zh: '只看弓', en: 'Bow only' },
+  felt: { zh: '白毡箭袋', en: 'Felt quiver' }, leather: { zh: '皮箭袋', en: 'Leather quiver' },
 };
 
 /** Half profiles in shares of the half-span, read off photographs of strung bows. */
@@ -61,6 +69,11 @@ const PROFILE = {
   wood: [[0, -.025], [.1, -.018], [.3, 0], [.55, -.12], [.78, -.29], [.9, -.35], [1, -.365]],
 } as const;
 const BOW_Z = .058, REST_Y = .62, POST_X = .2, ARM_Y = .17;
+
+/** The quiver lies on its straight edge across the lower arms, mouth toward -X: outline from the mouth's foot, counterclockwise. */
+const BAG_Z = .06, BAG_T = .024, BAG_X0 = -.21, BAG_X1 = .455;
+const bagTop = (x: number) => x < .36 ? lerp(.155, .134, (x - BAG_X0) / (.36 - BAG_X0)) : lerp(.134, .1, (x - .36) / (BAG_X1 - .36));
+const bagFoot = (x: number) => x < .36 ? -.0006 : lerp(-.0006, .026, (x - .36) / (BAG_X1 - .36));
 
 export function createAsset(input: Partial<XibeBowParams> = {}) {
   const p = resolveParams(params, input), horn = p.form === 'horn';
@@ -131,10 +144,11 @@ export function createAsset(input: Partial<XibeBowParams> = {}) {
   stand.push(box([POST_X * 2, .034, .016], [0, .68, 0]), box([POST_X * 2, .028, .018], [0, .07, 0]));
   b.add('stand', combine(stand), 'stand');
 
+  const bag = p.quiver !== 'none';
   const L = .95, r = .0045, slots = [.034, -.034, .06, -.06, .086, -.086];
   const shafts: BufferGeometry[] = [], vanes: BufferGeometry[] = [], bands: BufferGeometry[] = [], iron: BufferGeometry[] = [], blunt: BufferGeometry[] = [];
   for (let i = 0; i < p.arrows; i++) {
-    const z = slots[i]!, y = ARM_Y + r * .8, x = (t: number) => (t - .54) * L;
+    const z = bag ? BAG_Z + (i % 2 ? -.012 : .012) : slots[i]!, y = bag ? ARM_Y + .042 + Math.floor(i / 2) * .034 : ARM_Y + r * .8, x = (t: number) => (t - .54) * L;
     const cone = (t0: number, r0: number, t1: number, r1: number, sides = 5) => rod([x(t0), y, z], [x(t1), y, z], r0, sides, r1);
     shafts.push(cone(.03, r, .94, r));
     bands.push(cone(0, r * .9, .035, r * 1.25), cone(.055, r * 1.15, .3, r * 1.15));
@@ -144,6 +158,7 @@ export function createAsset(input: Partial<XibeBowParams> = {}) {
       const edge = ([[.05, 0], [.09, .0115], [.24, .0105], [.31, 0]] as const).map(([t, h]): Vector3Tuple => [x(t), y + uy * (r * .7 + h), z + uz * (r * .7 + h)]);
       vanes.push(quadMesh([edge, [...edge].reverse()]));
     }
+    if (bag) continue; // the heads are inside the quiver
     const head = (list: BufferGeometry[], parts: readonly (readonly [number, number, number])[]) => list.push(loft(
       parts.map(([t, w, h]) => ({ at: [x(t), y, z] as Vector3Tuple, rx: w, ry: h })), { sides: 6, side: [0, 0, 1] }));
     if (i % 3 === 0) head(iron, [[.925, .0052, .0052], [.955, .0052, .0045], [.97, .0125, .002], [1, .0008, .0008]]);
@@ -152,8 +167,58 @@ export function createAsset(input: Partial<XibeBowParams> = {}) {
   }
   if (p.arrows) {
     b.add('arrow_shafts', combine(shafts), 'shaft'); b.add('arrow_vanes', combine(vanes), 'feather');
-    b.add('arrow_bands', combine(bands), 'red'); b.add('arrowheads', combine(iron), 'iron');
+    b.add('arrow_bands', combine(bands), 'red');
+    if (iron.length) b.add('arrowheads', combine(iron), 'iron');
     if (blunt.length) b.add('blunt_heads', combine(blunt), 'bone');
+  }
+  if (bag) {
+    const felt = p.quiver === 'felt';
+    if (felt) b.zone('felt', '#ebe6da').zone('thread', '#24211f');
+    else b.zone('leather', '#a4683a').zone('brass', '#c9a24a');
+    const zone = felt ? 'felt' : 'leather', front = BAG_Z + BAG_T;
+    b.add('quiver', loft([BAG_X0, .36, BAG_X1].map(x => ({ at: [x, ARM_Y + (bagTop(x) + bagFoot(x)) / 2, BAG_Z] as Vector3Tuple, rx: BAG_T, ry: (bagTop(x) - bagFoot(x)) / 2 })), { rect: true, side: [0, 0, 1] }), zone);
+    b.add('quiver_mouth', box([.001, .139, BAG_T * 2 - .01], [BAG_X0 - .0003, ARM_Y + .0775, BAG_Z]), 'horn');
+    if (felt) {
+      // Tufts along the mouth, the free edge and the foot; the other long edge is plain.
+      const rim: Point2[] = [[BAG_X0, .155], [.36, .134], [BAG_X1, .1], [BAG_X1, .026]], tufts: Vector3Tuple[][] = [];
+      rim.slice(1).forEach(([x1, y1], i) => {
+        const [x0, y0] = rim[i]!, len = Math.hypot(x1 - x0, y1 - y0), n = Math.round(len / .026);
+        const nx = -(y1 - y0) / len, ny = (x1 - x0) / len;
+        for (let j = 0; j < n; j++) {
+          const q = (t: number, h: number): Vector3Tuple => [lerp(x0, x1, t) + nx * h, ARM_Y + lerp(y0, y1, t) + ny * h, BAG_Z + .012];
+          const tri = [q(j / n, -.001), q((j + 1) / n, -.001), q((j + .5) / n, .0095)];
+          tufts.push(tri, [...tri].reverse());
+        }
+      });
+      b.add('quiver_tufts', triMesh(tufts), 'felt', { shade: .88 });
+      const quads: Vector3Tuple[][] = [];
+      const stitch = (path: readonly Point2[], w = .0016) => path.slice(1).forEach(([x1, y1], i) => {
+        const [x0, y0] = path[i]!, len = Math.hypot(x1 - x0, y1 - y0), dx = (x1 - x0) / len * w, dy = (y1 - y0) / len * w;
+        const v = (x: number, y: number): Vector3Tuple => [x, ARM_Y + y, front + .0006];
+        quads.push([v(x0 - dx + dy, y0 - dy - dx), v(x1 + dx + dy, y1 + dy - dx), v(x1 + dx - dy, y1 + dy + dx), v(x0 - dx - dy, y0 - dy + dx)]);
+      });
+      stitch([[BAG_X0 + .012, .008], [BAG_X0 + .012, .144], [.357, .124], [BAG_X1 - .011, .093], [BAG_X1 - .011, .034]]);
+      for (const cx of [.082, .124]) stitch([[cx - .036, .07], [cx, .096], [cx + .036, .07], [cx, .044], [cx - .036, .07]]);
+      const scroll = (x: number, y: number, h: number, v: number) => {
+        stitch([[x + h * .012, y + v * .012], [x + h * .03, y + v * .012], [x + h * .03, y + v * .026], [x + h * .012, y + v * .026], [x + h * .012, y + v * .012]], .0013);
+        stitch([[x + h * .036, y + v * .02], [x + h * .058, y + v * .024], [x + h * .07, y + v * .013], [x + h * .062, y + v * .008]], .0013);
+      };
+      scroll(BAG_X0 + .012, .144, 1, -1); scroll(BAG_X0 + .012, .004, 1, 1); scroll(.4, .11, -1, -1); scroll(.4, .008, -1, 1);
+      b.add('quiver_stitching', quadMesh(quads), 'thread');
+    } else {
+      const stud = (x: number, y: number, s: number) => lathe([[s, 0], [0, s * .6]], 6).rotateX(Math.PI / 2).translate(x, ARM_Y + y, front - .0003);
+      const cx = .27, cy = .068;
+      b.add('quiver_studs', combine([
+        stud(cx, cy, .015), ...Array.from({ length: 10 }, (_, i) => stud(cx + Math.cos(i / 10 * Math.PI * 2) * .044, cy + Math.sin(i / 10 * Math.PI * 2) * .034, .0075)),
+        ...Array.from({ length: 13 }, (_, i) => stud(lerp(BAG_X0 + .03, .37, i / 12), .013, .0085)),
+        ...[.13, .18, .23, .28, .33, .38].map(x => stud(x, bagTop(x) - .013, .0085)),
+      ]), 'brass');
+      b.add('quiver_pocket', box([.15, .098, .024], [.025, ARM_Y + .078, front + .0115]), 'leather', { shade: .92 });
+      b.add('quiver_flap', box([.158, .06, .004], [.025, ARM_Y + .1, front + .025]), 'leather', { shade: 1.08 });
+      // The shoulder strap hangs in a loop between the arms of the stand.
+      b.add('quiver_strap', loft(([[-.13, .004], [-.12, -.05], [-.06, -.098], [.03, -.108], [.11, -.075], [.14, -.03], [.145, .004]] as const).map(([x, y]) => ({
+        at: [x, ARM_Y + y, BAG_Z + .004] as Vector3Tuple, rx: .015, ry: .0016 })), { rect: true, side: [0, 0, 1] }), 'leather', { shade: .85 });
+    }
   }
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });

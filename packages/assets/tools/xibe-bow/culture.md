@@ -29,7 +29,7 @@
 - 木弓的弯势照新疆非遗馆那张浅色的弓。照片没有注明材料，叫它“木弓”是按外观判断，并参考了维基百科关于单体木弓的说明。
 - 维基百科说尾羽约占箭长六分之一，馆藏照片上接近三分之一，模型照照片做。
 - 弓架是简化的陈列架，不是传统用具。照片里弓臂外的鳞状花纹没有做。
-- 弓袋、箭袋见参考图片，这一版没有做。
+- 箭袋照新疆非遗馆的两只做（2026-12-29 补）：白毡的绣黑色连环菱纹和角上的卷草，边上一圈绒穗；皮的钉铜泡，外面有个带盖小包，配肩带。尺寸按箭长的比例估计，横放在弓架上、肩带垂在下面是陈列需要。毡弓袋没有做。
 
 ## 来源
 
@@ -52,4 +52,4 @@
 
 ## English summary
 
-The Xibe carried their bows from the northeast to the Ili valley in the 18th century. The horn bow has a bamboo core, horn facing the string, sinew on the outside, a bone grip and long hardwood tips with horn nocks. A small horn bridge at each knee carries the string. The recorded length is about 1.6 m. The bow’s curve and the arrow types follow photographs from the Xinjiang heritage hall. The stand is only for display.
+The Xibe carried their bows from the northeast to the Ili valley in the 18th century. The horn bow has a bamboo core, horn facing the string, sinew on the outside, a bone grip and long hardwood tips with horn nocks. A small horn bridge at each knee carries the string. The recorded length is about 1.6 m. The bow’s curve and the arrow types follow photographs from the Xinjiang heritage hall. Arrows can also sit in a quiver of embroidered felt or studded leather, after two in the same hall. The stand is only for display.

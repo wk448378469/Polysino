@@ -173,6 +173,8 @@ describe('collection', () => {
     ['she-phoenix-crown', { tassels: false }, '取下耳边的流苏', 'Without the tassels'],
     ['jino-pointed-hood', { cuff: true }, '戴时常把帽沿朝外折起', 'The edge is often folded outward'],
     ['lahu-bamboo-basket', { form: 'bag' }, '扁扁的竹挎包', 'A flat bamboo shoulder bag'],
+    ['xibe-bow', { quiver: 'felt' }, '白毡箭袋', 'white felt quiver'],
+    ['xibe-bow', { quiver: 'leather' }, '皮箭袋', 'leather quiver'],
     ['xibe-bow', { form: 'wood' }, '弯势平缓', 'curves gently'],
     ['tujia-reed-pipe', { pipes: 'double' }, '两支一样的小管', 'Two matching pipes'],
     ['blang-bee-drum', { finish: 'painted' }, '紫色绒球', 'Purple pompoms'],
