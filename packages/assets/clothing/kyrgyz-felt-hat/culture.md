@@ -15,7 +15,8 @@
 ## 模型取舍
 
 - 默认做成黑檐、两侧开口、无穗，依据新疆的资料和照片；`facing: white` 加帽穗对应本目录两张照片。
-- 帽高、帽围、毡厚和绣纹尺寸按照片估计。团花照本目录两张照片做成一对羊角卷涡，上下各出一个尖，线条已概括；帽身也照这两张照片向上渐收（2026-12-28 改）。没有做绣花檐和前后开口的式样。
+- 帽高、帽围、毡厚和绣纹尺寸按照片估计。团花照本目录两张照片做成一对羊角卷涡，上下各出一个尖，线条已概括；帽身也照这两张照片向上渐收（2026-12-28 改）。
+- 2026-12-29 再照这两张照片改了几处：接缝黑条加宽到帽围处约 1.5 厘米；帽檐放下时，檐口在四道接缝处垂成尖角；白檐翻起后贴近帽身，黑檐仍按新疆照片向外撇开。绣纹多了一种「双涡长花」，取自第一张照片：上下两个涡卷连成一条，外侧一片小叶，在接缝两边对称。照片里是双线勾边，模型用单线概括。「放檐遮阳」预设照这一张做。没有做绣花檐和前后开口的式样。
 - 雪峰的比拟参考吉尔吉斯斯坦的白毡帽资料。帽高从帽口量至外毡顶，不含穗子。
 
 ## 来源
@@ -37,4 +38,4 @@
 
 ## English summary
 
-A tall hat of four white felt panels with black seams and a brim that can be raised or lowered, worn by Kyrgyz men in Xinjiang and Kyrgyzstan. The default black-faced brim, slit at both sides, follows a description and photographs from Xinjiang; the white brim with a black binding and a tassel follows the two bundled photographs, which are not from China. Dimensions and felt thickness are estimates.
+A tall hat of four white felt panels with black seams and a brim that can be raised or lowered, worn by Kyrgyz men in Xinjiang and Kyrgyzstan. The default black-faced brim, slit at both sides, follows a description and photographs from Xinjiang; the white brim with a black binding and a tassel follows the two bundled photographs, neither of them recorded as taken in China. With the brim lowered, the hem hangs in a point at each seam, and the tall double scroll follows the first photograph. Dimensions and felt thickness are estimates.

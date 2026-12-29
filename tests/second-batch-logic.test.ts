@@ -595,6 +595,26 @@ describe('Kyrgyz felt hat', () => {
   });
 });
 
+describe('Kyrgyz felt hat after the photographs', () => {
+  it('hangs the lowered hem in a point at every seam', () => {
+    const g = make('kyrgyz-felt-hat', { brim: 'down' });
+    const foot = (a: number) => {
+      const from = new Vector3(Math.sin(a), 0, Math.cos(a));
+      for (let y = .0005; y < .04; y += .0005) if (hits(g, [from.x, y, from.z], [-from.x, 0, -from.z]).some(h => h.distance < 1)) return y;
+      return 1;
+    };
+    for (let q = 0; q < 4; q++) expect(foot((q + .5) * Math.PI / 2) - foot(q * Math.PI / 2 + .001)).toBeGreaterThan(.007);
+  });
+  it('mirrors the tall scrolls across the front seam and keeps them on the felt', () => {
+    for (const height of [.2, .32]) for (const brim of ['up', 'down']) {
+      const g = make('kyrgyz-felt-hat', { motif: 'tall', brim, height, tassel: true });
+      const a = new Box3().setFromObject(part(g, 'embroidery_1')), b = new Box3().setFromObject(part(g, 'embroidery_4'));
+      expect(a.min.x).toBeCloseTo(-b.max.x, 3); expect(a.max.x).toBeCloseTo(-b.min.x, 3);
+      expect(floatingParts(g, .0016)).toEqual([]);
+    }
+  });
+});
+
 describe('Manchu platform shoes', () => {
   it.each(['horseHoof', 'flowerpot', 'boat'].flatMap(sole => [.05, .15].flatMap(heel => ['ridged', 'applique'].map(upper => ({ sole, heel, upper })))))('fixes every ridge and flower to the shoe on %j', input => {
     const g = make('manchu-platform-shoes', input);

@@ -1491,6 +1491,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '这顶的帽檐露着白毡，只在边上包一道黑条。四道接缝的压条从帽顶一直连到檐口。',
       en: 'Here the turned-up brim stays white, with only a black binding along its edge. The four seam strips run from the peak to the hem.',
     };
+    if (p.motif === 'tall') return {
+      zh: '看接缝两边的绣花：上下两个涡卷连成一长条，外侧伸出一片小叶，左右正好相对。',
+      en: 'Look at the embroidery beside each seam. Two scrolls join in one tall figure with a small leaf on the outer side, and each pair faces the other.',
+    };
     if (p.brim === 'down') return {
       zh: '帽檐放下来像一口钟，在脸上投下一圈阴影。黑边从檐口一直连到帽顶的四道接缝。',
       en: 'Let down, the brim flares like a bell and shades the face all round. Black trim runs from its edge to the four seams of the crown.',

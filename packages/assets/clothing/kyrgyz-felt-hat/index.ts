@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'kyrgyz-felt-hat', version: '0.3.0', category: 'clothing', ethnicGroups: ['kyrgyz'],
+  id: 'kyrgyz-felt-hat', version: '0.4.0', category: 'clothing', ethnicGroups: ['kyrgyz'],
   name: { zh: '柯尔克孜族白毡帽', en: 'Kyrgyz white felt hat' },
   summary: {
     zh: '帕米尔和天山之间的柯尔克孜族男子常戴这种高顶白毡帽，史诗《玛纳斯》里也有它的身影。四片羊毛毡缝成方圆相间的帽顶，像一座积雪的山峰。帽檐里子镶黑布，翻起来是一圈黑边，日晒时也可以放下来遮阳。',
@@ -38,6 +38,12 @@ export const params = defineParams({
     label: { zh: '绣纹', en: 'Embroidery' },
     describe: { zh: '四片帽面正中的卷草团花。', en: 'A scrolling medallion in the middle of each panel.' },
   },
+  motif: {
+    type: 'choice', options: ['medallion', 'tall'], default: 'medallion', affects: 'geometry',
+    label: { zh: '绣纹样式', en: 'Embroidery pattern' },
+    optionLabels: { medallion: { zh: '羊角团花', en: 'Ram’s horns' }, tall: { zh: '双涡长花', en: 'Tall double scroll' } },
+    describe: { zh: '一对羊角卷涡，或上下两个涡卷连成的竖长花纹，在接缝两边对称。', en: 'A pair of ram’s horns, or a tall figure of two scrolls, mirrored on either side of the seams.' },
+  },
   tassel: {
     type: 'toggle', default: false, affects: 'geometry',
     label: { zh: '帽穗', en: 'Tassel' },
@@ -50,14 +56,14 @@ export const params = defineParams({
 
 export type FeltHatParams = ParamValues<typeof params>;
 export const presets = {
-  black: {}, red: { threadColor: '#a92d35' }, plain: { embroidery: false }, edged: { facing: 'white', tassel: true, threadColor: '#4a5a86' }, sun: { brim: 'down' },
+  black: {}, red: { threadColor: '#a92d35' }, plain: { embroidery: false }, edged: { facing: 'white', tassel: true, threadColor: '#4a5a86' }, sun: { brim: 'down', facing: 'white', motif: 'tall', tassel: true },
 } satisfies Record<string, Partial<FeltHatParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   black: { zh: '翻檐黑边', en: 'Black-faced brim' }, red: { zh: '红线绣纹', en: 'Red thread' }, plain: { zh: '素面', en: 'Plain' }, edged: { zh: '白檐带穗', en: 'White brim, tassel' }, sun: { zh: '放檐遮阳', en: 'Brim lowered' },
 };
 
 // Four gores of five facets. The first and last columns flank a narrow seam.
-const STEPS = [3, 24, 45, 66, 87];
+const STEPS = [4.5, 24, 45, 66, 85.5];
 const ANGLES = [0, 1, 2, 3].flatMap((q) => STEPS.map((d) => (q * 90 + d) * Math.PI / 180));
 const N = ANGLES.length;
 const angle = (i: number) => ANGLES[((i % N) + N) % N]! + Math.PI * 2 * Math.floor(i / N);
@@ -96,17 +102,20 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
     const cloth = black ? 'trim' : 'felt';
     strip('opening', row(90, 1), 'felt', .85);
     strip('brim_fold', row(99, 3), cloth, 1, 'trim');
-    strip('brim_roll', row(109, 22), cloth, 1, 'trim');
-    strip('brim_facing', lip(119, 49), cloth, 1, 'trim');
-    strip('brim_binding', lip(126, 60), 'trim');
-    strip('brim_edge', lip(123, 63), black ? 'felt' : 'trim');
+    // Bare felt is turned up close to the crown; a black facing stands away from it.
+    strip('brim_roll', row(black ? 109 : 107, 22), cloth, 1, 'trim');
+    strip('brim_facing', lip(black ? 119 : 111, 49), cloth, 1, 'trim');
+    strip('brim_binding', lip(black ? 126 : 113, 60), 'trim');
+    strip('brim_edge', lip(black ? 123 : 110, 63), black ? 'felt' : 'trim');
     strip('brim_back', row(104, 26), 'felt', .86);
     strip('brim_root', row(94, 22), 'felt', .8);
   } else {
     // Let down, the brim carries on the slope of the crown like a bell, with the seams running to the hem.
-    strip('brim_underside', row(119, 0), p.facing === 'black' ? 'trim' : 'felt', .9);
-    strip('brim_edge', row(123, 3), 'trim', 1.2);
-    strip('brim_binding', row(118, 13), 'trim');
+    // Between them the hem lifts a little, so it hangs in a point at each seam.
+    const hem = (r: number, y: number): Row => (i) => point(r, y + [0, 7, 11, 7, 0][((i % N) + N) % N % 5]!, 0, angle(i));
+    strip('brim_underside', hem(119, 0), p.facing === 'black' ? 'trim' : 'felt', .9);
+    strip('brim_edge', hem(123, 3), 'trim', 1.2);
+    strip('brim_binding', hem(118, 13), 'trim');
     strip('brim_top', row(104, 42, .01), 'felt', 1, 'trim');
   }
   const crown: [number, number, number][] = [[94, 27, 0], [93, 70, .02], [87, 125, .05], [77, 182, .08], [61, 216, .09], [33, 234, .08], [0, 239, 0]];
@@ -127,6 +136,20 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
       const s = panel(q);
       const stitch = (path: readonly Point2[], width: number, lift: number) => [1, -1].map(m =>
         surfaceRibbon(s, path.map(([x, y]) => [45 + m * x / 1.62, 122 + y] as const), width, lift));
+      if (p.motif === 'tall') {
+        // One half, seam side to the left; the other half is its reflection below.
+        const away = q % 2 ? -1 : 1;
+        const half = (path: readonly Point2[], lift: number) => [1, -1].map(m =>
+          surfaceRibbon(s, path.map(([x, y]) => [45 + away * x / 1.62, 132 + m * y * .92] as const), 3.4, lift));
+        b.add('embroidery_' + (q + 1), combine([
+          ...half([[-3, 0], [-13, 7], [-19, 19], [-18, 32], [-11, 41], [-2, 42], [6, 36], [7, 27], [2, 20], [-5, 21], [-7, 28]], 1.2),
+          ...half([[-18, 32], [-20, 44], [-14, 53], [-18, 62], [-11, 67], [-4, 59]], 1.4),
+          ...half([[-14, 53], [-1, 53], [10, 45]], 1.3),
+          ...half([[-3, 0], [8, 9], [14, 20], [14, 32]], 1.5),
+          ...half([[0, 0], [9, 0], [16, 5], [25, 0]], 1.6),
+        ]), 'thread');
+        continue;
+      }
       b.add('embroidery_' + (q + 1), combine([
         // A pair of ram's horns curl out from one stem, with a bud above and below.
         ...stitch([[0, -31], [6, -23], [3, -15], [2, -5], [5, 6], [13, 13], [23, 12], [30, 4], [30, -7], [23, -14], [14, -12], [11, -4], [16, 2], [22, -1], [20, -6]], 4, 1.2),
@@ -141,7 +164,7 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
     const over = (y: number, lift: number): Vector3Tuple => {
       const k = Math.max(1, crown.findIndex(([, h]) => h >= y));
       const [r0, y0, s0] = crown[k - 1]!, [r1, y1, s1] = crown[k]!, w = (y - y0) / (y1 - y0);
-      return point(r0 + (r1 - r0) * w + lift, 20 + (y - 20) * tall + lift * .5, s0 + (s1 - s0) * w, .62);
+      return point(r0 + (r1 - r0) * w + lift, 20 + (y - 20) * tall + lift * .5, s0 + (s1 - s0) * w, p.motif === 'tall' ? 1.14 : .62);
     };
     const path: [Vector3Tuple, number][] = [
       [[0, top - 2, 0], 3], [[2, top + 5, 3], 3], [over(234, 4), 2.2], [over(216, 4), 2.2], [over(182, 3.5), 2.2],

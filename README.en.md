@@ -239,7 +239,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Kyrgyz white felt hat](packages/assets/clothing/kyrgyz-felt-hat/culture.md) | Clothing | brim up or down, brim facing (black/white), height, embroidery, tassel |
+| [Kyrgyz white felt hat](packages/assets/clothing/kyrgyz-felt-hat/culture.md) | Clothing | brim up or down, brim facing (black/white), height, embroidery, pattern (ram’s horns/tall double scroll), tassel |
 
 ### Jingpo
 
