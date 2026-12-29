@@ -204,7 +204,8 @@ export function createAsset(input: Partial<JangguParams> = {}) {
     const x1 = hl - 0.024;
     const xs = lerp(x0, x1, p.tension);
     for (const s of [-1, 1]) {
-      const mid = at(xs, aL + s * 0.045, rr * 0.985);
+      // The rope bends where it leaves the wide end of the sleeve.
+      const mid = at(xs + 0.0255, aL + s * 0.055, rr * 0.985);
       ropes.push(rod(at(x0, aL, rr), mid, 0.0035, 4), rod(mid, at(x1, aL + (s * step) / 2, rr), 0.0035, 4));
     }
     const w = 0.02;
