@@ -16,6 +16,7 @@
 | 长袍镶边 | 领口、袖口、两侧拼接深色鱼皮宽边 | 照此，袖口和下摆再加一道浅色细条 |
 | 长袍花纹 | 前身素净，背面丰富，左右对称，以卷曲的云纹为主 | 背后是对称的云卷纹，前面只在领襟、袖口和左侧边上有 |
 | 短衣 | 民族文化宫藏男式一件，长 69、胸围 104 厘米；立领、右衽大襟、鱼皮绳盘扣，袖口、衣襟和下摆饰“S”形纹 | `form` 选短衣 |
+| 对襟短衣 | 罗德岛设计学院博物馆藏一件，1875–1900 年，后中长 76.2 厘米；立领，正中对开，五对绳扣；衣身在腰间上下两截鱼皮交错成锯齿；衣襟两侧、下摆和袖口贴“S”形纹，没有深色宽边 | `form` 选对襟短衣 |
 | 鱼皮 | 一条条竖着拼缝，选颜色相近的相接 | 衣身和袖子都由深浅相间的长条拼成 |
 
 ## 容易做错的地方
@@ -31,7 +32,7 @@
 - 短衣的袖长没有记载，按照片估计。
 - 长袍的系扣在照片上看不清，没有做。
 - 藏品背后有飞鸟、二鸟衔日、熊面和虎面等图案。模型只用通用的云卷纹，不复刻那一件。
-- 资料说男式也有对襟的，没有做。
+- 对襟短衣除了后中长，胸宽、下摆、袖长和袖宽都从正反两张照片量出（2026-12-29 补）。袖子上的锯齿拼缝没有做，贴花的数目减少了；馆方没有注明是男式还是女式。
 - 木架只为展示，不是赫哲族器物。
 
 ## 来源
@@ -46,9 +47,20 @@
   <https://bwg.muc.edu.cn/info/1021/1153.htm>
 - 中国非物质文化遗产网：《赫哲族鱼皮制作技艺》（已读原文）
   <https://www.ihchina.cn/Article/Index/detail?id=14425>
+- 罗德岛设计学院博物馆：《Hezhe Fish Skin Jacket》2016.95，年代、材质和后中长（已读原文，已看图）
+  <https://risdmuseum.org/art-design/collection/hezhe-fish-skin-jacket-201695>
 
-照片只用来核对形制，没有收入本库。Wikimedia Commons 上有两张同类衣物的照片，还没有取到，授权也未核对。
+以上中文资料的照片只用来核对形制，没有收入本库。
+
+## 参考图片
+
+照片来自 Wikimedia Commons，保留原来的许可，不适用本项目的 CC BY 4.0。
+
+| 文件 | 内容 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| `refs/01-front-opening-jacket.jpg` | 赫哲族对襟鱼皮短衣，正面 | 罗德岛设计学院博物馆 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:1875-1900_Hezhe_%28Nanai%29_fishskin_jacket_01.jpg) |
+| `refs/02-jacket-back.jpg` | 同一件，背面 | 罗德岛设计学院博物馆 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:1875-1900_Hezhe_%28Nanai%29_fishskin_jacket_02.jpg) |
 
 ## English summary
 
-Hezhen fish-skin clothing is pieced from strips of softened skin, mostly salmon. The default model is a woman's robe sized after one in the Heilongjiang Museum of Nationalities: 110.5 cm long, 117 cm around the chest. It has a round neck with no standing collar and no belt or waist seam. It closes on the wearer's right, and dark bands run around the neck, cuffs, sides and hem. Its front is plain and its back carries paired cloud scrolls. The second form is a man's jacket, 69 cm long, with a standing collar and knotted cords, after one in the Cultural Palace of Nationalities in Beijing. The scrolls are generic, and the wooden stand is only for display.
+Hezhen fish-skin clothing is pieced from strips of softened skin, mostly salmon. The default model is a woman's robe sized after one in the Heilongjiang Museum of Nationalities: 110.5 cm long, 117 cm around the chest. It has a round neck with no standing collar and no belt or waist seam. It closes on the wearer's right, and dark bands run around the neck, cuffs, sides and hem. Its front is plain and its back carries paired cloud scrolls. The second form is a man's jacket, 69 cm long, with a standing collar and knotted cords, after one in the Cultural Palace of Nationalities in Beijing. The third is a front-opening jacket, 76.2 cm long, after one of 1875–1900 in the RISD Museum, with five pairs of cords and a waist where upper and lower strips meet in points. The scrolls are generic, and the wooden stand is only for display.

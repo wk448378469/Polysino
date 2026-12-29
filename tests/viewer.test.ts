@@ -165,6 +165,7 @@ describe('collection', () => {
     ['hui-ewer', { lid: false }, '壶盖取下来', 'With the lid off'],
     ['lahu-gourd-sheng', { gourd: 'long' }, '这只葫芦的颈', 'This gourd has a long, slender neck'],
     ['mongolian-deel', { front: 'square' }, '直角折下', 'square corner'],
+    ['hezhen-fish-skin-coat', { form: 'open' }, '正中对开', 'meet in the middle'],
     ['yi-four-string', { board: 'carved' }, '满面雕花', 'Openwork carving'],
     ['wa-wooden-drum', { house: true }, '四面没有墙', 'without walls'],
     ['li-boat-house', { openRoof: true }, '茅草揭开了', 'grass gone'],

@@ -1,7 +1,7 @@
 /**
  * Hezhen fish-skin clothing: a woman's knee-length robe without a waist seam or
- * standing collar, and a man's hip-length jacket with a standing collar. Sizes
- * come from two museum garments. Sources: ./culture.md
+ * standing collar, and two hip-length jackets with a standing collar, closing at
+ * the side or down the middle. Sizes come from three museum garments. Sources: ./culture.md
  *
  * Meters, Y up, front +Z. The garment lies nearly flat, as on a display bar that
  * runs through both sleeves. Every sheet is drawn on one grid of fish-skin strips.
@@ -13,12 +13,12 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'hezhen-fish-skin-coat', version: '0.2.0', category: 'clothing', ethnicGroups: ['hezhen'],
+  id: 'hezhen-fish-skin-coat', version: '0.3.0', category: 'clothing', ethnicGroups: ['hezhen'],
   name: { zh: '赫哲族鱼皮衣', en: 'Hezhen fish-skin coat' },
   nativeName: '乌提库',
   summary: {
-    zh: '用一条条大马哈鱼皮拼缝成的衣服。女式长袍过膝，腰间不断开，也没有立领；男式短衣只到臀部，领子立起来。衣襟都向穿着者的右侧掩，领口、袖口和下摆镶一道深色鱼皮宽边。',
-    en: 'Clothing pieced together from strips of salmon skin. The woman’s robe reaches below the knee, cut without a waist seam or standing collar. The man’s jacket stops at the hip and has a standing collar. Both close on the wearer’s right, with wide bands of darker skin at the neck, cuffs and hem.',
+    zh: '用一条条大马哈鱼皮拼缝成的衣服。女式长袍过膝，腰间不断开，也没有立领；短衣只到臀部，领子立起来，衣襟有向右掩的，也有在正中对开的。鱼皮深浅相间，一条条的纹路就是天然的花色。',
+    en: 'Clothing pieced together from strips of salmon skin. The woman’s robe reaches below the knee, cut without a waist seam or standing collar. Jackets stop at the hip and have a standing collar. Some close on the wearer’s right and some down the middle. The light and dark of the skins make a natural stripe.',
   },
   tags: ['黑龙江', '同江', '鱼皮', '大马哈鱼', '右衽', '云纹', 'Heilongjiang', 'fish skin', 'salmon', 'robe', 'jacket', 'applique'],
   dimensions: [1.922, 1.225, 0.3], triangleBudget: 3000, license: 'CC-BY-4.0',
@@ -26,10 +26,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   form: {
-    type: 'choice', default: 'robe', options: ['robe', 'jacket'], affects: 'geometry',
-    optionLabels: { robe: { zh: '女式长袍', en: 'Woman’s robe' }, jacket: { zh: '男式短衣', en: 'Man’s jacket' } },
+    type: 'choice', default: 'robe', options: ['robe', 'jacket', 'open'], affects: 'geometry',
+    optionLabels: { robe: { zh: '女式长袍', en: 'Woman’s robe' }, jacket: { zh: '男式短衣', en: 'Man’s jacket' }, open: { zh: '对襟短衣', en: 'Front-opening jacket' } },
     label: { zh: '款式', en: 'Garment' },
-    describe: { zh: '长袍长 110.5 厘米，圆领；短衣长 69 厘米，立领，用鱼皮绳盘扣。', en: 'The robe is 110.5 cm long with a round neck. The jacket is 69 cm long, with a standing collar and knotted fish-skin cords.' },
+    describe: { zh: '长袍长 110.5 厘米，圆领；男式短衣长 69 厘米，立领右衽；对襟短衣长 76 厘米，正中五对绳扣。', en: 'The robe is 110.5 cm long with a round neck. The man’s jacket is 69 cm long, with a standing collar and a side closing. The front-opening one is 76 cm long and fastens down the middle with five pairs of cords.' },
   },
   applique: {
     type: 'choice', default: 'scroll', options: ['scroll', 'plain'], affects: 'geometry',
@@ -47,10 +47,11 @@ export type HezhenFishSkinCoatParams = ParamValues<typeof params>;
 export const presets = {
   robe: {},
   jacket: { form: 'jacket', skinColor: '#b89470', trimColor: '#6d4b38' },
+  open: { form: 'open', skinColor: '#d3c390', trimColor: '#8d7c55', appliqueColor: '#c4974f', threadColor: '#5b4d35' },
   plain: { applique: 'plain', skinColor: '#ddd0b4', trimColor: '#94805f' },
 } satisfies Record<string, Partial<HezhenFishSkinCoatParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  robe: { zh: '云纹长袍', en: 'Scrolled robe' }, jacket: { zh: '立领短衣', en: 'Collared jacket' }, plain: { zh: '素面长袍', en: 'Plain robe' },
+  robe: { zh: '云纹长袍', en: 'Scrolled robe' }, jacket: { zh: '立领短衣', en: 'Collared jacket' }, open: { zh: '对襟短衣', en: 'Front-opening jacket' }, plain: { zh: '素面长袍', en: 'Plain robe' },
 };
 
 type V = Vector3Tuple;
@@ -60,9 +61,9 @@ const HALF = [0, .17, NECK, .55, .78, 1], COLS = [...HALF.slice(1).map(u => -u).
 const round = (t: number) => Math.sqrt(Math.max(0, 1 - t * t));
 
 export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
-  const p = resolveParams(params, input), robe = p.form === 'robe';
-  const L = robe ? 1.105 : .69, chest = robe ? .2925 : .26, hem = robe ? .42 : .285, band = robe ? .15 : .1, slit = robe ? .4 : .14;
-  const D = .075, DS = .045, arm = L - .235, end = robe ? .871 : .8, cuff = end - (robe ? .15 : .12);
+  const p = resolveParams(params, input), robe = p.form === 'robe', open = p.form === 'open';
+  const L = robe ? 1.105 : open ? .762 : .69, chest = robe ? .2925 : open ? .307 : .26, hem = robe ? .42 : open ? .345 : .285, band = robe ? .15 : open ? .025 : .1, slit = robe ? .4 : .14;
+  const D = .075, DS = .045, deep = open ? .05 : 0, arm = L - .235 - deep, end = robe ? .871 : open ? .885 : .8, cuff = end - (robe ? .15 : open ? .02 : .12);
   const b = new AssetBuilder(meta.id).zone('skin', p.skinColor).zone('trim', p.trimColor)
     .zone('applique', p.appliqueColor).zone('thread', p.threadColor).zone('stand', '#5d4634');
 
@@ -79,7 +80,7 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
     return [u * chest, y, D * c * round(v) + DS * (1 - c) * lens(v)];
   };
   const sleeve = (side: number) => (x: number, v: number): V => {
-    const h = x < .36 ? lerp(.235, .2, (x - chest) / (.36 - chest)) : lerp(.2, .16, (x - .36) / (end - .36));
+    const h = deep + (x < .36 ? lerp(.235, .2, (x - chest) / (.36 - chest)) : lerp(.2, .16, (x - .36) / (end - .36)));
     return [side * x, L - h * (1 - v), lerp(DS, .036, (x - chest) / (end - chest)) * lens(v)];
   };
 
@@ -91,21 +92,23 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
     const c = turn ? [...q].reverse() : q;
     list.push([c[0]!, c[1]!, c[2]!], [c[0]!, c[2]!, c[3]!]);
   };
-  /** One cell, corners counter-clockwise from the front. `open` marks free edges by corner index. */
-  const cell = (q: V[], s: 1 | -1, lot: 'light' | 'dark' | 'trim', open: readonly number[]) => {
+  /** One cell, corners counter-clockwise from the front. `free` marks open edges by corner index. */
+  const cell = (q: V[], s: 1 | -1, lot: 'light' | 'dark' | 'trim', free: readonly number[]) => {
     const out = q.map(c => outer(c, s)), back = q.map(c => inner(c, s));
     put(lots[lot], out, s < 0); put(faces[s === 1 ? '1' : '-1'], out, false); put(lots.inside, back, s > 0);
-    for (const i of open) { const j = (i + 1) % 4; put(lots.trim, [out[j]!, out[i]!, back[i]!, back[j]!], s < 0); }
+    for (const i of free) { const j = (i + 1) % 4; put(lots.trim, [out[j]!, out[i]!, back[i]!, back[j]!], s < 0); }
   };
-  const levels = [0, .05, band, ...(robe ? [.29, slit, .56, .72] : [slit, .3]), arm].filter((y, i, a) => i === 0 || y > a[i - 1]!);
-  const cuffs = [chest, .36, ...[1, 2, 3].map(i => lerp(.36, cuff, i / 4)), cuff, end - .05, end];
+  // The front-opening jacket has a pieced waist: strips from above and below meet in points.
+  const WAIST = .33, POINT = .44;
+  const levels = [0, ...(open ? [band, slit, WAIST] : [.05, band, ...(robe ? [.29, slit, .56, .72] : [slit, .3])]), arm].filter((y, i, a) => i === 0 || y > a[i - 1]!);
+  const cuffs = [chest, .36, ...[1, 2, 3].map(i => lerp(.36, cuff, i / 4)), cuff, ...(open ? [] : [end - .05]), end];
   for (const s of [1, -1] as const) {
     const up = upper(s);
     for (let i = 0; i < COLS.length - 1; i++) {
       const [u0, u1] = [COLS[i]!, COLS[i + 1]!], edge = i === 0 || i === COLS.length - 2, tone = i % 2 ? 'dark' : 'light';
       for (let j = 0; j < levels.length - 1; j++) {
         const [y0, y1] = [levels[j]!, levels[j + 1]!];
-        cell([lower(u0, y0), lower(u1, y0), lower(u1, y1), lower(u0, y1)], s, edge || y1 <= band + 1e-6 ? 'trim' : tone,
+        cell([lower(u0, y0), lower(u1, y0), lower(u1, y1), lower(u0, y1)], s, (edge && !open) || y1 <= band + 1e-6 ? 'trim' : open && y1 <= WAIST ? (i % 2 ? 'light' : 'dark') : tone,
           [...(j === 0 ? [0] : []), ...(y0 < slit - 1e-6 && i === COLS.length - 2 ? [1] : []), ...(y0 < slit - 1e-6 && i === 0 ? [3] : [])]);
       }
       for (let j = 0; j < 4; j++) {
@@ -119,7 +122,7 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
     }
   }
   b.add('skin_strips_light', triMesh(lots.light), 'skin');
-  b.add('skin_strips_dark', triMesh(lots.dark), 'skin', { shade: .9 });
+  b.add('skin_strips_dark', triMesh(lots.dark), 'skin', { shade: open ? .68 : .9 });
   b.add('dark_bands', triMesh(lots.trim), 'trim');
   b.add('lining', triMesh(lots.inside), 'skin', { shade: .72 });
 
@@ -153,36 +156,63 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
   // Right-hand closing: the band rounds the neck, then slants to the armpit.
   const closing: Point2[] = [[.0965, L - .004], [.05, L - .054], [0, L - .062], [-.05, L - .072], [-.12, L - .12], [-.19, L - .175], [-chest + .006, L - .24]];
   const turned: Point2[] = [[.165, L - .006], [.122, L - .1], [.05, L - .135], [-.03, L - .15], [-.09, L - .2], [-.15, L - .27], [-.78 * width(L - .335), L - .335]];
-  b.add('right_closing_band', strip(dense(turned, 4), dense(closing, 4), 1, .005, 5), 'trim', { shade: .94 });
+  if (!open) b.add('right_closing_band', strip(dense(turned, 4), dense(closing, 4), 1, .005, 5), 'trim', { shade: .94 });
 
-  const seams: BufferGeometry[] = [line(dense(turned, 4), .005, 1, .0066), line(dense(closing.slice(3), 4), .004, 1, .0066)];
-  for (const s of [1, -1] as const) {
+  const seams: BufferGeometry[] = open ? [] : [line(dense(turned, 4), .005, 1, .0066), line(dense(closing.slice(3), 4), .004, 1, .0066)];
+  if (!open) for (const s of [1, -1] as const) {
     seams.push(line(COLS.slice(1, -1).map((u): Point2 => [u * width(band), band]), .005, s));
     for (const k of [-1, 1]) seams.push(line(levels.slice(2).map((y): Point2 => [k * .78 * width(y), y]), .005, s));
   }
+  if (open) {
+    const points: Record<'light' | 'dark', BufferGeometry[]> = { light: [], dark: [] };
+    for (const s of [1, -1] as const) {
+      const zig: Point2[] = [];
+      for (let i = 0; i < COLS.length - 1; i++) {
+        const at = (u: number, y: number): Point2 => [u * width(y), y], m = (COLS[i]! + COLS[i + 1]!) / 2;
+        // Each lower strip runs up into a point between two upper ones.
+        const l = at(COLS[i]!, WAIST), r = at(COLS[i + 1]!, WAIST), tip = at(m, POINT);
+        points[i % 2 ? 'light' : 'dark'].push(strip([l, tip], [r, [tip[0] + .001, tip[1]]], s, .0012));
+        zig.push(l, tip);
+      }
+      zig.push([width(WAIST) * .999, WAIST]);
+      zig[0] = [-width(WAIST) * .999, WAIST];
+      seams.push(line(zig, .003, s, .002));
+    }
+    b.add('waist_points_light', combine(points.light), 'skin');
+    b.add('waist_points_dark', combine(points.dark), 'skin', { shade: .68 });
+    // Two fronts meet at the middle under a strip of dark skin.
+    const down = dense([[0, .004], [0, L - .064]], 7);
+    const shift = (dx: number) => down.map(([x, y]): Point2 => [x + dx, y]);
+    b.add('front_placket', strip(shift(-.046), shift(.004), 1, .0036), 'skin', { shade: .6 });
+    seams.push(line(shift(.004), .004, 1, .0046));
+  }
   b.add('seams', combine(seams), 'thread');
   const pale: BufferGeometry[] = [];
-  for (const s of [1, -1] as const) {
+  if (!open) for (const s of [1, -1] as const) {
     pale.push(line(COLS.map((u): Point2 => [u * width(.05) * .995, .05]), .008, s));
     for (const k of [-1, 1]) pale.push(line([.02, .15, .5, .85, .98].map((v): Point2 => [k * (end - .05), sleeve(k)(end - .05, v)[1]]), .008, s));
   }
-  b.add('edge_strips', combine(pale), 'applique');
+  if (pale.length) b.add('edge_strips', combine(pale), 'applique');
 
   if (p.applique === 'scroll') {
     const curl = (x: number, y: number, r: number, k: number, up: number, s: 1 | -1, w = .0075) =>
       line(spiral(0, 0, r, r * .22, -Math.PI / 2, 1.25, 10).map(([a, c]): Point2 => [x + k * a, y + up * c]), w, s, .0072);
     /** An S of two curls on one stem. */
-    const ess = (x: number, y: number, r: number, k: number, s: 1 | -1) => {
+    const ess = (x: number, y: number, r: number, k: number, s: 1 | -1, w = .0075) => {
       const half = spiral(r * .7, r * 1.1, r, r * .22, -Math.PI / 2, 1.25, 10);
-      return line([...half.map(([a, c]): Point2 => [x + k * a, y + c]).reverse(), ...half.map(([a, c]): Point2 => [x - k * a, y - c])], .0075, s, .0055);
+      return line([...half.map(([a, c]): Point2 => [x + k * a, y + c]).reverse(), ...half.map(([a, c]): Point2 => [x - k * a, y - c])], w, s, .0055);
     };
     const g: BufferGeometry[] = [];
-    for (const s of [1, -1] as const) for (const k of [-1, 1]) g.push(curl(k * (cuff + (robe ? .045 : .035)), L - .085, robe ? .032 : .024, k, 1, s));
+    if (open) {
+      // Broad S shapes in pairs down the front, along the hem and at the cuffs.
+      for (const k of [-1, 1]) g.push(...[.17, .33, .49].map(y => ess(k * .09, y, .021, k, 1, .012)), ess(k * .25, .065, .018, k, 1, .012), ess(k * .27, .065, .018, k, -1, .012), ess(k * .14, .06, .016, k, -1, .011));
+      for (const s of [1, -1] as const) for (const k of [-1, 1]) g.push(ess(k * (end - .05), L - .11, .018, k, s, .012));
+    } else for (const s of [1, -1] as const) for (const k of [-1, 1]) g.push(curl(k * (cuff + (robe ? .045 : .035)), L - .085, robe ? .032 : .024, k, 1, s));
     if (robe) {
       g.push(...[.24, .4, .56, .7].map((y, i) => curl(.88 * width(y), y, .024, i % 2 ? 1 : -1, 1, 1)));
       g.push(curl(.03, L - .102, .02, 1, 1, 1), curl(-.105, L - .165, .02, -1, 1, 1));
       for (const k of [-1, 1]) g.push(ess(k * .15, L - .15, .036, k, -1), ess(k * .075, L - .36, .042, k, -1), ess(k * .085, L - .6, .042, k, -1), curl(k * .19, L - .47, .03, k, 1, -1));
-    } else for (const s of [1, -1] as const) for (const k of [-1, 1]) g.push(ess(k * .13, .2, .028, k, s));
+    } else if (!open) for (const s of [1, -1] as const) for (const k of [-1, 1]) g.push(ess(k * .13, .2, .028, k, s));
     b.add('cloud_scrolls', combine(g), 'applique');
   }
 
@@ -198,15 +228,20 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
       put(tri, [ra, rc, inset(rc), inset(ra)], false); put(tri, [a, c, ic, ia], true);
     });
     b.add('standing_collar', triMesh(tri), 'trim');
-    const cords = [[-.05, L - .074], [-.14, L - .137], [-chest + .035, L - .22], [-chest + .03, L - .37]].flatMap(([x, y]) => {
+    // Five pairs of loops cross the middle opening; on the other jacket the cords follow the side closing.
+    if (open) b.add('knotted_cords', combine([.085, .215, .345, .475, .605].flatMap(d => {
+      const [a, m, c] = [drape(-.055, L - d, 1, .006), drape(.004, L - d, 1, .008), drape(.05, L - d, 1, .004)];
+      return [rod(a, m, .003, 5), rod(m, c, .003, 5), rod([m[0], m[1], m[2] - .006], [m[0], m[1], m[2] + .006], .007, 6)];
+    })), 'applique');
+    const cords = open ? [] : [[-.05, L - .074], [-.14, L - .137], [-chest + .035, L - .22], [-chest + .03, L - .37]].flatMap(([x, y]) => {
       const a = drape(x! + .035, y! - .03, 1, .005), m = drape(x!, y!, 1, .006), c = drape(x! - .022, y! + .019, 1, .004);
       return [rod(a, m, .003, 5), rod(m, c, .003, 5), rod([m[0], m[1], m[2] - .004], [m[0], m[1], m[2] + .006], .007, 6)];
     });
-    b.add('knotted_cords', combine(cords), 'thread');
+    if (cords.length) b.add('knotted_cords', combine(cords), 'thread');
   }
 
   // The bar carries the garment inside the shoulder fold of both sleeves.
-  b.add('display_stand', rack(2 * end + .08, L - .018 + BASE, .3).translate(0, -BASE, 0), 'stand');
+  b.add('display_stand', rack(2 * end + .08, L - .018 * (1 + deep / .235) + BASE, .3).translate(0, -BASE, 0), 'stand');
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }
