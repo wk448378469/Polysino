@@ -25,7 +25,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'miao-stilt-house',
-  version: '0.1.0',
+  version: '0.1.1',
   category: 'dwellings',
   ethnicGroups: ['miao'],
   name: { zh: '苗族吊脚楼', en: 'Miao stilt house' },
@@ -214,6 +214,23 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
     b.add('terrace_top', box([side * 2, 0.1, zt - back], [0, F1 - 0.08, (zt + back) / 2]), 'stone', { shade: 1.06 });
   }
 
+  // Roof outline, needed here because the posts run up to its underside
+  const Xe = hw + 1.15;
+  const Zc = (zo + zb) / 2 + 0.1;
+  const Ze = (zo - zb) / 2 + 0.95;
+  const ye = E - 0.22;
+  const yr = ye + 3.1;
+  const Xg = hw - 0.25;
+  const Zg = Ze * 0.52;
+  const yg = lerp(yr, ye, 0.6);
+  const lift = 0.34;
+  const eave = (u: number) => ye + lift * Math.abs(u) ** 5;
+  const roofAt = (x: number, z: number) => {
+    const [ax, az] = [Math.abs(x), Math.abs(z - Zc)];
+    const lip = eave(ax / Xe);
+    return Math.min(lerp(yg, lip, (az - Zg) / (Ze - Zg)) - 0.1, ax > Xg ? lerp(yg, lip, (ax - Xg) / (Xe - Xg)) - 0.14 : Infinity);
+  };
+
   // Frames: posts, with the outermost row hanging from the floor beams
   const posts: BufferGeometry[] = [];
   const beams: BufferGeometry[] = [];
@@ -223,9 +240,9 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
       const y0 = slope && z < zt ? F1 - 0.05 : 0.12;
       if (y0 < 1) foot(x, z);
       const inner = z !== zb && z !== zf && Math.abs(x) < hw - 0.1;
-      posts.push(pole([x, y0, z], [x, inner ? F1 : E, z], 0.13, 6));
+      posts.push(pole([x, y0, z], [x, inner ? F1 : roofAt(x, z), z], 0.13, 6));
     }
-    posts.push(pole([x, F1 - 0.55, zo], [x, E - 0.25, zo], 0.1, 6));
+    posts.push(pole([x, F1 - 0.55, zo], [x, roofAt(x, zo), zo], 0.1, 6));
     beams.push(box([0.13, 0.22, zo - (slope ? zt : zb) + 0.25], [x, F1 - 0.2, (zo + (slope ? zt : zb)) / 2 + 0.1]));
     beams.push(box([0.11, 0.18, zo - zf + 0.2], [x, F2 - 0.16, (zo + zf) / 2]), box([0.11, 0.16, zo - zf + 0.3], [x, E - 0.2, (zo + zf) / 2]));
   }
@@ -321,16 +338,6 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
   }
 
   // Hip-and-gable roof with lifted corners
-  const Xe = hw + 1.15;
-  const Zc = (zo + zb) / 2 + 0.1;
-  const Ze = (zo - zb) / 2 + 0.95;
-  const ye = E - 0.22;
-  const yr = ye + 3.1;
-  const Xg = hw - 0.25;
-  const Zg = Ze * 0.52;
-  const yg = lerp(yr, ye, 0.6);
-  const lift = 0.34;
-  const eave = (u: number) => ye + lift * Math.abs(u) ** 5;
   const us = [-1, -0.8, -0.5, 0, 0.5, 0.8, 1];
   const th = 0.12;
   const main = (s: number) => {
@@ -424,10 +431,10 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
       if (i === hall) continue;
       for (let j = 0; j < 4; j++) {
         const x = lerp(xs[i]! + 0.45, xs[i + 1]! - 0.45, j / 3);
-        const top = F2 - 0.24;
+        const top = F2 - 0.2;
         const len = 0.75 + 0.2 * hash3(i, j, 0, 3);
         const r = j % 2 ? 0.07 : 0.1;
-        (j % 2 ? chili : maize).push(loft([{ at: [x, top, zo - 0.1], rx: r * 0.4, ry: r * 0.4 }, { at: [x, top - len * 0.35, zo - 0.1], rx: r, ry: r }, { at: [x, top - len, zo - 0.1], rx: r * 0.45, ry: r * 0.45 }], { sides: 4, capStart: false }));
+        (j % 2 ? chili : maize).push(loft([{ at: [x, top, zo - 0.07], rx: r * 0.4, ry: r * 0.4 }, { at: [x, top - len * 0.35, zo - 0.07], rx: r, ry: r }, { at: [x, top - len, zo - 0.07], rx: r * 0.45, ry: r * 0.45 }], { sides: 4, capStart: false }));
       }
     }
     b.add('harvest_maize', combine(maize), 'maize');

@@ -22,7 +22,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'oren',
-  version: '0.1.0',
+  version: '0.1.1',
   category: 'architecture',
   ethnicGroups: ['oroqen'],
   name: { zh: '奥伦', en: 'Raised storehouse' },
@@ -31,7 +31,7 @@ export const meta: AssetMeta = {
     en: 'The Oroqen raised storehouse: four living trees cut off about 3 m up serve as posts, carrying beams, a pole floor and a small log store or a birch-bark arch, holding dried meat, clothing and tack. The posts are peeled smooth so animals cannot climb them, and the notched log ladder is laid down when not in use. It is never locked: a hunter out of food may take what he needs and repay it later.',
   },
   tags: ['architecture', 'storehouse', 'stilts', 'cache', 'hunting', 'forest'],
-  dimensions: [2.6, 5, 2.4],
+  dimensions: [4.143, 4.664, 2.95],
   etiquette: {
     zh: '奥伦不上锁，断粮的猎人可以取用、日后归还；不要把它做成可以洗劫的宝箱或可破坏的物体。',
     en: 'An oren is never locked: a hunter out of food may take what he needs and repay it later. Do not make it a chest to loot or a breakable object.',
@@ -167,13 +167,13 @@ export function createAsset(input: Partial<OrenParams> = {}) {
   for (const sz of [-1, 1] as const) {
     b.add(`beam_${sz < 0 ? 'back' : 'front'}`, rod([-AX - 0.25, H + 0.08, sz * AZ], [AX + 0.25, H + 0.08, sz * AZ], 0.085, 6), 'logs');
   }
-  const floorY = H + 0.08 + 0.085 + 0.05;
+  const floorY = H + 0.08 + 0.085 + 0.03; // the poles bear on the beams
   const nFloor = 17;
   for (let i = 0; i < nFloor; i++) {
     const x = -AX - 0.15 + ((2 * AX + 0.3) * i) / (nFloor - 1);
     b.add(`floor_pole_${i + 1}`, rod([x, floorY, -AZ - 0.2], [x, floorY, AZ + 0.2], 0.055, 5), 'logs', { shade: 0.9 + 0.12 * (i % 2) });
   }
-  const base = floorY + 0.05;
+  const base = floorY + 0.04;
 
   let doorTop = base + 0.6;
   let doorAt: [number, number] = [0, AZ]; // door position on the floor plan (x, z)
@@ -208,7 +208,10 @@ export function createAsset(input: Partial<OrenParams> = {}) {
     const wallTop = base + courses * step + r;
     doorTop = base + doorCourses * step - r * 0.2;
     b.add('door_opening', box([0.5, doorTop - base, 0.08], [0, (base + doorTop) / 2, Dp / 2 - 0.02]), 'shadow');
-    // Gable roof of bark sheets over two ridge-sloped planes.
+    // A top log on the front and back brings the walls up to the roof.
+    for (const sz of [-1, 1] as const) b.add(`wall_${sz > 0 ? 'front' : 'back'}_${courses + 1}`, rod([-W / 2 - 0.12, wallTop, (sz * Dp) / 2], [W / 2 + 0.12, wallTop, (sz * Dp) / 2], r, 6), 'logs');
+    // Gable roof of bark sheets over two ridge-sloped planes, resting on the wall logs.
+    const foot = wallTop - 0.1;
     const rise = 0.45;
     const half = Dp / 2 + 0.3;
     const slope = Math.hypot(half, rise);
@@ -216,15 +219,15 @@ export function createAsset(input: Partial<OrenParams> = {}) {
     for (const sz of [-1, 1] as const) {
       const g = box([W + 0.5, 0.05, slope], [0, 0, 0]);
       g.rotateX(sz * ang);
-      g.translate(0, wallTop + rise / 2 + 0.03, (sz * half) / 2);
+      g.translate(0, foot + rise / 2 + 0.03, (sz * half) / 2);
       b.add(`roof_${sz < 0 ? 'back' : 'front'}`, g, 'bark', { shade: sz < 0 ? 0.9 : 1 });
     }
-    b.add('ridge_pole', rod([-W / 2 - 0.3, wallTop + rise + 0.06, 0], [W / 2 + 0.3, wallTop + rise + 0.06, 0], 0.05, 5), 'logs', { shade: 0.85 });
+    b.add('ridge_pole', rod([-W / 2 - 0.3, foot + rise + 0.06, 0], [W / 2 + 0.3, foot + rise + 0.06, 0], 0.05, 5), 'logs', { shade: 0.85 });
     for (const sx of [-1, 1] as const) {
       // gable ends: short logs stepping up under the roof
-      for (let c = 0; c < 2; c++) {
-        const y = wallTop + 0.1 + c * 0.17;
-        const zr = half * (1 - (y - wallTop + 0.05) / rise) - 0.25;
+      for (let c = 0; c < 3; c++) {
+        const y = wallTop + 0.045 + c * 0.1;
+        const zr = half * (1 - (y - foot + 0.04) / rise);
         if (zr > 0.05) b.add(`gable_${sx < 0 ? 'left' : 'right'}_${c + 1}`, rod([sx * W / 2, y, -zr], [sx * W / 2, y, zr], 0.06, 5), 'logs', { shade: 0.92 });
       }
     }
@@ -263,8 +266,8 @@ export function createAsset(input: Partial<OrenParams> = {}) {
     a = [dx + out[0] * 1.0, 0, dz + out[1] * 1.0];
     c = [dx + out[0] * 0.25, floorY + 0.15, dz + out[1] * 0.25];
   } else {
-    a = [-ladderLen / 2, 0.09, AZ + 1.0];
-    c = [ladderLen / 2, 0.09, AZ + 1.15];
+    a = [-ladderLen / 2, 0.08, AZ + 1.0];
+    c = [ladderLen / 2, 0.08, AZ + 1.15];
   }
   b.add('ladder', rod(a, c, 0.09, 6), 'logs', { shade: 0.95 });
   const steps = Math.floor(ladderLen / 0.4);

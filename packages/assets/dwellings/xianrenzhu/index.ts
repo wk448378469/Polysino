@@ -26,7 +26,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'xianrenzhu',
-  version: '0.2.0',
+  version: '0.2.1',
   category: 'dwellings',
   ethnicGroups: ['oroqen', 'evenki'],
   name: { zh: '斜仁柱', en: 'Conical pole lodge' },
@@ -35,7 +35,7 @@ export const meta: AssetMeta = {
     en: 'The conical pole lodge of the Oroqen: twenty to thirty poles leaning on forked main poles, covered with sewn birch bark in summer and roe-deer hides in winter, with a smoke hole at the top. When the camp moves only the covers go; the poles stay. The Evenki live in the same kind of lodge.',
   },
   tags: ['dwelling', 'conical', 'birch-bark', 'hunting', 'forest', 'greater-khingan'],
-  dimensions: [4.681, 4.231, 4.616],
+  dimensions: [4.681, 4.208, 4.616],
   etiquette: {
     zh: '营地里的几座斜仁柱横排成一列，不前后排列（后方树上挂着神盒）；正对门的「玛路」是尊位，不要当作普通角落。',
     en: 'Lodges in a camp stand side by side in one row, never one behind another (spirit boxes hang in the trees behind them). The seat opposite the door is the place of honor, not an ordinary corner.',
@@ -199,7 +199,11 @@ export function createAsset(input: Partial<XianrenzhuParams> = {}) {
       cross[2] + (cross[2] - base[2]) * ext,
     ];
     const main = i % Math.floor(n / 3) === 1 && i < n - 1; // three forked main poles
-    b.add(`pole_${i + 1}`, rod(base, tip, main ? 0.05 : 0.038, 4, main ? 0.03 : 0.02), 'poles', { shade: 0.9 + 0.2 * rng.next() });
+    // Cut the slanting foot level, so the lodge and what is inside share one ground.
+    const pole = rod(base, tip, main ? 0.05 : 0.038, 4, main ? 0.03 : 0.02);
+    const foot = pole.getAttribute('position');
+    for (let j = 0; j < foot.count; j++) if (foot.getY(j) < 0) foot.setY(j, 0);
+    b.add(`pole_${i + 1}`, pole, 'poles', { shade: 0.9 + 0.2 * rng.next() });
     if (main) {
       // The fork that locks the main poles together at the top.
       const fork: Vector3Tuple = [tip[0] + rng.range(-0.25, 0.25), tip[1] - 0.1, tip[2] + rng.range(-0.25, 0.25)];

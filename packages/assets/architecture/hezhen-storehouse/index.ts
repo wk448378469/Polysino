@@ -25,7 +25,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'hezhen-storehouse',
-  version: '0.1.0',
+  version: '0.1.1',
   category: 'architecture',
   ethnicGroups: ['hezhen'],
   name: { zh: '鱼楼子（塔克吐）', en: 'Hezhen fish storehouse' },
@@ -34,7 +34,7 @@ export const meta: AssetMeta = {
     en: 'The raised store beside a Hezhen house. Four or six posts lift a small oblong hut more than a meter off the ground, away from damp, rats and floods. Its walls are logs or willow wattle, the roof is thatched, the door is in the gable and there are no windows. Dried fish, meat, grain and tackle are kept inside, and on hot summer nights people sleep there. Next to it stands a pole rack where strips of fish are dried.',
   },
   tags: ['storehouse', 'fish', 'raised', 'thatch', 'building'],
-  dimensions: [4.86, 4.13, 4.34],
+  dimensions: [4.864, 4.121, 4.344],
   triangleBudget: 5000,
   license: 'CC-BY-4.0',
 };
@@ -302,6 +302,7 @@ export function createAsset(input: Partial<HezhenStorehouseParams> = {}) {
           const z = lerp(-rl + 0.32, rl - 0.32, p.fish === 1 ? 0.5 : i / (p.fish - 1));
           const len = 0.46 + hash3(i, bi, 0, 5) * 0.12;
           // Split fish joined at the tail, one half on each side of the pole.
+          flesh.push(box([0.11, 0.018, 0.05], [x, y + 0.03, z]));
           for (const s of [-1, 1]) {
             const f = extrudeFront([[-0.03, 0.035], [-0.06, -len], [0.06, -len], [0.03, 0.035]], 0.014);
             f.rotateY(Math.PI / 2);

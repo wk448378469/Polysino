@@ -2621,3 +2621,12 @@ describe('Evenki cradle', () => {
     }
   });
 });
+
+describe('buildings that stand on posts', () => {
+  const options = (id: string) => [{}, ...Object.entries(asset(id).params).flatMap(([key, d]) =>
+    (d.type === 'choice' ? d.options : d.type === 'toggle' ? [true, false] : d.type === 'range' ? [d.min, d.max] : []).map(v => ({ [key]: v })))];
+  it.each(['oren', 'hezhen-storehouse', 'xianrenzhu', 'dai-bamboo-house', 'dong-drum-tower', 'miao-stilt-house'])('carries the roof, floor and contents of %s', id => {
+    // Bark sheets on the lodge lap loosely, up to 15 mm apart.
+    for (const input of options(id)) expect(floatingParts(make(id, input), id === 'xianrenzhu' ? 0.015 : 0.012), JSON.stringify(input)).toEqual([]);
+  }, 30000);
+});

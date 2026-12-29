@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'dai-bamboo-house', version: '0.1.0', category: 'dwellings', ethnicGroups: ['dai'],
+  id: 'dai-bamboo-house', version: '0.1.1', category: 'dwellings', ethnicGroups: ['dai'],
   name: { zh: '傣族竹楼', en: 'Dai stilt house' },
   summary: {
     zh: '西双版纳湿热多雨，傣族的竹楼用木柱把楼板托离地面。楼下堆放农具、拴养牲畜，楼上隔出堂屋和卧室。沿梯走上前廊，外侧还有一方露天的晒台，可以洗衣晾谷。屋顶又高又陡，深檐把雨水远远甩开。',
@@ -52,8 +52,8 @@ export function createAsset(input: Partial<DaiHouseParams> = {}) {
   const F = p.stilts, X = 5, Z = 3.3, porch = 2.75;
   const xs = [-5, -3, -1, 1, 3, 5], zs = [-3.3, -1.1, 1.1, 3.3];
   const eave = F + 1.75, plate = F + 2.25;
-  // Twenty-four posts in a six by four grid carry both floor and roof.
-  b.add('posts', combine(xs.flatMap((x) => zs.map((z) => rod([x, p.roof === 'tile' ? .1 : 0, z], [x, plate + (Math.abs(z) > 2 ? 0 : Math.abs(x) > 4 ? .4 : .9), z], .12, 6, .1)))), 'wood');
+  // Twenty-four posts in a six by four grid carry both floor and roof; the outer ones end in its underside.
+  b.add('posts', combine(xs.flatMap((x) => zs.map((z) => rod([x, p.roof === 'tile' ? .1 : 0, z], [x, plate + (Math.abs(z) > 2 ? .275 : Math.abs(x) > 4 ? .46 : .9), z], .12, 6, .1)))), 'wood');
   // Older rules kept stone plinths, like tiled roofs, from ordinary households.
   if (p.roof === 'tile') b.add('post_stones', combine(xs.flatMap((x) => zs.map((z) => box([.42, .16, .42], [x, .08, z])))), 'stone');
   b.add('floor_beams', combine([...zs.map((z) => box([10.5, .18, .14], [0, F - .22, z])), ...xs.map((x) => box([.14, .14, 7], [x, F - .1, 0]))]), 'wood', { shade: .85 });
@@ -201,7 +201,7 @@ export function createAsset(input: Partial<DaiHouseParams> = {}) {
   const steps = Math.round(F / .22), run = 2.3, sx = 4.1, sz = Z + .3;
   const tread = (i: number): [number, number] => [F * (1 - i / steps), sz + run * i / steps];
   b.add('stair_treads', combine(Array.from({ length: steps - 1 }, (_, i) => { const [y, z] = tread(i + 1); return box([1.25, .06, .28], [sx, y, z]); })), 'wood', { shade: 1.2 });
-  b.add('stair_stringers', combine([-.65, .65].map((d) => loft([{ at: [sx + d, F - .06, sz - .02], rx: .045, ry: .13 }, { at: [sx + d, .11, sz + run], rx: .045, ry: .13 }], { rect: true }))), 'wood');
+  b.add('stair_stringers', combine([-.65, .65].map((d) => loft([{ at: [sx + d, F - .06, sz - .08], rx: .045, ry: .13 }, { at: [sx + d, .13 * Math.cos(Math.atan2(F - .14, run + .08)), sz + run], rx: .045, ry: .13 }], { rect: true }))), 'wood');
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }

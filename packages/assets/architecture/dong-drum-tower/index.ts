@@ -31,7 +31,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'dong-drum-tower',
-  version: '0.3.0',
+  version: '0.3.1',
   category: 'architecture',
   ethnicGroups: ['dong'],
   name: { zh: '侗族鼓楼', en: 'Dong drum tower' },
@@ -162,7 +162,7 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
   const outer = (i: number) => {
     const t = i / Math.max(1, body - 1);
     const a = lerp(5.1, 2.5, t ** 0.9);
-    return (sidesOf(i) === 4 ? 0.86 : 1) * a;
+    return k0 * a; // one scale for the whole tower, so no tier overhangs the wall below
   };
   const wallA = (i: number) => (i + 1 < body ? outer(i + 1) - 0.55 : crownA);
 
@@ -191,7 +191,9 @@ export function createAsset(input: Partial<DongDrumTowerParams> = {}) {
   ]), 'wood', { shade: 1.1 });
   // Frieze under the first eave, ceiling over the hall
   const friezeA = postA + 0.08;
-  b.add('hall_ceiling', polygonCap(n0, postA + 0.1, ceiling, true), 'shadow', { shade: 1.6 });
+  // It runs out to the underside of the first eave and closes the gap behind the frieze.
+  const meet = wallA(0) + (outer(0) - wallA(0)) * (0.04 / 0.29) + 0.02;
+  b.add('hall_ceiling', polygonCap(n0, Math.max(postA + 0.1, meet), ceiling, true), 'shadow', { shade: 1.6 });
   const base = yFirst - .85;
   if (p.painted) {
     // Partition the frieze itself, keeping the paint on the board.
