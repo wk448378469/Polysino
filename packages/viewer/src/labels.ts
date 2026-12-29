@@ -1600,6 +1600,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'miao-silver-collar': p => {
+    if (p.form === 'spirals') return {
+      zh: '一片宽月牙，外沿镶着十一个银丝盘成的圆花，正中的最大，越往上越小。',
+      en: 'One broad crescent is edged with eleven coils of silver wire, the largest at the bottom and smaller toward the neck.',
+    };
     if (p.form === 'crescents') return {
       zh: '月牙形的银片一片套着一片，胸前最宽，到颈侧收成细条。颈后的横条上立着三个螺旋小锥。',
       en: 'Crescents of silver nest one outside the next, broad at the breast and thin at the neck. Three spiral cones stand on the bar behind.',

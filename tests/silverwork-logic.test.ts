@@ -134,6 +134,24 @@ describe('Miao silver collar', () => {
   });
 });
 
+describe('Miao collar edged with wire spirals', () => {
+  it('fixes every coil to the crescent and the bar to its tips', () => {
+    for (const innerCircumference of [.46, .82]) for (const pendant of ['plain', 'bell'] as const)
+      expect(floatingParts(collar({ form: 'spirals', innerCircumference, pendant }), .0016)).toEqual([]);
+  });
+  it('sets eleven coils round a crescent that is broadest at the breast', () => {
+    const model = collar({ form: 'spirals', innerCircumference: .48 }), plate = box(model, 'crescent'), discs = box(model, 'wire_discs');
+    expect(discs.min.y).toBeLessThan(plate.min.y - .05);
+    expect(discs.max.x).toBeGreaterThan(plate.max.x + .04);
+    const front = (x: number, y: number) => new Raycaster(new Vector3(x, y, 1), new Vector3(0, 0, -1)).intersectObjects(model.children)[0]?.object.name;
+    // A line up the middle meets a coil, the plate and then the open neck.
+    const c = (plate.min.x + plate.max.x) / 2;
+    expect(['wire_discs', 'disc_coils']).toContain(front(c + .001, discs.min.y + .02));
+    expect(front(c + .02, plate.min.y + .035)).toBe('crescent');
+    expect(front(c + .001, plate.min.y + .1)).toBeUndefined();
+  });
+});
+
 describe('Miao crescent collar', () => {
   it.each([1, 2, 3, 4, 5])('gathers %i plates at the neck with nothing loose', coils => {
     for (const innerCircumference of [.46, .82]) for (const pendant of ['plain', 'bell'] as const)

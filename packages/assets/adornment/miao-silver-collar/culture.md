@@ -21,11 +21,35 @@
 - 同馆的 104101 也是多层银片，颈后同样有带小锥的横条，记录宽 24.3 厘米。
 - 小铃是搭配示意，这件原物没有。
 
+`refs/03` 是同类的五片项圈，银片打出一格格折面，颈后横条上只有一个小锥。柳州博物馆的「七联刻花银项圈」（`refs/04`）有七圈，圈身是鼓起的，錾满花纹。
+
 另一件项圈（79960）前半圈是盘卷的银环，后半圈密缠银丝，颈后用钩子相接。缠丝的做法和绞丝圈的后半圈一致。
+
+## 银丝盘花
+
+照 `refs/01` 做。照片说明只写苗族饰品，没有写产地、年代和尺寸。
+
+- 一片宽月牙银片，胸前最宽，往上收窄，边沿起棱，中间鼓起。
+- 外沿镶着十一个银丝盘成的圆花，正中的最大，越往上越小。
+- 颈后一条扁银带，上面立着三个螺旋小锥，两头钩住月牙的尖端，旁边伸出小卷丝。
+- 银片正中錾着一枚火焰环绕的圆钱纹，两侧各有一条龙相对。模型只留圆钱纹和两列鳞纹，没有做龙。
+- 尺寸是估计的：内周长暂用月牙排圈的 48 厘米，按照片比例推出总宽约 35 厘米。盘花的圈数减少了。
+- `refs/02` 是另一种：七片窄月牙外面镶一圈锥形盘丝，没有单做。
 
 ## 使用与礼俗
 
 银饰常随盛装、节庆和婚嫁场合佩戴，支系之间的形制和组合有差异。这里不把一件馆藏项圈指定为所有苗族地区的标准。
+
+## 参考图片
+
+照片来自 Wikimedia Commons，保留原来的许可，不适用本项目的 CC BY 4.0。
+
+| 文件 | 内容 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| `refs/01-wire-spirals.jpg` | 宽月牙镶银丝盘花的项圈 | Vassil | 公有领域 | [Commons](https://commons.wikimedia.org/wiki/File:Collier_Miao_01.jpg) |
+| `refs/02-seven-plates.jpg` | 七片银片、外沿镶锥形盘丝的项圈 | Vassil | 公有领域 | [Commons](https://commons.wikimedia.org/wiki/File:Collier_Miao_04.jpg) |
+| `refs/03-faceted-crescents.jpg` | 五片折面月牙的项圈 | Vassil | 公有领域 | [Commons](https://commons.wikimedia.org/wiki/File:Collier_Miao_06.jpg) |
+| `refs/04-liuzhou-seven-hoops.jpg` | 苗族七联刻花银项圈，柳州博物馆 | Zhangzhugang | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Liuzhou_Bowuguan_2012.10.01_16-15-44.jpg) |
 
 ## 来源
 
@@ -40,4 +64,4 @@
 
 ## English summary
 
-This collar represents one family of Miao neck ornaments made from interlaced silver wire. A Red River Museum record gives an inner circumference of about 68 cm and describes three wires twisted at the front with wrapped silver wire and a clasp at the back. The two recorded circumferences, 68 and 87 cm, imply a band about 3 cm thick. The single-strand version follows a survey from Debang in Leishan, which describes a rope collar twisted from one nearly square bar. The pin and optional bell suspended at the front are illustrative. Regional forms and combinations with chest pieces vary, so the model keeps those choices explicit. The crescent form follows a torque of about 25.4 cm in the Minneapolis Institute of Art. Flat plates nest one outside the next, narrow toward the neck and close with a bar carrying three small spiral cones. The chasing is reduced to a flower and short bars.
+This collar represents one family of Miao neck ornaments made from interlaced silver wire. A Red River Museum record gives an inner circumference of about 68 cm and describes three wires twisted at the front with wrapped silver wire and a clasp at the back. The two recorded circumferences, 68 and 87 cm, imply a band about 3 cm thick. The single-strand version follows a survey from Debang in Leishan, which describes a rope collar twisted from one nearly square bar. The pin and optional bell suspended at the front are illustrative. Regional forms and combinations with chest pieces vary, so the model keeps those choices explicit. The crescent form follows a torque of about 25.4 cm in the Minneapolis Institute of Art. Flat plates nest one outside the next, narrow toward the neck and close with a bar carrying three small spiral cones. The chasing is reduced to a flower and short bars. The third form follows an openly licensed photograph of a broad crescent edged with eleven coils of silver wire. Its size is an estimate, and the pair of chased dragons is reduced to rows of scales.
