@@ -12,14 +12,14 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-doppa', version: '0.5.0', category: 'clothing', ethnicGroups: ['uyghur'],
+  id: 'uyghur-doppa', version: '0.5.1', category: 'clothing', ethnicGroups: ['uyghur', 'uzbek'],
   name: { zh: '维吾尔族花帽', en: 'Uyghur doppa cap' },
   nativeName: 'دوپپا',
   summary: {
     zh: '四片一样的帽坯在头顶拼成一顶方口小帽，接缝处起棱，不戴时可以沿着棱折平。巴旦木花帽黑底白纹，每片绣一颗弯尾的巴旦木杏核，素净庄重；串珠花帽用米珠密密钉出花叶，从前是富裕人家女子戴的。',
     en: 'Four matching panels meet at the crown of this square-mouthed cap. Their seams stand up as ridges, along which it folds flat when not in use. The badam cap is black and white, with one curved almond on each panel. The pearl cap carries flowers and leaves sewn in small beads, once worn by women of wealthy families.',
   },
-  tags: ['新疆', '喀什', '朵帕', '巴旦木', '刺绣', '米珠', 'Xinjiang', 'Kashgar', 'doppa', 'skullcap', 'almond', 'embroidery', 'beads'],
+  tags: ['乌孜别克族', '新疆', '喀什', '朵帕', '巴旦木', '刺绣', '米珠', 'Xinjiang', 'Kashgar', 'doppa', 'skullcap', 'almond', 'embroidery', 'beads'],
   dimensions: [0.143, 0.101, 0.143], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
