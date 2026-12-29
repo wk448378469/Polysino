@@ -142,7 +142,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Jingxi embroidered ball](packages/assets/adornment/jingxi-ball/culture.md) | Adornment | diameter, side tassels, fabric and thread colors |
-| [Zhuang bronze drum](packages/assets/instruments/zhuang-bronze-drum/culture.md) (also tagged Dong, Miao and Shui) | Instruments | form (tall with frogs, low), face diameter, sun rays |
+| [Zhuang bronze drum](packages/assets/instruments/zhuang-bronze-drum/culture.md) (also tagged Dong, Miao and Shui) | Instruments | form (tall with frogs, low), riders, face diameter, sun rays |
 | [Ximeng bronze drum](packages/assets/instruments/ximeng-drum/culture.md) | Instruments | frogs in a stack, face diameter, sun rays, elephants |
 
 ### Hani

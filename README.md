@@ -142,7 +142,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [靖西绣球](packages/assets/adornment/jingxi-ball/culture.md) | 饰品 | 球径、侧穗、绣瓣与滚边配色 |
-| [壮族铜鼓](packages/assets/instruments/zhuang-bronze-drum/culture.md)（兼有侗、苗、水标签） | 乐器 | 形制（四蛙高鼓、矮身鼓）、鼓面直径、太阳芒数 |
+| [壮族铜鼓](packages/assets/instruments/zhuang-bronze-drum/culture.md)（兼有侗、苗、水标签） | 乐器 | 形制（四蛙高鼓、矮身鼓）、骑马人、鼓面直径、太阳芒数 |
 | [西盟型铜鼓](packages/assets/instruments/ximeng-drum/culture.md) | 乐器 | 每摞蛙数、鼓面直径、太阳芒数、小象 |
 
 ### 哈尼族

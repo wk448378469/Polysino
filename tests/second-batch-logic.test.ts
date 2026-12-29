@@ -1447,6 +1447,24 @@ describe('Bronze drum', () => {
     expect(make('zhuang-bronze-drum', { form: 'low' }).getObjectByName('frogs')).toBeUndefined();
   });
 
+  it('stands two riders between the frogs, opposite each other and clear of them', () => {
+    const g = make('zhuang-bronze-drum'), riders = part(g, 'riders'), body = new Box3().setFromObject(part(g, 'body'));
+    const box = new Box3().setFromObject(riders);
+    expect(box.min.y).toBeLessThan(body.max.y); expect(box.min.y).toBeGreaterThan(body.max.y - .005);
+    expect(box.min.z).toBeCloseTo(-box.max.z, 3);
+    expect(touches(riders, part(g, 'frogs'))).toBe(false);
+    expect(make('zhuang-bronze-drum', { riders: false }).getObjectByName('riders')).toBeUndefined();
+    expect(make('zhuang-bronze-drum', { form: 'low' }).getObjectByName('riders')).toBeUndefined();
+  });
+
+  it('keeps the wall of the tall drum closed all the way down', () => {
+    const g = only(make('zhuang-bronze-drum'), 'body'), R = .385;
+    for (let y = .01; y < .48; y += .02) {
+      const [outer, inner] = hits(g, [2, y, .01], [-1, 0, 0]);
+      expect(outer!.point.x - inner!.point.x, `y ${y}`).toBeGreaterThan(R * .012);
+    }
+  });
+
   it.each(['frog', 'low'])('joins the handles to the %s drum', form => {
     const g = make('zhuang-bronze-drum', { form });
     expect(touches(part(g, 'handles'), part(g, 'body'))).toBe(true);

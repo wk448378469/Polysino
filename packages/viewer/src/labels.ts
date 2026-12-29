@@ -1362,6 +1362,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '这种鼓身子矮，鼓沿没有青蛙。鼓胸圆圆鼓出，腰间铸着一道棱。',
       en: 'This kind sits low and has no frogs on its rim. The chest swells out, and a cast ridge runs round the waist.',
     };
+    if (p.riders === false) return {
+      zh: '这面鼓的鼓沿只有四只青蛙，都朝着一个方向。正中的太阳是敲击的地方。',
+      en: 'This drum has only four frogs on its rim, all facing the same way round. The sun in the middle is where it is struck.',
+    };
   },
   'uyghur-aywan-house': p => {
     if (p.openRoof) return {

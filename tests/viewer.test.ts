@@ -147,6 +147,7 @@ describe('collection', () => {
     ['ximeng-drum', { elephants: true }, '三只小象', 'Three small elephants'],
     ['ximeng-drum', { frogs: 2 }, '小的趴在它背上', 'carries a small one'],
     ['ximeng-drum', { frogs: 1 }, '没有相叠', 'A single frog'],
+    ['zhuang-bronze-drum', { riders: false }, '只有四只青蛙', 'only four frogs'],
     ['zhuang-bronze-drum', { form: 'low' }, '鼓沿没有青蛙', 'no frogs on its rim'],
     ['uyghur-aywan-house', { openRoof: true }, '屋顶揭开了', 'With the roof off'],
     ['hani-mushroom-house', { openRoof: true }, '屋顶揭开了', 'With the roof off'],
