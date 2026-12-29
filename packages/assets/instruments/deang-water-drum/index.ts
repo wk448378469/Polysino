@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'deang-water-drum', version: '0.1.0', category: 'instruments', ethnicGroups: ['deang'],
+  id: 'deang-water-drum', version: '0.1.1', category: 'instruments', ethnicGroups: ['deang'],
   name: { zh: '德昂族水鼓', en: 'De’ang water drum' },
   summary: {
     zh: '一段掏空的树干，一头大一头小，两端蒙皮，用皮条来回绷紧。敲之前从鼓身中间的小孔灌进清水，把鼓皮和木头润湿，再倒掉余水，声音就变得柔和低沉。德昂人在浇花节上跳水鼓舞：大鼓架起来，众人围着跳；小鼓挎在身前，边敲边跳。',
@@ -189,8 +189,9 @@ export function createAsset(input: Partial<WaterDrumParams> = {}) {
   }
   if (p.mallet) {
     const x = large ? .5 : -(R1 + .1), r = large ? .042 : .03, m = large ? .4 : .3, z = m * .5;
-    b.add('mallet_stick', rod([x, .011, -z], [x, r, z], .0105, 6, .009), 'wood');
-    b.add('mallet_head', lathe([[0, -r * 1.05], [r * .62, -r * .85], [r, -r * .1], [r * .8, r * .7], [r * .35, r * 1.15], [0, r * 1.2]], 9).rotateX(-Math.PI / 2).translate(x, r, z), 'cloth');
+    const down = large ? 0 : .0085; // the small drum lies on its hoops, a little below the axis line
+    b.add('mallet_stick', rod([x, .011 - down, -z], [x, r - down, z], .0105, 6, .009), 'wood');
+    b.add('mallet_head', lathe([[0, -r * 1.05], [r * .62, -r * .85], [r, -r * .1], [r * .8, r * .7], [r * .35, r * 1.15], [0, r * 1.2]], 9).rotateX(-Math.PI / 2).translate(x, r - down, z), 'cloth');
   }
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });

@@ -2630,3 +2630,11 @@ describe('buildings that stand on posts', () => {
     for (const input of options(id)) expect(floatingParts(make(id, input), id === 'xianrenzhu' ? 0.015 : 0.012), JSON.stringify(input)).toEqual([]);
   }, 30000);
 });
+
+describe('small parts that must be held', () => {
+  const variants = (id: string) => [{}, ...Object.entries(asset(id).params).flatMap(([key, d]) =>
+    (d.type === 'choice' ? d.options : d.type === 'toggle' ? [true, false] : d.type === 'range' ? [d.min, d.max] : []).map(v => ({ [key]: v })))];
+  it.each(['daur-hockey', 'lusheng', 'deang-water-drum', 'ordos-headdress'])('leaves nothing in the air on %s', id => {
+    for (const input of variants(id)) expect(floatingParts(make(id, input), 0.0016), JSON.stringify(input)).toEqual([]);
+  }, 30000);
+});

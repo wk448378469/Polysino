@@ -23,7 +23,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'lusheng',
-  version: '0.2.0',
+  version: '0.2.1',
   category: 'instruments',
   ethnicGroups: ['miao', 'dong'],
   name: { zh: '芦笙', en: 'Lusheng (bamboo mouth organ)' },
@@ -173,7 +173,7 @@ export function createAsset(input: Partial<LushengParams> = {}) {
       const step = 0.2 * H ** 0.5;
       for (let y = step * (0.7 + 0.12 * i); y < top - 0.03; y += step) {
         if (Math.abs(y - chestAt(x)[1]) < 0.05 * s) continue;
-        nodes.push(loft([{ at: [x, y - 0.0025, z], rx: r * 1.16, ry: r * 1.16 }, { at: [x, y + 0.0025, z], rx: r * 1.16, ry: r * 1.16 }], { sides: 6, capStart: false, capEnd: false }));
+        nodes.push(loft([{ at: [x, y - 0.0025, z], rx: r * 1.16, ry: r * 1.16 }, { at: [x, y + 0.0025, z], rx: r * 1.16, ry: r * 1.16 }], { sides: 6 }));
       }
       const hy = chestAt(x)[1] + 0.062 * s;
       const h = lathe([[r * 0.36, 0], [0, 0.0006]], 5);
@@ -190,7 +190,7 @@ export function createAsset(input: Partial<LushengParams> = {}) {
   const low = Math.min(...tops.map((t) => t.y));
   const x0 = 0.045 * s;
   const hoop = (y: number, h: number, grow = 0.0015) =>
-    loft([y, y + h].map((v) => ({ at: [x0, v, 0] as Vector3Tuple, rx: ((n - 1) / 2) * gap + r + grow, ry: row + r + grow })), { rect: true, capStart: false, capEnd: false });
+    loft([y, y + h].map((v) => ({ at: [x0, v, 0] as Vector3Tuple, rx: ((n - 1) / 2) * gap + r + grow, ry: row + r + grow })), { rect: true }); // wound between the pipes as well, so it holds them
   const bound = [lerp(foot, low, 0.52), low - 0.035];
   b.add('pipe_hoops', combine(bound.map((y) => hoop(y, 0.012 * s))), 'bindings');
 

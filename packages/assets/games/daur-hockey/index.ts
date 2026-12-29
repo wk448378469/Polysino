@@ -24,7 +24,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'daur-hockey',
-  version: '0.1.0',
+  version: '0.1.1',
   category: 'games',
   ethnicGroups: ['daur'],
   name: { zh: '达斡尔曲棍球', en: 'Daur hockey sticks and balls' },
@@ -33,7 +33,7 @@ export const meta: AssetMeta = {
     en: 'The hockey the Daur have played for generations. The stick is shaved from an oak with a straight stem and a naturally bent root, its striking end flat and curved like an ice-hockey stick. There are three balls: wood, animal hair, and a fire ball filled with burning pine resin that streaks through the night.',
   },
   tags: ['game', 'sport', 'hockey', 'stick', 'ball', 'fire', 'ich'],
-  dimensions: [1.08, 0.7, 0.28],
+  dimensions: [1.079, 0.697, 0.278],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -205,7 +205,9 @@ export function createAsset(input: Partial<DaurHockeyParams> = {}) {
     put(0.0145, 0.0145);
     go(0.02);
     put(0.011, 0.011);
-    return loft(secs, { sides: 6, side: [0, 0, 1] });
+    const g = loft(secs, { sides: 6, side: [0, 0, 1] });
+    g.computeBoundingBox();
+    return g.translate(0, -g.boundingBox!.min.y, 0); // the bend rests on the ground, level with the balls
   };
   const gap = r + 0.035;
   b.add('stick_a', stick(-gap, 1, 0), 'stick');
@@ -219,10 +221,12 @@ export function createAsset(input: Partial<DaurHockeyParams> = {}) {
     [0.2 + r, r, 0.14 + r],
   ];
   kinds.forEach((kind, i) => {
-    const at = spots[i]!;
+    const at: Vector3Tuple = [...spots[i]!];
     const ball = new IcosahedronGeometry(r, 1);
     if (kind === 'hair') jitter(ball, r * 0.13, 7);
     if (kind === 'wood') jitter(ball, r * 0.025, 3);
+    ball.computeBoundingBox();
+    at[1] = -ball.boundingBox!.min.y;
     ball.translate(...at);
     b.add(`${kind}_ball`, ball, `${kind}_ball`);
     if (kind !== 'fire') return;

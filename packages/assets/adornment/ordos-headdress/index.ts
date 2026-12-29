@@ -30,7 +30,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'ordos-headdress',
-  version: '0.2.0',
+  version: '0.2.1',
   category: 'adornment',
   ethnicGroups: ['mongol'],
   name: { zh: '鄂尔多斯头饰', en: 'Ordos headdress' },
@@ -331,7 +331,7 @@ export function createAsset(input: Partial<OrdosHeaddressParams> = {}) {
     const coral: BufferGeometry[] = [], green: BufferGeometry[] = [], strings: BufferGeometry[] = [], flowers: BufferGeometry[] = [];
     const out = new Vector3(s * 0.8, 0, 0.6);
     for (let i = 0; i < 3; i++) {
-      const [top] = onBand(s * lerp(0.92, 1.6, i / 2), BAND_Y0 + 0.006, 0.003);
+      const [top] = onBand(s * lerp(0.92, 1.6, i / 2), BAND_Y0 + 0.012, -0.005); // threaded through the band
       const x = s * 0.103, z = lerp(0.07, -0.004, i / 2);
       const disc: Vector3Tuple = [x, BAND_Y0 - PL * 0.4 - (i === 1 ? 0.012 : 0), z];
       const head: Vector3Tuple = [x, disc[1] + 0.013, z];
