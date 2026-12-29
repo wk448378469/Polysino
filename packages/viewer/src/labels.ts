@@ -483,8 +483,8 @@ const labels: Record<string, Localized> = {
     en: 'Look at the dragon from the side: mouth open, facing forward, horns swept back. The tall frets run from the short neck right on to the board, and the four small flowers cut through it are the sound holes. With a plain head the lute is noticeably shorter.',
   },
   'hezhen-fish-skin-coat': {
-    zh: '衣身和袖子都是一条条鱼皮竖着拼起来的。长袍前面素净，花纹都在背后，转过去就能看到成对的云卷纹。腰间没有接缝，也不系带。换成短衣，领子会立起来，衣襟上多了鱼皮绳扣。',
-    en: 'Body and sleeves are pieced from upright strips of fish skin. The robe is plain in front and saves its ornament for the back, so turn it around for the paired cloud scrolls. It has no waist seam and no belt. Switch to either jacket for a standing collar and knotted cords.',
+    zh: '衣身和袖子都是一条条鱼皮竖着拼起来的。长袍前面素净，花纹都在背后，转过去就能看到一朵朵深色的云，左右成对。腰间没有接缝，也不系带。换成短衣，领子会立起来，衣襟上多了鱼皮绳扣。',
+    en: 'Body and sleeves are pieced from upright strips of fish skin. The robe is plain in front and saves its ornament for the back, so turn it around for the dark clouds laid out in mirrored rows. It has no waist seam and no belt. Switch to either jacket for a standing collar and knotted cords.',
   },
   'tibetan-wooden-bowl': {
     zh: '细细的木纹绕过低低的碗腹，一直收进碗心。翻过碗来，足底微微拱起，只有一圈窄边落在桌面上。',

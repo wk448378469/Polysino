@@ -13,7 +13,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'hezhen-fish-skin-coat', version: '0.3.0', category: 'clothing', ethnicGroups: ['hezhen'],
+  id: 'hezhen-fish-skin-coat', version: '0.4.0', category: 'clothing', ethnicGroups: ['hezhen'],
   name: { zh: '赫哲族鱼皮衣', en: 'Hezhen fish-skin coat' },
   nativeName: '乌提库',
   summary: {
@@ -35,10 +35,10 @@ export const params = defineParams({
     type: 'choice', default: 'scroll', options: ['scroll', 'plain'], affects: 'geometry',
     optionLabels: { scroll: { zh: '云卷纹', en: 'Cloud scrolls' }, plain: { zh: '素面', en: 'Plain' } },
     label: { zh: '补绣纹样', en: 'Appliqué' },
-    describe: { zh: '用鱼皮剪出云卷纹，再缝到衣服上。长袍的花纹集中在背后。', en: 'Cloud scrolls cut from fish skin and stitched on. On the robe most of them are on the back.' },
+    describe: { zh: '用鱼皮剪出云纹，再缝到衣服上。长袍的花纹集中在背后，一朵朵铺满整个背面。', en: 'Clouds cut from fish skin and stitched on. On the robe they cover the whole back.' },
   },
   skinColor: { type: 'color', default: '#cdb68a', label: { zh: '鱼皮', en: 'Fish skin' }, describe: { zh: '熟制鱼皮的浅黄褐色。', en: 'The pale tan of softened fish skin.' } },
-  trimColor: { type: 'color', default: '#7d6240', label: { zh: '深色镶边', en: 'Dark bands' }, describe: { zh: '领口、袖口、两侧和下摆的深色鱼皮。', en: 'Darker skin at the neck, cuffs, sides and hem.' } },
+  trimColor: { type: 'color', default: '#7d6240', label: { zh: '深色镶边', en: 'Dark bands' }, describe: { zh: '领口、袖口、两侧和下摆的深色鱼皮，还有长袍背后的云朵。', en: 'Darker skin at the neck, cuffs, sides and hem, and the clouds on the back of the robe.' } },
   appliqueColor: { type: 'color', default: '#e8dcbc', label: { zh: '云卷纹', en: 'Scrolls' }, describe: { zh: '镶边上的花纹和细条。', en: 'Scrolls and narrow strips on the bands.' } },
   threadColor: { type: 'color', default: '#43362c', label: { zh: '缝线与盘扣', en: 'Thread and cords' }, describe: { zh: '拼缝的线和鱼皮绳。', en: 'Seam thread and fish-skin cords.' } },
 });
@@ -101,7 +101,7 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
   // The front-opening jacket has a pieced waist: strips from above and below meet in points.
   const WAIST = .33, POINT = .44;
   const levels = [0, ...(open ? [band, slit, WAIST] : [.05, band, ...(robe ? [.29, slit, .56, .72] : [slit, .3])]), arm].filter((y, i, a) => i === 0 || y > a[i - 1]!);
-  const cuffs = [chest, .36, ...[1, 2, 3].map(i => lerp(.36, cuff, i / 4)), cuff, ...(open ? [] : [end - .05]), end];
+  const cuffs = [chest, ...(robe ? [chest + .032] : []), .36, ...[1, 2, 3].map(i => lerp(.36, cuff, i / 4)), cuff, ...(open ? [] : [end - .05]), end];
   for (const s of [1, -1] as const) {
     const up = upper(s);
     for (let i = 0; i < COLS.length - 1; i++) {
@@ -118,7 +118,7 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
     }
     for (const side of [1, -1]) for (let i = 0; i < cuffs.length - 1; i++) for (let j = 0; j < 4; j++) {
       const f = sleeve(side), [a, c] = side > 0 ? [cuffs[i]!, cuffs[i + 1]!] : [cuffs[i + 1]!, cuffs[i]!], [v0, v1] = [ROWS[j]!, ROWS[j + 1]!];
-      cell([f(a, v0), f(c, v0), f(c, v1), f(a, v1)], s, cuffs[i]! >= cuff - 1e-6 ? 'trim' : i % 2 ? 'light' : 'dark', i === cuffs.length - 2 ? [side > 0 ? 1 : 3] : []);
+      cell([f(a, v0), f(c, v0), f(c, v1), f(a, v1)], s, cuffs[i]! >= cuff - 1e-6 || (robe && i === 0) ? 'trim' : i % 2 ? 'light' : 'dark', i === cuffs.length - 2 ? [side > 0 ? 1 : 3] : []);
     }
   }
   b.add('skin_strips_light', triMesh(lots.light), 'skin');
@@ -157,6 +157,12 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
   const closing: Point2[] = [[.0965, L - .004], [.05, L - .054], [0, L - .062], [-.05, L - .072], [-.12, L - .12], [-.19, L - .175], [-chest + .006, L - .24]];
   const turned: Point2[] = [[.165, L - .006], [.122, L - .1], [.05, L - .135], [-.03, L - .15], [-.09, L - .2], [-.15, L - .27], [-.78 * width(L - .335), L - .335]];
   if (!open) b.add('right_closing_band', strip(dense(turned, 4), dense(closing, 4), 1, .005, 5), 'trim', { shade: .94 });
+
+  if (robe) {
+    // A cloud-edged yoke behind the neck.
+    const yoke: Point2[] = [[.09, L - .022], [.112, L - .036], [.108, L - .08], [.066, L - .1], [.046, L - .118], [.04, L - .145], [.004, L - .154]];
+    b.add('back_yoke', strip(yoke.map(([x, y]): Point2 => [-x, y]).reverse(), [...yoke].reverse(), -1, .0075, 5), 'trim', { shade: 1.2 });
+  }
 
   const seams: BufferGeometry[] = open ? [] : [line(dense(turned, 4), .005, 1, .0066), line(dense(closing.slice(3), 4), .004, 1, .0066)];
   if (!open) for (const s of [1, -1] as const) {
@@ -211,7 +217,23 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
     if (robe) {
       g.push(...[.24, .4, .56, .7].map((y, i) => curl(.88 * width(y), y, .024, i % 2 ? 1 : -1, 1, 1)));
       g.push(curl(.03, L - .102, .02, 1, 1, 1), curl(-.105, L - .165, .02, -1, 1, 1));
-      for (const k of [-1, 1]) g.push(ess(k * .15, L - .15, .036, k, -1), ess(k * .075, L - .36, .042, k, -1), ess(k * .085, L - .6, .042, k, -1), curl(k * .19, L - .47, .03, k, 1, -1));
+      // Clouds of dark skin fill the back in mirrored rows, with a swag of them at the hips.
+      const CLOUD: Point2[] = [[0, 1], [.3, .84], [.3, .42], [.7, .6], [1, .2], [.76, -.22], [.3, -.14], [0, -.5]];
+      const shape = [...CLOUD, ...CLOUD.slice(1, -1).reverse().map(([x, y]): Point2 => [-x, y])];
+      const fan = (x: number, y: number, w: number, h: number) => triMesh(shape.map(([a, c], i) => {
+        const [d, e] = shape[(i + 1) % shape.length]!;
+        return [drape(x, y, -1, .0045), drape(x + a * w, y + c * h, -1, .0045), drape(x + d * w, y + e * h, -1, .0045)];
+      }));
+      const rows: [number, number, number, number][] = [
+        [.19, .07, .036, .03], [.225, .155, .034, .03], [.125, .16, .046, .046], [0, .25, .056, .05], [.225, .29, .034, .036], [.12, .3, .03, .024],
+        [0, .4, .062, .058], [.165, .41, .045, .046], [0, .55, .046, .044], [.092, .535, .042, .038], [.175, .5, .038, .036],
+        [0, .66, .042, .042], [.082, .71, .034, .032], [.19, .7, .05, .075], [0, .785, .05, .042], [.2, .9, .036, .075], [0, .915, .03, .06],
+      ];
+      b.add('back_clouds', combine(rows.flatMap(([x, d, w, h]) => (x ? [-1, 1] : [1]).map(k => fan(k * x, L - d, w, h)))), 'trim', { shade: .72 });
+      // A pale pair of curls marks the larger clouds.
+      for (const [x, d, w] of rows.filter(q => q[2] >= .045)) for (const m of x ? [-1, 1] : [1]) for (const k of [-1, 1])
+        g.push(line(spiral(0, 0, w * .3, w * .1, -Math.PI / 2, 1, 6).map(([a, c]): Point2 => [m * x + k * (a + w * .42), L - d + c + w * .06]), .004, -1, .0062));
+      for (const k of [-1, 1]) g.push(line(spiral(0, 0, .024, .0053, -Math.PI / 2, 1.25, 10).map(([a, c]): Point2 => [k * (.035 + a), L - .085 + c]), .0075, -1, .0092));
     } else if (!open) for (const s of [1, -1] as const) for (const k of [-1, 1]) g.push(ess(k * .13, .2, .028, k, s));
     b.add('cloud_scrolls', combine(g), 'applique');
   }

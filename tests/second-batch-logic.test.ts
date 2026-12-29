@@ -1899,6 +1899,16 @@ describe('fish-skin coat', () => {
       expect(hits(g, [0.03, 0.09, 0], [0, 1, 0]).filter(h => h.object.name !== 'display_stand')).toEqual([]);
     }
   });
+  it('covers the back of the robe with mirrored clouds that lie on the skin', () => {
+    const g = make('hezhen-fish-skin-coat'), clouds = part(g, 'back_clouds'), pos = clouds.geometry.getAttribute('position');
+    const centers = Array.from({ length: pos.count / 3 }, (_, i) => [0, 1, 2].reduce((v, j) => v.add(new Vector3().fromBufferAttribute(pos, i * 3 + j)), new Vector3()).divideScalar(3).applyMatrix4(clouds.matrixWorld));
+    // Pale curls may cover a triangle's centre; the garment itself never may.
+    const sunk = centers.filter(c => /skin_strips|dark_bands/.test(hits(g, [c.x, c.y, -2], [0, 0, 1])[0]!.object.name));
+    expect(sunk.length).toBeLessThan(centers.length * 0.02);
+    for (const c of centers) expect(centers.some(o => Math.abs(o.x + c.x) < 1e-3 && Math.abs(o.y - c.y) < 1e-3)).toBe(true);
+    expect(make('hezhen-fish-skin-coat', { applique: 'plain' }).getObjectByName('back_clouds')).toBeUndefined();
+    expect(make('hezhen-fish-skin-coat', { form: 'jacket' }).getObjectByName('back_yoke')).toBeUndefined();
+  });
   it('opens down the middle in the third form, with a waist pieced in points', () => {
     const g = make('hezhen-fish-skin-coat', { form: 'open' }), b = span(g);
     expect(b.max.y - b.min.y).toBeCloseTo(0.762, 2);
