@@ -30,7 +30,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'tibetan-lute',
-  version: '0.2.1',
+  version: '0.3.0',
   category: 'instruments',
   ethnicGroups: ['tibetan'],
   name: { zh: '扎木聂（扎念琴）', en: 'Tibetan six-string lute' },
@@ -40,7 +40,7 @@ export const meta: AssetMeta = {
     en: 'The plucked lute of the Tibetans. The body is shaped like half a gourd, small above and large below, and faced with skin; the long neck flares into the body and has no frets. The head bows back and curls forward again, with three pegs on each side, often ending in a carved dragon. Its six strings run in three pairs. Players sling it from the shoulder and dance as they play.',
   },
   tags: ['instrument', 'plucked', 'lute', 'string', 'dance', 'ich'],
-  dimensions: [0.209, 1.078, 0.166],
+  dimensions: [0.229, 1.078, 0.166],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -99,6 +99,13 @@ export const params = defineParams({
     label: { zh: '彩绘饰边', en: 'Painted trim' },
     describe: { zh: '上腔的蓝色面板、云头音孔的描边、琴杆上的宝珠和花瓣，以及皮面四周的饰边。', en: 'The blue upper panel, the outlined cloud sound hole, the jewels and petals up the neck, and the trim around the skin.' },
   },
+  strap: {
+    type: 'toggle',
+    default: true,
+    affects: 'geometry',
+    label: { zh: '背带', en: 'Strap' },
+    describe: { zh: '系在琴杆和音箱下侧的织带，边弹边跳时挎在肩上。', en: 'A woven band tied to the neck and the lower side of the body, worn over the shoulder for playing and dancing.' },
+  },
   woodColor: {
     type: 'color',
     default: '#7c3f26',
@@ -135,7 +142,7 @@ export type TibetanLuteParams = ParamValues<typeof params>;
 
 export const presets = {
   traditional: {},
-  plain: { head: 'plain', ornament: false, woodColor: '#5a3424' },
+  plain: { head: 'plain', ornament: false, strap: false, woodColor: '#5a3424' },
   painted: { woodColor: '#9c3524', skinColor: '#48613f' },
   bass: { length: 1.26, soundbox: 0.48, skin: 'python', woodColor: '#6a3020', skinColor: '#b9ab86' },
 } satisfies Record<string, Partial<TibetanLuteParams>>;
@@ -168,6 +175,7 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
     .zone('strings', p.stringColor)
     .zone('panel', p.panelColor)
     .zone('jewel', '#d9954f')
+    .zone('strap', '#a83a34')
     .zone('shadow', '#1c130d');
 
   const S = p.soundbox;
@@ -178,12 +186,12 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
   const body = extrudeFront(pts, D, { bevel: bev });
   b.add('body', body, 'wood');
 
-  // Skin over the lower chamber, below the waist.
+  // Skin over the lower chamber, below the waist, reaching almost to its edge.
   const cy = bev + 0.32 * S;
   const oval = (k: number, n = 18): Point2[] =>
     Array.from({ length: n }, (_, i) => {
       const a = (i / n) * Math.PI * 2;
-      return [Math.cos(a) * 0.29 * S * k, cy + Math.sin(a) * 0.275 * S * k] as Point2;
+      return [Math.cos(a) * 0.318 * S * k, cy + Math.sin(a) * 0.298 * S * k] as Point2;
     });
   const skin = extrudeFront(oval(1), 0.004);
   skin.translate(0, 0, front + 0.001);
@@ -207,7 +215,7 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
     b.add('python_scales', combine(scales), 'skin', { shade: 0.5 });
   }
   if (p.ornament) {
-    const trim = extrudeShape(shapeFrom(oval(1.05), [oval(0.95).reverse()]), 0.003);
+    const trim = extrudeShape(shapeFrom(oval(1.03), [oval(0.965).reverse()]), 0.003);
     trim.translate(0, 0, front + 0.0025);
     b.add('skin_trim', trim, 'accent');
   }
@@ -278,6 +286,24 @@ export function createAsset(input: Partial<TibetanLuteParams> = {}) {
     b.add('neck_jewels', combine(paint.jewel), 'jewel');
     b.add('neck_petals_blue', combine(paint.panel), 'panel');
     b.add('neck_petals_green', combine(paint.accent), 'accent');
+  }
+
+  if (p.strap) {
+    // A two-colored woven band, looped round the neck above the painted bands and hung from a stud low on the side.
+    const ky = S + rise + 0.015, kw = 0.0205, kd = 0.0145;
+    const half = 0.0055, foot: Vector3Tuple = [-(0.24 * S + 0.012), bev + 0.1 * S, 0];
+    const path: Vector3Tuple[] = [
+      [-(kw + 0.004), bev + ky, front - kd],
+      [-(Math.max(kw, 0.17 * S) + 0.03), bev + lerp(S, ky, 0.35), front - kd - 0.004],
+      [-(0.222 * S + 0.036), bev + 0.8 * S, 0],
+      [-(0.335 * S + 0.026), bev + 0.36 * S, 0],
+      [-(0.31 * S + 0.024), bev + 0.15 * S, 0],
+      foot,
+    ];
+    const strip = (dz: number) => loft(path.map(([x, y, z]) => ({ at: [x, y, z + dz] as Vector3Tuple, rx: half, ry: 0.0012 })), { side: [0, 0, 1], rect: true });
+    b.add('strap_red', combine([strip(half), box([kw * 2 + 0.01, 0.013, kd * 2 + 0.005], [0, bev + ky, front - kd])]), 'strap');
+    b.add('strap_green', strip(-half), 'accent');
+    b.add('strap_stud', rod([-0.21 * S, bev + 0.13 * S, 0], [foot[0] - 0.005, foot[1] - 0.004, 0], 0.005, 6), 'strings', { shade: 0.85 });
   }
 
   // Head: an arc bowing backward, then curling over the top and down in front.

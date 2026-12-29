@@ -376,6 +376,15 @@ describe('Tibetan six-string lute', () => {
     expect(floatingParts(g, .0016)).toEqual([]);
   });
 
+  it('hangs the strap clear of the body, strings and pegs at every size, and removes it on request', () => {
+    for (const length of [.86, 1.08, 1.3]) for (const soundbox of [.26, .29, .48]) {
+      const g = make('tibetan-lute', { length, soundbox });
+      expect(floatingParts(g, .0016)).toEqual([]);
+      expect(touches(part(g, 'strap_red'), part(g, 'neck')), `${length} ${soundbox}`).toBe(true);
+      for (const strip of ['strap_red', 'strap_green']) for (const n of ['body', 'strings', 'pegs']) expect(touches(part(g, strip), part(g, n)), `${strip} ${n} ${length} ${soundbox}`).toBe(false);
+    }
+    expect(make('tibetan-lute', { strap: false }).children.filter(c => c.name.startsWith('strap'))).toEqual([]);
+  });
   it('flares the neck into the body and hangs the dragon in front of the pegs', () => {
     const g = make('tibetan-lute');
     const width = (y: number) => { return -2 * hits(g, [-1, y, .02], [1, 0, 0]).find(h => h.object.name === 'neck')!.point.x; };
