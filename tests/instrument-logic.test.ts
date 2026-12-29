@@ -183,6 +183,26 @@ describe('instrument structural logic', () => {
     }
   });
 
+  it('slides the janggu sleeves along ropes that spread toward the high head', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'janggu')!;
+    const at = (input: object) => {
+      const parts = meshes(asset.createAsset(input));
+      const box = (name: string) => mergedBox(parts, (part) => part === name)!;
+      const [low, high, sleeves] = [box('low_head'), box('high_head'), box('tuning_sleeves')];
+      return { along: ((sleeves.min.x + sleeves.max.x) / 2 - low.min.x) / (high.max.x - low.min.x), inside: sleeves.max.x < high.min.x };
+    };
+    const [loose, normal, tight] = [0.55, undefined, 0.85].map((tension) => at(tension ? { tension } : {}));
+    expect(normal!.along).toBeGreaterThan(0.65);
+    expect(loose!.along).toBeLessThan(normal!.along);
+    expect(tight!.along).toBeGreaterThan(normal!.along);
+    for (const length of [0.45, 0.51]) expect(at({ length, tension: 0.85 }).inside).toBe(true);
+    // Sleeves hold the ropes at either end of their travel.
+    for (const tension of [0.55, 0.85]) {
+      const root = asset.createAsset({ tension });
+      expect(touches(root.getObjectByName('tuning_sleeves') as Mesh, root.getObjectByName('lacing') as Mesh)).toBe(true);
+    }
+  });
+
   it('keeps zither strings on both end supports', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'gayageum')!;
     const traditional = meshes(asset.createAsset());

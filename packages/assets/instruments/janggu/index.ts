@@ -24,7 +24,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'janggu',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'instruments',
   ethnicGroups: ['korean'],
   name: { zh: '朝鲜族长鼓', en: 'Janggu (Korean hourglass drum)' },
@@ -75,13 +75,13 @@ export const params = defineParams({
   },
   tension: {
     type: 'range',
-    default: 0.35,
-    min: 0.2,
-    max: 0.6,
+    default: 0.74,
+    min: 0.55,
+    max: 0.85,
     step: 0.05,
     affects: 'geometry',
     label: { zh: '皮套位置', en: 'Sleeve position' },
-    describe: { zh: '调音皮套在绳上的位置；越往高音面推，鼓皮绷得越紧。', en: 'Where the tuning sleeves sit on the ropes; pushed toward the high head, they tighten the skins.' },
+    describe: { zh: '调音皮套在绳上的位置。两股绳在高音面一侧张开，皮套往那边推，就把绳收拢、把鼓皮绷紧。', en: 'Where the tuning sleeves sit. Each pair of ropes spreads toward the high head, so a sleeve pushed that way draws them together and tightens the skins.' },
   },
   sticks: {
     type: 'toggle',
@@ -98,7 +98,7 @@ export const params = defineParams({
   },
   skinColor: {
     type: 'color',
-    default: '#eadfc6',
+    default: '#e3cb9c',
     label: { zh: '鼓皮', en: 'Skins' },
     describe: { zh: '牛皮、马皮或狗皮。', en: 'Cow, horse or dog hide.' },
   },
@@ -154,20 +154,20 @@ export function createAsset(input: Partial<JangguParams> = {}) {
     g.translate(0, cy, 0);
     return g;
   };
-  const waist = 0.048;
-  // The low (left) chamber is slightly larger than the high one.
+  const waist = 0.052;
+  // Two deep bowls, full almost to the waist. The low (left) one is slightly larger.
   const side = (k: number, s: number): Point2[] =>
-    ([[hl - 0.006, 1], [hl * 0.62, 1.02], [hl * 0.42, 0.9], [hl * 0.27, 0.62]] as const).map(([x, r]): Point2 => [rb * r * k, s * x]);
+    ([[hl - 0.006, 1], [hl * 0.6, 1.04], [hl * 0.4, 0.97], [hl * 0.26, 0.76], [hl * 0.18, 0.48]] as const).map(([x, r]): Point2 => [rb * r * k, s * x]);
   const profile: Point2[] = [
     [0, -hl + 0.006],
     ...side(1.03, -1),
-    [waist, -hl * 0.15],
+    [waist, -hl * 0.13],
     [waist * 1.35, -hl * 0.1],
     [waist * 1.35, -hl * 0.04],
     [waist * 0.95, 0],
     [waist * 1.35, hl * 0.04],
     [waist * 1.35, hl * 0.1],
-    [waist, hl * 0.15],
+    [waist, hl * 0.13],
     ...side(0.97, 1).reverse(),
     [0, hl - 0.006],
   ];
