@@ -211,6 +211,7 @@ describe('collection', () => {
     ['li-tube-skirt', { drape: 0 }, '平铺', 'flat'],
     ['li-tube-skirt', { drape: 1 }, '裙口', 'open waist'],
     ['jingxi-ball', { sideTassels: false }, '底穗', 'single tassel'],
+    ['yengisar-pottery-jar', { form: 'vase' }, '大花和卷草', 'large flowers and scrolls'],
     ['yengisar-pottery-jar', { lid: false }, '内壁', 'chamber'],
     ['yengisar-pottery-jar', { glazed: false }, '素陶', 'bare clay'],
     ['tibetan-wooden-bowl', { silver: 'rim' }, '银边', 'silver'],

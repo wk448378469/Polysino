@@ -1562,6 +1562,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'yengisar-pottery-jar': p => {
+    if (p.form === 'vase') return {
+      zh: '敞口、细颈，瓶身上部最宽。三道齿纹带之间压着大花和卷草，绿釉从瓶口一直罩到瓶足。',
+      en: 'A flared mouth, a slim neck and a body widest near the top. Toothed bands divide rows of large flowers and scrolls under one green glaze.',
+    };
     if (p.lid === false) return {
       zh: '罐口外翻，向下收成细颈。把视角移到正上方，沿着内壁能看见罐腹怎样向两侧展开。',
       en: 'Look down through the flared mouth. The narrow neck opens into a much wider chamber below the shoulder.',

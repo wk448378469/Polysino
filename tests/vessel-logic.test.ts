@@ -126,6 +126,21 @@ describe('Yengisar pottery jar', () => {
     expect(ray.intersectObjects(closed.children)[0]!.object.name).toBe('knob');
   });
 
+  it('closes the vase, keeps its wall whole and lays the pattern on the outside', () => {
+    const vase = jar({ form: 'vase' }), plain = vase.clone();
+    for (const name of ['toothed_bands', 'flowers', 'scrolls', 'shoulder_scrolls']) {
+      const relief = plain.getObjectByName(name) as Mesh, inside = bounds(vase, 'inside');
+      expect(bounds(vase, name).max.x, name).toBeGreaterThan(inside.max.x - .012);
+      plain.remove(relief);
+    }
+    checkShell(plain);
+    const size = new Box3().setFromObject(vase).getSize(new Vector3());
+    expect(size.y / size.x).toBeGreaterThan(2.2);
+    for (const y of [84.3, 100.2, 121.3, 150.4, 190.3, 215.2, 240.3, 270.2, 295.3, 330.2, 350.1]) for (const f of [.01, .25, .499, .77])
+      expect(wallThickness(plain, .001 * y, Math.PI * f / 9), String(y)).toBeGreaterThan(.002);
+    expect(vase.getObjectByName('knob')).toBeUndefined();
+  });
+
   it('keeps the carved diamonds outside the cavity even without glaze', () => {
     const model = jar({ glazed: false, lid: false });
     expect(model.children.every(child => child.userData.zone === 'clay')).toBe(true);
