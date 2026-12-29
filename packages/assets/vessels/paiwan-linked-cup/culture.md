@@ -9,7 +9,7 @@
 - 整块木头刻出两只杯子、横梁和两端的握把。台湾历史博物馆的记录写明杯子是菱形，两杯之间以横木相连，横木作蛇身，握把作蛇首。
 - 三件馆藏的照片上，杯口都是四边内凹的菱形，长尖顺着横梁，两侧的角削平。模型照此制作。
 - **镂空双梁**：参照台湾历史博物馆 2002.004.0085，上下两根梁中间空开，握把也绕成空环。
-- **整根实梁**：参照顺益台湾原住民博物馆 M047800，梁侧刻菱形蛇纹，两端刻成蛇首。
+- **整根实梁**：参照顺益台湾原住民博物馆 M047800，梁侧刻菱形蛇纹，两端刻成蛇首。`refs/01` 也是这种：横梁上下等宽，杯子四边深深内凹，杯壁很薄，握把末端从上往下斜削成蛇吻。
 - 有雕刻的多为头目、贵族所用，素面的为平民所用。
 - 早期的连杯横木中空，两杯的酒可以相通。模型没有做这种通道。
 
@@ -29,7 +29,17 @@
 ## 模型取舍
 
 - 杯壁厚度、梁和握把的粗细按照片估计。蛇纹只保留一串深色菱形，没有照抄藏品的完整图案。
-- 蛇眼做成浅色小点是示意。人头、人像等雕刻没有做。
+- 蛇眼做成浅色小点是示意。人头、人像等雕刻没有做：`refs/01` 的梁侧刻着两张相对的人脸，`refs/02` 的梁是两条绞缠的蛇、握把是人像，`refs/03` 的两件有立人和兽首。
+
+## 参考图片
+
+照片来自 Wikimedia Commons，保留原来的许可，不适用本项目的 CC BY 4.0。照片没有写馆藏号和尺寸。
+
+| 文件 | 内容 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| `refs/01-solid-bar.jpg` | 实梁、蛇首握把的连杯 | 丘崈 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:%E6%8E%92%E7%81%A3%E6%97%8F%E9%80%A3%E6%9D%AF.jpg) |
+| `refs/02-twined-snakes.jpg` | 双蛇绞缠、人像握把的木雕连杯 | 丘崈 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:%E6%8E%92%E7%81%A3%E6%97%8F%E6%9C%A8%E9%9B%95%E9%80%A3%E6%9D%AF.jpg) |
+| `refs/03-animal-heads-and-figures.jpg` | 两件带立人的连杯 | 丘崈 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:%E6%8E%92%E7%81%A3%E6%97%8F%E6%9C%A8%E9%80%A3%E6%9D%AF.jpg) |
 
 ## 来源
 
@@ -47,4 +57,4 @@
 
 ## English summary
 
-Two people drink side by side from this double cup of the Paiwan in southern Taiwan. Cups, bar and grips are carved from one piece. Photographs from two Taiwanese museums show diamond-shaped cups with hollowed sides whose long points follow the bar. The bar may be two open rails or one solid piece with snake heads at the ends. Museum examples run from 54 to 78 cm, and the model is 70 cm long by default. Snake carving marked cups of chiefs and nobles. Wall thickness and bar sections are estimates.
+Two people drink side by side from this double cup of the Paiwan in southern Taiwan. Cups, bar and grips are carved from one piece. Photographs from two Taiwanese museums show diamond-shaped cups with hollowed sides whose long points follow the bar. The bar may be two open rails or one solid piece with snake heads at the ends. Museum examples run from 54 to 78 cm, and the model is 70 cm long by default. Snake carving marked cups of chiefs and nobles. The thin, deeply hollowed walls and the slanting snake-head grips follow an openly licensed photograph. Wall thickness and bar sections are estimates.

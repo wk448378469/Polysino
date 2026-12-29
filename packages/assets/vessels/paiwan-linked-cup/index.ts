@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'paiwan-linked-cup', version: '0.2.0', category: 'vessels', ethnicGroups: ['gaoshan'],
+  id: 'paiwan-linked-cup', version: '0.3.0', category: 'vessels', ethnicGroups: ['gaoshan'],
   name: { zh: '排湾族连杯', en: 'Paiwan linked cup' },
   summary: {
     zh: '一整块木头刻出两只菱形杯子，中间连着横梁，两头是握把。两个人并肩站，各握一端，得同时举起、同时倾杯，酒才喝得进嘴。婚礼、宴会和祭典上用它共饮。刻着百步蛇的从前属于头目和贵族，平民用素面的。',
@@ -40,7 +40,7 @@ export const params = defineParams({
 export type PaiwanLinkedCupParams = ParamValues<typeof params>;
 export const presets = {
   snake: {},
-  solid: { bar: 'solid', woodColor: '#8a5b38' },
+  solid: { bar: 'solid', woodColor: '#5a3626' },
   plain: { carving: 'plain', length: .6, woodColor: '#5d3a26' },
 } satisfies Record<string, Partial<PaiwanLinkedCupParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
@@ -50,11 +50,10 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
 };
 
 // Half of each cup's length, its height, and the half width of the bar where it meets the cup.
-const A = .066, H = .07, E = .016;
+const A = .066, H = .07, E = .017;
 
 /** A diamond with hollowed sides. Its long points follow the bar, and the short corners are cut flat. */
-function outline(tip: Point2, mid: Point2, corner: Point2): Point2[] {
-  const q = [tip, mid, corner];
+function outline(...q: Point2[]): Point2[] {
   const back = [...q].reverse();
   return [...q, ...back.map(([x, z]): Point2 => [-x, z]), ...q.map(([x, z]): Point2 => [-x, -z]), ...back.map(([x, z]): Point2 => [x, -z])];
 }
@@ -63,17 +62,17 @@ export function createAsset(input: Partial<PaiwanLinkedCupParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('wood', p.woodColor).zone('dark', p.darkColor).zone('shell', '#e9e2d0');
   const open = p.bar === 'open', L = p.length, cx = L * .26, end = L / 2;
-  const outer = outline([A, E], [.034, .031], [.014, .058]), inner = outline([.053, .0035], [.0275, .0235], [.0085, .05]);
+  const outer = outline([A, E], [.041, .0205], [.022, .034], [.0145, .058]), inner = outline([.0605, .0118], [.0385, .015], [.0165, .0302], [.0095, .0525]);
   const n = outer.length;
   const walls: Vector3Tuple[][] = [], inside: Vector3Tuple[][] = [], rims: Vector3Tuple[][] = [], floors: Vector3Tuple[][] = [], feet: Vector3Tuple[][] = [];
   for (const k of [-1, 1]) {
     const ring = (pts: Point2[], s: number, y: number) => pts.map(([x, z]): Vector3Tuple => [k * cx + x * s, y, z * s]);
-    const rows = [ring(outer, .88, 0), ring(outer, 1, H), ring(inner, 1, H), ring(inner, .8, .012)];
+    const rows = [ring(outer, .9, 0), ring(outer, 1, H), ring(inner, 1, H), ring(inner, .86, .009)];
     for (let i = 0; i < n; i++) {
       const j = (i + 1) % n;
       [walls, rims, inside].forEach((list, r) => list.push([rows[r]![j]!, rows[r]![i]!, rows[r + 1]![i]!, rows[r + 1]![j]!]));
       feet.push([[k * cx, 0, 0], rows[0]![i]!, rows[0]![j]!]);
-      floors.push([[k * cx, .012, 0], rows[3]![j]!, rows[3]![i]!]);
+      floors.push([[k * cx, .009, 0], rows[3]![j]!, rows[3]![i]!]);
     }
   }
   b.add('cups', quadMesh(walls), 'wood');
@@ -82,15 +81,16 @@ export function createAsset(input: Partial<PaiwanLinkedCupParams> = {}) {
   b.add('cup_feet', triMesh(feet), 'wood', { shade: .8 });
   // Bars and grips end inside the thick points of the cups, so nothing crosses the drink.
   const beam = (list: readonly (readonly [number, number, number, number])[]) => loft(list.map(([x, y, w, t]) => ({ at: [x, y, 0], rx: w, ry: t })), { rect: true, side: [0, 0, 1] });
-  const near = cx - A + .008, low = cx - A * .88 + .008, far = cx + A - .008, farLow = cx + A * .88 - .008;
+  const near = cx - A + .0055, low = cx - A * .9 + .004, far = cx + A - .0055, farLow = cx + A * .9 - .004;
   if (open) {
     b.add('bar', combine([beam([[-near, H - .013, .0145, .011], [near, H - .013, .0145, .011]]), beam([[-low, .012, .012, .008], [low, .012, .012, .008]])]), 'wood');
     // Each grip runs out along the top, turns at the end and comes back below.
     b.add('grips', combine([-1, 1].map(k => beam([[farLow, .017, .0105, .007], [end - .022, .016, .0115, .007], [end - .0068, .024, .012, .0075], [end - .0068, .046, .012, .0075], [end - .022, .055, .0145, .0085], [end - .042, .0555, .013, .0085], [far, .055, .011, .0085]]
       .map(([x, y, w, t]) => [k * x!, y!, w!, t!] as const)))), 'wood');
   } else {
-    b.add('bar', beam([[-near, .04, .014, .025], [-near * .6, .04, .0105, .02], [near * .6, .04, .0105, .02], [near, .04, .014, .025]]), 'wood');
-    b.add('grips', combine([-1, 1].map(k => beam([[far, .044, .013, .017], [end - .05, .043, .012, .0145], [end - .04, .043, .0165, .0155], [end - .02, .041, .015, .0135], [end - .002, .034, .007, .006]].map(([x, y, w, t]) => [k * x!, y!, w!, t!] as const)))), 'wood');
+    b.add('bar', beam([[-near, .038, .0145, .024], [near, .038, .0145, .024]]), 'wood');
+    // The grip runs level, then the top is cut down at a slant to the snake's snout.
+    b.add('grips', combine([-1, 1].map(k => beam([[far, .044, .0145, .018], [end - .052, .045, .0135, .0165], [end - .046, .045, .0155, .0175], [end - .012, .029, .0115, .011], [end - .0038, .021, .0065, .0055]].map(([x, y, w, t]) => [k * x!, y!, w!, t!] as const)))), 'wood');
   }
   if (p.carving === 'snake') {
     // The hundred-pacer is known by the chain of dark diamonds along its body.
@@ -101,16 +101,15 @@ export function createAsset(input: Partial<PaiwanLinkedCupParams> = {}) {
         const y = H - .002 + .0007, d = .0125;
         marks.push([[x - w, y, 0], [x, y, d], [x + w, y, 0], [x, y, -d]]);
       } else for (const k of [-1, 1]) {
-        // The solid bar tapers towards the middle, so the marks follow its side.
-        const side = (at: number) => k * ((Math.abs(at) < near * .6 ? .0105 : .0105 + .0035 * (Math.abs(at) - near * .6) / (near * .4)) + .0007);
-        const q: Vector3Tuple[] = [[x - w, .04, side(x - w)], [x, .025, side(x)], [x + w, .04, side(x + w)], [x, .055, side(x)]];
+        const side = k * .0152;
+        const q: Vector3Tuple[] = [[x - w, .038, side], [x, .02, side], [x + w, .038, side], [x, .056, side]];
         marks.push(k > 0 ? q : q.reverse());
       }
     }
     b.add('snake_pattern', quadMesh(marks), 'dark');
     for (const k of [-1, 1]) for (const z of [-1, 1]) {
       const eye = lathe([[0, -.0006], [.0034, -.0006], [.0026, .001], [0, .0013]], 6);
-      eyes.push(open ? eye.translate(k * (end - .03), .0638, z * .0075) : eye.rotateX(z * Math.PI / 2).translate(k * (end - .031), .046, z * .0157));
+      eyes.push(open ? eye.translate(k * (end - .03), .0638, z * .0075) : eye.rotateX(z * Math.PI / 2).translate(k * (end - .037), .044, z * .0145));
     }
     b.add('snake_eyes', combine(eyes), 'shell');
   }
