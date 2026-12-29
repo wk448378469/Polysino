@@ -23,7 +23,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'evenki-cradle',
-  version: '0.1.0',
+  version: '0.2.0',
   category: 'household',
   ethnicGroups: ['evenki'],
   name: { zh: '鄂温克族摇篮', en: 'Evenki cradle' },
@@ -32,7 +32,7 @@ export const meta: AssetMeta = {
     en: 'A long oval tray bent upward at about 45 degrees from the middle, so the baby half reclines; under the head there is no board but a panel of embroidered cloth. It hangs from a roof beam, a lodge pole or a tree, and rides on a reindeer when the camp moves. Bones, eagle claws and boar tusks hang behind the head, strings of colored beads at its sides.',
   },
   tags: ['cradle', 'child', 'wood', 'birch-bark', 'hanging', 'nomadic'],
-  dimensions: [0.377, 0.334, 0.845],
+  dimensions: [0.373, 0.334, 0.845],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -292,32 +292,39 @@ export function createAsset(input: Partial<EvenkiCradleParams> = {}) {
     });
   }
 
-  // Swaddling: thongs through holes in the sides, and a wide cloth band.
-  const thongs: BufferGeometry[] = [];
-  const holes = [0.22, 0.33, 0.44];
-  for (const u of holes) {
-    for (const sx of [-1, 1]) {
-      const x = sx * (hw * 0.97 + 0.002);
-      thongs.push(
-        loft(
-          [at(x, u, p.wall * 0.55), at(x + sx * 0.004, u, p.wall + 0.006), at(sx * hw * 0.82, u, p.wall + 0.008)].map((q) => ({ at: q, rx: 0.0035, ry: 0.0035 })),
-          { sides: 4, side: [0, 0, 1] },
-        ),
-      );
-    }
-  }
-  b.add('thongs', combine(thongs), 'leather');
+  // Swaddling: a thong threaded through holes along each side hangs inside in
+  // slack loops, and wide cloth bands are tied from loop to loop.
+  const holes = [0.15, 0.26, 0.37, 0.48];
+  const sideX = (u: number) => {
+    const i = Math.max(1, half.findIndex(([, v]) => v >= u));
+    const [[xa, ua], [xb, ub]] = [half[i - 1]!, half[i]!];
+    return xa + ((xb - xa) * (u - ua)) / (ub - ua) - T / 2;
+  };
+  const loops = holes.slice(1).map((u, i) => (u + holes[i]!) / 2);
+  const slack = 0.032;
+  b.add(
+    'thongs',
+    combine([-1, 1].map((sx) => loft(
+      holes.flatMap((u, i): Vector3Tuple[] => {
+        const hole = at(sx * sideX(u), u, p.wall * 0.8);
+        const m = loops[i];
+        if (m === undefined) return [hole];
+        const x = sx * (sideX(m) - slack);
+        return [hole, at(x, m - 0.028, p.wall * 0.62), at(x, m + 0.028, p.wall * 0.62)];
+      }).map((q) => ({ at: q, rx: 0.0035, ry: 0.0035 })),
+      { sides: 4, side: [0, 1, 0] },
+    ))),
+    'leather',
+  );
   b.add(
     'swaddling_band',
-    combine(
-      holes.map((u) => {
-        const w = hw * 0.84;
-        return loft(
-          [-1, -0.5, 0.5, 1].map((x) => ({ at: at(x * w, u, p.wall + (Math.abs(x) < 1 ? 0.022 : 0.006)), rx: 0.024, ry: 0.002 })),
-          { side: [0, 0, 1], rect: true },
-        );
-      }),
-    ),
+    combine(loops.map((u) => {
+      const w = sideX(u) - slack + 0.004;
+      return loft(
+        [-1, -0.8, -0.45, 0, 0.45, 0.8, 1].map((x) => ({ at: at(x * w, u, p.wall * 0.62 + 0.034 * (1 - x * x)), rx: Math.abs(x) === 1 ? 0.014 : 0.023, ry: 0.0016 })),
+        { side: [0, 0, 1], rect: true },
+      );
+    })),
     'cloth',
     { shade: 0.92 },
   );
@@ -347,8 +354,10 @@ export function createAsset(input: Partial<EvenkiCradleParams> = {}) {
   if (p.charms) {
     const bones: BufferGeometry[] = [];
     const tusks: BufferGeometry[] = [];
-    const y = at(0, L - 0.05, -0.006);
-    b.add('charm_cord', rod([-hw * 0.6, y[1], y[2]], [hw * 0.6, y[1], y[2]], 0.0025, 4), 'leather');
+    // Strung across the back from side to side of the rim.
+    const y = at(0, L - 0.05, 0.0005);
+    const reach = hw * 0.8;
+    b.add('charm_cord', rod([-reach, y[1], y[2]], [reach, y[1], y[2]], 0.003, 4), 'leather');
     for (let i = 0; i < 7; i++) {
       const x = ((i - 3) / 3) * hw * 0.5;
       const z = y[2] - 0.004;
@@ -377,7 +386,7 @@ export function createAsset(input: Partial<EvenkiCradleParams> = {}) {
     const zones = ['red', 'bone', 'green'] as const;
     for (const sx of [-1, 1]) {
       for (let j = 0; j < 3; j++) {
-        const o = at(sx * (hw + 0.007), L - 0.2 + j * 0.026, p.wall * 0.5);
+        const o = at(sx * (hw + 0.005), L - 0.2 + j * 0.026, p.wall * 0.5);
         for (let i = 0; i < 6; i++) {
           const g = new OctahedronGeometry(0.0065, 0);
           g.translate(o[0], o[1] - i * 0.0115, o[2]);

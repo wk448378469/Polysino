@@ -2610,3 +2610,14 @@ describe('Hezhen fish spear heads', () => {
     expect(reach('more', 'barbs')).toBeLessThan(reach('more', 'tines') + 0.005);
   });
 });
+
+describe('Evenki cradle', () => {
+  it('ties the bands to thong loops and hangs every charm from the rim', () => {
+    for (const form of ['wood', 'birch']) for (const width of [0.26, 0.36]) for (const wall of [0.055, 0.09]) for (const angle of [30, 50]) {
+      const g = make('evenki-cradle', { form, width, wall, angle, rope: true });
+      expect(floatingParts(g, 0.0016), `${form} ${width} ${wall} ${angle}`).toEqual([]);
+      expect(touches(part(g, 'thongs'), part(g, 'rim'))).toBe(true);
+      expect(touches(part(g, 'swaddling_band'), part(g, 'thongs'))).toBe(true);
+    }
+  });
+});
