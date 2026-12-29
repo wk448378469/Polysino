@@ -2703,6 +2703,13 @@ describe('Xibe bow', () => {
 });
 
 describe('Lahu bamboo weaving', () => {
+  it('keeps the proportions worked out from the photograph', () => {
+    const g = make('lahu-bamboo-basket'), mouth = new Box3().setFromObject(part(g, 'edge')).getSize(new Vector3()).x;
+    const ties = new Box3().setFromObject(part(g, 'foot_ties')).getSize(new Vector3()), body = new Box3().setFromObject(g).getSize(new Vector3()).y;
+    expect((ties.x - .009) / mouth).toBeGreaterThan(.45); expect((ties.x - .009) / mouth).toBeLessThan(.55);
+    expect(body / mouth).toBeGreaterThan(.8); expect(body / mouth).toBeLessThan(.9);
+  });
+
   it.each([{}, { form: 'bag' }, { size: .8 }, { size: 1.6, form: 'bag' }])('holds together on %j', input => {
     expect(floatingParts(make('lahu-bamboo-basket', input), .0016)).toEqual([]);
   });
@@ -2710,7 +2717,7 @@ describe('Lahu bamboo weaving', () => {
     const g = make('lahu-bamboo-basket');
     const reach = (y: number, angle: number) => hits(only(make('lahu-bamboo-basket'), 'body', 'edge'), [Math.cos(angle), y, Math.sin(angle)], [-Math.cos(angle), 0, -Math.sin(angle)])[0]!.distance;
     expect(reach(.012, 0) - reach(.012, Math.PI / 4)).toBeGreaterThan(.012);
-    expect(Math.abs(reach(.14, 0) - reach(.14, Math.PI / 4))).toBeLessThan(.002);
+    expect(Math.abs(reach(.13, 0) - reach(.13, Math.PI / 4))).toBeLessThan(.002);
     expect(new Box3().setFromObject(part(g, 'underside')).max.y).toBeGreaterThan(.006);
   });
   it('is open at the mouth and patterned on the outside', () => {

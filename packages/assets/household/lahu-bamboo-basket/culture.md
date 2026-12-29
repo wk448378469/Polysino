@@ -12,7 +12,9 @@
 
 ## 尺寸
 
-展牌和照片都没有尺寸。模型按展牌卡片宽约 10 厘米推算：竹篓口径约 15 厘米、高约 15 厘米，挎包宽约 26 厘米、高约 29 厘米。这是估计，可以用“大小”调整。
+展牌和照片都没有尺寸。模型按展牌卡片宽约 10 厘米推算：竹篓口径约 15 厘米，挎包宽约 26 厘米、高约 29 厘米。这是估计，可以用“大小”调整。
+
+竹篓的比例由照片反推（2026-12-29）：用口沿和看得见的三个底角解出拍摄角度，底边约为口径的一半，高约为口径的 0.86 倍，因此高约 13 厘米。原来的模型底太宽、也偏高，已改正。相机离得多远不知道，按几种距离试算，两个比例只差几个百分点。
 
 ## 模型取舍
 
@@ -39,4 +41,4 @@
 
 ## English summary
 
-Lahu bamboo weaving from Lancang, Yunnan, after a basket and a shoulder bag in the Yunnan Nationalities Museum. The basket has a square foot and a round mouth. Black and plain splints form nested diamonds around its corners and the middle of each side. The flat bag is a red and black twill with a woven bamboo strap. The museum gives no sizes, so the dimensions are estimated from the label cards in the photographs.
+Lahu bamboo weaving from Lancang, Yunnan, after a basket and a shoulder bag in the Yunnan Nationalities Museum. The basket has a square foot and a round mouth. Black and plain splints form nested diamonds around its corners and the middle of each side. The flat bag is a red and black twill with a woven bamboo strap. The museum gives no sizes, so the dimensions are estimated from the label cards in the photographs. The basket’s proportions were worked out from the photograph: the foot is about half as wide as the mouth.

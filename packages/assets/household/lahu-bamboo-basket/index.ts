@@ -12,14 +12,14 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'lahu-bamboo-basket', version: '0.1.0', category: 'household', ethnicGroups: ['lahu'],
+  id: 'lahu-bamboo-basket', version: '0.1.1', category: 'household', ethnicGroups: ['lahu'],
   name: { zh: '拉祜族竹编', en: 'Lahu bamboo weaving' },
   summary: {
     zh: '云南澜沧的拉祜族人把细篾染黑，和本色的篾条交错着编，篓身上就长出一层套一层的菱形。篓底是方的，口是圆的，口沿另编一圈素边。同样的手艺也编挎包，红黑斜纹，扁扁的一个，连背带都是竹篾编的。',
     en: 'In Lancang, Yunnan, Lahu weavers pass blackened splints through plain ones until diamonds nest inside diamonds. The basket starts from a square foot and ends in a round mouth with a plain woven edge. The same craft makes a flat shoulder bag in red and black twill, its strap woven from bamboo too.',
   },
   tags: ['云南', '澜沧', '竹编', '篾', '菱纹', '挎包', '背篓', 'Yunnan', 'Lancang', 'bamboo', 'basketry', 'diamond', 'bag', 'weaving'],
-  dimensions: [0.159, 0.146, 0.171], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.159, 0.134, 0.169], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
@@ -51,7 +51,7 @@ const TAU = Math.PI * 2, THICK = .0022;
 export function createAsset(input: Partial<LahuBambooParams> = {}) {
   const p = resolveParams(params, input), bag = p.form === 'bag';
   const b = new AssetBuilder(meta.id).zone('bamboo', p.bambooColor).zone('dyed', p.dyedColor).zone('cord', '#d8c7a0').zone('stand', '#6f4a30');
-  const N = bag ? 48 : 64, ROWS = 16, H = bag ? .29 : .146, lift = bag ? .1 : 0;
+  const N = bag ? 48 : 64, ROWS = 16, H = bag ? .29 : .134, lift = bag ? .1 : 0;
   /** Weaving stops here; a plain edge finishes the mouth. */
   const EDGE = bag ? .965 : .87;
 
@@ -66,7 +66,7 @@ export function createAsset(input: Partial<LahuBambooParams> = {}) {
     }
     const t = (w / N) * 4, k = Math.floor(t), f = t - k, a = Math.PI / 4 + (t * TAU) / 4;
     const corner = (n: number) => [Math.cos(Math.PI / 4 + (n * TAU) / 4), Math.sin(Math.PI / 4 + (n * TAU) / 4)] as const;
-    const [x0, z0] = corner(k), [x1, z1] = corner(k + 1), foot = .069, mouth = .078;
+    const [x0, z0] = corner(k), [x1, z1] = corner(k + 1), foot = .0565, mouth = .078;
     // Corners stand on the ground; the sides of the foot arch between them.
     const base = [lerp(x0, x1, f) * foot, lerp(z0, z1, f) * foot] as const, g = Math.min(1, v / EDGE);
     const y = lerp(.007 * 4 * f * (1 - f), H, v);
