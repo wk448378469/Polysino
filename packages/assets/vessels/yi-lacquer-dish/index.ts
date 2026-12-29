@@ -20,7 +20,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'yi-lacquer-dish',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'vessels',
   ethnicGroups: ['yi'],
   name: { zh: '彝族彩绘漆盘', en: 'Yi lacquer dish' },
@@ -36,10 +36,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   foot: {
-    type: 'choice', options: ['high', 'low'], default: 'high', affects: 'geometry',
+    type: 'choice', options: ['high', 'low', 'tray'], default: 'high', affects: 'geometry',
     label: { zh: '器形', en: 'Profile' },
-    optionLabels: { high: { zh: '高足敞口', en: 'Tall foot' }, low: { zh: '矮足浅腹', en: 'Low foot' } },
-    describe: { zh: '高足款口沿外撇，矮足款盘身较浅、下腹更圆。', en: 'The tall dish flares at the lip. The low dish has a shallower bowl with a rounder belly.' },
+    optionLabels: { high: { zh: '高足敞口', en: 'Tall foot' }, low: { zh: '矮足浅腹', en: 'Low foot' }, tray: { zh: '平底托盘', en: 'Flat tray' } },
+    describe: { zh: '高足款口沿外撇，矮足款盘身较浅、下腹更圆。托盘没有足，用来放酒具。', en: 'The tall dish flares at the lip. The low dish has a shallower bowl with a rounder belly. The tray has no foot and carries a wine set.' },
   },
   diameter: {
     type: 'range', default: .3, min: .2, max: .36, step: .01, unit: 'm', affects: 'geometry',
@@ -69,12 +69,14 @@ export type YiLacquerDishParams = ParamValues<typeof params>;
 export const presets = {
   tall: {},
   shallow: { foot: 'low' },
+  tray: { foot: 'tray', diameter: .28, yellowColor: '#cf9d4e' },
   ground: { painted: false },
 } satisfies Record<string, Partial<YiLacquerDishParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   tall: { zh: '高足漆盘', en: 'Tall dish' },
   shallow: { zh: '矮足漆盘', en: 'Low dish' },
+  tray: { zh: '酒具托盘', en: 'Wine tray' },
   ground: { zh: '黑漆素胎', en: 'Black ground' },
 };
 
@@ -110,6 +112,30 @@ export function createAsset(input: Partial<YiLacquerDishParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('black', p.groundColor).zone('red', p.redColor).zone('yellow', p.yellowColor);
   const red = p.painted ? 'red' : 'black', yellow = p.painted ? 'yellow' : 'black';
+  const finish = () => {
+    b.scale(p.diameter * Math.cos(Math.PI / sides) / 300);
+    b.centerOnGround();
+    return b.finish({ assetId: meta.id, params: p });
+  };
+  const teeth = (from: Point2, to: Point2) => {
+    if (!p.painted) return void b.add('rim_top', profile(from, to), 'black');
+    b.add('rim_teeth', paint(from, to, TOOTH, false), 'red');
+    b.add('rim_gaps', paint(from, to, GAPS, false), 'yellow');
+  };
+  if (p.foot === 'tray') {
+    // A flat board with a broad rim, black outside, as under a wine set in the photograph.
+    b.add('tray_base', polygonCap(sides, 100, 0, true), 'black', { shade: .65 });
+    b.add('tray_wall', profile([100, 0], [124, 8], [143, 21], [150, 30], [150, 33]), 'black');
+    teeth([150, 33], [125, 31]);
+    b.add('tray_inside', profile([125, 31], [119, 17], [109, 16]), 'black');
+    b.add('tray_line', profile([109, 16], [105, 16]), red);
+    if (p.painted) {
+      b.add('tray_arcs', paint([105, 16], [62, 16], NAIL), 'black');
+      b.add('tray_points', paint([105, 16], [62, 16], BETWEEN), 'red');
+    } else b.add('tray_arcs', profile([105, 16], [62, 16]), 'black');
+    b.add('tray_center', polygonCap(sides, 62, 16), 'black');
+    return finish();
+  }
   // Outline in millimetres for a rim 300 mm across. The tall one follows the dish from Xide.
   const o: Record<'hollow' | 'foot' | 'stem' | 'wall' | 'inside', Point2[]> = p.foot === 'high' ? {
     hollow: [[18, 52], [24, 30], [73, 0]],
@@ -142,19 +168,14 @@ export function createAsset(input: Partial<YiLacquerDishParams> = {}) {
   b.add('wall_line', profile(wall[2]!, wall[3]!), 'black');
   b.add('rim_flare', profile(wall[3]!, wall[4]!), red);
   b.add('rim', profile(wall[4]!, wall[5]!), red);
-  if (p.painted) {
-    b.add('rim_teeth', paint(inside[0]!, inside[1]!, TOOTH, false), 'red');
-    b.add('rim_gaps', paint(inside[0]!, inside[1]!, GAPS, false), 'yellow');
-  } else b.add('rim_top', profile(inside[0]!, inside[1]!), 'black');
+  teeth(inside[0]!, inside[1]!);
   nails('inner_flare', inside[1]!, inside[2]!, 'black');
   b.add('inner_line', profile(inside[2]!, inside[3]!), red);
   nails('inner_wall', inside[3]!, inside[4]!, 'black');
   nails('well', inside[4]!, inside[5]!, 'black');
   b.add('center_ring', profile(inside[5]!, inside[6]!), yellow);
   b.add('center', polygonCap(sides, inside[6]![0], inside[6]![1]), red);
-  b.scale(p.diameter * Math.cos(Math.PI / sides) / 300);
-  b.centerOnGround();
-  return b.finish({ assetId: meta.id, params: p });
+  return finish();
 }
 
 export default createAsset;

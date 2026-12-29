@@ -239,6 +239,7 @@ describe('collection', () => {
     ['miao-silver-collar', { coils: 1 }, '一根', 'single'],
     ['miao-silver-collar', { pendant: 'bell' }, '小铃', 'bell'],
     ['yi-lacquer-dish', { painted: false }, '黑漆', 'black'],
+    ['yi-lacquer-dish', { foot: 'tray' }, '放酒具的托盘', 'tray for a wine set'],
   ] as const)('describes the displayed variation of %s in both languages', (id, values, zh, en) => {
     const asset = getAsset(id)!;
     expect(introduction(asset, 'zh', values)).toContain(zh);

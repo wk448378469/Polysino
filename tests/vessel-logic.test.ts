@@ -44,6 +44,19 @@ describe.each(['high', 'low'] as const)('Yi lacquer dish, %s foot', foot => {
   });
 });
 
+describe('Yi lacquer tray', () => {
+  it.each([true, false])('is one closed, footless shell with a broad toothed rim (painted=%s)', painted => {
+    const tray = createAsset({ foot: 'tray', painted, diameter: .3 });
+    checkShell(tray);
+    const size = new Box3().setFromObject(tray).getSize(new Vector3());
+    expect(size.y / size.x).toBeGreaterThan(.08); expect(size.y / size.x).toBeLessThan(.13);
+    const down = (x: number) => new Raycaster(new Vector3(x, 1, .003), new Vector3(0, -1, 0)).intersectObjects(tray.children)[0]!;
+    expect(down(.137).point.y - down(.05).point.y).toBeGreaterThan(.01);
+    expect(tray.getObjectByName('foot_ring')).toBeUndefined();
+    expect(tray.getObjectByName('tray_wall')!.userData.zone).toBe('black');
+  });
+});
+
 const bounds = (model: Group, name: string) => new Box3().setFromObject(model.getObjectByName(name)!);
 
 // From inside a vessel the inner face is front-facing. Cast back

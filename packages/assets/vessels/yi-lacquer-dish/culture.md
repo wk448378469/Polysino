@@ -12,11 +12,15 @@
 - 圈足底缘为红色，足面也画半圆，细腰处有黄色的尖纹垂下来。
 - 矮足盘较浅，下腹较圆，参看中国民族博物馆的藏品。
 
+- 平底托盘照 `refs/01` 做，是一套酒具下面的盘子：没有足，外壁全黑，宽口沿上一圈红黄相间的长锯齿，盘里黑地画红色弧纹（2026-12-29 补）。这套漆器在澳门展出，图片说明只写了彝族，没有写产地。
+
 ## 模型取舍
 
 - 口径 30 厘米和高 14 厘米由照片按圈足宽度推算，不是馆方数据。
 - 馆藏纹样更密，外壁还有细点、小椭圆和短线。模型每圈做 16 个半圆，省去细部。盘心外的九个红色半圆也没有做。
 - 矮足款沿用同一套纹样，它的比例和花纹是估计。圈足内腔看不到，也是估计。
+
+- 托盘的宽窄按照片量：口沿宽约为半径的六分之一，高约为口径的十分之一。口径 28 厘米是按酒杯的大小估计的。盘里的花纹大半被酒杯遮住，只画了一圈弧纹示意。
 
 ## 来源
 
@@ -24,6 +28,14 @@
 - [中国民族博物馆 · 彝族漆器](https://www.cnmuseum.com/cn/album/1901/0756-1.htm)，参看“彩绘高足漆盘”和“彩绘矮足漆盘”。
 - [中国非物质文化遗产网 · 彝族漆器髹饰技艺（四川省喜德县）](https://www.ihchina.cn/project_details/14552.html)，参照木胎工序与三色髹饰。
 
+## 参考图片
+
+参考图片在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-wine-set-tray.jpg` | 彝族漆酒具：托盘、酒杯和酒壶，摄于澳门 | Pauloleong2002 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Yi_lacquerware.jpg) |
+
 ## English summary
 
-The tall dish serves rice. It follows one in the Burke Museum, collected in Xide, Liangshan, in 1994. The museum gives a flat underside 7 inches across and a foot 6.5 inches wide. The rim diameter of 30 cm and height of 14 cm are worked out from the photograph. Rings of half circles inside are called the fingernail pattern, and a larger version on the outer wall is called the iron chain. The model uses fewer, larger arcs and leaves out fine dots and lines. The low dish's proportions and paint are estimates.
+The tall dish serves rice. It follows one in the Burke Museum, collected in Xide, Liangshan, in 1994. The museum gives a flat underside 7 inches across and a foot 6.5 inches wide. The rim diameter of 30 cm and height of 14 cm are worked out from the photograph. Rings of half circles inside are called the fingernail pattern, and a larger version on the outer wall is called the iron chain. The model uses fewer, larger arcs and leaves out fine dots and lines. The low dish's proportions and paint are estimates. The flat tray follows the one under a wine set in the reference photograph, taken in Macau; its size is an estimate and most of its painted floor is hidden by the cups.

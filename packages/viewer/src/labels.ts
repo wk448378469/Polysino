@@ -1684,6 +1684,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'yi-lacquer-dish': p => {
+    if (p.foot === 'tray') return {
+      zh: '这是放酒具的托盘，平平地贴着桌面，没有足。外壁全是黑漆，花纹都留给了朝上的一面，宽口沿上排着一圈长长的锯齿。',
+      en: 'This tray for a wine set lies flat on the table without a foot. Its outside is plain black. The paint is kept for the upper face, where long teeth run round the broad rim.',
+    };
     if (p.painted === false) return {
       zh: '单看黑漆的轮廓，盘腹向下收进圈足。翻到盘底，可以看见圈足内侧留出的空腔。',
       en: 'Follow the black lacquer down from the bowl to the narrow stem. Turn the dish over to see the hollow inside its foot.',
