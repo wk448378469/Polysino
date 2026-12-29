@@ -8,12 +8,12 @@
  */
 import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, extrudeShape, lathe, loft, plate, quadMesh, resolveParams, rod, shapeFrom, triMesh,
+  AssetBuilder, box, combine, defineParams, extrudeShape, lathe, loft, quadMesh, resolveParams, rod, shapeFrom, triMesh,
   type AssetMeta, type Localized, type ParamValues, type Point2,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-qalun', version: '0.3.0', category: 'instruments', ethnicGroups: ['uyghur'],
+  id: 'uyghur-qalun', version: '0.4.0', category: 'instruments', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族卡龙琴', en: 'Uyghur qalun' },
   summary: {
     zh: '维吾尔族乐器里弦最多的一种，三十多根，两根一组。琴箱平放，右边是直的，左边弯成一道弧，弦也就从长到短排开。右手用拨片弹，左手拿一个小铁件在弦上按压、滑动，让声音打弯。它是刀郎木卡姆的主要乐器。',
@@ -28,7 +28,7 @@ export const params = defineParams({
     type: 'choice', default: 'pegs', options: ['pegs', 'pins'], affects: 'geometry',
     optionLabels: { pegs: { zh: '木轴', en: 'Wooden pegs' }, pins: { zh: '铁钉轴', en: 'Iron pins' } },
     label: { zh: '弦轴', en: 'Tuning' },
-    describe: { zh: '木轴从曲边两层伸出，每组弦有自己的小琴码；铁钉轴竖在宽木条上，琴码是一根架在小木墩上的弯铁条。', en: 'Wooden pegs stick out of the curved side in two layers, with a small bridge for each pair. Iron pins stand on a broad curved block, and one bent iron strip on little turned feet serves all the strings.' },
+    describe: { zh: '木轴从曲边两层伸出，每组弦有一个小木码立在宽木台上，面板上另有一道弯拱形的长琴码；铁钉轴竖在宽木条上，琴码是一根架在小木墩上的弯铁条。', en: 'Wooden pegs stick out of the curved side in two layers. Each pair has a small spool-shaped bridge on the broad curved block, and a long arched bridge follows the curve on the soundboard. Iron pins stand on a broad curved block, and one bent iron strip on little turned feet serves all the strings.' },
   },
   courses: {
     type: 'choice', default: 'sixteen', options: ['sixteen', 'eighteen'], affects: 'geometry',
@@ -50,7 +50,7 @@ export type UyghurQalunParams = ParamValues<typeof params>;
 export const presets = {
   dolan: {},
   pins: { form: 'pins', bodyColor: '#6e2c1e', topColor: '#dcc391' },
-  old: { carving: false, bodyColor: '#33231d', topColor: '#54392c', stringColor: '#b9a77f' },
+  old: { carving: false, bodyColor: '#54463b', topColor: '#b98f50', boneColor: '#c9b187', stringColor: '#8f8a80' },
   eighteen: { courses: 'eighteen', bodyColor: '#8a4a2a', topColor: '#d8a85e' },
 } satisfies Record<string, Partial<UyghurQalunParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
@@ -77,6 +77,12 @@ const along = (z: number, d: number): Point2 => [edge(z) - d / outward(z)[0], z]
 const slab = (q: readonly Point2[], y: number, h: number, holes: Point2[][] = []): BufferGeometry =>
   extrudeShape(shapeFrom(q.map(([x, z]): Point2 => [x, -z]), holes.map(o => o.map(([x, z]): Point2 => [x, -z]))), h).rotateX(-Math.PI / 2).translate(0, y + h / 2, 0);
 
+/** A thin three-sided wire through a few points, left open at its buried ends. */
+const wire = (path: readonly Vector3Tuple[], r: number): BufferGeometry => {
+  const rows = path.map(([x, y, z]) => [Math.PI / 2, Math.PI * 7 / 6, Math.PI * 11 / 6].map((a): Vector3Tuple => [x, y + r * Math.sin(a), z + r * Math.cos(a)]));
+  return quadMesh(rows.slice(1).flatMap((next, i) => next.map((_, j) => { const m = (j + 1) % 3; return [rows[i]![j]!, rows[i]![m]!, next[m]!, next[j]!].reverse() as Vector3Tuple[]; })));
+};
+
 export function createAsset(input: Partial<UyghurQalunParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('body', p.bodyColor).zone('top', p.topColor).zone('bone', p.boneColor).zone('string', p.stringColor).zone('dark', '#2b1913');
@@ -100,7 +106,16 @@ export function createAsset(input: Partial<UyghurQalunParams> = {}) {
 
   // The raised rail along the curve, and the tall straight one at the right end.
   const RAIL = .02, r = .0006;
-  if (!pins) b.add('curved_rail', slab([...CURVE, ...inset(.024).reverse()], TOP - .0003, RAIL + .0003), 'body', { shade: 1.12 });
+  if (!pins) {
+    // A broad block, highest along its outer lip where the strings cross.
+    const cross = [[0, -.0003], [0, RAIL], [.007, RAIL], [.064, .0125], [.064, -.0003]] as const;
+    const rows = CURVE.map(([, z]) => cross.map(([d, y]): Vector3Tuple => { const [x] = along(z, d); return [x, TOP + y, z]; }));
+    const fan = (q: Vector3Tuple[]) => [1, 2, 3].map(j => [q[0]!, q[j]!, q[j + 1]!]);
+    b.add('curved_rail', combine([
+      quadMesh(rows.slice(1).flatMap((next, i) => next.map((_, j) => { const m = (j + 1) % 5; return [rows[i]![j]!, next[j]!, next[m]!, rows[i]![m]!].reverse() as Vector3Tuple[]; }))),
+      triMesh([...fan([...rows[0]!].reverse()), ...fan(rows[rows.length - 1]!)]),
+    ]), 'body', { shade: 1.12 });
+  }
   b.add('right_rail', slab([[.326, -.254], [.366, -.254], [.366, .262], [.326, .262]], TOP - .004, .044), 'body', { shade: 1.12 });
 
   const n = p.courses === 'eighteen' ? 18 : 16, LONG = .29, END: Point2 = [.331, TOP + .0262], low = TOP + RAIL + r;
@@ -116,7 +131,7 @@ export function createAsset(input: Partial<UyghurQalunParams> = {}) {
     for (let i = 0; i < n; i++) for (const layer of [0, 1]) {
       const zz = .232 - .464 * i / (n - 1) + (layer ? .0036 : -.0036), [x] = along(zz, layer ? .034 : .013);
       pinList.push(rod([x, TOP + .012, zz], [x, TOP + .034, zz], .002, 3));
-      wires.push(loft(([[x, TOP + .0245, zz], at(zz, REST), [END[0], END[1], zz]] as Vector3Tuple[]).map(q => ({ at: q, rx: r, ry: r })), { sides: 3, side: [0, 0, 1] }));
+      wires.push(wire([[x, TOP + .0245, zz], at(zz, REST), [END[0], END[1], zz]], r));
     }
     b.add('tuning_pegs', combine(pinList), 'dark', { shade: 2.4 });
     b.add('strings', combine(wires), 'string');
@@ -135,18 +150,28 @@ export function createAsset(input: Partial<UyghurQalunParams> = {}) {
     const pegs: BufferGeometry[] = [], strings: BufferGeometry[] = [], feet: BufferGeometry[] = [];
     for (let i = 0; i < n; i++) {
       const z = .232 - .464 * i / (n - 1);
-      // One small movable bridge under each pair, following the curve.
-      const bx = edge(z) + .062, h = line(edge(z), bx) - r * .6;
-      feet.push(loft([{ at: [bx, TOP - .0003, z], rx: .0062, ry: .0085 }, { at: [bx, h, z], rx: .0014, ry: .0065 }], { rect: true, sides: 4 }));
+      // One small movable bridge for each pair stands on the block; the strings pass its waist.
+      const [bx] = along(z, .032), foot = TOP + .0125 + .0075 * (.064 - .032) / .057;
+      feet.push(loft([[-.0006, .0046], [.0044, .003], [.0122, .0046]].map(([y, w]) => ({ at: [bx, foot + y!, z] as Vector3Tuple, rx: w!, ry: w! })), { rect: true, sides: 4 }));
       for (const layer of [0, 1]) {
         const zz = z + (layer ? .0036 : -.0036), x = edge(zz), [nx, nz] = outward(zz), y = layer ? TOP + .008 : TOP - .022;
         const out = (d: number, dy = 0): Vector3Tuple => [x + nx * d, y + dy, zz + nz * d];
-        pegs.push(loft([{ at: out(-.01), rx: .0028, ry: .0034 }, { at: out(.05), rx: .0068, ry: .0042 }], { rect: true, side: [-nz, 0, nx] }));
-        strings.push(loft(([[...out(.007, .0036)], [x, low, zz], [END[0], END[1], zz]] as Vector3Tuple[]).map(at => ({ at, rx: r, ry: r })), { sides: 3, side: [0, 0, 1] }));
+        pegs.push(loft([{ at: out(-.01), rx: .0038, ry: .0036 }, { at: out(.05), rx: .0046, ry: .0018 }], { rect: true, side: [-nz, 0, nx] }));
+        strings.push(wire([[...out(.007, .0036)], [x, low, zz], [END[0], END[1], zz]], r));
       }
     }
     b.add('tuning_pegs', combine(pegs), 'dark', { shade: 1.5 });
     b.add('movable_bridges', combine(feet), 'bone');
+    // A long bridge follows the curve on the board, cut into arches below.
+    const HAND = .104, tops = Array.from({ length: 8 }, (_, i) => { const z = .242 - .484 * i / 7, [x] = along(z, HAND); return [x, line(edge(z), x) - r * .6, z] as const; });
+    b.add('arched_bridge', combine([
+      loft(tops.map(([x, y, z]) => ({ at: [x, y - .0045, z] as Vector3Tuple, rx: .0034, ry: .0045 })), { rect: true, side: [1, 0, 0] }),
+      quadMesh(tops.flatMap(([x, y, z], i) => {
+        const e = i && i < 7 ? 0 : i ? .004 : -.004, ring = (h: number, w: number) => [[-.003, w], [.003, w], [.003, -w], [-.003, -w]].map(([u, v]): Vector3Tuple => [x + u!, h, z + e + v!]);
+        const lo = ring(TOP - .0003, .004), hi = ring(y - .0085, .0065);
+        return lo.map((_, j) => { const m = (j + 1) % 4; return [lo[j]!, lo[m]!, hi[m]!, hi[j]!]; });
+      })),
+    ]), 'body', { shade: 1.3 });
     b.add('bridge', loft([{ at: [LONG, TOP - .0004, 0], rx: .0075, ry: .242 }, { at: [LONG, line(-.2, LONG) - r * .6, 0], rx: .0015, ry: .24 }], { rect: true }), 'dark', { shade: 1.3 });
     b.add('strings', combine(strings), 'string');
   }
@@ -171,7 +196,7 @@ export function createAsset(input: Partial<UyghurQalunParams> = {}) {
     const frame = (g: number): Point2[] => [[-.345 + g, .012 + g], [.345 - g, .012 + g], [.345 - g, .118 - g], [-.345 + g, .118 - g]];
     const fan = (x: number) => [-2, -1, 0, 1, 2].map(k => {
       const a = Math.PI / 2 + k * .56, d = .205, at = (q: number, l: number): Point2 => [x + Math.cos(q) * l, .029 + Math.sin(q) * l];
-      return plate([at(a, .014), at(a - d, .068), at(a + d, .068)], FRONT - .0004, .0016);
+      return triMesh([[at(a, .014), at(a - d, .068), at(a + d, .068)].map(([u, v]): Vector3Tuple => [u, v, FRONT + .0005])]);
     });
     b.add('front_ornament', combine([
       extrudeShape(shapeFrom(frame(0), [frame(.0055)]), .0016).translate(0, 0, FRONT + .0004),

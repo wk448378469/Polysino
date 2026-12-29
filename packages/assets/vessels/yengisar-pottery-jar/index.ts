@@ -9,7 +9,7 @@ export const meta: AssetMeta = {
     en: 'Uyghur potters in Yengisar, Xinjiang, make everyday vessels in both unglazed and glazed earthenware. The rounded body narrows into a neck beneath a domed lid and pointed knob. Remove the lid to look inside. The shape draws on photographs of Kashgar pottery, with an illustrative glaze and diamond relief.',
   },
   tags: ['新疆', '喀什', '维吾尔族', '陶器', '琉璃陶', '素陶', '陶罐', 'Yingjisha', 'Kashgar', 'pottery', 'earthenware', 'ceramic'],
-  dimensions: [.152, .284, .152], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [0.15, 0.284, 0.152], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({

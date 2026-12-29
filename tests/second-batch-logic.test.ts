@@ -1847,7 +1847,7 @@ describe('qalun', () => {
       copiesOf(part(g, 'strings'), n * 2);
       copiesOf(part(g, 'tuning_pegs'), n * 2);
       copiesOf(part(g, 'movable_bridges'), n);
-      for (const name of ['tuning_pegs', 'curved_rail', 'movable_bridges', 'bridge', 'right_rail']) expect(touches(part(g, 'strings'), part(g, name), 0.001), name).toBe(true);
+      for (const name of ['tuning_pegs', 'curved_rail', 'movable_bridges', 'arched_bridge', 'bridge', 'right_rail']) expect(touches(part(g, 'strings'), part(g, name), 0.001), name).toBe(true);
     }
   });
   it('winds the strings on upright iron pins and rests them on one bent strip', () => {
