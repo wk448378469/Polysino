@@ -278,7 +278,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Manchu platform shoes](packages/assets/clothing/manchu-platform-shoes/culture.md) | Clothing | sole shape, platform height, embroidery |
+| [Manchu platform shoes](packages/assets/clothing/manchu-platform-shoes/culture.md) | Clothing | sole shape, platform height, upper (two ridges/appliqué), embroidery |
 | [Manchu octagonal drum](packages/assets/instruments/manchu-octagonal-drum/culture.md) | Instruments | diameter, brass discs, tassels |
 
 ### Yugur

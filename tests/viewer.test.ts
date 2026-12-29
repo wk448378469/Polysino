@@ -88,6 +88,7 @@ describe('collection', () => {
     ['rawap', { pegbox: 'straight' }, '平直伸出', 'runs straight on'],
     ['sihu', { size: 'bass' }, '说书艺人', 'storyteller'],
     ['sihu', { bow: false }, '一圈线绳', 'loop of cord'],
+    ['manchu-platform-shoes', { upper: 'applique' }, '如意云头', 'cloud head'],
     ['tovshuur', { soundboard: 'skin' }, '四个圆音孔', 'four round sound holes'],
     ['tovshuur', { body: 'waisted' }, '一对尖肩', 'two pointed shoulders'],
     ['tovshuur', { body: 'pear' }, '没有定式', 'No two makers'],

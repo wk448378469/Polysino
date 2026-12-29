@@ -572,7 +572,7 @@ describe('Kyrgyz felt hat', () => {
 });
 
 describe('Manchu platform shoes', () => {
-  it.each(['horseHoof', 'flowerpot', 'boat'].flatMap(sole => [.05, .15].map(heel => ({ sole, heel }))))('fixes every ridge and flower to the shoe on %j', input => {
+  it.each(['horseHoof', 'flowerpot', 'boat'].flatMap(sole => [.05, .15].flatMap(heel => ['ridged', 'applique'].map(upper => ({ sole, heel, upper })))))('fixes every ridge and flower to the shoe on %j', input => {
     const g = make('manchu-platform-shoes', input);
     expect(floatingParts(g, .0016)).toEqual([]);
     // Straight down through the opening on to the footbed.
@@ -584,6 +584,17 @@ describe('Manchu platform shoes', () => {
     expect(size.z).toBeGreaterThan(.205); expect(size.z).toBeLessThan(.229);
     expect(size.x).toBeGreaterThan(.067); expect(size.x).toBeLessThan(.09);
     expect(size.y).toBeGreaterThan(.12); expect(size.y).toBeLessThan(.17);
+  });
+
+  it('sets the appliquéd panel between a cloud at the heel and waves at the toe', () => {
+    const g = make('manchu-platform-shoes', { upper: 'applique', heel: .05 }), box = (n: string) => new Box3().setFromObject(part(g, n));
+    const panel = box('left_upper_1');
+    expect(box('left_clouds').max.z).toBeLessThan(panel.min.z + .001);
+    expect(box('left_waves').min.z).toBeGreaterThan(panel.max.z - .003); // the front edge of the panel slants
+    for (const n of ['left_blossoms', 'left_leaves']) { expect(box(n).min.z).toBeGreaterThan(panel.min.z); expect(box(n).max.z).toBeLessThan(panel.max.z); }
+    // The Met's shoe is 10.2 cm high.
+    const y = new Box3().setFromObject(g).getSize(new Vector3()).y;
+    expect(y).toBeGreaterThan(.098); expect(y).toBeLessThan(.112);
   });
 
   it('spreads the hoof wider than the shoe and tapers the flowerpot', () => {

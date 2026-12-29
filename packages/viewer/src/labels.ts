@@ -1455,6 +1455,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'manchu-platform-shoes': p => {
+    if (p.upper === 'applique') return {
+      zh: '蓝绸鞋帮中间嵌着一块粉绸，绣上花枝。后跟贴一朵如意云头，鞋头贴着翻卷的水波。',
+      en: 'A pink panel with flowering sprays is set into the blue side. A cloud head is stitched at the heel, and curling waves run over the toe.',
+    };
     if (p.sole === 'flowerpot') return {
       zh: '木底上宽下窄，像一只花盆托着鞋身。白布包住木头，鞋口镶着深色宽边。',
       en: 'The wooden block narrows toward the ground like a flowerpot. White cloth wraps it, and a broad dark band edges the shoe.',

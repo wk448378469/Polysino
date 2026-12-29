@@ -278,7 +278,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [满族高底鞋](packages/assets/clothing/manchu-platform-shoes/culture.md) | 服饰 | 鞋底样式、底高、绣花 |
+| [满族高底鞋](packages/assets/clothing/manchu-platform-shoes/culture.md) | 服饰 | 鞋底样式、底高、鞋面（双梁/贴绣）、绣花 |
 | [满族八角鼓](packages/assets/instruments/manchu-octagonal-drum/culture.md) | 乐器 | 鼓面、铜钹数、双穗 |
 
 ### 裕固族
