@@ -32,7 +32,7 @@ export const meta: AssetMeta = {
     en: 'The Mongolian herder’s lasso pole: a tapering birch or willow pole spliced to a supple willow tip that carries a rawhide loop tied at both ends. It is regarded as a man’s auspicious companion and must never be stepped over.',
   },
   tags: ['tool', 'horse', 'herding', 'pole', 'lasso', 'steppe'],
-  dimensions: [6, 0.45, 0.06],
+  dimensions: [6.001, 0.393, 0.066],
   etiquette: {
     zh: '不可跨过或踩踏套马杆。不用时斜靠在蒙古包西侧，不平放在通道上，也不用来打狗或抽打牲畜。',
     en: 'Never step over or tread on the pole. When idle it leans against the west side of the ger, never lies across a path, and is never used to beat dogs or livestock.',

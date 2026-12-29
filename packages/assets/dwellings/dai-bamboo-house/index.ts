@@ -12,7 +12,7 @@ export const meta: AssetMeta = {
     en: 'In humid Xishuangbanna, Dai houses stand on rows of posts. Tools and animals shelter below while the family lives above, with a hall and bedrooms behind woven walls. Stairs lead to a covered porch and an open deck for washing and drying grain. The high, steep roof throws the rain well clear of the walls.',
   },
   tags: ['云南', '西双版纳', '干栏', '前廊', '晒台', '茅草', '缅瓦', 'Yunnan', 'Xishuangbanna', 'stilt house', 'bamboo', 'thatch'],
-  dimensions: [14.34, 8.472, 10.702], triangleBudget: 5000, license: 'CC-BY-4.0',
+  dimensions: [14.34, 8.472, 10.701], triangleBudget: 5000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({

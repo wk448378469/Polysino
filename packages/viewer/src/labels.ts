@@ -1216,6 +1216,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     return undefined;
   },
   'lahu-gourd-sheng': p => {
+    if (p.topGourd) return {
+      zh: '最长的一根管顶上还套着一只亚腰小葫芦，几根竹管用细篾箍在一起。1935 年前后，普洱有位拉祜族男子吹的就是这样一把。',
+      en: 'A second, waisted gourd sits over the end of the longest pipe, and a thin band holds the pipes together. A Lahu man in Pu’er was photographed playing one like this about 1935.',
+    };
     if (p.gourd === 'long') return {
       zh: '这只葫芦的颈又细又长，平平伸出去，吹的人离竹管更远。五根竹管的下端露在葫芦底下。',
       en: 'This gourd has a long, slender neck that runs out level, so the player sits farther from the pipes. The lower ends of all five show beneath the gourd.',

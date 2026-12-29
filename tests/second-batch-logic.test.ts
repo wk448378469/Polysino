@@ -585,6 +585,22 @@ describe('Mongolian horse-head fiddle', () => {
   });
 });
 
+describe('Lahu gourd organ with a gourd on top', () => {
+  it.each(['round', 'long'])('sets it over the longest pipe alone and bands all five with the %s gourd', gourd => {
+    const g = make('lahu-gourd-sheng', { gourd, topGourd: true }), top = new Box3().setFromObject(part(g, 'top_gourd')), pipes = new Box3().setFromObject(part(g, 'bamboo_pipes'));
+    expect(top.min.y).toBeLessThan(pipes.max.y);
+    expect(top.max.y - pipes.max.y).toBeGreaterThan(.08);
+    expect(touches(part(g, 'top_gourd'), part(g, 'bamboo_pipes'))).toBe(true);
+    expect(floatingParts(g, .0016)).toEqual([]);
+    // Coming in level at the band, every pipe lies behind it.
+    const y = new Box3().setFromObject(part(g, 'pipe_band')).getCenter(new Vector3()), c = pipes.getCenter(new Vector3());
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * Math.PI * 2 + .3, d = [Math.sin(a), Math.cos(a)] as const;
+      expect(hits(g, [y.x + d[0], y.y, c.z + d[1]], [-d[0], 0, -d[1]])[0]!.object.name).toBe('pipe_band');
+    }
+  });
+});
+
 describe('Kyrgyz felt hat', () => {
   it.each([.2, .26, .32].flatMap(height => ['up', 'down'].map(brim => ({ height, brim, tassel: true }))))('hangs the tassel outside the felt on %j', input => {
     const g = make('kyrgyz-felt-hat', input), tassel = new Box3().setFromObject(part(g, 'tassel'));
