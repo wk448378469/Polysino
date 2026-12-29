@@ -628,6 +628,9 @@ describe('Tovshuur', () => {
     const waisted = only(make('tovshuur', { body: 'waisted' }), 'soundboard', 'body');
     for (const [x, y] of [[0, 0], [.018, 0], [-.018, 0], [0, .018], [0, -.018]] as const) expect(first(waisted, x + .0003, .22 + y, 1)).toBeLessThan(-.03);
     expect(floatingParts(make('tovshuur', { body: 'waisted' }), .0012)).toEqual([]);
+    // The nodding horse head stays clear of the strings and pegs.
+    const horse = make('tovshuur', { body: 'waisted', head: 'horse' });
+    for (const n of ['string_low_peg', 'string_high_peg', 'peg_l', 'peg_r']) expect(touches(part(horse, 'head'), part(horse, n)), n).toBe(false);
     const skin = only(make('tovshuur', { soundboard: 'skin' }), 'soundboard', 'body');
     expect(first(skin, .003, .281, 1)).toBeGreaterThan(.03);
     for (const x of [-.034, .034]) for (const y of [.146, .214]) expect(first(skin, x, y, -1)).toBeGreaterThan(.03);

@@ -31,7 +31,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'tovshuur',
-  version: '0.3.0',
+  version: '0.4.0',
   category: 'instruments',
   ethnicGroups: ['mongol'],
   name: { zh: '托布秀尔', en: 'Tovshuur' },
@@ -72,8 +72,8 @@ export const params = defineParams({
     affects: 'geometry',
     label: { zh: '琴箱形状', en: 'Body shape' },
     describe: {
-      zh: '托布秀尔的琴箱形状各地、各制作者不同，新疆博尔塔拉一带肩窄底宽，形似酸奶壶，也有椭圆、梨形和梯形。',
-      en: 'Body shapes vary by region and maker; in Bortala it resembles a yogurt jar, and ovals, pears and trapezoids also occur.',
+      zh: '托布秀尔的琴箱形状各地、各制作者不同，新疆博尔塔拉一带肩窄底宽，形似酸奶壶，也有椭圆、梨形和梯形；乌兰巴托一把 2008 年制的琴是圆底、收腰、尖肩。',
+      en: 'Body shapes vary by region and maker; in Bortala it resembles a yogurt jar, and ovals, pears and trapezoids also occur. One made in Ulaanbaatar in 2008 has a round base, a waist and pointed shoulders.',
     },
   },
   head: {
@@ -147,7 +147,7 @@ export const presets = {
   classic: {},
   goatskin: { body: 'oval', head: 'swan', soundboard: 'skin', soundboardColor: '#d8c6a0', accentColor: '#b8402c' },
   darkWood: { body: 'pear', head: 'horse', woodColor: '#4a2c1a', soundboardColor: '#cdb78f', accentColor: '#c9a227' },
-  waisted: { body: 'waisted', head: 'horse', ornament: false, woodColor: '#5a3620', soundboardColor: '#6b4a30', accentColor: '#d8c49a' },
+  waisted: { body: 'waisted', head: 'horse', ornament: false, woodColor: '#4a2a1a', soundboardColor: '#6b4a30', accentColor: '#97502c' },
   painted: { body: 'trapezoid', head: 'scroll', woodColor: '#9a3a26', accentColor: '#2f5fa8', soundboardColor: '#e2d3b0' },
 } satisfies Record<string, Partial<TovshuurParams>>;
 
@@ -185,9 +185,10 @@ const SWAN: Point2[] = [
   [0.012, 0.098], [0.05, 0.101], [0.02, 0.11], [0.008, 0.118], [-0.008, 0.112],
   [-0.016, 0.095], [-0.02, 0.07], [-0.012, 0.045], [-0.015, 0.02],
 ];
+// The head nods: a long muzzle points down toward the pegs, clear of the peg box.
 const HORSE: Point2[] = [
-  [-0.016, 0], [0.013, 0], [0.026, 0.032], [0.064, 0.045], [0.062, 0.062], [0.023, 0.081],
-  [0.02, 0.098], [0.008, 0.083], [-0.02, 0.065], [-0.02, 0.013],
+  [-0.016, 0], [0.013, 0], [0.013, 0.03], [0.024, 0.046], [0.034, 0.036], [0.043, 0.008], [0.058, 0.008], [0.063, 0.02],
+  [0.05, 0.058], [0.036, 0.078], [0.04, 0.098], [0.022, 0.088], [0, 0.084], [-0.02, 0.06], [-0.021, 0.025],
 ];
 
 export function createAsset(input: Partial<TovshuurParams> = {}) {
@@ -216,6 +217,7 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
   const holeR = 0.013 * k;
   // The waisted lute has a small round hole with four curved slots about it.
   const cluster = p.body === 'waisted';
+  if (cluster) b.zone('bone', '#dccaa0').zone('shadow', '#1c130d');
   const slot4 = (i: number): Point2[] => {
     const a = (i * Math.PI) / 2, at = (r: number, q: number): Point2 => [Math.cos(a + q) * r * k, holeY + Math.sin(a + q) * r * k];
     return [at(0.0135, -0.32), at(0.0185, -0.5), at(0.0225, 0), at(0.0185, 0.5), at(0.0135, 0.32)];
@@ -227,6 +229,8 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
     extrudeShape(shapeFrom(pts, backHoles), ft).translate(0, 0, -F + ft / 2),
   ]), 'wood');
   b.add('soundboard', extrudeShape(shapeFrom(pts, faceHoles), ft).translate(0, 0, F - ft / 2), 'soundboard');
+  // The slots are small, so the inside behind them is kept dark.
+  if (wood && cluster) b.add('inside', extrudeShape(shapeFrom(circle(0, holeY, 0.05 * k, 10)), 0.001).translate(0, 0, -F + ft + 0.0003), 'shadow');
   if (!wood) {
     // The hide is drawn over the rim.
     const lap = mirrored(half.map(([x, y], i) => [x + 0.0014, i === 0 ? 0 : y] as Point2));
@@ -308,7 +312,8 @@ export function createAsset(input: Partial<TovshuurParams> = {}) {
   const bridgeH = 0.015;
   const bridge = extrudeFront([[-0.024, 0], [-0.013, 0], [-0.009, 0.005], [0.009, 0.005], [0.013, 0], [0.024, 0], [0.018, bridgeH], [-0.018, bridgeH]], 0.006);
   bridge.rotateX(Math.PI / 2).translate(0, bridgeY, F - 0.0004);
-  b.add('bridge', bridge, 'accent', { shade: 0.8 });
+  if (cluster) b.add('bridge', bridge, 'bone');
+  else b.add('bridge', bridge, 'accent', { shade: 0.8 });
   b.add('tailpiece', box([0.03, 0.012, 0.009], [0, 0.0062, F + 0.0035]), 'accent', { shade: 0.8 });
   const nutH = 0.004;
   b.add('nut', box([w1 * 2, 0.005, nutH + 0.001], [0, neckTop - 0.002, boardFront + nutH / 2 - 0.0005]), 'soundboard', { shade: 1.1 });
