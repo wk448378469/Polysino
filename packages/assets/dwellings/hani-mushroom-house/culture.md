@@ -37,7 +37,7 @@
 
 | 文件 | 内容 | 作者 | 许可证 | 来源 |
 | --- | --- | --- | --- | --- |
-| `qingkou-new-houses.jpg` | 元阳箐口村新建的蘑菇房，屋脊压着交叉的长杆 | Ping an Chang | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E5%93%88%E5%B0%BC%E7%AE%90%E5%8F%A3%E6%B0%91%E4%BF%97%E6%9D%91Hani_Qingkou_village_20191225150916_02.jpg) |
+| `refs/01-qingkou-new-houses.jpg` | 元阳箐口村新建的蘑菇房，屋脊压着交叉的长杆 | Ping an Chang | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E5%93%88%E5%B0%BC%E7%AE%90%E5%8F%A3%E6%B0%91%E4%BF%97%E6%9D%91Hani_Qingkou_village_20191225150916_02.jpg) |
 
 ## English summary
 

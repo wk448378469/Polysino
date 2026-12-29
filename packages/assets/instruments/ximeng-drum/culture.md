@@ -37,8 +37,8 @@
 
 | 文件 | 内容 | 作者 | 许可证 | 来源 |
 | --- | --- | --- | --- | --- |
-| `dehong-museum-drum.jpg` | 德宏州博物馆藏民国西盟型铜鼓，三蛙相叠 | 瑞丽江的河水 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E5%BE%B7%E5%AE%8F%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%B0%91%E5%9B%BD-%E8%A5%BF%E7%9B%9F%E5%9E%8B%E9%93%9C%E9%BC%93.jpg) |
-| `dali-museum-drum.jpg` | 大理州博物馆藏西盟型铜鼓，侧面可见鼓耳 | 瑞丽江的河水 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86-%E8%A5%BF%E7%9B%9F%E5%9E%8B%E9%93%9C%E9%BC%93.jpg) |
+| `refs/01-dehong-museum-drum.jpg` | 德宏州博物馆藏民国西盟型铜鼓，三蛙相叠 | 瑞丽江的河水 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E5%BE%B7%E5%AE%8F%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86-%E6%B0%91%E5%9B%BD-%E8%A5%BF%E7%9B%9F%E5%9E%8B%E9%93%9C%E9%BC%93.jpg) |
+| `refs/02-dali-museum-drum.jpg` | 大理州博物馆藏西盟型铜鼓，侧面可见鼓耳 | 瑞丽江的河水 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86-%E8%A5%BF%E7%9B%9F%E5%9E%8B%E9%93%9C%E9%BC%93.jpg) |
 
 ## English summary
 

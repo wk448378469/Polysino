@@ -3,7 +3,7 @@
 - 民族：苗族（贵州雷山西江、郎德一带）
 - 类别：饰品 · 银头饰
 
-> 状态：v0.3，2026-12-23 按民族文化宫的雷山银角和一套郎德银帽银角的馆藏照片重做。
+> 状态：2026-12-23 按民族文化宫的雷山银角和一套郎德银帽银角的馆藏照片重做。
 
 ## 形制要点（建模依据）
 
@@ -76,4 +76,4 @@
 
 ## English summary
 
-In full dress, Miao girls around Xijiang in Leishan, Guizhou, wear a pair of great silver horns, about 85 cm wide and 80 cm high. They are cut from thin sheet silver, with two dragons and a pearl raised about 1 cm in relief, and white chicken feathers are set on the tips. A separate fan of twelve silver blades is often pinned between them, and in nearby Langde the horns are smaller. Thin pins hold both clear of a tall, open-topped silver cap massed with flowers and fringed along the brow. Miao silversmithing has been on China's national intangible heritage list since 2006. The dragons and flowers are simplified here, and other regional styles, such as that of Shidong, are not covered.
+In full dress, Miao girls around Xijiang in Leishan, Guizhou, wear a pair of great silver horns, about 85 cm wide and 80 cm high. They are cut from thin sheet silver, with two dragons and a pearl raised about 1 cm in relief, and white chicken feathers are set on the tips. A separate fan of twelve silver blades is often pinned between them, and in nearby Langde the horns are smaller. Thin pins hold both clear of a tall, open-topped silver cap massed with flowers and fringed along the brow. Miao silversmithing has been on China's national intangible heritage list since 2006. A second style follows a pair in the ethnographic museum of Minzu University: blunt arms tipped with toothed wheels, four tall silver strips carrying phoenixes and butterflies, and a flaming sun between two dragons. Its place of origin is not recorded and its size is an estimate. The dragons and flowers are simplified in both.

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { Box3, Mesh, PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { assets, ethnicGroups, getAsset } from '@polysino/assets';
@@ -247,7 +247,10 @@ describe('collection', () => {
     for (const { meta } of assets) {
       const folder = new URL('../packages/assets/' + meta.category + '/' + meta.id + '/', import.meta.url);
       const text = readFileSync(new URL('culture.md', folder), 'utf8');
-      if (!text.includes('| `refs/01-')) continue;
+      const files = existsSync(new URL('refs/', folder)) ? readdirSync(new URL('refs/', folder)).filter(n => n.endsWith('.jpg')).sort() : [];
+      const credited = [...text.matchAll(/^\| `refs\/([^`]+)`/gm)].map(m => m[1]!).sort();
+      expect(credited, meta.id).toEqual(files);
+      if (!files.length) continue;
       const photo = firstPhoto(text);
       expect(photo, meta.id).toBeDefined();
       expect(existsSync(new URL(photo!.file, folder))).toBe(true);
@@ -259,6 +262,13 @@ describe('collection', () => {
     for (const { meta, params, presetLabels } of assets) {
       const note = readFileSync(new URL('../packages/assets/' + meta.category + '/' + meta.id + '/culture.md', import.meta.url), 'utf8');
       expect(/\p{Script=Cyrillic}/u.test(JSON.stringify([meta, params, presetLabels]) + note), meta.id).toBe(false);
+    }
+  });
+
+  it('leaves model versions to the code, so the notes cannot fall behind', () => {
+    for (const { meta } of assets) {
+      const note = readFileSync(new URL('../packages/assets/' + meta.category + '/' + meta.id + '/culture.md', import.meta.url), 'utf8');
+      expect(/^> 状态：.*v\d+\.\d/m.test(note), meta.id).toBe(false);
     }
   });
 
