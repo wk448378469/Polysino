@@ -46,6 +46,7 @@ describe('collection', () => {
     ['ovoo', { tiers: 3 }, '一层层', 'tiers'],
     ['xianrenzhu', { cover: 'frame' }, '迁走', 'moved on'],
     ['morin-khuur', { headStyle: 'abstract' }, '几个平面', 'few flat cuts'],
+    ['morin-khuur', { soundboard: 'scroll' }, '断成几段的卷草', 'broken scrolls'],
     ['morin-khuur', { soundboard: 'painted' }, '正中画着团寿', 'round longevity sign'],
     ['morin-khuur', { soundboard: 'skin' }, '绷一张皮', 'skin stretched'],
     ['kyrgyz-felt-hat', { facing: 'white' }, '露着白毡', 'brim stays white'],

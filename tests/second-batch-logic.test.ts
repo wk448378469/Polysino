@@ -517,6 +517,19 @@ describe('Mongolian horse-head fiddle', () => {
     expect(depthAt('skin')).toBeGreaterThan(.04);
   });
 
+  it.each([{}, { taper: .62 }, { taper: 1, bow: true }, { ornament: false }])('cuts scroll holes through the face, clear of the bridge and corner scrolls, on %j', input => {
+    const g = make('morin-khuur', { soundboard: 'scroll', ...input });
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const taper = 'taper' in input ? input.taper! : .78, x = .26 * (1 + (taper - 1) * .58) * .27;
+    const foot = new Box3().setFromObject(part(g, 'bridge')), corners = g.getObjectByName('corner_scrolls');
+    expect(corners === undefined).toBe('ornament' in input);
+    const face = only(g, 'soundboard', 'lining', ...(corners ? ['corner_scrolls'] : []));
+    for (const side of [-1, 1]) for (const [hx, hy] of [[.001, -.031], [-.015, .039], [.0032, .0046], [-.02, .01]] as const) {
+      expect(hits(face, [side * (x + hx), .2214 + hy, 1], [0, 0, -1])[0]!.object.name, `${side} ${hx}`).toBe('lining');
+    }
+    for (const side of [-1, 1]) expect(hits(face, [side * (foot.max.x - .008), .2214, 1], [0, 0, -1])[0]!.object.name).toBe('soundboard');
+  });
+
   it('hangs the face in front of an arched neck', () => {
     const g = only(make('morin-khuur'), 'horse_head');
     // Level with the muzzle: face, open air, then the neck behind it.

@@ -29,7 +29,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'morin-khuur',
-  version: '0.3.0',
+  version: '0.4.0',
   category: 'instruments',
   ethnicGroups: ['mongol'],
   name: { zh: '马头琴', en: 'Morin khuur (horse-head fiddle)' },
@@ -90,17 +90,18 @@ export const params = defineParams({
   soundboard: {
     type: 'choice',
     default: 'wood',
-    options: ['wood', 'skin', 'painted'],
+    options: ['wood', 'scroll', 'skin', 'painted'],
     optionLabels: {
       wood: { zh: '木面板', en: 'Wooden face' },
+      scroll: { zh: '卷草木面板', en: 'Wood with scrolls' },
       skin: { zh: '蒙皮', en: 'Skin face' },
       painted: { zh: '蒙皮彩绘', en: 'Painted skin' },
     },
     affects: 'geometry',
     label: { zh: '面板', en: 'Soundboard' },
     describe: {
-      zh: '传统琴箱蒙皮；现代改良琴多用木面板并开音孔。蒙皮彩绘照民族文化宫的一把做，琴箱更宽，弦直接拉到箱底。',
-      en: 'Older instruments use a stretched skin; modern reformed ones use a wooden face with sound holes. The painted skin follows a fiddle in the Cultural Palace of Nationalities, with a wider box and strings that run straight down to its lower edge.',
+      zh: '传统琴箱蒙皮；现代改良琴多用木面板并开音孔，内蒙古的琴常把音孔开成卷草，四角也嵌卷草。蒙皮彩绘照民族文化宫的一把做，琴箱更宽，弦直接拉到箱底。',
+      en: 'Older instruments use a stretched skin; modern reformed ones use a wooden face with sound holes, which on Inner Mongolian fiddles are often cut as scrolls, with more scrolls in the corners. The painted skin follows a fiddle in the Cultural Palace of Nationalities, with a wider box and strings that run straight down to its lower edge.',
     },
   },
   ornament: {
@@ -159,6 +160,7 @@ export type MorinKhuurParams = ParamValues<typeof params>;
 
 export const presets = {
   classic: {},
+  innerMongolian: { soundboard: 'scroll', soundboardColor: '#cfa251', woodColor: '#74281a', headColor: '#5c2016', accentColor: '#e0cda0' },
   ebony: {
     woodColor: '#2b1d16',
     soundboardColor: '#6b4428',
@@ -192,6 +194,7 @@ export const presets = {
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   classic: { zh: '经典', en: 'Classic' },
+  innerMongolian: { zh: '内蒙古式', en: 'Inner Mongolian style' },
   ebony: { zh: '乌木', en: 'Ebony' },
   skinFace: { zh: '皮面', en: 'Skin face' },
   painted: { zh: '蒙皮彩绘', en: 'Painted skin' },
@@ -213,6 +216,14 @@ const FACE = [
 const F_HOLE = [
   [0.001, 0.046, 0.0023], [-0.005, 0.054, 0.0034], [-0.0115, 0.049, 0.0039], [-0.0095, 0.034, 0.0042], [-0.002, 0, 0.0060],
   [0.0045, -0.034, 0.0042], [0.0105, -0.05, 0.0039], [0.018, -0.053, 0.0034], [0.022, -0.044, 0.0023],
+] as const;
+
+/** Right-hand scroll sound hole, cut as four separate strokes; millimeters, as (outward, up, half width). */
+const SCROLL_HOLE = [
+  [[-31, 28, 1], [-26, 36, 2.5], [-15, 39, 3], [-5, 35, 2.7], [-1, 26, 2.5], [-7, 19, 2.3], [-14, 21, 1]],
+  [[-26, 19, 0.8], [-20, 10, 2.4], [-13, 1, 1.2]],
+  [[-4, 5, 1], [3, 5, 2.5], [9, -1, 2.5], [9, -8, 1.2]],
+  [[-8, -10, 1.2], [-1, -17, 3.4], [1, -31, 3.8], [7, -46, 3.4], [19, -58, 3.4], [30, -61, 2.8], [35, -55, 1]],
 ] as const;
 
 /** Outline of a stroke of changing width along a center line. */
@@ -304,7 +315,14 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
   b.add('lining', lining, 'shadow');
 
   const bridgeY = footH + boxH * 0.58;
-  const holes = p.soundboard === 'wood'
+  const isScroll = p.soundboard === 'scroll';
+  const holes = isScroll
+    ? [-1, 1].flatMap(side => {
+      const x = lerp(wBottom, wTop, 0.58) * 0.27;
+      return SCROLL_HOLE.map(line => stroke(line.map(([hx, hy, w]) => [hx / 1000, hy / 1000, w / 1000] as const))
+        .map(([hx, hy]) => [side * (x + hx), bridgeY - footH + hy] as Point2));
+    })
+    : p.soundboard === 'wood'
     ? [-1, 1].map(side => {
       const x = lerp(wBottom, wTop, 0.58) * 0.29;
       return stroke(F_HOLE).map(([hx, hy]) => [side * (x + hx), bridgeY - footH + hy] as Point2);
@@ -313,6 +331,17 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
   const face = extrudeShape(shapeFrom(trapezoid(wBottom, wTop, boxH), holes), faceT);
   face.translate(0, footH, front - faceT / 2);
   b.add('soundboard', face, 'soundboard');
+  // Scrolling vines in the four corners, shrunk where the face is narrow.
+  const vines = (size: number, line: number) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].flatMap(([h, v]) => {
+    const w = (v! < 0 ? wBottom : wTop) / 2 - 0.02, y0 = v! < 0 ? footH + 0.02 : boxTop - 0.02;
+    const lean = (wBottom - wTop) / 2 / boxH, k = size === 1 ? 1 : Math.min(size, (w - 0.02) / 0.08);
+    return VINE.flatMap(l => {
+      const pts = l.map(([x, y]): Point2 => [h! * (w - k * x / 1000 - (v! < 0 ? 1 : -1) * lean * k * y / 1000), y0 - v! * k * y / 1000]);
+      return painted(h! * v! > 0 ? pts : pts.reverse(), line);
+    });
+  });
+  const onFace = (lines: Vector3Tuple[][]) => quadMesh(lines.map(q => q.map(([x, y]): Vector3Tuple => [x, y, front + 0.0007])));
+  if (isScroll && p.ornament) b.add('corner_scrolls', onFace(vines(0.72, 0.0018)), 'shadow');
   if (isPainted) {
     // Both faces of the box stand a little proud of its sides.
     const lip = (z: number) => {
@@ -322,15 +351,8 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
     b.add('box_lips', combine([lip(front - 0.0045), lip(-depth / 2 + 0.004)]), 'wood', { shade: 0.8 });
     if (p.ornament) {
       const lines = ROUNDEL.flatMap(l => painted(l.map(([x, y]): Point2 => [x * 0.052, y * 0.052 + footH + boxH * 0.5]), 0.0019));
-      for (const [h, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
-        const w = (v < 0 ? wBottom : wTop) / 2 - 0.02, y0 = v < 0 ? footH + 0.02 : boxTop - 0.02;
-        const lean = (wBottom - wTop) / 2 / boxH;
-        for (const l of VINE) {
-          const pts = l.map(([x, y]): Point2 => [h * (w - x / 1000 - (v < 0 ? 1 : -1) * lean * y / 1000), y0 - v * y / 1000]);
-          lines.push(...painted(h * v > 0 ? pts : pts.reverse(), 0.002));
-        }
-      }
-      b.add('face_painting', quadMesh(lines.map(q => q.map(([x, y]): Vector3Tuple => [x, y, front + 0.0007]))), 'accent');
+      lines.push(...vines(1, 0.002));
+      b.add('face_painting', onFace(lines), 'accent');
       // A running scroll up each side.
       const wave = Array.from({ length: 29 }, (_, i): Point2 => [0.02 * Math.sin((i / 28) * Math.PI * 7), 0.025 + (i / 28) * (boxH - 0.05)]);
       const tilt = Math.atan2((wBottom - wTop) / 2, boxH);
@@ -346,9 +368,9 @@ export function createAsset(input: Partial<MorinKhuurParams> = {}) {
   }
 
   if (p.ornament) {
-    const trim = extrudeShape(shapeFrom(trapezoid(wBottom, wTop, boxH, 0.005), [trapezoid(wBottom, wTop, boxH, 0.013)]), 0.002);
-    trim.translate(0, footH, front + 0.0006);
-    b.add('soundboard_trim', trim, 'accent');
+    const trim = extrudeShape(shapeFrom(trapezoid(wBottom, wTop, boxH, 0.005), [trapezoid(wBottom, wTop, boxH, isScroll ? 0.0075 : 0.013)]), 0.002);
+    trim.translate(0, footH, front + (isScroll ? -0.0004 : 0.0006)); // the scroll face has a fine inlaid line instead of a frame
+    b.add('soundboard_trim', trim, isScroll ? 'shadow' : 'accent');
   }
 
   // Neck with a heel that spreads on to the box, and a flat dark fingerboard without frets.
