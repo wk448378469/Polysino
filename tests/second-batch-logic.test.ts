@@ -1600,6 +1600,14 @@ describe('aijieke', () => {
     for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs', 'bow_hair']) expect(touches(part(g, 'main_strings'), part(g, name), 0.0009), name).toBe(true);
     if (form === 'hami') for (const name of ['bridge', 'neck', 'sympathetic_pegs']) expect(touches(part(g, 'sympathetic_strings'), part(g, name), 0.0009), name).toBe(true);
   });
+  it('has a body about a fifth of its length and a crescent at the foot', () => {
+    const g = make('uyghur-aijieke', { bow: false }), body = size(g, 'resonator');
+    expect((body.max.x - body.min.x) / height(g)).toBeCloseTo(0.21, 1);
+    // The crescent arches: only its two tips reach the ground.
+    const post = size(g, 'post'), c = post.getCenter(new Vector3());
+    expect(hits(g, [c.x, -1, c.z], [0, 1, 0])[0]!.point.y).toBeGreaterThan(0.012);
+    expect(post.max.x - post.min.x).toBeGreaterThan(0.1);
+  });
   it('threads the Hami bow over one main string and under the other', () => {
     const g = make('uyghur-aijieke', { form: 'hami' }), y = (size(g, 'bow_hair').min.y + size(g, 'bow_hair').max.y) / 2;
     const body = size(g, 'neck'), cx = (body.min.x + body.max.x) / 2;
@@ -1617,7 +1625,7 @@ describe('aijieke', () => {
     const box = size(g, 'membrane'), c = box.getCenter(new Vector3());
     let open = 0;
     for (let i = 0; i < 720; i++) {
-      const a = i / 360 * Math.PI, r = i % 2 ? 0.0775 : 0.079;
+      const a = i / 360 * Math.PI, r = i % 2 ? 0.0625 : 0.064;
       const first = hits(g, [c.x + r * Math.cos(a), c.y + r * Math.sin(a), 1], [0, 0, -1])[0];
       if (first?.object.name === 'membrane') open++;
     }

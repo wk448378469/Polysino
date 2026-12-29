@@ -539,8 +539,8 @@ const labels: Record<string, Localized> = {
     en: 'Of thirteen strings, the bow touches only the brass one at the right. Look at the bridge: it lies at a slant, and its raised end lifts that string highest. Six thin strings on the left never reach the head. They dive into the neck partway up and tie to the lower pegs.',
   },
   'uyghur-aijieke': {
-    zh: '圆箱上深浅木条相间，深色的开着小圆孔，往里看能见到绷着的皮膜。切到「哈密艾捷克」，琴箱变成细长的筒，弓毛从两根弦中间穿过，底下还藏着十根共鸣弦。',
-    en: 'Light and dark staves alternate round the body. Look through the small holes in the dark ones to find the skin stretched inside. Switch to the Hami form for a narrow tube, a bow threaded between two strings, and ten more strings hidden beneath.',
+    zh: '圆箱上深浅木条相间，深色的开着小圆孔，往里看能见到绷着的皮膜。底下那弯月牙是架在腿上用的。切到「哈密艾捷克」，琴箱变成细长的筒，弓毛从两根弦中间穿过，底下还藏着十根共鸣弦。',
+    en: 'Light and dark staves alternate round the body. Look through the small holes in the dark ones to find the skin stretched inside. The crescent at the foot rests on the player’s thigh. Switch to the Hami form for a narrow tube, a bow threaded between two strings, and ten more strings hidden beneath.',
   },
   'uyghur-khushtar': {
     zh: '先看琴头，一只百灵鸟正仰着头。再看琴颈左边，七个小弦轴拉着七根细弦，它们从主弦底下穿过，不用弓碰也会响。琴腰两侧的凹窝，是给弓让路的。',
