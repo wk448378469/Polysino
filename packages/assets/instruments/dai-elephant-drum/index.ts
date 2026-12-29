@@ -3,10 +3,10 @@
  * foot, and the goblet-shaped middle drum. Sources: ./culture.md
  */
 import type { Vector3Tuple } from 'three';
-import { AssetBuilder, combine, defineParams, lathe, lerp, loft, resolveParams, type AssetMeta, type ParamValues, type Point2 } from '@polysino/core';
+import { AssetBuilder, combine, defineParams, lathe, lerp, loft, quadMesh, resolveParams, type AssetMeta, type ParamValues, type Point2 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'dai-elephant-drum', version: '0.1.0', category: 'instruments', ethnicGroups: ['dai'],
+  id: 'dai-elephant-drum', version: '0.2.0', category: 'instruments', ethnicGroups: ['dai'],
   name: { zh: '象脚鼓', en: 'Elephant-foot drum' },
   summary: {
     zh: '傣族工匠把一整段树干掏空，留下细长的鼓腰，一端蒙皮，另一端向外张开，像大象的脚。长鼓近两米，鼓手把它挎在左肩，用拳、掌、指敲击，步子学大象缓缓走路。短些的中鼓像只高脚杯。敲之前在鼓面粘一圈糯米饭，声音会更低沉。',
@@ -29,7 +29,7 @@ export const params = defineParams({
   },
   lacquerColor: {
     type: 'color', default: '#962f20', label: { zh: '鼓身', en: 'Body' },
-    describe: { zh: '鼓头和长鼓鼓尾的漆色。', en: 'Lacquer on the head, and on the foot of the long drum.' },
+    describe: { zh: '长鼓鼓头和鼓尾的漆色；中鼓鼓身的红斑、鼓面中心和腰环。', en: 'Lacquer on the head and foot of the long drum. On the middle drum, the patches, the center of the skin and the waist band.' },
   },
   waistColor: {
     type: 'color', default: '#392626', label: { zh: '鼓腰', en: 'Waist' },
@@ -37,12 +37,12 @@ export const params = defineParams({
   },
   bandColor: {
     type: 'color', default: '#edaf3e', label: { zh: '彩环', en: 'Bands' },
-    describe: { zh: '鼓腰与鼓脚上的环形彩漆。', en: 'Painted rings around the waist and foot.' },
+    describe: { zh: '鼓腰与鼓脚上的环形彩漆；中鼓鼓身和鼓面的底色。', en: 'Painted rings around the waist and foot, and the ground color of the middle drum’s bowl and skin.' },
   },
 });
 export const presets = {
   red: {}, black: { lacquerColor: '#302728', waistColor: '#a63222' },
-  goblet: { form: 'goblet', lacquerColor: '#b5542c', waistColor: '#1f1b1c' },
+  goblet: { form: 'goblet', lacquerColor: '#a8261f', waistColor: '#1f1b1c', bandColor: '#b9762f' },
   timber: { lacquerColor: '#a46031', waistColor: '#723b23', bandColor: '#e6c38a' },
 };
 export const presetLabels = {
@@ -53,7 +53,7 @@ export function createAsset(input: Partial<ParamValues<typeof params>> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id)
     .zone('lacquerColor', p.lacquerColor).zone('waistColor', p.waistColor)
-    .zone('bandColor', p.bandColor).zone('rawhide', '#bc8956').zone('skin', '#ebcc96');
+    .zone('bandColor', p.bandColor).zone('rawhide', p.form === 'long' ? '#bc8956' : '#dcd6c6').zone('skin', '#ebcc96');
   const N = 12;
   const long = p.form === 'long';
   const h = long ? p.length : .6;
@@ -101,19 +101,50 @@ export function createAsset(input: Partial<ParamValues<typeof params>> = {}) {
     b.add('tension_rings', band(.112, .117, y + .026, y + .043, .006), 'rawhide', { shade: .85 });
   } else {
     // Proportions of the museum's goblet drum: 60 cm high with a 28 cm skin.
-    shell = [[.072, .33], [.084, .352], [.112, .395], [.15, .46], [.156, .515], [.146, h - .012]];
+    shell = [[.082, .335], [.118, .385], [.143, .44], [.156, .51], [.146, h - .012]];
     b.add('foot', lathe([
       [.115, 0], [.138, 0], [.138, .012], [.128, .045], [.1, .1], [.077, .17], [.069, .25], [.073, .34],
       [.045, .34], [.043, .24], [.06, .12], [.115, 0],
     ], N), 'waistColor');
-    b.add('shell', lathe([[.045, .33], ...shell, [.122, h - .012], [.13, .5], [.09, .4], [.045, .36], [.045, .33]], N), 'lacquerColor');
+    b.add('shell', lathe([[.045, .335], ...shell, [.122, h - .012], [.13, .5], [.09, .4], [.045, .36], [.045, .335]], N), 'bandColor');
     b.add('waist_panel', band(.075, .069, .185, .25, .002), 'lacquerColor');
-    b.add('paint', combine([band(.077, .075, .172, .186, .004), band(.069, .069, .249, .263, .004)]), 'bandColor');
-    b.add('lacing', straps(shell, 8, .345, h - .028, .006), 'rawhide', { shade: 1.3 });
-    b.add('tension_rings', band(.08, .084, .338, .352, .004), 'rawhide', { shade: .85 });
+    b.add('paint', combine([band(.077, .075, .176, .186, .0025), band(.069, .069, .249, .259, .0025)]), 'bandColor');
+    b.add('lacing', straps(shell, 8, .345, h - .04, .0055), 'rawhide');
+    b.add('tension_rings', band(.0845, .093, .337, .35, .0055), 'waistColor');
+    // Red patches brushed over the ochre: long tongues in the open Vs, blots between them.
+    const patch = (center: number, rows: [number, number][]) => {
+      const step = Math.PI * 2 / N, edge = Math.round(center / step) * step;
+      const at = (y: number, a: number): Vector3Tuple => {
+        const r = surface(shell, y, a) + .0008;
+        return [Math.sin(a) * r, y, Math.cos(a) * r];
+      };
+      // Break each row where the bowl's facets meet, so the paint lies flat.
+      const cols = rows.map(([y, w]) => [center - w, Math.min(center + w, Math.max(center - w, edge)), center + w].map((a) => at(y, a)));
+      return quadMesh(cols.slice(1).flatMap((up, k) => [0, 1].map((c) => [cols[k]![c]!, cols[k]![c + 1]!, up[c + 1]!, up[c]!])));
+    };
+    b.add('patches', combine(Array.from({ length: 8 }, (_, i) => {
+      const a = i * Math.PI / 4, low = .405 + .012 * (i % 3);
+      return [
+        patch(a, [[low, .02], [.44, .07], [.51, .13], [.548, .1]]),
+        patch(a + Math.PI / 8, [[.365, .05], [.385, .1], [.44 - .008 * (i % 2), .03]]),
+      ];
+    }).flat()), 'lacquerColor');
+    // A cord looped under the rim carries the straps.
+    b.add('rim_loops', combine(Array.from({ length: 8 }, (_, i) => {
+      const top = h - .019, low = h - .043;
+      // Every other loop spans one whole facet, so it bends at both of its edges.
+      const path = i % 2 ? [[-.5, low], [-1 / 3, top], [1 / 3, top], [.5, low]] : [[-.5, low], [0, top], [.5, low]];
+      return loft(path.map(([t, y]) => {
+        const a = (i + t!) * Math.PI / 4, r = surface(shell, y!, a) + .0015;
+        return { at: [Math.sin(a) * r, y!, Math.cos(a) * r] as Vector3Tuple, rx: .003, ry: .003 };
+      }), { sides: 3, capStart: false, capEnd: false });
+    })), 'rawhide', { shade: .85 });
+    // The skin is painted too: a red center inside an ochre ring.
+    b.add('head_ring', lathe([[.139, h - .001], [.139, h + .0008], [.085, h + .0008]], N), 'bandColor', { shade: 1.12 });
+    b.add('head_center', lathe([[.086, h - .001], [.086, h + .0012], [0, h + .0012]], N), 'lacquerColor', { shade: .85 });
   }
   // The skin folds over the rim and is held by a hide cord.
-  const rim = shell[shell.length - 1]![0], fold = long ? .075 : .03;
+  const rim = shell[shell.length - 1]![0], fold = long ? .075 : .018;
   const low = surface(shell, h - fold, 0);
   b.add('drumhead', lathe([[low - .002, h - fold], [low + .003, h - fold], [rim + .004, h - .014], [rim - .002, h], [0, h], [0, h - .012], [rim - .004, h - .012], [low - .002, h - fold]], N), 'skin');
   b.add('rim_cord', band(low + .001, low + .002, h - fold - .004, h - fold + .008, .005), 'rawhide');

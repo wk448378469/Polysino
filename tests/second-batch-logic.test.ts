@@ -1323,11 +1323,28 @@ describe('Dai elephant-foot drum', () => {
   it.each(['long', 'goblet'])('laces the %s head from rim to base and leaves the foot open', form => {
     for (const length of [1.6, 1.8, 2]) {
       const g = make('dai-elephant-drum', { form, length });
-      for (const n of ['rim_cord', 'tension_rings', 'shell']) expect(touches(part(g, 'lacing'), part(g, n)), `${n} at ${length}`).toBe(true);
+      // The long drum's straps reach the rim cord; the middle drum's hang from loops tied to it.
+      const upper = form === 'long' ? 'rim_cord' : 'rim_loops';
+      for (const n of [upper, 'tension_rings', 'shell']) expect(touches(part(g, 'lacing'), part(g, n)), `${n} at ${length}`).toBe(true);
+      if (form === 'goblet') expect(touches(part(g, 'rim_loops'), part(g, 'rim_cord')), `loops at ${length}`).toBe(true);
       expect(floatingParts(g, .001)).toEqual([]);
       const c = new Box3().setFromObject(part(g, 'drumhead')).getCenter(new Vector3());
       expect(hits(g, [c.x + .003, -1, c.z + .002], [0, 1, 0])[0]!.object.name).toBe('drumhead');
     }
+  });
+
+  it('paints the bowl and skin of the middle drum and hangs its straps from cord loops', () => {
+    const g = make('dai-elephant-drum', { form: 'goblet', length: 1.8 });
+    const c = new Box3().setFromObject(part(g, 'drumhead')).getCenter(new Vector3());
+    const down = (r: number) => hits(g, [c.x + r, 3, c.z + .004], [0, -1, 0])[0]!.object.name;
+    expect(down(.03)).toBe('head_center');
+    expect(down(.11)).toBe('head_ring');
+    // Front of the bowl: a red patch lies on the wood, just in front of it.
+    const front = hits(g, [c.x + .004, .5, 3], [0, 0, -1]);
+    expect(front[0]!.object.name).toBe('patches');
+    expect(front.find(o => o.object.name === 'shell')!.distance - front[0]!.distance).toBeLessThan(.0015);
+    for (const n of ['lacing', 'shell']) expect(touches(part(g, 'rim_loops'), part(g, n)), n).toBe(true);
+    expect(make('dai-elephant-drum').getObjectByName('patches')).toBeUndefined();
   });
 });
 
