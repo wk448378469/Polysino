@@ -2592,3 +2592,21 @@ describe('Hezhen dog sled', () => {
       expect(floatingParts(make('hezhen-sled', { runners, deck, poles, height, traces: 3 }), 0.0016), `${runners} ${deck} ${poles} ${height}`).toEqual([]);
   });
 });
+
+describe('Hezhen fish spear heads', () => {
+  it('sockets and nails the fixed head to the shaft', () => {
+    for (const shaftLength of [1.2, 1.8, 4]) for (const headLength of [0.22, 0.7]) for (const tines of ['two', 'three']) {
+      const g = make('hezhen-fish-spear', { type: 'fixed', shaftLength, headLength, tines });
+      const y = new Box3().setFromObject(part(g, 'socket')).min.y;
+      expect(new Box3().setFromObject(part(g, 'shaft')).max.y).toBeGreaterThan(y + 0.05);
+      // The wood never shows through the iron.
+      for (let k = 0.05; k < 1; k += 0.1) expect(hits(g, [0.0005, y + k * headLength * 0.3, 1], [0, 0, -1])[0]!.object.name).toMatch(/^socket/);
+      expect(floatingParts(g, 0.0016)).toEqual([]);
+    }
+  });
+  it('turns the outer barbs outward in the museum form and inward in the written one', () => {
+    const reach = (barbs: string, name: string) => new Box3().setFromObject(part(make('hezhen-fish-spear', { barbs }), name)).max.x;
+    expect(reach('fewer', 'barbs')).toBeGreaterThan(reach('fewer', 'tines') + 0.005);
+    expect(reach('more', 'barbs')).toBeLessThan(reach('more', 'tines') + 0.005);
+  });
+});
