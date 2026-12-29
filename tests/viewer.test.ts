@@ -185,6 +185,7 @@ describe('collection', () => {
     ['blang-bee-drum', { strap: false }, '解下背带', 'With the sash off'],
     ['deang-water-drum', { size: 'small' }, '小水鼓系着布背带', 'A cloth strap hangs'],
     ['deang-water-drum', { mud: false }, '还没抹黄泥', 'No clay has been spread'],
+    ['maonan-wood-mask', { role: 'fairy' }, '眉心点着红', 'red dot between her brows'],
     ['tu-nadun-mask', { role: 'ox' }, '代表农民', 'stands for the farmers'],
     ['tu-nadun-mask', { role: 'tiger' }, '虎脸通红', 'red forehead'],
     ['tu-nadun-mask', { role: 'monkey' }, '猴脸橙红', 'orange-red face'],

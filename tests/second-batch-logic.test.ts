@@ -2468,6 +2468,27 @@ describe('Tu Nadun masks', () => {
   });
 });
 
+describe('Maonan wooden masks', () => {
+  it.each([['lady', .292, .153], ['fairy', .265, .145]] as const)('gives the %s its recorded size, hollowed from behind', (role, h, w) => {
+    const g = make('maonan-wood-mask', { role });
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const size = new Box3().setFromObject(g).getSize(new Vector3());
+    expect(size.y).toBeCloseTo(h, 3);
+    expect(size.x).toBeCloseTo(w, 3);
+    const back = hits(g, [.004, .15, -1], [0, 0, 1])[0]!;
+    expect(back.object.name).toBe('inside');
+    expect(back.point.z - new Box3().setFromObject(part(g, 'rim')).min.z).toBeGreaterThan(.045);
+  });
+  it.each(['lady', 'fairy'])('keeps the lining of the %s inside the carved front', role => {
+    const g = make('maonan-wood-mask', { role });
+    for (const x of [-.05, -.03, 0, .03, .05]) for (const y of [.03, .06, .09, .12, .18, .24]) {
+      const lining = hits(only(make('maonan-wood-mask', { role }), 'inside'), [x, y, -1], [0, 0, 1])[0];
+      const face = hits(g, [x, y, 1], [0, 0, -1])[0]!;
+      if (lining) expect(face.point.z - lining.point.z).toBeGreaterThan(.003);
+    }
+  });
+});
+
 describe('De’ang water drum', () => {
   it.each([{}, { length: 1 }, { length: 1.2, mud: false }, { size: 'small' }, { size: 'small', length: 1.2 }])('holds together and stands on the ground on %j', input => {
     const g = make('deang-water-drum', { ...input, mallet: false });

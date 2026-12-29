@@ -294,6 +294,10 @@ const labels: Record<string, Localized> = {
     zh: '杀虎将黑脸金眉，头上一对长角比脸还高。红鼻子下面是咧开的大嘴，两排牙都露在外面。',
     en: 'The Tiger Slayer has a black face, golden brows and a pair of horns taller than the face itself. Below the red nose, a wide grin bares both rows of teeth.',
   },
+  'maonan-wood-mask': {
+    zh: '万岁娘娘满脸笑纹，两只长耳朵垂到下巴。她头上的五张小圆脸都是孩子，帽顶还画着一圈花。',
+    en: 'Smile lines cover the face of the Lady of Long Life, and her ears hang to her chin. The five small round faces on her crown are children, with a row of painted flowers above.',
+  },
   'dai-bamboo-house': {
     zh: '一根根柱子把家托离湿地，楼下留给牲畜和农具。沿楼梯走上去，先到前廊，再到露天的晒台。门里就是火塘。',
     en: 'Posts lift the home above damp ground, leaving room below for animals and tools. The stairs lead to a shaded porch, then an open drying deck. The hearth is just inside the door.',
@@ -1213,6 +1217,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return undefined;
   },
+  'maonan-wood-mask': p => p.role === 'fairy' ? {
+    zh: '花林仙官眉心点着红，两颊绯红。冠上一排笑脸娃娃，娃娃之间长着叶子，两侧各有一朵花。',
+    en: 'The Flower Grove Fairy has a red dot between her brows and rosy cheeks. Leaves grow between the smiling children on her crown, and a flower sits at each side.',
+  } : undefined,
   'tu-nadun-mask': p => {
     if (p.role === 'ox') return {
       zh: '黑牛长着短短的黄角，嘴头也是黄的。它在舞里代表农民，会被虎和猴打倒在地。',
