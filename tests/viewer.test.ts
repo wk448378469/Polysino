@@ -40,6 +40,7 @@ describe('collection', () => {
     ['milk-tea-pot', { shape: 'kettle' }, '提梁', 'low, round kettle'],
     ['milk-tea-pot', { handle: 'chain' }, '一条长链', 'a long chain'],
     ['milk-tea-pot', { mouth: 'lid' }, '上细下粗', 'flat round lid'],
+    ['milk-tea-pot', { mouth: 'collar' }, '筒形高领', 'upright collar'],
     ['milk-tea-pot', { spout: 'none' }, '没有嘴', 'no spout'],
     ['milk-tea-pot', { spout: 'straight' }, '直嘴', 'straight spout'],
     ['ovoo', { center: 'pole' }, '一根木杆', 'single pole'],

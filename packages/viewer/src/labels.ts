@@ -774,6 +774,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '矮矮的圆壶身，顶上弯着一道提梁，拎起来就能倒茶。它和高身的东布壶不是同一种器物。',
       en: 'A handle arches over this low, round kettle. It is a different vessel from the tall banded jug.',
     };
+    if (p.mouth === 'collar') return {
+      zh: '壶身上细下粗，口上立着一截筒形高领，围住壶口的大半圈，靠把手的一侧敞开。看前沿那个小尖，倒茶就朝这边。',
+      en: 'The body narrows upward to a tall upright collar that wraps most of the mouth and opens on the handle side. Look for the small peak at the front, the side you pour from.',
+    };
     if (p.mouth === 'lid') return {
       zh: '壶身上细下粗，像一截圆锥，口上压着扁圆的盖子。许多这样的壶没有嘴，揭开盖直接倒。',
       en: 'The body narrows upward beneath a flat round lid. Many jugs like this have no spout and pour straight from the mouth.',

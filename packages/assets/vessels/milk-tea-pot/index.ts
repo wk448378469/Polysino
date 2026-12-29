@@ -28,7 +28,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'milk-tea-pot',
-  version: '0.3.0',
+  version: '0.4.0',
   category: 'vessels',
   ethnicGroups: ['mongol'],
   name: { zh: '铜奶茶壶', en: 'Copper milk-tea pot' },
@@ -66,16 +66,17 @@ export const params = defineParams({
   mouth: {
     type: 'choice',
     default: 'crest',
-    options: ['crest', 'lid'],
+    options: ['crest', 'collar', 'lid'],
     optionLabels: {
       crest: { zh: '僧帽口', en: 'Raised collar' },
+      collar: { zh: '筒形高领', en: 'Upright collar' },
       lid: { zh: '扁圆盖', en: 'Flat lid' },
     },
     affects: 'geometry',
     label: { zh: '壶口', en: 'Mouth' },
     describe: {
-      zh: '只对东布壶有效。僧帽口朝前高高翘起，壶身近直筒；加扁盖的壶身上细下粗。',
-      en: 'For the tall jug only. The raised collar sweeps up over a straight body. The lidded jug tapers upward.',
+      zh: '只对东布壶有效。僧帽口朝前高高翘起，壶身近直筒。筒形高领和扁圆盖的壶身上细下粗。',
+      en: 'For the tall jug only. The raised collar sweeps up over a straight body. Jugs with an upright collar or a lid taper upward.',
     },
   },
   size: {
@@ -151,6 +152,7 @@ export const presets = {
   silverBands: { bandColor: '#cfd2d6' },
   chained: { handle: 'chain', bodyColor: '#3f8f93', bandColor: '#9c8a5e' },
   patina: { bodyColor: '#7a4a2c', bandColor: '#b89a5a' },
+  collared: { mouth: 'collar', spout: 'none', bands: 3, bodyColor: '#8f5636', bandColor: '#a07c50' },
   lidded: { mouth: 'lid', spout: 'none', bands: 3, bodyColor: '#8a4f33', bandColor: '#a98a58' },
 } satisfies Record<string, Partial<MilkTeaPotParams>>;
 
@@ -160,6 +162,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   silverBands: { zh: '银饰带', en: 'Silver bands' },
   chained: { zh: '链提把', en: 'Chain handle' },
   patina: { zh: '旧铜', en: 'Patina' },
+  collared: { zh: '高领无嘴壶', en: 'Upright collar, no spout' },
   lidded: { zh: '扁盖无嘴壶', en: 'Lidded, no spout' },
 };
 
@@ -227,28 +230,29 @@ export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
     : points.map(([y, z, r]) => ({ at: [0, y, z], rx: r, ry: r }));
 
   if (p.shape === 'dombo') {
-    const N = 18, wall = 0.003, crest = p.mouth === 'crest', top = 0.295;
-    const rAt = (y: number) => crest ? 0.056 : lerp(0.075, 0.052, y / top);
+    const N = 18, wall = 0.003, crest = p.mouth !== 'lid', upright = p.mouth === 'collar', top = 0.295;
+    const rAt = (y: number) => upright ? lerp(0.086, 0.058, y / top) : crest ? 0.056 : lerp(0.075, 0.052, y / top);
     // Rolled hoops with a groove between two ridges.
     const hoop = (y: number, h = 0.009) => { const r = rAt(y); return lathe([[r - 0.002, y - h], [r + 0.0035, y - h], [r + 0.005, y - h / 2], [r + 0.0025, y], [r + 0.005, y + h / 2], [r + 0.0035, y + h], [r - 0.002, y + h]], N); };
-    const ri = rAt(top) - wall, z0 = rAt(0.17);
+    const ri = rAt(top) - wall, z0 = rAt(0.222);
     const inside: Point2[] = [[0, 0.012], [rAt(0.012) - wall, 0.012], [ri, top]];
     if (!crest) inside.push([rAt(top), top]);
     vessel(b, [[0, 0], [rAt(0), 0], [rAt(top), top]], inside, N, 1, spout(p.spout === 'curved'
-      ? [[0.17, z0, 0.0145], [0.172, z0 + 0.02, 0.0125], [0.195, z0 + 0.04, 0.0105],
-        [0.235, z0 + 0.05, 0.009], [0.275, z0 + 0.06, 0.008], [0.298, z0 + 0.08, 0.0078]]
-      : [[0.17, z0, 0.015], [0.285, z0 + 0.075, 0.008], [0.292, z0 + 0.086, 0.0092]]));
+      ? [[0.222, z0, 0.0145], [0.223, z0 + 0.02, 0.0125], [0.24, z0 + 0.04, 0.0105],
+        [0.27, z0 + 0.05, 0.009], [0.301, z0 + 0.06, 0.008], [0.32, z0 + 0.08, 0.0078]]
+      : [[0.222, z0, 0.015], [0.313, z0 + 0.075, 0.008], [0.32, z0 + 0.086, 0.0092]]));
     b.add('foot_band', hoop(0.0095), 'fitting');
     b.add('rim_band', hoop(top - 0.008), 'fitting');
     for (let i = 0; i < nBands; i++) {
-      const y = lerp(0, top - 0.004, (i + 1) / (nBands + 1));
-      const overSpout = p.spout !== 'none' && y > 0.147 && y < 0.201;
-      b.add(`band_${i}`, hoop(overSpout ? 0.202 : y, 0.0075), 'fitting');
+      // The spout springs from just above a hoop, so three or four are spaced evenly below it.
+      const y = p.spout !== 'none' && nBands > 2 ? 0.197 * (i + 1) / nBands : lerp(0, top - 0.004, (i + 1) / (nBands + 1));
+      b.add(`band_${i}`, hoop(y, 0.0075), 'fitting');
     }
     if (crest) {
       // The collar is lowest over the handle and sweeps up to a peak in front.
-      const h = (a: number) => 0.012 + 0.1 * ((1 + Math.cos(a)) / 2) ** 0.6 + 0.008 * Math.max(0, Math.cos(a)) ** 12;
-      const at = (i: number, r: number, y: number): Vector3Tuple => { const a = i / N * Math.PI * 2; return [r * Math.sin(a), y, r * Math.cos(a)]; };
+      // An upright one stands as a tube round two thirds of the mouth, with a small peak.
+      const h = (a: number) => upright ? (Math.cos(a) > -0.55 ? 0.112 + 0.026 * Math.max(0, Math.cos(a)) ** 14 : 0.008) : 0.012 + 0.1 * ((1 + Math.cos(a)) / 2) ** 0.6 + 0.008 * Math.max(0, Math.cos(a)) ** 12;
+      const at = (i: number, base: number, y: number): Vector3Tuple => { const a = i / N * Math.PI * 2, r = base - (upright ? (y - top) * 0.09 : 0); return [r * Math.sin(a), y, r * Math.cos(a)]; };
       const r = rAt(top), q: Vector3Tuple[][] = [], inner: Vector3Tuple[][] = [];
       for (let i = 0; i < N; i++) {
         const [y0, y1] = [i, i + 1].map(k => top + h(k / N * Math.PI * 2)) as [number, number];
@@ -258,7 +262,11 @@ export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
       b.add('collar', quadMesh(q), 'copper', { shade: 1.06 });
       b.add('collar_inside', quadMesh(inner), 'copper', { shade: 0.72 });
       const edge = Array.from({ length: N }, (_, i) => new Vector3(...at(i, r - wall / 2, top + h(i / N * Math.PI * 2))));
-      b.add('collar_edge', new TubeGeometry(new CatmullRomCurve3(edge, true), 18, 0.0036, 3, true), 'fitting');
+      // Step from corner to corner rather than by length, so the binding meets every corner of the rim.
+      const rim = new CatmullRomCurve3(edge, true);
+      rim.getPointAt = (t, target) => rim.getPoint(t, target);
+      rim.getTangentAt = (t, target) => rim.getTangent(t, target);
+      b.add('collar_edge', new TubeGeometry(rim, N, 0.0036, 3, true), 'fitting');
     } else {
       const r = rAt(top);
       b.add('lid', lathe([[0, top + 0.0005], [r + 0.007, top + 0.0005], [r + 0.008, top + 0.006], [r * 0.8, top + 0.015], [0, top + 0.02]], N), 'copper', { shade: 1.08 });

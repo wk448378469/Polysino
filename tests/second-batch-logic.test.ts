@@ -246,24 +246,46 @@ describe('Mongolian tea jug', () => {
     for (const name of ['spout', 'handle_lugs', 'rim_band']) expect(touches(part(g, name), part(g, 'body')), name).toBe(true);
   });
 
-  it.each([{ mouth: 'crest' }, { mouth: 'lid', spout: 'none' }, { shape: 'kettle' }, { handle: 'chain', bands: 0 }, { handle: 'chain', bands: 4 }, { handle: 'chain', mouth: 'lid', bands: 4 }])('holds every fitting on %j', input => {
+  it.each([{ mouth: 'crest' }, { mouth: 'collar', bands: 3 }, { mouth: 'collar', spout: 'none', handle: 'chain' }, { mouth: 'lid', spout: 'none' }, { shape: 'kettle' }, { handle: 'chain', bands: 0 }, { handle: 'chain', bands: 4 }, { handle: 'chain', mouth: 'lid', bands: 4 }])('holds every fitting on %j', input => {
     expect(floatingParts(make('milk-tea-pot', input), .0016)).toEqual([]);
   });
 
-  it.each(['crest', 'lid'])('hangs the chain from both lugs, clear of the body and hoops, with the %s mouth', mouth => {
+  it.each(['crest', 'collar', 'lid'])('hangs the chain from both lugs, clear of the body and hoops, with the %s mouth', mouth => {
     const g = make('milk-tea-pot', { handle: 'chain', mouth, bands: 4 });
     expect(touches(part(g, 'handle_chain'), part(g, 'handle_lugs'))).toBe(true);
     for (const c of g.children) if (/^(body|band_|foot_band)/.test(c.name)) expect(touches(part(g, 'handle_chain'), part(g, c.name)), c.name).toBe(false);
     expect(g.getObjectByName('handle')).toBeUndefined();
   });
 
-  for (const input of [{ mouth: 'crest' }, { mouth: 'lid' }, { shape: 'kettle' }]) {
+  it('sets the spout just above a hoop, half way up the jug', () => {
+    for (const bands of [2, 3, 4]) {
+      const g = make('milk-tea-pot', { bands }), all = new Box3().setFromObject(g).getSize(new Vector3()).y;
+      const root = new Box3().setFromObject(part(g, 'spout')).min.y, hoop = new Box3().setFromObject(part(g, `band_${bands - 1}`)).max.y;
+      expect(root - hoop).toBeGreaterThan(0); expect(root - hoop).toBeLessThan(.012);
+      expect(root / all).toBeGreaterThan(.45); expect(root / all).toBeLessThan(.55);
+    }
+  });
+
+  it('opens the upright collar behind and binds its whole rim', () => {
+    const g = make('milk-tea-pot', { mouth: 'collar', spout: 'none' });
+    expect(hits(only(g, 'collar', 'body'), [0, .36, -1], [0, 0, 1])[0]!.point.z).toBeGreaterThan(0);
+    const h = make('milk-tea-pot', { mouth: 'collar', spout: 'none' }), rim = part(h, 'collar').geometry.getAttribute('position'), edge = part(h, 'collar_edge').geometry.getAttribute('position');
+    for (let i = 0; i < rim.count; i++) {
+      const v = new Vector3().fromBufferAttribute(rim, i);
+      if (v.y < .296) continue;
+      let near = 1;
+      for (let k = 0; k < edge.count; k++) near = Math.min(near, v.distanceTo(new Vector3().fromBufferAttribute(edge, k)));
+      expect(near).toBeLessThan(.0055);
+    }
+  });
+
+  for (const input of [{ mouth: 'crest' }, { mouth: 'collar' }, { mouth: 'lid' }, { shape: 'kettle' }]) {
     it.each(['curved', 'straight', 'none'])('seals the vessel around the %s outlet ' + JSON.stringify(input), spout => {
       const g = make('milk-tea-pot', { ...input, spout });
-      const collar = input.mouth === 'crest' ? ['collar', 'collar_inside'] : [];
+      const collar = input.mouth === 'crest' || input.mouth === 'collar' ? ['collar', 'collar_inside'] : [];
       const shell = only(g, 'body', 'inside', ...collar, ...(spout === 'none' ? [] : ['spout']));
       checkShell(shell);
-      const y = input.shape === 'kettle' ? .055 : .17;
+      const y = input.shape === 'kettle' ? .055 : .222;
       const first = hits(shell, [0, y, 0], [0, 0, 1])[0]!;
       expect(first.object.name).toBe(spout === 'none' ? 'inside' : 'spout');
     });

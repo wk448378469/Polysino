@@ -15,7 +15,7 @@
 | 饰带 | 壶身箍数道金属饰带，常錾刻花纹 | `bands` 0–4，中段条数；底箍和口箍总是有。箍做成双棱 |
 | 壶嘴 | 卫拉特、布里亚特一带的传统东布壶多**无嘴**，直接从壶口倒；喀尔喀和内蒙古多见带嘴的，壶嘴从壶身中上部或腹部伸出，常做成兽头、龙头（本模型未做） | `spout`：弯嘴 / 直嘴 / 无嘴 |
 | 把手 | 东布壶为侧把，也有可活动的竖把、环链把；提梁壶为顶上提梁 | `handle`：带状把手 / 环链；提梁壶是 `bail`。环链照 `refs/01`，从口箍垂到下腹，链环数是估计（2026-12-28 补） |
-| 壶口 | 参考图片里的三件：两件的壶口朝前高高翘起，像僧帽，低处对着把手；一件加扁圆盖，用绳系在把手上 | `mouth`：`crest` / `lid`（没有做系盖的绳） |
+| 壶口 | 参考图片里的三件：僧帽口两件，朝前高高翘起，低处对着把手；丹麦考察队收集的两件都上细下粗，一件加扁圆盖，用绳系在把手上，另一件立着一截筒形高领，围住壶口的三分之二，前沿起一个小尖 | `mouth`：`crest` / `collar` / `lid`（没有做系盖的绳） |
 | 尺寸 | 图片没有标尺寸 | 高约 40 厘米为估计，高和直径之比按照片取约 3.5 比 1 |
 
 錾花纹样（盘肠、卷草等）用顶点色表现不出来，所以模型只做出饰带的位置和颜色。
@@ -40,6 +40,8 @@
 - 参考图片：见下方「参考图片」一节
 
 模型依据的是通用形制，不复刻任何一件具体的藏品。2026-12-22 按三张参考图片重做了高身壶：改细壶身，补上僧帽口、带棱的箍、弯嘴和带铆座的把手。
+
+2026-12-29 再照参考图片核对：`refs/01` 的壶嘴从中间一道箍的上方伸出，约在全高的一半，嘴尖高过口箍，原来的壶嘴偏低，箍也压在壶嘴上方，已改正。照 `refs/03` 右边那把加了「筒形高领」壶口和「高领无嘴壶」预设：壶身上细下粗，箍三道，没有嘴；收分按照片量，领上的錾花和绳环状的把手做了简化。
 
 
 ## 参考图片
@@ -77,4 +79,4 @@
 
 ## English summary
 
-Milk tea is the daily drink of Mongolian households: brick tea boiled with milk and salt, sometimes with roasted millet, butter or dried curd. It is served from the tall banded copper jug, often spoutless in Oirat and Buryat areas and spouted in Khalkha and Inner Mongolia, or from the low round kettle with a bail handle, which Mongolian names as a different vessel. Guests are first offered milk tea, handed over with both hands or the right hand (the left hand supporting the right elbow), and receive it the same way. Engraved ornament cannot be shown with vertex colors, so the model shows the bands' placement and color only.
+Milk tea is the daily drink of Mongolian households: brick tea boiled with milk and salt, sometimes with roasted millet, butter or dried curd. It is served from the tall banded copper jug, often spoutless and tapering in Oirat and Buryat areas, sometimes with an upright collar round the mouth, and spouted in Khalkha and Inner Mongolia, or from the low round kettle with a bail handle, which Mongolian names as a different vessel. Guests are first offered milk tea, handed over with both hands or the right hand (the left hand supporting the right elbow), and receive it the same way. Engraved ornament cannot be shown with vertex colors, so the model shows the bands' placement and color only.
