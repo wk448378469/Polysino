@@ -351,8 +351,8 @@ const labels: Record<string, Localized> = {
     en: 'Two arched supports rest on padded leather. Look along the top of an arch to find a small patch of bone inlay.',
   },
   'hezhen-sled': {
-    zh: '柳条或木板铺成座面，下面两根滑木向前弯起。赫哲人冬日出行时，由领头狗带着狗队拉橇转弯。',
-    en: 'Willow or planks form the seat above two upturned runners. On winter journeys, the lead dog guides the team through each turn.',
+    zh: '座面顺着橇身铺柳条或木板，下面两根滑木的端头弯起。凑近看柳条，绳子一根上一根下地绕过去，把它们扎在一起。赫哲人冬日出行时，由领头狗带着狗队拉橇转弯。',
+    en: 'Willow rods or planks run the length of the seat above two upturned runners. Look closely at the willow: cord passes over one rod and under the next to hold them together. On winter journeys, the lead dog guides the team through each turn.',
   },
   'hezhen-storehouse': {
     zh: '木杆上晾着鱼条，旁边的小仓房也由木柱托起。离开潮湿的地面，风就能从仓底穿过去。',

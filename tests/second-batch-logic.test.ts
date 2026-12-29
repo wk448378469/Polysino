@@ -2567,3 +2567,28 @@ describe('She phoenix crown', () => {
     for (const side of ['left', 'right']) expect(new Box3().setFromObject(part(g, side + '_tassel')).min.y).toBeGreaterThan(.01);
   });
 });
+
+describe('Hezhen dog sled', () => {
+  const box = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
+
+  it('lays willow rods lengthwise between the rails, on the beams', () => {
+    for (const runners of ['both', 'front']) for (const width of [0.5, 0.6, 0.7]) {
+      const g = make('hezhen-sled', { runners, width }), rods = box(g, 'willow_deck');
+      expect(rods.max.z - rods.min.z).toBeGreaterThan(3 * (rods.max.x - rods.min.x));
+      expect(rods.max.x).toBeLessThan(box(g, 'side_rail_right').min.x);
+      for (const n of ['cross_beam_front', 'cross_beam_rear', 'end_bars', 'lashings']) expect(touches(part(g, 'willow_deck'), part(g, n)), n).toBe(true);
+    }
+  });
+  it('bends up at both ends, or only in front as the gazetteer has it', () => {
+    const lift = (g: Group, z: number) => hits(g, [box(g, 'runner_right').max.x - 0.03, -1, z], [0, 1, 0]).find(h => h.object.name === 'runner_right')!.point.y;
+    const both = make('hezhen-sled'), front = make('hezhen-sled', { runners: 'front' });
+    expect(lift(both, 1.15)).toBeGreaterThan(0.1);
+    expect(lift(both, -1.15)).toBeCloseTo(lift(both, 1.15), 2);
+    expect(lift(front, 1.15)).toBeGreaterThan(0.1);
+    expect(lift(front, -1.15)).toBeLessThan(0.02);
+  });
+  it('holds together in every form', () => {
+    for (const runners of ['both', 'front']) for (const deck of ['willow', 'boards']) for (const poles of ['none', 'stowed', 'braking']) for (const height of [0.36, 0.5])
+      expect(floatingParts(make('hezhen-sled', { runners, deck, poles, height, traces: 3 }), 0.0016), `${runners} ${deck} ${poles} ${height}`).toEqual([]);
+  });
+});

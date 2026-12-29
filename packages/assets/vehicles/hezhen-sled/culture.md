@@ -4,15 +4,16 @@
 - 民族：赫哲族
 - 类别：交通 · 雪橇
 
-> 状态：v0.1，形制依据的网页都读过原文，个别尺寸只见于搜索摘录（见文末）。
+> 状态：v0.2，形制依据的网页都读过原文，个别尺寸只见于搜索摘录（见文末）。
 
 ## 形制要点（建模依据）
 
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
-| 滑木 | 《黑龙江志稿》：「形如小车而无轮，以细木性软者削两辕，前半翘起上弯，后半贴地」 | `runner_*` |
-| 柱与框 | 同上：后半贴地处「置四柱与四框，铺以板」；中国民族文化资源库也记每侧两根柱，有横木固定，两侧再架横梁 | `post_*`、`cross_beam_*`、`side_rail_*` |
-| 铺面 | 木板（《黑龙江志稿》）或简单铺设柳条（中国民族文化资源库） | `deck` 可选 |
+| 滑木 | 《黑龙江志稿》：「形如小车而无轮，以细木性软者削两辕，前半翘起上弯，后半贴地」 | `runners` 选「前半翘起」 |
+| 两端 | 黑龙江省民族博物馆展出的一件（`refs/01`、`refs/02`）：前端有弯木从滑木接到木框，顶上出头，两边之间架一根横杆；远端露出同样的木头和横杆 | `runners` 选「两端弯起」（默认）。远端的弯木在照片里被挡住，按前端对称推定 |
+| 柱与框 | 同上：后半贴地处「置四柱与四框，铺以板」；中国民族文化资源库也记每侧两根柱，有横木固定，两侧再架横梁 | `post_*`、`cross_beam_*`、`side_rail_*`；边框按照片做成粗原木 |
+| 铺面 | 木板（《黑龙江志稿》）或简单铺设柳条（中国民族文化资源库） | `deck` 可选。照片里的枝条顺着橇身放，用绳一根根绕过去横向扎住，绳头缠在边框上，模型照此做（2026-12-29 改，原来误作横铺）；绳的道数是估计的 |
 | 大小 | 高约 0.5 米、宽约 0.6 米（中国民族文化资源库）；另有一件著录为长 270、宽 58、高 36 厘米（黑龙江史志网，只见摘录）；《西伯利东偏纪要》记长一丈二尺、宽一尺余 | `length` 2–3.8 m，默认 2.7；`width` 默认 0.6；`height` 0.36–0.55，默认 0.5 |
 | 停车棍 | 要停时，驾橇人用两根木棍交叉撑地 | `poles`；棍长是推定值 |
 | 套绳 | 少则套三四只狗，多则几十只，前面有领头狗 | `traces`；绳和颈套的样式没有查到图样，是推定的 |
@@ -20,7 +21,8 @@
 ## 容易做错的地方
 
 - 没有靠背和扶手，不是北美那种人站在后面的狗拉雪橇。
-- 只有前端翘起，后端贴地。
+- 柳条顺着橇身放，不是横着一根根排。
+- 滑木有两种说法：《黑龙江志稿》写前半翘起、后半贴地，馆藏的一件两端都有出头的木头和横杆。不要混成一种。
 - 没有查到滑木包铁的记载，不要加铁条。
 
 ## 用途与礼俗
@@ -39,7 +41,12 @@
 
 ## 参考图片
 
-Wikimedia Commons 上没有找到赫哲族狗拉雪橇的开放授权照片，待补。
+照片来自 Wikimedia Commons，保留原来的许可，不适用本项目的 CC BY 4.0。
+
+| 文件 | 内容 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| `refs/01-sled-side.jpg` | 赫哲族狗橇，侧面，博物馆陈列 | Huanokinhejo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E7%8B%97%E6%A9%87_%E8%B5%AB%E5%93%B2.jpg) |
+| `refs/02-sled-front.jpg` | 同一件，前端 | Huanokinhejo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E7%8B%97%E6%A9%87_%E8%B5%AB%E5%93%B2_2.jpg) |
 
 ## 复核来源
 
@@ -58,5 +65,7 @@ Wikimedia Commons 上没有找到赫哲族狗拉雪橇的开放授权照片，�
 ---
 
 ## English summary
+
+The default follows a sled photographed in a museum in Heilongjiang: a log frame on four posts, bent pieces rising to it from the runners, and willow rods laid lengthwise and tied across with cord. The far end is partly hidden in the photographs, so its bend is assumed to mirror the front.
 
 In winter the Hezhen traveled by dog sled. An old provincial gazetteer describes it as "like a small cart without wheels": two runners shaved from supple wood curve upward in their front half and lie flat behind, where four posts and a frame carry a deck of boards. Other accounts describe a deck of willow rods and give a height of about 0.5 m and a width of about 0.6 m; one recorded piece is 2.7 m long. Teams ranged from three or four dogs to dozens, following a lead dog trained to obey spoken commands, and the driver stopped by bracing two crossed poles against the ground. The sleds carried hunters, firewood, goods and travelers, and in Yuan and Ming times they served the region's dog relay stations. The shape of the traces and collars here is inferred.
