@@ -319,6 +319,30 @@ describe('Tao plank boat', () => {
     }
   });
 
+  it.each([['large', ['zigzag']], ['small', ['figures', 'figure_bodies']]] as const)('paints the field between the eyes on both sides of the %s boat', (size, names) => {
+    const g = make('tao-plank-boat', { size }), eye = part(g, 'eye_ring_1').geometry.getAttribute('position');
+    let inner = Infinity;
+    for (let i = 0; i < eye.count; i++) inner = Math.min(inner, Math.abs(eye.getX(i)));
+    const marks = names.map(n => part(g, n)), hulls = only(g, 'hull_white', 'hull_red', 'hull_black');
+    for (const m of marks) {
+      const q = m.geometry.getAttribute('position'), sides = [0, 0];
+      for (let i = 0; i < q.count; i += 3) {
+        const c = new Vector3();
+        for (let j = 0; j < 3; j++) c.add(new Vector3().fromBufferAttribute(q, i + j));
+        c.divideScalar(3);
+        const s = Math.sign(c.z);
+        sides[s > 0 ? 0 : 1]!++;
+        expect(Math.abs(c.x)).toBeLessThan(inner);
+        // Just outside the white planks, facing out.
+        const first = hits(hulls, [c.x, c.y, s * 5], [0, 0, -s])[0]!;
+        expect(first.object.name).toBe('hull_white');
+        expect(Math.abs(c.z) - Math.abs(first.point.z)).toBeGreaterThan(0);
+        expect(Math.abs(c.z) - Math.abs(first.point.z)).toBeLessThan(.015);
+      }
+      expect(sides[0]).toBe(sides[1]);
+    }
+  });
+
   it('lifts both ends far above the middle of the gunwale', () => {
     const rail = part(make('tao-plank-boat'), 'gunwales').geometry.getAttribute('position');
     let end = 0, middle = Infinity;

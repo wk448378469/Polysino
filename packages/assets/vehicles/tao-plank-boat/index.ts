@@ -1,18 +1,18 @@
 import { Vector3, type BufferGeometry, type Vector3Tuple } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, loft, resolveParams, rod, triMesh,
-  type AssetMeta, type Localized, type ParamValues,
+  AssetBuilder, box, combine, defineParams, loft, resolveParams, rod, surfaceDisc, surfaceRibbon, triMesh,
+  type AssetMeta, type Localized, type ParamValues, type SurfacePoint,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'tao-plank-boat', version: '0.2.0', category: 'vehicles', ethnicGroups: ['gaoshan'],
+  id: 'tao-plank-boat', version: '0.3.0', category: 'vehicles', ethnicGroups: ['gaoshan'],
   name: { zh: '达悟人拼板舟', en: 'Tao plank boat' },
   summary: {
     zh: '台湾兰屿的达悟人（旧称雅美人）用一块块弧形木板拼合渔舟，全船不用一根铁钉。不同大小的船用板数量有别。船头船尾同样高高翘起，几乎直立。雕纹船用红、白、黑三色彩绘，下水时举行仪式。未雕刻的白船不举行这种仪式。',
     en: 'The Tao people of Orchid Island, Taiwan, once known as the Yami, join curved planks into fishing boats without a single iron nail. The plank count varies with the size of the boat. Bow and stern sweep up alike, almost to the vertical. Carved boats are painted red, white and black and launched with a ceremony. Plain white boats are launched without this rite.',
   },
   tags: ['台湾', '兰屿', '达悟', '雅美', '渔舟', '飞鱼', '木舟', 'Taiwan', 'Orchid Island', 'Yami', 'fishing boat', 'canoe'],
-  dimensions: [7.1, 2.235, 4.467], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [7.036, 2.228, 4.467], triangleBudget: 2000, license: 'CC-BY-4.0',
   etiquette: {
     zh: '拼板舟与飞鱼季、下水仪式相连，雕绘的船尤其郑重。请不要当作滑稽或可随意毁坏的道具。',
     en: 'These boats belong with the flying-fish season and with launching rites, above all the carved ones. Please do not use them as comic or disposable props.',
@@ -29,7 +29,7 @@ export const params = defineParams({
   painted: {
     type: 'toggle', default: true, affects: 'geometry',
     label: { zh: '纹饰', en: 'Painted patterns' },
-    describe: { zh: '沿船舷和船首尾竖边的齿纹、两端的船眼纹，以及船底和舱内的红色。关闭后为没有纹饰的白船。', en: 'Toothed bands along the gunwales and upright ends, the eyes of the boat, and red below and inside. Turn off for an undecorated white boat.' },
+    describe: { zh: '沿船舷和船首尾竖边的齿纹、两端的船眼纹、中间的折线（大船）或人形卷纹（小船），以及船底和舱内的红色。关闭后为没有纹饰的白船。', en: 'Toothed bands along the gunwales and upright ends, the eyes of the boat, a zigzag (large boat) or scrolled figures (small boat) between them, and red below and inside. Turn off for an undecorated white boat.' },
   },
   oars: {
     type: 'toggle', default: true, affects: 'geometry',
@@ -119,9 +119,9 @@ export function createAsset(input: Partial<PlankBoatParams> = {}) {
   b.add('gunwales', triMesh(rail), p.painted ? 'black' : 'wood');
   // One timber runs down the bow, along the keel and up the stern.
   const w = big ? 1 : .6;
-  const post = (k: number) => [1, .45, .2, .08].map((v) => { const [x, y] = hull(k, v); return [x, y + (v === 1 ? .05 : 0), .05] as const; });
-  const bottom = [-.97, -.7, 0, .7, .97].map((t) => { const [x, y] = hull(t, 0); return [x, y + .005, .038] as const; });
-  b.add('keel_and_stems', loft([...post(-1), ...bottom, ...post(1).reverse()].map(([x, y, ry]) => ({ at: [x, y, 0] as Vector3Tuple, rx: .037 * w, ry: ry * w })), { rect: true, side: [0, 0, 1] }), p.painted ? 'red' : 'wood', { shade: .92 });
+  const post = (k: number) => [1, .45, .2, .08].map((v) => { const [x, y] = hull(k, v); return [x, y + (v === 1 ? .05 : 0), v === 1 ? .018 : .032] as const; });
+  const bottom = [-.97, -.7, 0, .7, .97].map((t) => { const [x, y] = hull(t, 0); return [x, y + .005, .032] as const; });
+  b.add('keel_and_stems', loft([...post(-1), ...bottom, ...post(1).reverse()].map(([x, y, ry]) => ({ at: [x, y, 0] as Vector3Tuple, rx: Math.max(.022, ry * 1.1) * w, ry: ry * w })), { rect: true, side: [0, 0, 1] }), p.painted ? 'red' : 'wood', { shade: .92 });
 
   if (p.painted) {
     const r = big ? .2 : .1;
@@ -172,6 +172,29 @@ export function createAsset(input: Partial<PlankBoatParams> = {}) {
     const at = (q: number) => new Vector3(...hull(q, row === 5 ? 1 : rows(q)[row]!));
     return at(a).lerp(at(c), (t - a) / (c - a)).toArray();
   };
+  if (p.painted) {
+    // The white field between the eyes: x in meters from the middle, f from the red line up to the band.
+    const field = (side: number): SurfacePoint => (x, f) => {
+      const t = side * x * 2 / L, [a, c] = [along(t, 2), along(t, 3)];
+      return [a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f, (a[2] + (c[2] - a[2]) * f) * side];
+    };
+    if (big) {
+      // The line also bends where it crosses a frame, so that it stays on the planks.
+      const step = 4.5 / 26, zig = (x: number) => { const u = Math.abs(((x / step + 13) % 2 + 2) % 2 - 1); return .78 - .58 * u; };
+      const xs = [...Array.from({ length: 27 }, (_, i) => (i - 13) * step), ...ts.map(t => t * L / 2).filter(x => Math.abs(x) < 2.2 && x)].sort((q, r) => q - r);
+      b.add('zigzag', combine([1, -1].map((side) => surfaceRibbon(field(side), xs.map((x) => [x, zig(x)] as const), .04, .0038))), 'black');
+    } else {
+      // Little figures: a stem with a round head, and two arms that end in scrolls.
+      const at = [-.92, -.56, .56, .92];
+      const lines = [1, -1].flatMap((side) => at.flatMap((x) => [
+        surfaceRibbon(field(side), [[x, .12], [x, .8]], .009, .003),
+        ...[-1, 1].map((k) => surfaceRibbon(field(side), ([[0, .3], [.022, .36], [.044, .52], [.04, .7], [.024, .7], [.026, .56]] as const).map(([dx, f]) => [x + k * dx, f] as const), .008, .003)),
+        surfaceDisc(field(side), x, .84, .011, .003, 6),
+      ]));
+      b.add('figures', combine(lines), 'black');
+      b.add('figure_bodies', combine([1, -1].flatMap((side) => at.map((x) => surfaceDisc(field(side), x, .22, .016, .0045, 4)))), 'red');
+    }
+  }
   const seats = big ? [-.6, -.36, -.12, .12, .36] : [-.18];
   const half = big ? .1 : .07;
   b.add('thwarts', combine([...seats, big ? .6 : .3].map((t) => {
@@ -188,7 +211,7 @@ export function createAsset(input: Partial<PlankBoatParams> = {}) {
       const at = (d: number): Vector3Tuple => [x + d * .28, y + w * .95 - d * slope, (z - .015 + d) * side];
       oars.push(loft([
         { at: at(big ? -.62 : -.3), rx: w, ry: w }, { at: at(.75 * k), rx: w * .9, ry: w * .9 },
-        { at: at(.9 * k), rx: .06 * k, ry: .014 }, { at: at(1.3 * k), rx: .065 * k, ry: .011 }, { at: at(out), rx: .012, ry: .008 },
+        { at: at(1.12 * k), rx: .066 * k, ry: .013 }, { at: at(out), rx: .014, ry: .008 },
       ], { rect: true, side: [1, 0, 0] }));
       posts.push(rod([x - w - .02, y - .03, (z - .015) * side], [x - w - .02, y + .2 * k, (z - .015) * side], .028 * k, 3));
     }
