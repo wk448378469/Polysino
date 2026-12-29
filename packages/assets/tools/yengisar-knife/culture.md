@@ -4,7 +4,7 @@
 - 民族：维吾尔族
 - 类别：工具 · 刀具
 
-> 状态：v0.2，2026-12-23 对照两把实物的照片重做。照片没有开放授权，没有收入。
+> 状态：v0.3，2026-12-29 按 `refs/01`、`refs/02` 改了柄头、皮鞘和挂带，加了彩片拼柄。
 
 ## 形制要点（建模依据）
 
@@ -14,9 +14,9 @@
 | 整体 | 典型的维吾尔族弯刀，刀尖向后倾，柄头向前倾，呈 S 形 | 默认的月牙刀身配鸟头弯柄 |
 | 刀身 | 有月牙、鱼腹等式样。照片里的弯刀，刀身宽，刀尖翘到刀背外侧 | `blade`：月牙、鱼腹、直刃 |
 | 护口 | 弯柄贴着刀背，铜护口呈阶梯形，前端与刀身同宽；直柄居中，护手两头翘出 | `bolster` |
-| 刀柄 | 或弯或直，有铜、银、角、木等；有的柄头像红嘴山鸦、百灵鸟头 | `handle`，鸟头照展出的一把，头顶圆鼓，尖端向前勾，边缘一圈红蓝点 |
-| 镶嵌 | 彩色石片、玻璃、贝壳、骨、角拼成一段段。照片里的一把，浅色柄片点红点，两头是蓝底红三角花边；另一把是蓝红两段 | `plates`、`borders`、`triangles`、`dots` |
-| 刀鞘 | 牛羊皮压花，里面有薄木衬，多为红色，也有黑色、褐色；也有铜鞘。照片里的皮鞘沿边压双道花边，中间压花，鞘口有几枚铆圈 | `sheath`、`sheath_pattern`、`sheath_eyelets`，鞘是空心的 |
+| 刀柄 | 或弯或直，有铜、银、角、木等；有的柄头像红嘴山鸦、百灵鸟头 | `handle`，鸟头的背线和柄身连成一气，头顶圆鼓，尖端往下勾住手指，边缘一圈彩点 |
+| 镶嵌 | 彩色石片、玻璃、贝壳、骨、角拼成一段段。照片里的一把，浅色柄片点红点，两头是蓝底红三角花边；另外两把是彩片拼的，`refs/01` 蓝、绿、红三段，银色金属件 | `plates`、`borders`、`triangles`、`dots`；`segments` 换成彩片拼柄 |
+| 刀鞘 | 牛羊皮压花，里面有薄木衬，多为红色，也有黑色、褐色；也有铜鞘。照片里的皮鞘沿边压花边，中间一列花叶相间，鞘口有三四枚黑色空心铆圈；`refs/01` 鞘身缠着几道浅色皮条，皮条连到鞘口上方的浅色宽挂带 | `sheath`、`sheath_pattern`、`sheath_eyelets`、`thong`、`belt_loop`，鞘是空心的 |
 
 ## 容易做错的地方
 
@@ -39,7 +39,15 @@
 
 ## 参考图片
 
-各部比例按照片目测，铜护口和柄头的錾花没有做。皮带扣环的样式为估计。没有找到合适的开放授权照片。欢迎提供自己拍摄的实物照片。
+各部比例按照片目测。刀身、护口和柄头的錾花没有做，皮条绕法和挂带背后的样子是估计。`refs/02` 的刀身上錾着字，模型不做。
+
+照片来自 Wikimedia Commons，保留原来的许可，不适用本项目的 CC BY 4.0。
+
+| 文件 | 内容 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| `refs/01-curved.jpg` | 弯柄鸟头刀和皮鞘 | HaziiDozen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E8%8B%B1%E5%90%89%E6%B2%99%E5%B0%8F%E5%88%802.jpg) |
+| `refs/02-straight.jpg` | 直柄带护手的刀和皮鞘 | HaziiDozen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E8%8B%B1%E5%90%89%E6%B2%99%E5%B0%8F%E5%88%801.jpg) |
+| `refs/03-stall.jpg` | 英吉沙的刀摊，弯柄、直柄都有 | George6996 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Handmade_knives_stall_in_Yengisar%2C_Xinjiang.jpg) |
 
 ## 复核来源
 
@@ -58,4 +66,4 @@
 
 ## English summary
 
-Uyghur smiths in Yengisar County, Xinjiang, forge these small knives by hand for cutting melons and meat and for wearing at the waist. Most are 11–12 cm long. The typical outline is a long S, with the point swept back and the butt leaning forward. Curved handles run along the spine behind a stepped brass collar. They are pieced together from brass, silver, bone, horn, colored stones and shell, and some end in the head of a chough or a lark. The sheath is pressed cowhide or sheepskin over a thin wooden lining, usually red. The craft has been on China's national intangible heritage list since 2008. Proportions and inlay are judged from photographs of two knives, neither openly licensed. Makers' marks are left out on purpose.
+Uyghur smiths in Yengisar County, Xinjiang, forge these small knives by hand for cutting melons and meat and for wearing at the waist. Most are 11–12 cm long. The typical outline is a long S, with the point swept back and the butt leaning forward. Curved handles run along the spine behind a stepped brass collar. They are pieced together from brass, silver, bone, horn, colored stones and shell, and some end in the head of a chough or a lark. The sheath is pressed cowhide or sheepskin over a thin wooden lining, usually red. The craft has been on China's national intangible heritage list since 2008. Proportions, inlay, the black eyelets and the pale thong round the sheath are judged from photographs. Makers' marks are left out on purpose.

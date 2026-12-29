@@ -14,7 +14,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'yengisar-knife',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'tools',
   ethnicGroups: ['uyghur'],
   name: { zh: '英吉沙小刀', en: 'Yengisar knife' },
@@ -24,7 +24,7 @@ export const meta: AssetMeta = {
     en: 'The small knife hand-forged by Uyghur smiths in Yengisar County, Xinjiang, used daily for cutting melons and meat. The typical outline is a long S: the point sweeps back and the butt hooks forward. The handle is the showpiece, pieced together from brass, bone, horn and colored stones, sometimes with a bird’s head. The sheath is pressed cowhide or sheepskin.',
   },
   tags: ['tool', 'knife', 'metalwork', 'inlay', 'ich'],
-  dimensions: [0.105, 0.22, 0.021],
+  dimensions: [0.109, 0.223, 0.021],
   triangleBudget: 2000,
   license: 'CC-BY-4.0',
 };
@@ -80,6 +80,13 @@ export const params = defineParams({
     label: { zh: '摆放', en: 'Display' },
     describe: { zh: '刀和刀鞘的位置。', en: 'Where the knife is relative to its sheath.' },
   },
+  segments: {
+    type: 'toggle',
+    default: false,
+    affects: 'geometry',
+    label: { zh: '彩片拼柄', en: 'Colored segments' },
+    describe: { zh: '柄身由两段颜色不同的彩片拼成，中间隔一道花边，不用整片骨角。', en: 'The grip is pieced from two colored segments with a border between them, in place of one plate of bone or horn.' },
+  },
   inlay: {
     type: 'toggle',
     default: true,
@@ -97,7 +104,7 @@ export const params = defineParams({
     type: 'color',
     default: '#cfa24a',
     label: { zh: '金属件', en: 'Fittings' },
-    describe: { zh: '护口、柄头和铆圈。', en: 'Bolster, butt and sheath eyelets.' },
+    describe: { zh: '护口和柄头。', en: 'Bolster and butt.' },
   },
   stoneColor: {
     type: 'color',
@@ -124,13 +131,15 @@ export type YengisarKnifeParams = ParamValues<typeof params>;
 export const presets = {
   brass: {},
   silver: { metalColor: '#cfd0cb', handleColor: '#3b2d26', stoneColor: '#e9dfc6', accentColor: '#26509a', sheathColor: '#2a2422', handle: 'curved', blade: 'fishBelly' },
-  guard: { handle: 'straight', blade: 'straight', handleColor: '#2456b0', stoneColor: '#d23a2a', sheathColor: '#8a4422' },
+  colored: { segments: true, metalColor: '#c4c5c1', handleColor: '#2436b4', stoneColor: '#c42c26', accentColor: '#2d8f78', sheathColor: '#7a211d' },
+  guard: { segments: true, handle: 'straight', blade: 'straight', handleColor: '#2456b0', stoneColor: '#d23a2a', sheathColor: '#8a4422' },
   worn: { knife: 'sheathed' },
 } satisfies Record<string, Partial<YengisarKnifeParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   brass: { zh: '铜头骨柄', en: 'Brass and bone' },
   silver: { zh: '银饰角柄', en: 'Silver and horn' },
+  colored: { zh: '彩片弯柄', en: 'Colored segments' },
   guard: { zh: '蓝红直柄', en: 'Blue and red' },
   worn: { zh: '入鞘佩带', en: 'Sheathed' },
 };
@@ -156,7 +165,7 @@ const BLADES = {
 export function createAsset(input: Partial<YengisarKnifeParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('steel', '#bfc4c8').zone('handle', p.handleColor).zone('metal', p.metalColor)
-    .zone('stone', p.stoneColor).zone('accent', p.accentColor).zone('sheath', p.sheathColor);
+    .zone('stone', p.stoneColor).zone('accent', p.accentColor).zone('sheath', p.sheathColor).zone('thong', '#dccaa6').zone('eyelet', '#2b2725');
   // Modeled for a 12 cm blade and scaled at the end. The knife hangs point down with the bolster at y = 0.
   const L = .12, kind = BLADES[p.blade], W = kind.width;
   const knife: [string, BufferGeometry, string, number][] = [];
@@ -165,7 +174,7 @@ export function createAsset(input: Partial<YengisarKnifeParams> = {}) {
   knife.push(['blade', extrudeFront([[edge[0]![0], .002], [back[0]![0], .002], ...back, ...edge.slice(1, -1).reverse(), edge[0]!], .0028), 'steel', 1]);
   if (p.blade === 'straight') knife.push(['blade_groove', combine([1, -1].map(k => surfaceRibbon((u, v) => [k * u, v, k * .0014], [[k * -W * .28, -.008], [k * -W * .28, -.075]], .0022, .0002))), 'steel', .7]);
 
-  const guard = p.handle === 'straight', HL = .062, R = .0076;
+  const guard = p.handle === 'straight', seg = p.segments, HL = .062, R = .0076;
   const x0 = guard ? 0 : -W / 2 + R, bend = guard ? 0 : p.handle === 'curved' ? .012 : .004;
   // The middle is thickest where the plates meet.
   const at = (y: number, k = 0): Slab => { const t = (y - .016) / HL; return [x0 + bend * t * t, y, R - .0012 + .0014 * Math.sin(Math.max(0, Math.min(1, t)) * Math.PI) + k, .006 + k]; };
@@ -178,28 +187,28 @@ export function createAsset(input: Partial<YengisarKnifeParams> = {}) {
   }
   const top = .016 + HL, cut = [.0222, .0262, .0445, .0485, .0668, .0708] as const;
   const bar = (y0: number, y1: number, k = 0) => slab([at(y0, k), at((y0 + y1) / 2, k), at(y1, k)]);
-  const borders = (guard ? [[cut[2], cut[3]]] : [[cut[0], cut[1]], [cut[4], cut[5]]]) as [number, number][];
-  if (guard && p.inlay) knife.push(['plates', bar(.022, .0465), 'handle', 1], ['second_plates', bar(.0465, .071), 'stone', 1]);
+  const borders = (seg ? [[cut[2], cut[3]]] : [[cut[0], cut[1]], [cut[4], cut[5]]]) as [number, number][];
+  if (seg) knife.push(['plates', bar(.022, .0465), 'handle', 1], ['second_plates', bar(.0465, .071), 'stone', 1]);
   else knife.push(['plates', bar(.022, .071), 'handle', 1]);
   if (p.inlay) {
     knife.push(['borders', combine(borders.map(([y0, y1]) => bar(y0, y1, .0004))), 'accent', 1]);
     knife.push(['triangles', combine(borders.flatMap(([y0, y1]) => [-1, 0, 1].flatMap(n => [1, -1].map(k => {
       const [x, , , rz] = at((y0 + y1) / 2, .0004), c = x + n * .003;
       return extrudeFront([[c - .0014, y0 + .0005], [c + .0014, y0 + .0005], [c, y1 - .0005]], .0008).translate(0, 0, k * rz);
-    })))), guard ? 'metal' : 'stone', 1]);
-    const dots = guard ? [[0, .034], [0, .058]] : [[-.0018, .032], [.0018, .0395], [-.0018, .047], [.0018, .0545], [-.0018, .062]];
-    knife.push(['dots', combine(dots.flatMap(([x, y]) => [1, -1].map(k => surfaceDisc((u, v) => [k * u, v, k * at(v)[3]], k * (at(y!)[0] + x!), y!, .0013, .0003, 7)))), guard ? 'metal' : 'stone', 1]);
+    })))), seg ? 'metal' : 'stone', 1]);
+    const dots = seg ? [[0, .034], [0, .058]] : [[-.0018, .032], [.0018, .0395], [-.0018, .047], [.0018, .0545], [-.0018, .062]];
+    knife.push(['dots', combine(dots.flatMap(([x, y]) => [1, -1].map(k => surfaceDisc((u, v) => [k * u, v, k * at(v)[3]], k * (at(y!)[0] + x!), y!, .0013, .0003, 7)))), seg ? 'metal' : 'stone', 1]);
   }
   const [ex] = at(top);
   if (p.handle === 'birdHead') {
-    // A round crown whose beak hooks forward over the fingers.
+    // The back of the grip runs on into a round crown, and the beak hooks down over the fingers.
     knife.push(['pommel', combine([bar(.0705, top + .001), extrudeFront(([
-      [-.0074, 0], [.0074, 0], [.0082, .0035], [.0112, .0045], [.0142, .0012], [.0178, .0052], [.0168, .0116], [.0122, .0176], [.0042, .0204], [-.0034, .0182], [-.0078, .0108],
+      [-.0074, 0], [.0074, 0], [.0086, .0042], [.0118, .0062], [.0152, .0044], [.0178, -.0008], [.0212, .0022], [.0224, .0085], [.0202, .0152], [.0146, .0208], [.0068, .0234], [-.001, .0212], [-.0062, .015], [-.0078, .007],
     ] as Point2[]).map(([x, y]): Point2 => [ex + x, top + y]), .0136, { bevel: .002 })]), 'metal', 1]);
     if (p.inlay) {
       const rim = (from: number) => combine([1, -1].flatMap(k => [0, 1, 2, 3, 4, 5, 6].filter(i => i % 2 === from).map(i => {
-        const a = Math.PI * (1.02 - i * .17);
-        return surfaceDisc((u, v) => [k * u, v, k * .0068], k * (ex + .0042 + .0088 * Math.cos(a)), top + .0092 + .0084 * Math.sin(a), .0011, .0003, 6);
+        const a = Math.PI * (.98 - i * .165);
+        return surfaceDisc((u, v) => [k * u, v, k * .0068], k * (ex + .0074 + .0108 * Math.cos(a)), top + .0088 + .0106 * Math.sin(a), .0011, .0003, 6);
       })));
       knife.push(['crown_dots', rim(0), 'stone', 1], ['crown_dots_alternate', rim(1), 'accent', 1]);
     }
@@ -237,13 +246,24 @@ export function createAsset(input: Partial<YengisarKnifeParams> = {}) {
   const face = (k: number): SurfacePoint => (u, v) => { const q = form(-v / L); return [q.c + k * u * q.h, v, k * q.z * Math.sqrt(1 - Math.min(.98, u * u))]; };
   sheath.push(['sheath_pattern', combine([1, -1].flatMap(k => [
     ...[-.66, .66].map(u => surfaceRibbon(face(k), [.1, .3, .5, .7, .84, .93].map(d => [u, -d * L] as [number, number]), .0011, .0003)),
-    ...[.34, .5, .66].map(d => surfaceDisc(face(k), 0, -d * L, .0042, .0004, 12, .45)),
+    // Flowers and leaves take turns down the middle.
+    ...[.325, .6, .68, .76, .84].map((d, i) => surfaceDisc(face(k), 0, -d * L, i % 2 ? .0036 : .003, .0004, i % 2 ? 12 : 6, i % 2 ? .45 : .3)),
+    surfaceRibbon(face(k), [-.66, 0, .66].map(u => [u, -.085 * L] as [number, number]), .0011, .0003),
   ])), 'sheath', .55]);
-  sheath.push(['sheath_eyelets', combine([[-.3, .11], [.3, .11], [0, .16], [0, .235]].map(([u, d]) => surfaceDisc(face(1), u!, -d! * L, .0024, .0005, 8))), 'metal', 1]);
+  // Black eyelets near the mouth, three together and one below.
+  const holes = [[.38, .135], [.02, .185], [.42, .235], [-.02, .25]].map(([u, d]) => [u!, -d! * L] as const);
+  sheath.push(['sheath_eyelets', combine(holes.map(([u, v]) => surfaceDisc(face(1), u, v, .0025, .0006, 8))), 'eyelet', 1]);
+  sheath.push(['eyelet_holes', combine(holes.map(([u, v]) => surfaceDisc(face(1), u, v, .0013, .0009, 6))), 'sheath', .4]);
+  // A pale thong is wound round the middle and runs up to the strap.
+  sheath.push(['thong', combine([
+    ...[0, 1, 2].map(i => slide(pipe([sec(.525 - i * .04, .0011), sec(.489 - i * .04, .0011)], .0014, { sides: 12 }))),
+    (() => { const q = (d: number, x: number, z: number): LoftSection => ({ at: [form(Math.max(0, d)).c + x, -d * L, z], rx: .0014, ry: .0006 }), e = form(.4).h;
+      return loft([q(.43, -e * .72, -form(.43).z * .78), q(.25, -e * .98, -.0075), q(.04, -e * .72, -.0098), q(-.12, -.0045, -.0119)], { rect: true, side: [1, 0, 0] }); })(),
+  ]), 'thong', 1]);
   // A leather loop behind the mouth takes the belt.
   const c = form(0).c;
   const strap = (z0: number, z1: number, y0: number, y1: number): Point2[] => [[z0, y0], [z1, y0], [z1, y1], [z0, y1]];
-  sheath.push(['belt_loop', extrudeShape(shapeFrom(strap(-.0125, -.0066, -.03, .024), [strap(-.0111, -.0082, -.0285, .0225)]), .013).rotateY(-Math.PI / 2).translate(c, 0, 0), 'sheath', .8]);
+  sheath.push(['belt_loop', extrudeShape(shapeFrom(strap(-.0125, -.0066, -.03, .044), [strap(-.0111, -.0082, -.0285, .0425)]), .015).rotateY(-Math.PI / 2).translate(c, 0, 0), 'thong', .94]);
 
   const place = (parts: [string, BufferGeometry, string, number][], o: Vector3Tuple) => {
     for (const [name, g, zone, shade] of parts) b.add(name, g.translate(...o), zone, { shade });

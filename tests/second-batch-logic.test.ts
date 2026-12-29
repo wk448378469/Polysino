@@ -2210,10 +2210,27 @@ describe('Yengisar knife', () => {
     expect(touches(part(model, 'plates'), part(model, 'bolster'))).toBe(true);
     expect(touches(part(model, 'plates'), part(model, 'pommel'))).toBe(true);
   });
+  it('pieces the grip from two colors and winds a thong round the sheath', () => {
+    for (const handle of handles) {
+      const model = make('yengisar-knife', { handle, segments: true });
+      expect(touches(part(model, 'plates'), part(model, 'second_plates'))).toBe(true);
+      expect(touches(part(model, 'second_plates'), part(model, 'pommel'))).toBe(true);
+    }
+    for (const blade of blades) for (const knife of ['halfDrawn', 'sheathed']) {
+      const model = make('yengisar-knife', { blade, knife });
+      for (const name of ['sheath', 'belt_loop']) expect(touches(part(model, 'thong'), part(model, name), .0005), `${blade} ${name}`).toBe(true);
+      for (const name of ['blade', 'bolster', 'plates', 'pommel']) expect(touches(part(model, 'thong'), part(model, name)), `${blade} ${knife} ${name}`).toBe(false);
+    }
+  });
   it('sweeps the point back and hooks the head forward', () => {
     const model = make('yengisar-knife'), box = (n: string) => new Box3().setFromObject(part(model, n));
     expect(box('blade').min.x).toBeLessThan(box('bolster').min.x - .005);
     expect(box('pommel').max.x).toBeGreaterThan(box('plates').max.x + .006);
+    // The beak comes down past the base of the head.
+    const p = part(model, 'pommel').geometry.getAttribute('position'), x = box('pommel').max.x - .006;
+    let low = 1;
+    for (let i = 0; i < p.count; i++) if (p.getX(i) > x) low = Math.min(low, p.getY(i));
+    expect(low).toBeLessThan(box('plates').max.y + .0085);
   });
 });
 

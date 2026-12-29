@@ -96,7 +96,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 |---|---|---|
 | [Rawap (lute)](packages/assets/instruments/rawap/culture.md) | Instruments | length, resonating strings, peg box bent/straight, inlay |
 | [Dap (frame drum)](packages/assets/instruments/dap/culture.md) | Instruments | diameter, rings, goatskin/python, pose, frame inlay |
-| [Yengisar knife](packages/assets/tools/yengisar-knife/culture.md) | Tools | blade length, blade shape, handle shape, sheathed/drawn, inlay |
+| [Yengisar knife](packages/assets/tools/yengisar-knife/culture.md) | Tools | blade length, blade shape, handle shape, sheathed/drawn, colored segments, inlay |
 | [Yengisar lidded jar](packages/assets/vessels/yengisar-pottery-jar/culture.md) | Food and drink | body diameter, lid, glaze, bands and clay colour |
 | [Uyghur dutar](packages/assets/instruments/uyghur-dutar/culture.md) | Instruments | length, bone inlay |
 | [Uyghur satar](packages/assets/instruments/uyghur-satar/culture.md) | Instruments | bone inlay, bow |
