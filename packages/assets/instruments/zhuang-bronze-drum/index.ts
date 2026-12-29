@@ -30,7 +30,7 @@ export const params = defineParams({
   riders: {
     type: 'toggle', default: true, affects: 'geometry',
     label: { zh: '骑马人', en: 'Riders' },
-    describe: { zh: '四蛙高鼓的蛙与蛙之间，面对面铸着两个骑马人。', en: 'Two horsemen cast between the frogs on opposite sides of the tall drum.' },
+    describe: { zh: '四蛙高鼓的蛙与蛙之间，隔着鼓心铸着两个骑马人。', en: 'Two horsemen cast between the frogs on opposite sides of the tall drum.' },
   },
   diameter: {
     type: 'range', default: .77, min: .42, max: .9, step: .01, unit: 'm', affects: 'geometry',
