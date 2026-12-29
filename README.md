@@ -291,7 +291,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [回族汤瓶](packages/assets/household/hui-ewer/culture.md) | 生活器具 | 壶形（蛋形、细颈、花瓣纹）、通高、材质、壶盖、壶身色 |
+| [回族汤瓶](packages/assets/household/hui-ewer/culture.md) | 生活器具 | 壶形（蛋形、细颈、花瓣纹、提梁）、通高、材质、壶盖、壶身色 |
 | [回族吊罐](packages/assets/household/hui-hanging-jar/culture.md) | 生活器具 | 铜筒或陶罐、罐高、吊绳、木塞 |
 
 ### 基诺族

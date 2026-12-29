@@ -291,7 +291,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Hui ablution ewer](packages/assets/household/hui-ewer/culture.md) | Household | form (egg-shaped, narrow neck, chased petals), height, finish, lid, body colour |
+| [Hui ablution ewer](packages/assets/household/hui-ewer/culture.md) | Household | form (egg-shaped, narrow neck, chased petals, handle over the mouth), height, finish, lid, body colour |
 | [Hui hanging jar](packages/assets/household/hui-hanging-jar/culture.md) | Household | copper cylinder or earthen jar, height, rope, stopper |
 
 ### Jino

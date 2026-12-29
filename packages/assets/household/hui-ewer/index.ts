@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'hui-ewer', version: '0.2.0', category: 'household', ethnicGroups: ['hui'],
+  id: 'hui-ewer', version: '0.3.0', category: 'household', ethnicGroups: ['hui'],
   name: { zh: '回族汤瓶', en: 'Hui ablution ewer' },
   summary: {
     zh: '汤瓶是回族家庭盛水净身的壶，礼拜前的小净就用它冲洗。壶身上小下大，一侧伸出弯弯的细嘴，另一侧是弧形的把手。壶嘴翘得高，平放时不会漏水。水流细而不断，既省水，又保证用的是活水。汤瓶的图样也常画在清真餐馆的招牌上。',
@@ -21,14 +21,15 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   form: {
-    type: 'choice', options: ['egg', 'necked', 'chased'], default: 'egg', affects: 'geometry',
+    type: 'choice', options: ['egg', 'necked', 'chased', 'bail'], default: 'egg', affects: 'geometry',
     label: { zh: '壶形', en: 'Form' },
     optionLabels: {
       egg: { zh: '蛋形，无颈', en: 'Egg-shaped, no neck' }, necked: { zh: '细颈', en: 'Narrow neck' }, chased: { zh: '细颈，花瓣纹', en: 'Narrow neck, petals' },
+      bail: { zh: '提梁陶壶', en: 'Clay, handle over the mouth' },
     },
     describe: {
-      zh: '蛋形照宁夏回族风情展里的一把铜汤瓶做；细颈、高嘴的一种依据文字描述和汤瓶雕塑的轮廓。',
-      en: 'The egg shape follows a copper ewer shown in an exhibition on Hui life in Ningxia. The one with a narrow neck and tall spout follows written descriptions and the outline of an ewer sculpture.',
+      zh: '蛋形照宁夏回族风情展里的一把铜汤瓶做；细颈、高嘴的一种依据文字描述和汤瓶雕塑的轮廓；提梁的一种照成都市伊斯兰教协会陈列的陶汤瓶做，没有盖。',
+      en: 'The egg shape follows a copper ewer shown in an exhibition on Hui life in Ningxia. The one with a narrow neck and tall spout follows written descriptions and the outline of an ewer sculpture. The one with a handle arching over the mouth follows a clay ewer shown by the Chengdu Islamic Association, and has no lid.',
     },
   },
   height: {
@@ -37,15 +38,15 @@ export const params = defineParams({
     describe: { zh: '连盖钮的总高，整壶等比缩放。', en: 'Overall height with the lid knob. The whole ewer scales together.' },
   },
   finish: {
-    type: 'choice', options: ['metal', 'glaze'], default: 'metal',
+    type: 'choice', options: ['metal', 'glaze', 'clay'], default: 'metal',
     label: { zh: '材质', en: 'Finish' },
-    optionLabels: { metal: { zh: '金属', en: 'Metal' }, glaze: { zh: '釉陶', en: 'Glazed clay' } },
-    describe: { zh: '选择金属光泽或陶釉反光。', en: 'Choose the sheen of metal or glazed clay.' },
+    optionLabels: { metal: { zh: '金属', en: 'Metal' }, glaze: { zh: '釉陶', en: 'Glazed clay' }, clay: { zh: '素陶', en: 'Bare clay' } },
+    describe: { zh: '选择金属光泽、陶釉反光，或不上釉的素陶。', en: 'Choose the sheen of metal, of glazed clay, or bare matte clay.' },
   },
   lid: {
     type: 'toggle', default: true, affects: 'geometry',
     label: { zh: '壶盖', en: 'Lid' },
-    describe: { zh: '取下盖子，可以看见壶颈内壁。', en: 'Take off the lid to look down the neck.' },
+    describe: { zh: '取下盖子，可以看见壶颈内壁。提梁陶壶本来没有盖。', en: 'Take off the lid to look down the neck. The clay form never has one.' },
   },
   metalColor: { type: 'color', default: '#b5693c', label: { zh: '壶身', en: 'Body' }, describe: { zh: '红铜、黄铜或陶釉的颜色。', en: 'Red copper, brass or glazed clay.' } },
   trimColor: { type: 'color', default: '#dba65a', label: { zh: '纹饰', en: 'Trim' }, describe: { zh: '口沿、足沿和纹带。', en: 'Lip, foot and chased bands.' } },
@@ -54,9 +55,10 @@ export const params = defineParams({
 export type EwerParams = ParamValues<typeof params>;
 export const presets = {
   copper: {}, brass: { form: 'chased', metalColor: '#c79a45', trimColor: '#f0d28a' }, glazed: { form: 'necked', finish: 'glaze', metalColor: '#3f7f6d', trimColor: '#d8cfa8' }, open: { lid: false },
+  clay: { form: 'bail', finish: 'clay', height: .28, metalColor: '#b9683a' },
 } satisfies Record<string, Partial<EwerParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  copper: { zh: '红铜', en: 'Red copper' }, brass: { zh: '黄铜', en: 'Brass' }, glazed: { zh: '绿釉陶', en: 'Green glaze' }, open: { zh: '开盖', en: 'Open' },
+  copper: { zh: '红铜', en: 'Red copper' }, brass: { zh: '黄铜', en: 'Brass' }, glazed: { zh: '绿釉陶', en: 'Green glaze' }, open: { zh: '开盖', en: 'Open' }, clay: { zh: '提梁红陶', en: 'Red clay' },
 };
 
 const S = 16;
@@ -69,16 +71,24 @@ const eggWall: Point2[] = [[53, 28], [68, 52], [78, 78], [86, 106], [88, 137], [
 const eggInner: Point2[] = [[0, 32], [50, 35], [74, 78], [82, 106], [84, 137], [80, 160], [71, 183], [47, 228], [40, 243]];
 const eggSpout: Spout = [[-89, 159, 17.5], [-95.5, 164, 13], [-96, 175, 10.5], [-94.5, 189, 9.8], [-93, 206, 9], [-98, 224, 7.5], [-109, 234, 6.3], [-123, 235, 5.8]];
 
+// A squat clay ewer, measured the same way: a wide mouth, a straight spout and a handle over the top.
+const bailWall: Point2[] = [[67, 8], [90, 38], [112, 68], [126, 92], [131, 112], [124, 138], [106, 158], [86, 172]];
+const bailInner: Point2[] = [[0, 12], [84, 40], [106, 68], [120, 92], [125, 112], [118, 138], [100, 156], [78, 172]];
+const bailSpout: Spout = [[-133, 113, 23], [-146, 119, 19], [-172, 132, 17], [-199, 146, 16]];
+
 export function createAsset(input: Partial<EwerParams> = {}) {
   const p = resolveParams(params, input);
   const body = p.finish;
   const b = new AssetBuilder(meta.id).zone(body, p.metalColor).zone('trim', p.trimColor);
-  const egg = p.form === 'egg';
-  const wall = egg ? eggWall : neckedWall, spout = egg ? eggSpout : neckedSpout;
-  const cut = egg ? 4 : 2; // first of the two wall rows the spout opens through
+  const egg = p.form === 'egg', bail = p.form === 'bail';
+  const wall = egg ? eggWall : bail ? bailWall : neckedWall, spout = egg ? eggSpout : bail ? bailSpout : neckedSpout;
+  const cut = egg ? 4 : bail ? 3 : 2; // first of the two wall rows the spout opens through
   if (egg) {
     b.add('foot', lathe([[0, 14], [50, 14], [56, 0], [62, 0], [61, 8], [55, 26], [53, 28]], S), body, { shade: .86 });
     b.add('lip', lathe([[45, 238], [47.5, 241], [45, 244], [40, 243]], S), body, { shade: .9 });
+  } else if (bail) {
+    b.add('foot', lathe([[0, 4], [56, 4], [59, 0], [66, 0], [67, 8]], S), body, { shade: .86 });
+    b.add('lip', lathe([[86, 172], [87, 177], [82, 179], [78, 172]], S), body, { shade: 1.08 });
   } else {
     b.add('foot', lathe([[0, 5], [44, 5], [46, 0], [55, 0], [55, 5], [50, 10]], S), 'trim', { shade: .8 });
     b.add('lip', lathe([[37, 238], [40, 241], [37, 244], [32, 243]], S), 'trim');
@@ -106,14 +116,16 @@ export function createAsset(input: Partial<EwerParams> = {}) {
     return { shell: quadMesh(faces), collar: quadMesh(collar), tube, rim: edge.map((_, i) => at(end + i)) };
   };
   const outer = skin(wall, 0);
-  const inner = skin(egg ? eggInner : neckedInner, egg ? 3 : 3.5);
+  const inner = skin(egg ? eggInner : bail ? bailInner : neckedInner, egg ? 3 : bail ? 5 : 3.5);
   b.add('body', outer.shell, body);
-  b.add('spout_collar', outer.collar, egg ? body : 'trim');
+  b.add('spout_collar', outer.collar, egg || bail ? body : 'trim');
   b.add('spout', outer.tube, body);
   b.add('inside', flip(inner.shell), body, { shade: .5 });
   b.add('spout_hole', flip(combine([inner.collar, inner.tube])), body, { shade: .42 });
-  b.add('spout_rim', quadMesh(outer.rim.map((p, i) => [p, outer.rim[(i + 1) % 8]!, inner.rim[(i + 1) % 8]!, inner.rim[i]!])), 'trim');
-  const ear = egg
+  b.add('spout_rim', quadMesh(outer.rim.map((p, i) => [p, outer.rim[(i + 1) % 8]!, inner.rim[(i + 1) % 8]!, inner.rim[i]!])), bail ? body : 'trim');
+  // The arched handle leaves the shoulder at right angles, then turns up and over the mouth.
+  const arch = [[106.8, 150.4, 13, 11], [111.5, 160, 13, 11.5], [111.5, 180, 12.5, 12], [103, 214, 12.5, 12], [79, 250, 13, 12.5], [42, 277, 13, 13]];
+  const ear = bail ? [...arch.map(([x, ...rest]) => [-x!, ...rest]), [0, 288.74, 13, 13], ...arch.reverse()] : egg
     ? [[50, 225, 5, 4], [66, 236, 6, 5.5], [84, 238, 6, 6], [106, 229, 6, 6], [124, 209, 6, 6], [131, 187, 6, 6], [125, 165, 6, 5.5], [107, 143, 6, 4], [84, 124, 7, 3]]
     : [[25, 208, 7, 5], [50, 226, 7, 5], [82, 230, 7, 5], [107, 214, 7.5, 5], [114, 184, 8, 5], [106, 150, 7.5, 5], [90, 122, 7, 5], [70, 104, 9, 5]];
   b.add('handle', loft(ear.map(([x, y, rx, ry]) => ({ at: [x!, y!, 0], rx: rx!, ry: ry! })), { sides: 6, side: [0, 0, 1] }), body, { shade: .92 });
@@ -122,7 +134,7 @@ export function createAsset(input: Partial<EwerParams> = {}) {
     b.add('shoulder_seam', ring(228, 51, 1.6), body, { shade: .8 });
     // An eye on top of the handle, for a chain to the lid.
     b.add('handle_eye', new TorusGeometry(5.5, 1.4, 4, 8).translate(75, 248, 0), body, { shade: .8 });
-  } else b.add('neck_rings', combine([ring(188, 28.6), ring(206, 26.6)]), 'trim');
+  } else if (!bail) b.add('neck_rings', combine([ring(188, 28.6), ring(206, 26.6)]), 'trim');
   if (p.form === 'chased') {
     // v is the height; the surface follows the turned wall facet by facet.
     const belly: SurfacePoint = (u, v) => {
@@ -151,7 +163,7 @@ export function createAsset(input: Partial<EwerParams> = {}) {
     }
     b.add('lid', lathe([...cone, [9, 289]], S), body, { shade: 1.06 });
     b.add('lid_knob', lathe([[9, 288], [8.5, 294], [5, 298.6], [0, 300]], 10), 'trim');
-  } else if (p.lid) {
+  } else if (p.lid && !bail) {
     b.add('lid', lathe([[0, 236], [25, 236], [27, 242], [38, 244.2], [36, 250], [25, 260], [12, 268], [6, 271]], S), body, { shade: 1.06 });
     b.add('lid_knob', lathe([[6, 271], [5, 276], [10, 284], [8, 292], [3, 296], [0, 300]], 12), 'trim');
   }

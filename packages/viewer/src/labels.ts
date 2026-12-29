@@ -1163,6 +1163,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'hui-ewer': p => {
+    if (p.form === 'bail') return {
+      zh: '红陶做的矮壶，提梁从壶口上方架过去，嘴粗而直。同样用来冲洗，看上去却像一把烧水的茶壶。',
+      en: 'A squat ewer of red clay. The handle arches over the wide mouth and the spout is thick and straight. It looks like a kettle, yet it serves for washing too.',
+    };
     if (p.form === 'necked' || p.form === 'chased') return {
       zh: '壶颈收细，壶嘴像鹅的脖子一样高高翘起，嘴口比壶口还高。壶里装满水，平放着也不会淌出来。',
       en: 'The neck is narrow and the spout rises like a goose’s neck to end above the mouth. Even a full ewer does not drip while it stands.',

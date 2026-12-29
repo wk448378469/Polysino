@@ -187,6 +187,19 @@ describe('open wind instruments and vessels', () => {
     expect(firstHit(organ, mouth.addScaledVector(inward, -.002), inward)?.distance ?? Infinity).toBeGreaterThan(.025);
   });
 
+  it('leaves the clay ewer open under its arched handle', () => {
+    const ewer = make('hui-ewer', { form: 'bail', finish: 'clay' });
+    expect(part(ewer, 'body').userData.zone).toBe('clay');
+    checkShell(only(make('hui-ewer', { form: 'bail', finish: 'clay' }), /^(body|inside|lip|spout.*|foot)$/));
+    const c = box(ewer, 'body').getCenter(new Vector3()), handle = box(ewer, 'handle');
+    // The handle crosses above the mouth; beside it one looks straight down to the floor.
+    expect(firstHit(ewer, new Vector3(c.x + .002, 1, c.z + .001), new Vector3(0, -1, 0))!.object.name).toBe('handle');
+    expect(firstHit(ewer, new Vector3(c.x + .002, 1, c.z + .04), new Vector3(0, -1, 0))!.object.name).toBe('inside');
+    expect(handle.max.y).toBeCloseTo(.3, 3);
+    // Its feet stay in the thickness of the wall.
+    expect(handle.min.y).toBeGreaterThan(.14);
+  });
+
   it('joins the hollow spout to both ewer walls and uses glaze on the ceramic version', () => {
     const ewer = make('hui-ewer', { form: 'necked', finish: 'glaze' });
     expect(part(ewer, 'body').userData.zone).toBe('glaze');
