@@ -2616,6 +2616,18 @@ describe('Jino pointed hood', () => {
   it.each([{}, { cuff: true }, { drop: .26 }, { drop: .36, cuff: true }])('holds together on %j', input => {
     expect(floatingParts(make('jino-pointed-hood', input), .0016)).toEqual([]);
   });
+  it('shows the cut edge of the cloth from below', () => {
+    const g = make('jino-pointed-hood'), p = part(g, 'edges').geometry.getAttribute('position');
+    let down = 0, up = 0;
+    for (let i = 0; i < p.count; i += 3) {
+      const [a, b, c] = [0, 1, 2].map(k => new Vector3().fromBufferAttribute(p, i + k)) as [Vector3, Vector3, Vector3];
+      const n = b.clone().sub(a).cross(c.clone().sub(a)), len = n.length();
+      if (len && n.y / len < -.7) down++;
+      if (len && n.y / len > .7) up++;
+    }
+    expect(down).toBeGreaterThan(10);
+    expect(up).toBe(0);
+  });
   it('is open at the face, closed at the back and highest at the seam', () => {
     const g = make('jino-pointed-hood');
     // A look into the face meets the inside of the back, not a gap along the seam.

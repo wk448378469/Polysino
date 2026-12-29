@@ -103,3 +103,36 @@ export function floatingParts(group: Group, tolerance: number) {
   }
   return [...new Set(islands.filter(i => !seen.has(i)).map(i => i.name))];
 }
+
+/** Closed shells wound inside out: seen from outside, their near faces are missing. */
+export function invertedShells(group: Group) {
+  const found = new Set<string>();
+  for (const child of group.children as Mesh[]) {
+    const p = child.geometry.getAttribute('position').array, count = p.length / 9;
+    const ids = new Map<string, number>(), parent: number[] = [], vertex: number[] = [];
+    const root = (x: number) => { while (parent[x] !== x) x = parent[x] = parent[parent[x]!]!; return x; };
+    for (let i = 0; i < count * 3; i++) {
+      const key = [0, 1, 2].map(q => Math.round(p[i * 3 + q]! * 1e5)).join();
+      if (!ids.has(key)) { ids.set(key, parent.length); parent.push(parent.length); }
+      vertex.push(ids.get(key)!);
+    }
+    for (let t = 0; t < count; t++) for (const q of [1, 2]) parent[root(vertex[t * 3 + q]!)] = root(vertex[t * 3]!);
+    const shells = new Map<number, { edges: Map<string, number>; volume: number; origin: number[] }>();
+    for (let t = 0; t < count; t++) {
+      const r = root(vertex[t * 3]!);
+      const shell = shells.get(r) ?? { edges: new Map<string, number>(), volume: 0, origin: [0, 1, 2].map(i => p[t * 9 + i]!) };
+      shells.set(r, shell);
+      for (let q = 0; q < 3; q++) {
+        const a = vertex[t * 3 + q]!, b = vertex[t * 3 + (q + 1) % 3]!;
+        if (a === b) continue;
+        const key = a < b ? `${a},${b}` : `${b},${a}`;
+        shell.edges.set(key, (shell.edges.get(key) ?? 0) + (a < b ? 1 : -1));
+      }
+      const [x, y, z] = [0, 3, 6].map(j => [0, 1, 2].map(i => p[t * 9 + j + i]! - shell.origin[i]!)) as [number[], number[], number[]];
+      shell.volume += (x[0]! * (y[1]! * z[2]! - y[2]! * z[1]!) + x[1]! * (y[2]! * z[0]! - y[0]! * z[2]!) + x[2]! * (y[0]! * z[1]! - y[1]! * z[0]!)) / 6;
+    }
+    // Two-sided cloth encloses next to nothing, so rounding decides its sign.
+    for (const { edges, volume } of shells.values()) if (volume < -1e-9 && [...edges.values()].every(n => n === 0)) found.add(child.name);
+  }
+  return [...found];
+}

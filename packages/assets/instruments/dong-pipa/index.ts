@@ -28,7 +28,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'dong-pipa',
-  version: '0.2.0',
+  version: '0.2.1',
   category: 'instruments',
   ethnicGroups: ['dong'],
   name: { zh: '侗族琵琶', en: 'Dong pipa' },
@@ -207,10 +207,10 @@ export function createAsset(input: Partial<DongPipaParams> = {}) {
   const neckSides: Vector3Tuple[][] = [];
   for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) {
     const [q, w] = [neckRings[j]!, neckRings[j + 1]!], n1 = (i + 1) % 6;
-    neckSides.push([q[i]!, w[i]!, w[n1]!, q[n1]!]);
+    neckSides.push([q[n1]!, w[n1]!, w[i]!, q[i]!]);
   }
   const neckEnds: Vector3Tuple[][] = [];
-  for (let i = 1; i < 5; i++) neckEnds.push([neckRings[0]![0]!, neckRings[0]![i]!, neckRings[0]![i + 1]!], [neckRings[3]![0]!, neckRings[3]![i + 1]!, neckRings[3]![i]!]);
+  for (let i = 1; i < 5; i++) neckEnds.push([neckRings[0]![0]!, neckRings[0]![i + 1]!, neckRings[0]![i]!], [neckRings[3]![0]!, neckRings[3]![i]!, neckRings[3]![i + 1]!]);
   b.add('neck', combine([quadMesh(neckSides), triMesh(neckEnds)]), 'wood', { shade: 1.06 });
   const marks: BufferGeometry[] = [];
   for (const t of [0.3, 0.45, 0.58, 0.7]) {

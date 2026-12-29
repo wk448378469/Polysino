@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'jino-pointed-hood', version: '0.1.0', category: 'clothing', ethnicGroups: ['jino'],
+  id: 'jino-pointed-hood', version: '0.1.1', category: 'clothing', ethnicGroups: ['jino'],
   name: { zh: '基诺族尖顶帽', en: 'Jino pointed hood' },
   summary: {
     zh: '云南景洪的基诺族妇女坐在地上，用腰机织出带条纹的“砍刀布”。取一条对折，缝住后面一边，就成了一顶尖顶帽。帽子两侧一直披到肩上，布上的条纹正好顺着脸边绕过头顶。',
@@ -91,7 +91,7 @@ export function createAsset(input: Partial<JinoHoodParams> = {}) {
   });
   const hem = [-1, 1].flatMap(side => inner.slice(1).map((t1, i) => {
     const t0 = inner[i]!, q = [at(t0, side, 0), at(t1, side, 0), at(t1, side, -THICK), at(t0, side, -THICK)];
-    return side < 0 ? q.reverse() : q;
+    return side > 0 ? q.reverse() : q;
   }));
   b.add('edges', quadMesh([...strip(0, false), ...hem]), 'cloth', { shade: .85 });
   b.add('seam', quadMesh(STEPS.slice(1).flatMap((s1, i) => {

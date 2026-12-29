@@ -2,6 +2,7 @@ import { Box3, type Mesh, type Object3D } from 'three';
 import { afterEach, describe, expect, it } from 'vitest';
 import { countTriangles, lintSchema, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type ParamSchema } from '@polysino/core';
 import { assets, ethnicGroups } from '@polysino/assets';
+import { invertedShells } from './mesh-assertions.ts';
 
 const meshes = (root: Object3D) => {
   const out: Mesh[] = [];
@@ -38,6 +39,12 @@ describe.each(assets.map((a) => [a.meta.id, a] as const))('%s', (_id, asset) => 
   it('has a valid bilingual schema', () => {
     expect(lintSchema(asset.params)).toEqual([]);
     expect(asset.meta.name.zh && asset.meta.name.en).toBeTruthy();
+  });
+
+  it('winds every closed shell outward', () => {
+    const options = Object.entries(asset.params).flatMap(([key, d]) =>
+      (d.type === 'choice' ? d.options : d.type === 'toggle' ? [true, false] : []).map((v) => ({ [key]: v })));
+    for (const input of [{}, ...options]) expect(invertedShells(asset.createAsset(input)), JSON.stringify(input)).toEqual([]);
   });
 
   it('is deterministic and createAsset() equals the defaults', () => {
