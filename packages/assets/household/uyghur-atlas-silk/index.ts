@@ -11,7 +11,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-atlas-silk', version: '0.4.0', category: 'household', ethnicGroups: ['uyghur'],
+  id: 'uyghur-atlas-silk', version: '0.5.0', category: 'household', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族艾德莱斯绸', en: 'Uyghur atlas silk' },
   nativeName: 'ئەتلەس',
   summary: {
@@ -24,10 +24,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   pattern: {
-    type: 'choice', default: 'almond', options: ['almond', 'comb', 'lute', 'lattice', 'drop'], affects: 'geometry',
+    type: 'choice', default: 'almond', options: ['almond', 'comb', 'lute', 'lattice', 'drop', 'ringed'], affects: 'geometry',
     label: { zh: '纹样', en: 'Pattern' },
-    optionLabels: { almond: { zh: '巴旦木', en: 'Almonds' }, comb: { zh: '木梳', en: 'Combs' }, lute: { zh: '热瓦普琴', en: 'Lutes' }, lattice: { zh: '方格菱花', en: 'Squares and diamonds' }, drop: { zh: '水滴', en: 'Drops' } },
-    describe: { zh: '取自果实、梳子或乐器的传统题材，或方格与菱形交替的几何纹。水滴纹三个一排，中间夹着人字条。', en: 'Traditional subjects taken from fruit, combs or instruments, or rows of squares and diamonds. The drops run three across, with chevrons between them.' },
+    optionLabels: { almond: { zh: '巴旦木', en: 'Almonds' }, comb: { zh: '木梳', en: 'Combs' }, lute: { zh: '热瓦普琴', en: 'Lutes' }, lattice: { zh: '方格菱花', en: 'Squares and diamonds' }, drop: { zh: '水滴', en: 'Drops' }, ringed: { zh: '黑圈白芯', en: 'Ringed drops' } },
+    describe: { zh: '取自果实、梳子或乐器的传统题材，或方格与菱形交替的几何纹。水滴纹三个一排，中间夹着人字条。黑圈白芯大小相间，布边上的只露半个。', en: 'Traditional subjects taken from fruit, combs or instruments, or rows of squares and diamonds. The drops run three across, with chevrons between them. Ringed drops alternate large and small, with half ones at the edges.' },
   },
   width: {
     type: 'range', default: .4, min: .3, max: .42, step: .01, unit: 'm', affects: 'geometry',
@@ -63,10 +63,11 @@ export const presets = {
   red: { pattern: 'comb', silkColor: '#b3243a', colorA: '#f1e6cf', colorB: '#d9a02f', colorC: '#25603f' },
   lattice: { pattern: 'lattice', width: .3, silkColor: '#efe8d6', colorA: '#7a1f35', colorB: '#2c4a86', colorC: '#dcae2c' },
   drop: { pattern: 'drop', silkColor: '#a92c43', colorA: '#93a1ae', colorB: '#dfa02c', colorC: '#d8304a' },
+  ringed: { pattern: 'ringed', silkColor: '#c9283c', colorA: '#1d1a1e', colorB: '#e2c22e', colorC: '#efece6' },
   blue: { silkColor: '#27408b', colorA: '#d77f9b', colorB: '#efe6da', colorC: '#7c2038' },
 } satisfies Record<string, Partial<UyghurAtlasSilkParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  yellow: { zh: '黄艾德莱斯', en: 'Yellow' }, black: { zh: '黑艾德莱斯', en: 'Black' }, red: { zh: '红艾德莱斯', en: 'Red' }, lattice: { zh: '和田方格', en: 'Hotan squares' }, drop: { zh: '和田水滴', en: 'Hotan drops' }, blue: { zh: '蓝底', en: 'Blue ground' },
+  yellow: { zh: '黄艾德莱斯', en: 'Yellow' }, black: { zh: '黑艾德莱斯', en: 'Black' }, red: { zh: '红艾德莱斯', en: 'Red' }, lattice: { zh: '和田方格', en: 'Hotan squares' }, drop: { zh: '和田水滴', en: 'Hotan drops' }, ringed: { zh: '红底黑圈', en: 'Red with black rings' }, blue: { zh: '蓝底', en: 'Blue ground' },
 };
 
 type Zone = 'silk' | 'main' | 'second' | 'core';
@@ -77,7 +78,7 @@ type Zone = 'silk' | 'main' | 'second' | 'core';
 type Stretch = readonly [from: number, to: number, zone: Zone, tiltFrom?: number, tiltTo?: number];
 
 /** Stretches of the warp band `d` places from the middle of a motif, later ones on top. */
-const MOTIFS: Record<'almond' | 'comb' | 'lute' | 'lattice' | 'drop', (d: number) => Stretch[]> = {
+const MOTIFS: Record<'almond' | 'comb' | 'lute' | 'lattice' | 'drop' | 'ringed', (d: number) => Stretch[]> = {
   almond: d => {
     const ring = (half: number[], zone: Zone): Stretch[] => half[d] ? [[.5 - half[d]!, .5 + half[d]!, zone]] : [];
     return [...ring([.45, .43, .38, .29, .14], 'second'), ...ring([.36, .33, .26, .15], 'main'), ...ring([.17, .12], 'core'),
@@ -102,6 +103,13 @@ const MOTIFS: Record<'almond' | 'comb' | 'lute' | 'lattice' | 'drop', (d: number
     const inner = ([[.2, .55, 'core', 0, 0], [.235, .385, 'core', -.025, .085]] as Stretch[])[d];
     return [...(outer ? [outer] : []), ...(inner ? [inner] : []), ...(d === 4 ? [0, .33, .66].map((v): Stretch => [v + .06, v + .2, 'second', -.05, -.05]) : [])];
   },
+  // Large drops at d = 0 and small ones at d = 6, each drawn out above into a thin line.
+  ringed: d => {
+    const outer = ([[.1, 1.14, 'main', 0, 0], [.115, .72, 'main', -.015, .07], [.16, .58, 'main', -.04, .07], ,
+      [.24, .49, 'main', .04, -.05], [.19, .6, 'main', .025, -.06], [.175, 1.215, 'main', 0, 0]] as (Stretch | undefined)[])[d];
+    const inner = ([[.19, .54, 'core', 0, 0], [.215, .49, 'core', -.025, .03], , , , [.27, .44, 'core', .02, -.02], [.25, .47, 'core', 0, 0]] as (Stretch | undefined)[])[d];
+    return [...(outer ? [outer] : []), ...(inner ? [inner] : [])];
+  },
   lute: d => {
     const h = [.15, .14, .11, .05][d];
     return [...(d === 0 ? [[.3, .86, 'main']] as Stretch[] : []), ...(d === 1 ? [[.42, .5, 'main'], [.78, .9, 'main']] as Stretch[] : []),
@@ -114,9 +122,14 @@ export function createAsset(input: Partial<UyghurAtlasSilkParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('silk', p.silkColor).zone('main', p.colorA).zone('second', p.colorB).zone('core', p.colorC).zone('wood', p.woodColor);
   // Two motifs of 11 warp bands, or three of 9, and a narrow selvedge on each side.
-  const PERIOD = p.pattern === 'drop' ? 9 : 11, MID = (PERIOD - 1) / 2;
-  const WIDTH = p.width, EDGE = .008, BANDS = p.pattern === 'drop' ? 27 : 22, H = p.length, BAR = H + .12, r = .0125, THICK = .0012, REPEATS = p.pattern === 'lattice' ? 4 : 3;
-  const xs = [-WIDTH / 2, ...Array.from({ length: BANDS + 1 }, (_, i) => -WIDTH / 2 + EDGE + i * (WIDTH - EDGE * 2) / BANDS), WIDTH / 2];
+  // Ringed drops sit on bands 0, 6, 12, 18 and 24, so the selvedges cut the outer two in half.
+  const ringed = p.pattern === 'ringed', SELVEDGE: Zone = ringed ? 'second' : 'main';
+  const PERIOD = ringed ? 12 : p.pattern === 'drop' ? 9 : 11, MID = ringed ? 6 : (PERIOD - 1) / 2;
+  const placeOf = (i: number) => (i - 1 + (ringed ? 6 : 0)) % PERIOD - MID;
+  const WIDTH = p.width, EDGE = .008, BANDS = ringed ? 25 : p.pattern === 'drop' ? 27 : 22, H = p.length, BAR = H + .12, r = .0125, THICK = .0012, REPEATS = p.pattern === 'lattice' ? 4 : 3;
+  // The band down the middle of each ringed drop is narrow, so its line stays thin.
+  const shares = Array.from({ length: BANDS }, (_, i) => ringed && i % 6 === 0 ? .4 : 1), total = shares.reduce((u, v) => u + v, 0);
+  const xs = [-WIDTH / 2, ...Array.from({ length: BANDS + 1 }, (_, i) => -WIDTH / 2 + EDGE + shares.slice(0, i).reduce((u, v) => u + v, 0) * (WIDTH - EDGE * 2) / total), WIDTH / 2];
   const bottom = BAR - H;
   // Folds open out in straight lines from the rail, so each band stays a flat strip.
   const at = (x: number, y: number, back = false): Vector3Tuple =>
@@ -125,9 +138,9 @@ export function createAsset(input: Partial<UyghurAtlasSilkParams> = {}) {
   const quads: Record<Zone, Vector3Tuple[][]> = { silk: [], main: [], second: [], core: [] };
   for (let i = 0; i < xs.length - 1; i++) {
     const x0 = xs[i]!, x1 = xs[i + 1]!, dyed: Stretch[] = [[0, REPEATS, 'silk']], tilts = new Map<number, number>();
-    if (i === 0 || i === xs.length - 2) dyed.push([0, REPEATS, 'main']);
+    if (i === 0 || i === xs.length - 2) dyed.push([0, REPEATS, SELVEDGE]);
     else {
-      const d = Math.abs((i - 1) % PERIOD - MID);
+      const d = Math.abs(placeOf(i));
       for (let n = -1; n <= REPEATS; n++) MOTIFS[p.pattern](d).forEach(([f, t, z, tiltFrom, tiltTo], k) => {
         // Dye creeps unevenly: neighbouring bands end at different heights. Both motifs match.
         const ragged = (s: number) => ((d % 2 ? .022 : -.018) + (hash2(d * 7 + k, s, 39) - .5) * .03) * (tiltTo === undefined ? 1 : .3);
@@ -139,7 +152,7 @@ export function createAsset(input: Partial<UyghurAtlasSilkParams> = {}) {
     const cuts = [...new Set(dyed.flatMap(([f, t]) => [f, t]).filter(v => v === 0 || v === REPEATS || (v > .05 && v < REPEATS - .05)))].sort((u, v) => u - v);
     // Every cut in a band slants the same way, so neighbours interlock like teeth and never cross.
     // The lute needs a clear outline, so its teeth are shorter.
-    const place = (i - 1) % PERIOD - MID, selvedge = i === 0 || i === xs.length - 2;
+    const place = placeOf(i), selvedge = i === 0 || i === xs.length - 2;
     const slant = selvedge ? 0 : Math.sign(place) * (place % 2 ? -1 : 1) * (p.pattern === 'lute' ? .012 : .035);
     const cutAt = (v: number, side: number) => bottom + (v <= 0 || v >= REPEATS ? v : Math.min(REPEATS, Math.max(0, v + (tilts.has(v) ? -Math.sign(place) * tilts.get(v)! : slant) * side))) / REPEATS * H;
     let start = 0, zone: Zone | undefined;
@@ -158,7 +171,7 @@ export function createAsset(input: Partial<UyghurAtlasSilkParams> = {}) {
   }
   for (const k of [-1, 1]) {
     const x = k * WIDTH / 2, q = [at(x, bottom), at(x, bottom, true), at(x, BAR, true), at(x, BAR)];
-    quads.main.push(k > 0 ? q : q.reverse());
+    quads[SELVEDGE].push(k > 0 ? q : q.reverse());
   }
   b.add('silk_ground', quadMesh(quads.silk), 'silk');
   b.add('dyed_main', quadMesh(quads.main), 'main');

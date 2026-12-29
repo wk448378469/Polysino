@@ -1537,14 +1537,15 @@ describe('Hani mushroom house', () => {
 
 describe('atlas silk', () => {
   const dyed = ['silk_ground', 'dyed_main', 'dyed_second', 'dyed_core'];
-  it.each(['almond', 'comb', 'lute', 'lattice', 'drop'])('covers the whole 40 cm width on both faces with the %s pattern', pattern => {
+  it.each(['almond', 'comb', 'lute', 'lattice', 'drop', 'ringed'])('covers the whole 40 cm width on both faces with the %s pattern', pattern => {
     const g = make('uyghur-atlas-silk', { pattern });
     const box = new Box3();
     for (const n of dyed) box.expandByObject(part(g, n));
     expect(box.max.x - box.min.x).toBeCloseTo(0.4, 3);
     const narrow = make('uyghur-atlas-silk', { pattern, width: .3 });
     expect(new Box3().setFromObject(part(narrow, 'silk_over_rail')).getSize(new Vector3()).x).toBeCloseTo(.3, 3);
-    expect(new Box3().setFromObject(part(narrow, 'dyed_main')).getSize(new Vector3()).x).toBeCloseTo(.3, 3);
+    const selvedge = pattern === 'ringed' ? 'dyed_second' : 'dyed_main';
+    expect(new Box3().setFromObject(part(narrow, selvedge)).getSize(new Vector3()).x).toBeCloseTo(.3, 3);
     const meshes = dyed.map(n => part(g, n));
     for (let x = -0.19; x < 0.195; x += 0.019) for (let k = 0.03; k < 0.75; k += 0.057) {
       const y = box.min.y + (box.max.y - box.min.y) * k;
@@ -1573,6 +1574,31 @@ describe('atlas silk drops', () => {
     const low = row(1.28), high = row(1.75);
     expect(low).toHaveLength(3); expect(high).toHaveLength(3);
     expect(Math.min(...low)).toBeGreaterThan(Math.max(...high) * 1.8);
+  });
+});
+
+describe('atlas silk ringed drops', () => {
+  const g = make('uyghur-atlas-silk', { pattern: 'ringed', folds: 0, fringe: false }), silk = new Box3().setFromObject(part(g, 'silk_ground'));
+  const meshes = ['silk_ground', 'dyed_main', 'dyed_second', 'dyed_core'].map(n => part(g, n)), repeat = (silk.max.y - silk.min.y) / 3;
+  const at = (x: number, k: number) => new Raycaster(new Vector3(x, silk.min.y + repeat * k, 1), new Vector3(0, 0, -1)).intersectObjects(meshes)[0]!.object.name;
+  it('sets three white hearts across and half ones at the yellow edges', () => {
+    const hearts: { from: number; width: number }[] = []; let on = false;
+    for (let x = -.199; x < .199; x += .001) {
+      const core = at(x, 1.36) === 'dyed_core';
+      if (core && !on) hearts.push({ from: x, width: 0 });
+      if (core) hearts.at(-1)!.width += .001;
+      on = core;
+    }
+    expect(hearts).toHaveLength(5);
+    expect(hearts[0]!.from).toBeLessThan(-.185);
+    expect(hearts[0]!.width).toBeLessThan(hearts[2]!.width * .75);
+    expect(at(-.197, 1.36)).toBe('dyed_second'); expect(at(.197, 1.36)).toBe('dyed_second');
+  });
+  it('draws an unbroken thin line up from the middle drop', () => {
+    for (let k = .7; k < 1.15; k += .01) expect(at(.0001, k), String(k)).toBe('dyed_main');
+    let run = 0;
+    for (let x = -.03; x < .03; x += .0005) if (at(x, .85) === 'dyed_main') run += .0005;
+    expect(run).toBeLessThan(.01);
   });
 });
 
