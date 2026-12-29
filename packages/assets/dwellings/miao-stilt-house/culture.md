@@ -3,7 +3,7 @@
 - 民族：苗族（贵州黔东南雷公山一带）；土家、侗、布依等民族也有各自的吊脚楼
 - 类别：民居 · 干栏式木楼
 
-> 状态：v0.1，构造读过原文，并与西江的开放授权照片对照；开间、进深和层高的具体米数是推定的。
+> 状态：v0.2，构造读过原文，并与西江的开放授权照片对照；开间、进深和层高的具体米数是推定的。
 
 ## 形制要点（建模依据）
 
@@ -16,6 +16,17 @@
 | 美人靠 | 堂屋前檐下的靠背长椅，栏杆向外弯 | `leaning_bench` |
 | 屋顶 | 歇山顶，飞檐翘角，盖青瓦或杉木皮 | `roof_*`；`roof` |
 | 晾挂 | 秋冬时把苞谷、辣椒成串挂在楼栏和楼柱上 | `harvest` |
+
+## 广西融水的样式
+
+`style` 选“广西融水”，照广西民族博物馆展出的“融水苗族吊脚楼”模型（`refs/03`）做，与黔东南的不同处：
+
+- 两层。展品说明：下层养牲畜、放农具；上层住人，有走廊、火塘和几间卧室。
+- 外廊不装美人靠，柱间用整块木板围栏。头一间封到廊边，开一扇窗，其余几间敞着。
+- 垂柱有两排：一排从楼板下垂出，一排挂在檐下的挑梁上，下端都雕花。
+- 歇山顶的正脊短，山花小，四面坡大，檐口平直，檐角不翘。
+
+展馆模型的楼梯在楼板底下，看不到通到哪里；这里改成从廊子开口的一端接一道木梯。开间、进深和层高仍是推定的，火塘和卧室没有做。
 
 ## 容易做错的地方
 
@@ -41,6 +52,7 @@
 |---|---|---|---|---|
 | `refs/01-xijiang-house.jpg` | 西江的木楼：走廊、翘角、晾挂的苞谷（底层已改为店铺） | Popolon | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Miao.woodhouse.shop.jpg) |
 | `refs/02-xijiang-village.jpg` | 西江千户苗寨全景 | Popolon | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Xijiang_Qianhu_Miaozhai.Skyline.jpg) |
+| `refs/03-rongshui-model.jpg` | 融水苗族吊脚楼模型，广西民族博物馆 | Cangminzho | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E8%9E%8D%E6%B0%B4%E8%8B%97%E6%97%8F%E5%90%8A%E8%84%9A%E6%A5%BC%204096.jpg) |
 
 ## 复核来源
 
@@ -53,4 +65,4 @@
 
 ## English summary
 
-The Miao villages around Mount Leigong in southeastern Guizhou are built on slopes of 30 to 70 degrees. The back half of a house sits on a stone terrace and the front half on posts, while the outermost row of posts hangs free, its ends carved like melons or embroidered balls. The frame is joined with mortise and tenon, without nails, under the direction of a master carpenter. Animals and tools are kept on the lowest level, the family lives in the middle, and grain is stored above. The balcony bench with its outward-curving back is the place to rest, embroider and look out. The roof has gables above hipped eaves with lifted corners, covered in grey tiles or fir bark. The craft has been on China's national heritage list since 2006. Exact dimensions are inferred, and the hillside itself is not modeled.
+The Miao villages around Mount Leigong in southeastern Guizhou are built on slopes of 30 to 70 degrees. The back half of a house sits on a stone terrace and the front half on posts, while the outermost row of posts hangs free, its ends carved like melons or embroidered balls. The frame is joined with mortise and tenon, without nails, under the direction of a master carpenter. Animals and tools are kept on the lowest level, the family lives in the middle, and grain is stored above. The balcony bench with its outward-curving back is the place to rest, embroider and look out. The roof has gables above hipped eaves with lifted corners, covered in grey tiles or fir bark. The craft has been on China's national heritage list since 2006. A second form follows a museum model of a house from Rongshui in Guangxi: two storeys, a veranda fenced with solid boards, two rows of hanging posts and level eaves. Exact dimensions are inferred, and the hillside itself is not modeled.

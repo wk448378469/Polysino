@@ -1,6 +1,7 @@
 /**
  * Miao stilt house (苗族吊脚楼): a three-storey timber house whose front stands
- * on posts while its back rests on a stone terrace cut into the slope.
+ * on posts while its back rests on a stone terrace cut into the slope. The
+ * two-storey form of Rongshui in Guangxi has a boarded veranda instead.
  * Cultural notes and sources: ./culture.md
  *
  * Meters, Y up, origin at bottom-center, the valley side with the balcony
@@ -25,7 +26,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'miao-stilt-house',
-  version: '0.1.1',
+  version: '0.2.0',
   category: 'dwellings',
   ethnicGroups: ['miao'],
   name: { zh: '苗族吊脚楼', en: 'Miao stilt house' },
@@ -33,13 +34,28 @@ export const meta: AssetMeta = {
     zh: '黔东南雷公山一带苗寨的木楼。房子建在陡坡上：后半边坐在石砌屋基上，前半边由木柱撑起，前檐的柱子悬空不落地，所以叫吊脚楼。下层关牲畜、放杂物，中层住人，上层储粮；堂屋前的「美人靠」长椅是歇息、绣花和远眺的地方。',
     en: 'The timber house of the Miao villages around Mount Leigong in southeastern Guizhou. Built on steep slopes, its back half sits on a stone terrace and its front half on posts, while the outermost posts hang free of the ground. Animals and tools are kept below, the family lives in the middle and grain is stored on top; the bench with a curved back along the balcony is the place to rest, embroider and look out over the valley.',
   },
-  tags: ['dwelling', 'house', 'wood', 'stilts', 'guizhou', 'ich'],
+  tags: ['dwelling', 'house', 'wood', 'stilts', 'guizhou', 'guangxi', 'rongshui', 'ich'],
   dimensions: [12.396, 10.049, 8.985],
   triangleBudget: 5000,
   license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
+  style: {
+    type: 'choice',
+    default: 'leigong',
+    options: ['leigong', 'rongshui'],
+    optionLabels: {
+      leigong: { zh: '黔东南，三层', en: 'Southeastern Guizhou, three storeys' },
+      rongshui: { zh: '广西融水，两层', en: 'Rongshui in Guangxi, two storeys' },
+    },
+    affects: 'geometry',
+    label: { zh: '地方样式', en: 'Regional form' },
+    describe: {
+      zh: '黔东南的三层，堂屋前有美人靠，檐角翘起；融水的两层，外廊用木板围栏，檐口平直，照广西民族博物馆的模型做。',
+      en: 'The Guizhou house has three storeys, a leaning bench and lifted corners. The one from Rongshui, after a model in the Guangxi Museum of Nationalities, has two storeys, a boarded veranda and level eaves.',
+    },
+  },
   bays: {
     type: 'choice',
     default: 'three',
@@ -115,6 +131,7 @@ export const presets = {
   large: { bays: 'five', woodColor: '#6a4128' },
   bark: { roof: 'bark', roofColor: '#6b4f38', woodColor: '#8f6a45', harvest: false },
   level: { site: 'level', bays: 'four', enclosed: false },
+  rongshui: { style: 'rongshui', site: 'level', enclosed: false, harvest: false, woodColor: '#9a6d42', roofColor: '#7d6a55' },
 } satisfies Record<string, Partial<MiaoStiltHouseParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
@@ -122,6 +139,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   large: { zh: '五间大屋', en: 'Five bays' },
   bark: { zh: '杉皮顶', en: 'Bark roof' },
   level: { zh: '平地四间', en: 'Level ground' },
+  rongshui: { zh: '融水两层', en: 'Rongshui' },
 };
 
 /** Thin slab over a grid of points: top face, underside and edges. */
@@ -172,6 +190,7 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
     .zone('chili', '#b3261e')
     .zone('shadow', '#1d1611');
 
+  const rs = p.style === 'rongshui';
   const nb = p.bays === 'three' ? 3 : p.bays === 'four' ? 4 : 5;
   const bay = 3.3;
   const hw = (nb * bay) / 2;
@@ -180,7 +199,8 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
   const zo = 3.5; // line of the hanging posts
   const F1 = 2.3; // living floor
   const F2 = F1 + 2.6; // loft floor
-  const E = F2 + 1.9; // wall plate
+  const E = rs ? F1 + 2.55 : F2 + 1.9; // wall plate
+  const zc = zf - 1.1; // back of the hall recess, and of the Rongshui veranda
   const slope = p.site === 'slope';
   const zt = -0.3; // front of the terrace
   const xs = Array.from({ length: nb + 1 }, (_, i) => -hw + i * bay);
@@ -219,11 +239,11 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
   const Zc = (zo + zb) / 2 + 0.1;
   const Ze = (zo - zb) / 2 + 0.95;
   const ye = E - 0.22;
-  const yr = ye + 3.1;
-  const Xg = hw - 0.25;
-  const Zg = Ze * 0.52;
-  const yg = lerp(yr, ye, 0.6);
-  const lift = 0.34;
+  const yr = ye + (rs ? 2.9 : 3.1);
+  const Xg = rs ? hw - 2 : hw - 0.25;
+  const Zg = Ze * (rs ? 0.3 : 0.52);
+  const yg = lerp(yr, ye, rs ? 0.38 : 0.6);
+  const lift = rs ? 0.04 : 0.34;
   const eave = (u: number) => ye + lift * Math.abs(u) ** 5;
   const roofAt = (x: number, z: number) => {
     const [ax, az] = [Math.abs(x), Math.abs(z - Zc)];
@@ -239,25 +259,30 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
     for (const z of rowsZ) {
       const y0 = slope && z < zt ? F1 - 0.05 : 0.12;
       if (y0 < 1) foot(x, z);
-      const inner = z !== zb && z !== zf && Math.abs(x) < hw - 0.1;
+      const inner = (z !== zb && z !== zf && Math.abs(x) < hw - 0.1) || (rs && z === zf);
       posts.push(pole([x, y0, z], [x, inner ? F1 : roofAt(x, z), z], 0.13, 6));
     }
     posts.push(pole([x, F1 - 0.55, zo], [x, roofAt(x, zo), zo], 0.1, 6));
     beams.push(box([0.13, 0.22, zo - (slope ? zt : zb) + 0.25], [x, F1 - 0.2, (zo + (slope ? zt : zb)) / 2 + 0.1]));
-    beams.push(box([0.11, 0.18, zo - zf + 0.2], [x, F2 - 0.16, (zo + zf) / 2]), box([0.11, 0.16, zo - zf + 0.3], [x, E - 0.2, (zo + zf) / 2]));
+    if (rs) beams.push(box([0.11, 0.16, zo - zc + 0.8], [x, E - 0.24, (zo + zc) / 2 + 0.36]));
+    else beams.push(box([0.11, 0.18, zo - zf + 0.2], [x, F2 - 0.16, (zo + zf) / 2]), box([0.11, 0.16, zo - zf + 0.3], [x, E - 0.2, (zo + zf) / 2]));
   }
   for (const z of slope ? [1, zf, zo] : [zb, -1.5, 0.5, zf, zo]) beams.push(box([hw * 2 + 0.4, 0.2, 0.12], [0, F1 - 0.2, z]));
-  for (const [y, z] of [[F2 - 0.14, zo], [E - 0.14, zo], [E, zf], [E, zb]] as const) beams.push(box([hw * 2 + 0.4, 0.18, 0.12], [0, y, z]));
+  for (const [y, z] of rs ? [[E - 0.14, zo], [E, zc], [E, zb]] as const : [[F2 - 0.14, zo], [E - 0.14, zo], [E, zf], [E, zb]] as const) beams.push(box([hw * 2 + 0.4, 0.18, 0.12], [0, y, z]));
+  // In Rongshui a second row of short posts hangs from the eave beams.
+  const zh = zo + 0.62;
+  if (rs) for (const x of xs) posts.push(pole([x, E - 0.62, zh], [x, roofAt(x, zh), zh], 0.08, 6));
   wood('posts', posts, 0.82);
   wood('beams', beams, 0.72);
   b.add('footings', combine(footings), 'stone', { shade: 0.9 });
   // Carved melon finials on the hanging posts
-  wood('hanging_finials', xs.map((x) => lathe([[0, F1 - 0.92], [0.145, F1 - 0.74], [0.07, F1 - 0.58], [0.1, F1 - 0.53]], 5).translate(x, 0, zo)), 1.12);
+  const finial = (x: number, y: number, z: number) => lathe([[0, y - 0.39], [0.145, y - 0.21], [0.07, y - 0.05], [0.1, y]], 5).translate(x, 0, z);
+  wood('hanging_finials', xs.flatMap((x) => rs ? [finial(x, F1 - 0.53, zo), finial(x, E - 0.6, zh)] : [finial(x, F1 - 0.53, zo)]), 1.12);
 
   // Floors
   wood('floors', [
     box([hw * 2 + 0.3, 0.08, zo - (slope ? zt : zb) + 0.25], [0, F1 - 0.04, (zo + (slope ? zt : zb)) / 2 + 0.1]),
-    box([hw * 2 + 0.3, 0.08, zo - zb + 0.2], [0, F2 - 0.04, (zo + zb) / 2 + 0.1]),
+    ...(rs ? [] : [box([hw * 2 + 0.3, 0.08, zo - zb + 0.2], [0, F2 - 0.04, (zo + zb) / 2 + 0.1])]),
   ], 1.05);
 
   // Plank walls with battens; the middle bay opens onto the bench
@@ -267,32 +292,36 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
   const lattice: BufferGeometry[] = [];
   const mid = (nb - 1) / 2;
   const hall = Math.floor(mid);
-  for (const [f, top] of [[F1, F2], [F2, E]] as const) {
+  for (const [f, top] of rs ? [[F1, E]] as const : [[F1, F2], [F2, E]] as const) {
     const h = top - f;
     const y = f + h / 2;
     walls.push(box([hw * 2, h, 0.07], [0, y, zb]));
-    for (const s of [-1, 1]) walls.push(box([0.07, h, zf - zb], [s * hw, y, (zf + zb) / 2]));
-    for (const s of [-1, 1]) for (let i = 1; i < 8; i++) if (i % 2 || f === F1) battens.push(trim([0.03, h, 0.05], [s * (hw + 0.04), y, lerp(zb, zf, i / 8)], 0, s));
+    // The first bay in Rongshui is a room boarded out to the edge of the veranda.
+    const end = (s: number) => rs ? (s < 0 ? zo : zc) : zf;
+    for (const s of [-1, 1]) walls.push(box([0.07, h, end(s) - zb], [s * hw, y, (end(s) + zb) / 2]));
+    for (const s of [-1, 1]) for (let i = 1; i < 8; i++) if (i % 2 || f === F1) battens.push(trim([0.03, h, 0.05], [s * (hw + 0.04), y, lerp(zb, end(s), i / 8)], 0, s));
     for (let i = 0; i < nb * 3; i++) battens.push(trim([0.05, h, 0.03], [lerp(-hw, hw, (i + 0.5) / (nb * 3)), y, zb - 0.045], 2, -1));
     for (let i = 0; i < nb; i++) {
       const x = xs[i]! + bay / 2;
       if (f === F1 && i === hall) {
         // Recessed hall front with double doors
-        const z = zf - 1.1;
+        const z = zc;
         walls.push(box([bay, h, 0.07], [x, y, z]));
-        for (const s of [-1, 1]) walls.push(box([0.07, h, 1.1], [x + s * (bay / 2 - 0.05), y, zf - 0.55]));
+        if (!rs) for (const s of [-1, 1]) walls.push(box([0.07, h, 1.1], [x + s * (bay / 2 - 0.05), y, zf - 0.55]));
         for (const s of [-1, 1]) lattice.push(box([0.62, 1.95, 0.06], [x + s * 0.33, f + 1.0, z + 0.06]));
         darks.push(box([0.03, 1.95, 0.03], [x, f + 1.0, z + 0.085]));
         continue;
       }
-      walls.push(box([bay, h, 0.07], [x, y, zf]));
-      for (const s of [-1, 1]) battens.push(trim([0.05, h, 0.03], [x + s * 1.05, y, zf + 0.045], 2));
+      const z = !rs ? zf : i ? zc : zo;
+      walls.push(box([bay, h, 0.07], [x, y, z]));
+      if (rs && !i) walls.push(box([0.07, h, zo - zc], [xs[1]!, y, (zo + zc) / 2]));
+      for (const s of [-1, 1]) battens.push(trim([0.05, h, 0.03], [x + s * 1.05, y, z + 0.045], 2));
       const [ww, wh] = f === F1 ? [1.15, 1.05] : [0.95, 0.7];
       const wy = f === F1 ? f + 1.4 : f + 1.05;
-      darks.push(box([ww, wh, 0.04], [x, wy, zf + 0.03]));
+      darks.push(box([ww, wh, 0.04], [x, wy, z + 0.03]));
       for (const k of [-1, 1]) {
-        lattice.push(trim([ww + 0.14, 0.07, 0.06], [x, wy + (k * wh) / 2, zf + 0.06], 2), trim([0.07, wh, 0.06], [x + (k * ww) / 2, wy, zf + 0.06], 2));
-        lattice.push(trim([0.035, wh, 0.03], [x + (k * ww) / 6, wy, zf + 0.06], 2), trim([ww, 0.035, 0.03], [x, wy + (k * wh) / 6, zf + 0.06], 2));
+        lattice.push(trim([ww + 0.14, 0.07, 0.06], [x, wy + (k * wh) / 2, z + 0.06], 2), trim([0.07, wh, 0.06], [x + (k * ww) / 2, wy, z + 0.06], 2));
+        lattice.push(trim([0.035, wh, 0.03], [x + (k * ww) / 6, wy, z + 0.06], 2), trim([ww, 0.035, 0.03], [x, wy + (k * wh) / 6, z + 0.06], 2));
       }
     }
   }
@@ -306,6 +335,11 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
   const bench: BufferGeometry[] = [];
   for (let i = 0; i < nb; i++) {
     const [x0, x1] = [xs[i]!, xs[i + 1]!];
+    if (rs) {
+      // Solid boards between the posts, framed by a rail above and below.
+      if (i) rails.push(box([bay, 0.62, 0.05], [(x0 + x1) / 2, F1 + 0.45, zo]), box([bay, 0.13, 0.1], [(x0 + x1) / 2, F1 + 0.82, zo]), box([bay, 0.14, 0.1], [(x0 + x1) / 2, F1 + 0.08, zo]));
+      continue;
+    }
     if (i === hall) {
       const seat = box([bay - 0.2, 0.06, 0.42], [(x0 + x1) / 2, F1 + 0.45, zo - 0.2]);
       bench.push(seat, box([bay - 0.2, 0.4, 0.05], [(x0 + x1) / 2, F1 + 0.22, zo - 0.02]));
@@ -321,9 +355,17 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
     }
     rails.push(box([bay, 0.07, 0.07], [(x0 + x1) / 2, F2 + 0.85, zo]), box([bay, 0.05, 0.05], [(x0 + x1) / 2, F2 + 0.45, zo]));
   }
-  for (const s of [-1, 1]) rails.push(box([0.06, 0.07, zo - zf], [s * hw, F1 + 0.95, (zo + zf) / 2]), box([0.06, 0.07, zo - zf], [s * hw, F2 + 0.85, (zo + zf) / 2]));
+  if (!rs) for (const s of [-1, 1]) rails.push(box([0.06, 0.07, zo - zf], [s * hw, F1 + 0.95, (zo + zf) / 2]), box([0.06, 0.07, zo - zf], [s * hw, F2 + 0.85, (zo + zf) / 2]));
   wood('railings', rails, 0.95);
-  wood('leaning_bench', bench, 1.18);
+  if (!rs) wood('leaning_bench', bench, 1.18);
+  else {
+    // A flight of steps climbs to the open end of the veranda.
+    const z = (zo + zc) / 2, n = 9, run = 2.3, at = (t: number): [number, number] => [hw + 0.1 + run * (1 - t), F1 * t];
+    wood('stairs', [
+      ...[-1, 1].map((s) => loft([0, 1].map((t) => { const [x, y] = at(t); return { at: [x, y + (t ? -0.12 : 0.08), z + s * 0.5] as Vector3Tuple, rx: 0.035, ry: 0.1 }; }), { rect: true, side: [0, 0, 1] })),
+      ...Array.from({ length: n }, (_, i) => { const [x, y] = at((i + 0.6) / n); return box([0.27, 0.05, 1.02], [x, y, z]); }),
+    ], 0.95);
+  }
 
   if (p.enclosed) {
     const pen: BufferGeometry[] = [];
@@ -380,7 +422,7 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
         const u = lerp(-0.93, 0.93, i / (m - 1));
         const z = u * Ze;
         const k0 = Math.max(0, (Math.abs(z) - Zg) / (Ze - Zg));
-        rolls.push(loft([k0, 1].map((k) => ({ at: [s * lerp(Xg, Xe, k), lerp(yg, eave(k === 1 ? u : 1), k) + 0.035, Zc + z] as Vector3Tuple, rx: 0.07, ry: 0.06 })), { sides: 3, side: [0, 0, 1], capStart: false, capEnd: false }));
+        rolls.push(loft([k0, 1].map((k) => ({ at: [s * lerp(Xg, Xe, k), lerp(yg, eave(k === 1 ? u : 1), k) + 0.035, Zc + z] as Vector3Tuple, rx: 0.07, ry: 0.06 })), { sides: 3, side: [0, 0, -s], capStart: false, capEnd: false }));
       }
     }
   } else {
@@ -401,15 +443,17 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
   }
   b.add('roof_rolls', combine(rolls), 'roof', { shade: 0.84 });
   // Ridge with raised ends, and the hips
-  const ridge = [-1, -0.9, -0.7, 0, 0.7, 0.9, 1].map((u) => ({ at: [u * (X0 + 0.12), yr + 0.08 + 0.16 * Math.abs(u) ** 6, Zc] as Vector3Tuple, rx: 0.1, ry: 0.13 }));
+  const ridge = [-1, -0.9, -0.7, 0, 0.7, 0.9, 1].map((u) => ({ at: [u * (X0 + 0.12), yr + 0.08 + (rs ? 0.05 : 0.16) * Math.abs(u) ** 6, Zc] as Vector3Tuple, rx: 0.1, ry: 0.13 }));
   const hips: BufferGeometry[] = [loft(ridge, { rect: true, side: [0, 0, 1] })];
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
       hips.push(loft([
         { at: [sx * X0, yr + 0.05, Zc], rx: 0.08, ry: 0.07 },
         { at: [sx * X0, yg + 0.07, Zc + sz * Zg], rx: 0.08, ry: 0.07 },
-        { at: [sx * (Xe - 0.25), lerp(yg, ye, 0.82) + 0.2, Zc + sz * (Ze - 0.3)], rx: 0.08, ry: 0.07 },
-        { at: [sx * (Xe + 0.06), ye + lift + 0.14, Zc + sz * (Ze + 0.06)], rx: 0.05, ry: 0.05 },
+        rs ? { at: [sx * lerp(X0, Xe, 0.5), lerp(yg, eave(1), 0.5) + 0.05, Zc + sz * lerp(Zg, Ze, 0.5)], rx: 0.08, ry: 0.07 }
+          : { at: [sx * (Xe - 0.25), lerp(yg, ye, 0.82) + 0.2, Zc + sz * (Ze - 0.3)], rx: 0.08, ry: 0.07 },
+        rs ? { at: [sx * (Xe + 0.03), eave(1) + 0.03, Zc + sz * (Ze + 0.03)], rx: 0.07, ry: 0.07 }
+          : { at: [sx * (Xe + 0.06), ye + lift + 0.14, Zc + sz * (Ze + 0.06)], rx: 0.05, ry: 0.05 },
       ], { sides: 4, side: [sx, 0, -sz] }));
     }
   }
@@ -428,10 +472,10 @@ export function createAsset(input: Partial<MiaoStiltHouseParams> = {}) {
     const maize: BufferGeometry[] = [];
     const chili: BufferGeometry[] = [];
     for (let i = 0; i < nb; i++) {
-      if (i === hall) continue;
+      if (rs ? !i : i === hall) continue;
       for (let j = 0; j < 4; j++) {
         const x = lerp(xs[i]! + 0.45, xs[i + 1]! - 0.45, j / 3);
-        const top = F2 - 0.2;
+        const top = (rs ? E : F2) - 0.2;
         const len = 0.75 + 0.2 * hash3(i, j, 0, 3);
         const r = j % 2 ? 0.07 : 0.1;
         (j % 2 ? chili : maize).push(loft([{ at: [x, top, zo - 0.07], rx: r * 0.4, ry: r * 0.4 }, { at: [x, top - len * 0.35, zo - 0.07], rx: r, ry: r }, { at: [x, top - len, zo - 0.07], rx: r * 0.45, ry: r * 0.45 }], { sides: 4, capStart: false }));

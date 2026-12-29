@@ -1232,6 +1232,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
     return undefined;
   },
+  'miao-stilt-house': p => p.style === 'rongshui' ? {
+    zh: '广西融水的吊脚楼只有两层。廊子用整块木板围栏，左边一间封到廊边，开着一扇窗。檐下和楼板下各垂着一排雕花短柱。',
+    en: 'The house from Rongshui in Guangxi has only two storeys. Solid boards fence its veranda, and the room on the left comes out to the edge with a window. Carved posts hang in two rows, below the eaves and below the floor.',
+  } : undefined,
   'maonan-wood-mask': p => p.role === 'fairy' ? {
     zh: '花林仙官眉心点着红，两颊绯红。冠上一排笑脸娃娃，娃娃之间长着叶子，两侧各有一朵花。',
     en: 'The Flower Grove Fairy has a red dot between her brows and rosy cheeks. Leaves grow between the smiling children on her crown, and a flower sits at each side.',

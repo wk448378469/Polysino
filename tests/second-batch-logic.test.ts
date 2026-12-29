@@ -2714,6 +2714,24 @@ describe('buildings that stand on posts', () => {
   }, 30000);
 });
 
+describe('Miao stilt house', () => {
+  it.each(['leigong', 'rongshui'])('shows tile rolls on all four slopes of the %s roof', style => {
+    const g = make('miao-stilt-house', { style }), sides = new Box3().setFromObject(part(g, 'roof_right')).getCenter(new Vector3());
+    const rolls = (at: (t: number) => [number, number, number]) => Array.from({ length: 200 }, (_, i) => hits(g, at(i / 199), [0, -1, 0])[0]?.object.name).filter(n => n === 'roof_rolls').length;
+    for (const s of [-1, 1]) {
+      expect(rolls(t => [s * (sides.x + .3), 20, -1.5 + 3 * t]), `side ${s}`).toBeGreaterThan(10);
+      expect(rolls(t => [-2 + 4 * t, 20, s * 2 + (s > 0 ? 0 : -.2)]), `slope ${s}`).toBeGreaterThan(10);
+    }
+  });
+  it('keeps the Rongshui veranda open behind its boards', () => {
+    const g = make('miao-stilt-house', { style: 'rongshui' });
+    const railing = new Box3().setFromObject(part(g, 'railings')), x = railing.getCenter(new Vector3()).x + .8;
+    expect(hits(g, [x, railing.max.y - .3, 20], [0, 0, -1])[0]!.object.name).toBe('railings');
+    const beyond = hits(g, [x, railing.max.y + .5, railing.max.z + .1], [0, 0, -1])[0]!;
+    expect(railing.max.z - beyond.point.z).toBeGreaterThan(1);
+  });
+});
+
 describe('small parts that must be held', () => {
   const variants = (id: string) => [{}, ...Object.entries(asset(id).params).flatMap(([key, d]) =>
     (d.type === 'choice' ? d.options : d.type === 'toggle' ? [true, false] : d.type === 'range' ? [d.min, d.max] : []).map(v => ({ [key]: v })))];

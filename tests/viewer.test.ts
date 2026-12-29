@@ -188,6 +188,7 @@ describe('collection', () => {
     ['deang-water-drum', { size: 'small' }, '小水鼓系着布背带', 'A cloth strap hangs'],
     ['deang-water-drum', { mud: false }, '还没抹黄泥', 'No clay has been spread'],
     ['wa-silver-box', { lid: 'bosses' }, '西双版纳傣族的槟榔盒', 'betel box of the Dai'],
+    ['miao-stilt-house', { style: 'rongshui' }, '整块木板', 'Solid boards'],
     ['maonan-wood-mask', { role: 'fairy' }, '眉心点着红', 'red dot between her brows'],
     ['tu-nadun-mask', { role: 'ox' }, '代表农民', 'stands for the farmers'],
     ['tu-nadun-mask', { role: 'tiger' }, '虎脸通红', 'red forehead'],
