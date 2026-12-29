@@ -17,6 +17,7 @@ import {
   loft,
   resolveParams,
   rod,
+  triMesh,
   type AssetMeta,
   type Localized,
   type ParamValues,
@@ -24,7 +25,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'gayageum',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'instruments',
   ethnicGroups: ['korean'],
   name: { zh: '伽倻琴', en: 'Gayageum (Korean zither)' },
@@ -81,7 +82,14 @@ export const params = defineParams({
     default: true,
     affects: 'geometry',
     label: { zh: '琴首镶嵌', en: 'Head inlay' },
-    describe: { zh: '琴首的浅色镶边和圆点装饰。', en: 'Pale edging and dots inlaid on the head.' },
+    describe: { zh: '琴首的浅色镶边，里面一轮圆日、一弯新月。', en: 'Pale edging inlaid on the head, around a sun and a crescent moon.' },
+  },
+  painting: {
+    type: 'toggle',
+    default: true,
+    affects: 'geometry',
+    label: { zh: '描金竹叶', en: 'Gold bamboo' },
+    describe: { zh: '面板靠近琴首处用金色描几丛竹叶；羊耳头古琴没有。', en: 'Sprays of bamboo painted in gold on the top near the head. The court form has none.' },
   },
   topColor: {
     type: 'color',
@@ -141,6 +149,8 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
     .zone('bridges', p.bridgeColor)
     .zone('strings', p.stringColor)
     .zone('cords', p.cordColor)
+    .zone('gold', '#c9a648')
+    .zone('wrap', '#d2481f')
     .zone('shadow', '#1c1410');
 
   const court = p.strings === 'court';
@@ -209,6 +219,20 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
     ...ks.map((k): [number, number] => [k * half(x), topY(x, k * half(x)) + lift]),
     [-half(x) * 0.96, feet],
   ];
+  /** Height of the faceted top itself, which runs straight between the ridge lines. */
+  const facetY = (x: number, z: number) => {
+    const k = Math.max(-1, Math.min(1, z / half(x)));
+    const j = Math.max(1, ks.findIndex((v) => v <= k));
+    const [k0, k1] = [ks[j - 1]!, ks[j]!];
+    return lerp(topY(x, k0 * half(x)), topY(x, k1 * half(x)), (k - k0) / (k1 - k0));
+  };
+  /** A flat painted or inlaid figure: a fan of (x, z) points laid on the top, facing up. */
+  const laid = (pts: [number, number][], lift: number) => pts.slice(1, -1).flatMap((q, i) => {
+    const t = [pts[0]!, q, pts[i + 2]!];
+    const [a, c, d] = t as [[number, number], [number, number], [number, number]];
+    if ((c[1] - a[1]) * (d[0] - a[0]) - (c[0] - a[0]) * (d[1] - a[1]) < 0) t.reverse();
+    return [t.map(([x, z]): Vector3Tuple => [x, facetY(x, z) + lift, z])];
+  });
   const slab = (x0: number, x1: number, lift: number) => {
     const g = extrudeFront([...endProfile((x0 + x1) / 2, lift)], x1 - x0);
     g.rotateY(-Math.PI / 2);
@@ -243,8 +267,30 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
     const parts: BufferGeometry[] = [];
     for (const x of [HEAD + 0.03, hl - 0.012]) for (let i = 0; i < 4; i++) parts.push(bar(x, x, lerp(-w, w, i / 4), lerp(-w, w, (i + 1) / 4)));
     for (const s of [-1, 1]) parts.push(bar(HEAD + 0.03, hl - 0.012, s * w, s * w));
-    for (const s of [-1, 1]) parts.push(rod([xm + 0.01, topY(xm, s * w * 0.5) + 0.001, s * w * 0.5], [xm + 0.01, topY(xm, s * w * 0.5) + 0.0055, s * w * 0.5], 0.008, 8));
     b.add('head_inlay', combine(parts), 'strings');
+    // Seen from the head: the sun on the left, a crescent moon on the right.
+    const at = (s: number, r: number, a: number, off = 0): [number, number] => [xm + 0.01 + Math.cos(a) * r + off, s * half(xm) * 0.4 + Math.sin(a) * r];
+    const arc = Array.from({ length: 7 }, (_, i) => Math.PI / 2 + (i / 6) * Math.PI);
+    const inner = (a: number): [number, number] => { const [x, z] = at(-1, 0.0088, a); return [lerp(xm + 0.01, x, 0.45), z]; };
+    b.add('sun_moon', triMesh([
+      ...laid(Array.from({ length: 9 }, (_, i) => at(1, 0.0085, (i / 9) * Math.PI * 2)), 0.004),
+      ...arc.slice(1).flatMap((a, i) => laid([at(-1, 0.0088, arc[i]!), at(-1, 0.0088, a), inner(a), inner(arc[i]!)], 0.004)),
+    ]), 'strings');
+  }
+
+  if (p.painting && !court) {
+    // Sprays of bamboo leaves; each keeps to one facet of the arched top.
+    const leaves: Vector3Tuple[][] = [];
+    const sprays: [number, number, number][] = [[0.05, 0, 0.3], [0.075, 0.4, 0.9], [0.085, -0.4, -0.7], [0.115, 0, 2.9], [0.135, 0.4, 2.2], [0.14, -0.4, -2.4], [0.165, 0, -0.4], [0.105, 0.4, -1.9], [0.115, -0.4, 1.5]];
+    for (const [dx, k, turn] of sprays) for (const fan of [-0.75, 0, 0.75]) {
+      const x = HEAD - 0.03 - dx, z = k * half(x), a = turn + fan, len = fan ? 0.021 : 0.025;
+      const q = (d: number, e: number): [number, number] => {
+        const px = x + Math.cos(a) * d - Math.sin(a) * e, pz = z + Math.sin(a) * d + Math.cos(a) * e, h = half(px) * 0.195;
+        return [px, Math.max(k * half(px) - h, Math.min(k * half(px) + h, pz))];
+      };
+      leaves.push(...laid([q(0.001, 0), q(len * 0.45, 0.0032), q(len, 0), q(len * 0.45, -0.0032)], 0.0007));
+    }
+    b.add('gold_bamboo', triMesh(leaves), 'gold');
   }
 
   // Strings run from the nut near the head, over the bridges, to the tail.
@@ -286,6 +332,8 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
     // Knotted loops, cords to the tail, and the spare cord coiled on top.
     const knots: BufferGeometry[] = [];
     const cords: BufferGeometry[] = [];
+    const wraps: BufferGeometry[] = [];
+    const holes: Vector3Tuple[][] = [];
     for (let i = 0; i < n; i++) {
       const z = -spread(tailX, i);
       const y = topY(tailX, z);
@@ -297,8 +345,15 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
         const lip: Vector3Tuple = [edge, topY(edge, zb) + 0.0045, zb];
         cords.push(rod(from, lip, 0.003, 3), rod(lip, [tb - 0.052, feet + side + 0.0155, zb * 0.66], 0.003, 3));
       } else {
-        const x = tb + 0.05, ze = -spread(x, i);
-        cords.push(rod(from, [x, topY(x, ze) + 0.006, ze], 0.003, 3));
+        // Over the edge of the tail plate and down through its row of holes.
+        const edge = tb + 0.067, hole = tb + 0.036, zh = -spread(hole, i) * 0.88, ze = lerp(zh, z, 0.17);
+        const plateY = (x: number, v: number) => facetY(x, v / 1.086) + 0.005;
+        cords.push(loft([from, [edge, plateY(edge, ze) + 0.0032, ze] as Vector3Tuple, [hole, plateY(hole, zh) + 0.0004, zh] as Vector3Tuple].map((at) => ({ at, rx: 0.003, ry: 0.003 })), { sides: 3, capStart: false, capEnd: false }));
+        const ring = Array.from({ length: 6 }, (_, j): [number, number] => [hole + Math.cos(j * Math.PI / 3) * 0.0048, zh + Math.sin(j * Math.PI / 3) * 0.0048]);
+        holes.push(...laid(ring, 0).map((t) => t.map(([x, , v]): Vector3Tuple => [x, plateY(x, v) + 0.0006, v])));
+        // Bright thread binds each cord just behind its knot.
+        const along = (t: number): Vector3Tuple => [lerp(from[0], edge, t), lerp(from[1], plateY(edge, ze) + 0.0032, t), lerp(z, ze, t)];
+        wraps.push(rod(along(0), along(0.26), 0.0039, 3));
       }
     }
     b.add('string_knots', combine(knots), 'strings', { shade: 0.8 });
@@ -312,7 +367,18 @@ export function createAsset(input: Partial<GayageumParams> = {}) {
         { sides: 4, side: [0, 1, 0] },
       );
     b.add('cords', combine(cords), 'cords');
-    b.add('cord_coil', combine([coil(0.05, 0.0125, 0.9), coil(0.042, 0.021, 1)]), 'cords', { shade: 1.15 });
+    if (court) b.add('cord_coil', combine([coil(0.05, 0.0125, 0.9), coil(0.042, 0.021, 1)]), 'cords', { shade: 1.15 });
+    else {
+      b.add('cord_wraps', combine(wraps), 'wrap');
+      b.add('tail_holes', triMesh(holes), 'shadow');
+      // The spare cord is plaited into one broad flat knot that almost fills the tail.
+      const mid = tb + 0.122, N = 21;
+      b.add('cord_coil', loft(Array.from({ length: N + 1 }, (_, i) => {
+        const t = (i / N) * Math.PI * 2;
+        const x = mid + (Math.sin(t) + 2 * Math.sin(2 * t)) * 0.0165, z = (Math.cos(t) - 2 * Math.cos(2 * t) + 0.47) * 0.031;
+        return { at: [x, topY(mid, z) + 0.0165 - Math.sin(3 * t) * 0.005, z] as Vector3Tuple, rx: 0.004, ry: 0.0145 };
+      }), { rect: true, side: [0, 1, 0], capStart: false, capEnd: false }), 'cords', { shade: 1.15 });
+    }
   } else {
     b.add('tuning_pins', combine(Array.from({ length: n }, (_, i) => {
       const x = -hl + 0.045 + (i % 2) * 0.016;

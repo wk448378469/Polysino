@@ -212,6 +212,38 @@ describe('instrument structural logic', () => {
     expect(width({ strings: 'court' }, 'tail')).toBeCloseTo(0.415, 1);
   });
 
+  it('ties the sanjo gayageum through its tail plate and paints its top', () => {
+    const asset = assets.find((candidate) => candidate.meta.id === 'gayageum')!;
+    const box = (input: object, name: string) => mergedBox(meshes(asset.createAsset(input)), (part) => part === name);
+    for (const length of [1.36, 1.44, 1.7]) {
+      const [tail, cords, knots, wraps, coil] = ['tail', 'cords', 'string_knots', 'cord_wraps', 'cord_coil'].map((name) => box({ length }, name)!);
+      // The cords pass the edge of the tail plate and end within it.
+      expect(cords!.min.x).toBeLessThan(tail!.max.x - 0.02);
+      expect(cords!.min.x).toBeGreaterThan(tail!.min.x + 0.02);
+      expect(gap(wraps!, knots!, 'x')).toBeLessThan(0.002);
+      // The plaited cord lies on the cords, between the holes and the bright thread, inside the body's width.
+      expect(coil!.min.y).toBeLessThan(cords!.max.y);
+      expect(coil!.max.x).toBeLessThan(wraps!.min.x + 0.004);
+      expect(coil!.max.z - coil!.min.z).toBeGreaterThan(0.15);
+      expect(coil!.max.z - coil!.min.z).toBeLessThan(0.21);
+      expect(Math.abs(coil!.max.z + coil!.min.z)).toBeLessThan(0.02);
+    }
+    // Every leaf is seen from above, just over the wood.
+    const root = asset.createAsset();
+    root.updateMatrixWorld(true);
+    const leaves = root.getObjectByName('gold_bamboo') as Mesh, top = root.getObjectByName('soundboard')!;
+    const pos = leaves.geometry.getAttribute('position');
+    for (let i = 0; i < pos.count; i += 3) {
+      const c = [0, 1, 2].reduce((v, j) => v.add(new Vector3().fromBufferAttribute(pos, i + j)), new Vector3()).divideScalar(3).applyMatrix4(leaves.matrixWorld);
+      const ray = new Raycaster(new Vector3(c.x, 1, c.z), new Vector3(0, -1, 0));
+      const lift = ray.intersectObject(top)[0]!.distance - ray.intersectObject(leaves)[0]!.distance;
+      expect(lift).toBeGreaterThan(0.0002);
+      expect(lift).toBeLessThan(0.0015);
+    }
+    expect(box({ painting: false }, 'gold_bamboo')).toBeUndefined();
+    expect(box({ strings: 'court', length: 1.65 }, 'gold_bamboo')).toBeUndefined();
+  });
+
   it('keeps each gayageum string on its own movable bridge', () => {
     const asset = assets.find((candidate) => candidate.meta.id === 'gayageum')!;
     for (const input of [{ strings: 'twelve' }, { strings: 'court', length: 1.65 }, { strings: 'eighteen' }] as const) {
