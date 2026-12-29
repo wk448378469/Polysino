@@ -124,7 +124,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Dong drum tower](packages/assets/architecture/dong-drum-tower/culture.md) | Architecture | tiers of eaves (odd), four/eight/changing plan, honeycomb brackets, hearth, painted frieze |
-| [Dong wind-and-rain bridge](packages/assets/architecture/dong-wind-rain-bridge/culture.md) | Architecture | spans, span length, pavilion tiers, skirt roof |
+| [Dong wind-and-rain bridge](packages/assets/architecture/dong-wind-rain-bridge/culture.md) | Architecture | spans, span length, pavilion tiers, skirt roof, white tops |
 | [Dong pipa (lute)](packages/assets/instruments/dong-pipa/culture.md) | Instruments | size, box shape, three to five strings, red silk |
 
 ### Dai, De’ang and Achang

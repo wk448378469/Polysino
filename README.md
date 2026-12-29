@@ -124,7 +124,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [侗族鼓楼](packages/assets/architecture/dong-drum-tower/culture.md) | 建筑 | 重檐层数（单数）、四角/八角/四角变八角、蜂窝斗拱、火塘、檐板彩绘 |
-| [侗族风雨桥](packages/assets/architecture/dong-wind-rain-bridge/culture.md) | 建筑 | 桥孔数、孔跨、桥亭檐层、桥身披檐 |
+| [侗族风雨桥](packages/assets/architecture/dong-wind-rain-bridge/culture.md) | 建筑 | 桥孔数、孔跨、桥亭檐层、桥身披檐、白色亭顶 |
 | [侗族琵琶](packages/assets/instruments/dong-pipa/culture.md) | 乐器 | 大中小、音箱形状、三至五弦、红绸花 |
 
 ### 傣族、德昂族、阿昌族

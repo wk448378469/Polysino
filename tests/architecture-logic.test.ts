@@ -90,6 +90,28 @@ describe('Dong tower and bridge eaves', () => {
 });
 
 describe('Dong bridge supports', () => {
+  it.each(['one', 'two', 'three', 'four'] as const)('ends the bridge in two gabled pavilions that hide the gallery roof for %s span(s)', spans => {
+    const n = ['one', 'two', 'three', 'four'].indexOf(spans) + 1;
+    for (const span of [9, 14, 18]) for (const tiers of [2, 4]) {
+      const g = bridge({ span, spans, tiers });
+      // Looking in from either end, the gable is wood under white boards.
+      for (const s of [-1, 1]) {
+        const top = bounds(g, 'pavilion_gables').max.y - .3;
+        const seen = new Raycaster(new Vector3(s * 60, top, .02), new Vector3(-s, 0, 0)).intersectObjects(g.children)[0]!;
+        expect(seen.object.name).toBe('pavilion_gables');
+        // The gallery's own gable never shows below it.
+        for (const y of [.05, .4, .8]) {
+          const hit = new Raycaster(new Vector3(s * 60, bounds(g, 'gallery_roof').max.y - y, .3), new Vector3(-s, 0, 0)).intersectObjects(g.children)[0];
+          expect(hit?.object.name).not.toBe('gallery_gables');
+        }
+      }
+      expect(Boolean(g.getObjectByName('pavilion_tops'))).toBe(n > 1);
+      // Neighboring pavilions keep apart.
+      if (n > 1) expect(bounds(g, 'pavilion_boards').max.x - n * span / 2).toBeLessThan(span / 2);
+    }
+    expect(bridge({ spans, whiteTops: false }).getObjectByName('pavilion_tops')).toBeUndefined();
+  });
+
   it.each(['one', 'two', 'three', 'four'] as const)('seats all three log courses between piers and deck for %s span(s)', spans => {
     const n = ['one', 'two', 'three', 'four'].indexOf(spans) + 1;
     for (const span of [9, 14, 18]) {

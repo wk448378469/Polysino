@@ -21,6 +21,7 @@ import {
   polygonWall,
   quadMesh,
   resolveParams,
+  triMesh,
   type AssetMeta,
   type Localized,
   type ParamValues,
@@ -28,7 +29,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'dong-wind-rain-bridge',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'architecture',
   ethnicGroups: ['dong'],
   name: { zh: '侗族风雨桥', en: 'Dong wind-and-rain bridge' },
@@ -37,7 +38,7 @@ export const meta: AssetMeta = {
     en: 'The roofed bridges of the Dong, named for the shelter they give from wind and rain, and also called flower bridges. Boat-shaped piers of dressed stone carry layers of fir logs that reach out to hold the deck. A long gallery with benches on both sides covers the deck, and a pavilion of several tiers stands over every pier. Like a drum tower it is joined with mortise and tenon, without nails.',
   },
   tags: ['architecture', 'bridge', 'wood', 'stone', 'village', 'guangxi', 'guizhou', 'ich'],
-  dimensions: [64, 12, 8],
+  dimensions: [64.075, 14.75, 8.64],
   triangleBudget: 5000,
   license: 'CC-BY-4.0',
 };
@@ -85,6 +86,13 @@ export const params = defineParams({
     label: { zh: '桥身披檐', en: 'Skirt roof' },
     describe: { zh: '栏杆外侧向下的一道披檐，护住下面的木梁。', en: 'A narrow roof below the railings that keeps rain off the timber beams.' },
   },
+  whiteTops: {
+    type: 'toggle',
+    default: true,
+    affects: 'geometry',
+    label: { zh: '白色亭顶', en: 'White pavilion tops' },
+    describe: { zh: '中间几座桥亭的尖顶刷白，程阳桥就是这样；关闭后和其他瓦面同色。', en: 'The pointed tops of the middle pavilions are whitened, as on the Chengyang bridge. Turn off for plain tiles.' },
+  },
   woodColor: {
     type: 'color',
     default: '#4e3426',
@@ -117,7 +125,7 @@ export const presets = {
   grand: {},
   village: { spans: 'two', span: 11, tiers: 2 },
   single: { spans: 'one', span: 12, tiers: 2, skirt: false },
-  pale: { spans: 'three', woodColor: '#6b4a33', roofColor: '#5c5f60' },
+  pale: { spans: 'three', whiteTops: false, woodColor: '#6b4a33', roofColor: '#5c5f60' },
 } satisfies Record<string, Partial<DongWindRainBridgeParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
@@ -171,6 +179,7 @@ export function createAsset(input: Partial<DongWindRainBridgeParams> = {}) {
     .zone('roof', p.roofColor)
     .zone('trim', p.trimColor)
     .zone('stone', p.stoneColor)
+    .zone('gourd', '#c98a35')
     .zone('shadow', '#1d1612');
 
   const spans = SPANS[p.spans];
@@ -242,11 +251,13 @@ export function createAsset(input: Partial<DongWindRainBridgeParams> = {}) {
   const beamTop = yr + (ye - yr) * hz / ze - .08;
   b.add('gallery_beams', combine([-1, 1].map(s =>
     box([len, beamTop - (D + 2.7), .22], [0, (beamTop + D + 2.7) / 2, s * hz]))), 'wood');
-  b.add('gallery_roof', combine([sheet(ends[0] - 0.4, ends[1] + 0.4, [0, yr], [ze, ye]), sheet(ends[0] - 0.4, ends[1] + 0.4, [0, yr], [-ze, ye])]), 'roof');
+  // The roof stops inside the end pavilions, whose lowest eaves take over.
+  const roofEnds = [xs[0]! - 1.2, xs[spans]! + 1.2] as const;
+  b.add('gallery_roof', combine([sheet(roofEnds[0], roofEnds[1], [0, yr], [ze, ye]), sheet(roofEnds[0], roofEnds[1], [0, yr], [-ze, ye])]), 'roof');
   b.add('gallery_trim', combine([
-    box([len + 0.8, 0.12, 0.08], [0, ye - 0.06, ze]),
-    box([len + 0.8, 0.12, 0.08], [0, ye - 0.06, -ze]),
-    box([len + 0.8, 0.16, 0.16], [0, yr + 0.02, 0]),
+    box([roofEnds[1] - roofEnds[0], 0.12, 0.08], [0, ye - 0.06, ze]),
+    box([roofEnds[1] - roofEnds[0], 0.12, 0.08], [0, ye - 0.06, -ze]),
+    box([roofEnds[1] - roofEnds[0], 0.16, 0.16], [0, yr + 0.02, 0]),
   ]), 'trim');
   b.add('gallery_ceiling', quadMesh([[[ends[0], D + 2.7, -hz], [ends[1], D + 2.7, -hz], [ends[1], D + 2.7, hz], [ends[0], D + 2.7, hz]]]), 'shadow', { shade: 1.5 });
   const gable = (x: number, s: number) => {
@@ -255,7 +266,7 @@ export function createAsset(input: Partial<DongWindRainBridgeParams> = {}) {
     g.setAttribute('position', new BufferAttribute(new Float32Array((s < 0 ? pts : [pts[1]!, pts[0]!, pts[2]!]).flat()), 3));
     return g;
   };
-  b.add('gallery_gables', combine([gable(ends[0] - 0.4, -1), gable(ends[1] + 0.4, 1)]), 'wood', { shade: 0.8 });
+  b.add('gallery_gables', combine([gable(roofEnds[0], -1), gable(roofEnds[1], 1)]), 'wood', { shade: 0.8 });
   if (p.skirt) {
     b.add('skirt_roof', combine([sheet(ends[0], ends[1], [hz + 0.2, D + 0.15], [hz + 0.95, D - 0.5]), sheet(ends[0], ends[1], [-hz - 0.2, D + 0.15], [-hz - 0.95, D - 0.5])]), 'roof', { shade: 0.95 });
     b.add('skirt_trim', combine([-1, 1].map((s) => box([len, 0.12, 0.06], [0, D - 0.56, s * (hz + 0.97)]))), 'trim', { shade: 0.95 });
@@ -268,13 +279,18 @@ export function createAsset(input: Partial<DongWindRainBridgeParams> = {}) {
   const ridges: BufferGeometry[] = [];
   const walls: BufferGeometry[] = [];
   const finials: BufferGeometry[] = [];
+  const gourds: BufferGeometry[] = [];
+  const tops: BufferGeometry[] = [];
+  const gableWalls: BufferGeometry[] = [];
+  // The eaves take up about half of the space between piers.
+  const reach = Math.max(2.85, Math.min(3.7, L * .26));
   for (let k = 0; k <= spans; k++) {
     const big = k === mid;
     const n = big ? 6 : 4;
     const tiers = p.tiers + (big ? 1 : 0);
     const shift = (g: BufferGeometry) => g.translate(xs[k]!, 0, 0);
     let y = D + 2.95;
-    let a = big ? 3.0 : 2.85;
+    let a = reach + (big ? .1 : 0);
     for (let t = 0; t < tiers; t++) {
       const inner = a - 0.75;
       const e = polygonEave({ sides: n, outer: a, inner, y0: y, y1: y + 0.55, lift: 0.22, board: 0.12, ridge: 0.05 });
@@ -287,21 +303,38 @@ export function createAsset(input: Partial<DongWindRainBridgeParams> = {}) {
       a = inner + 0.35;
       y = next;
     }
-    // pointed top
     const yt = y - 0.95 + 0.55;
+    if (k === 0 || k === spans) {
+      // The pavilions at both ends finish in a gable that faces the way in.
+      const g = a - .35, rise = 1.15, x1 = g + .3;
+      tiles.push(shift(combine([1, -1].map((s) => sheet(-x1, x1, [0, yt + rise], [s * (g + .05), yt - .02])))));
+      for (const s of [-1, 1]) {
+        const tri: Vector3Tuple[] = [[s * (g - .04), yt - .02, s * g], [s * (g - .04), yt - .02, -s * g], [s * (g - .04), yt + rise - .06, 0]];
+        gableWalls.push(shift(triMesh([tri])));
+        for (const q of [-1, 1]) ridges.push(shift(loft([
+          { at: [s * x1, yt + rise - .05, 0], rx: .05, ry: .1 }, { at: [s * x1, yt - .06, q * (g + .05)], rx: .05, ry: .1 },
+        ], { rect: true, side: [1, 0, 0] })));
+      }
+      ridges.push(shift(box([x1 * 2 + .1, .2, .14], [0, yt + rise + .03, 0])));
+      continue;
+    }
+    // pointed top
     const top = polygonEave({ sides: n, outer: a - 0.35, inner: 0.03, y0: yt, y1: yt + 1.2, board: 0 });
-    tiles.push(shift(top.tiles));
-    finials.push(shift(combine([
-      lathe([[0, yt + 1.12], [0.14, yt + 1.2], [0.15, yt + 1.34], [0.07, yt + 1.44], [0.11, yt + 1.54], [0.03, yt + 1.68], [0, yt + 1.7]], 6),
-      loft([{ at: [0, yt + 1.66, 0], rx: 0.025, ry: 0.025 }, { at: [0, yt + 2.2, 0], rx: 0.003, ry: 0.003 }], { sides: 4, capStart: false }),
-    ])));
+    (p.whiteTops ? tops : tiles).push(shift(top.tiles));
+    gourds.push(shift(lathe([[0, yt + 1.12], [0.14, yt + 1.2], [0.15, yt + 1.34], [0.07, yt + 1.44], [0.11, yt + 1.54], [0.03, yt + 1.68], [0, yt + 1.7]], 6)));
+    finials.push(shift(loft([{ at: [0, yt + 1.66, 0], rx: 0.025, ry: 0.025 }, { at: [0, yt + 2.2, 0], rx: 0.003, ry: 0.003 }], { sides: 4, capStart: false })));
   }
   b.add('pavilion_tiles', combine(tiles), 'roof', { shade: 1.06 });
   b.add('pavilion_boards', combine(boards), 'trim');
   b.add('pavilion_soffits', combine(soffits), 'wood', { shade: 0.62 });
   b.add('pavilion_ridges', combine(ridges), 'trim', { shade: 1.05 });
   if (walls.length) b.add('pavilion_walls', combine(walls), 'wood', { shade: 0.78 });
-  b.add('pavilion_finials', combine(finials), 'trim', { shade: 0.8 });
+  if (tops.length) b.add('pavilion_tops', combine(tops), 'trim', { shade: 0.94 });
+  b.add('pavilion_gables', combine(gableWalls), 'wood', { shade: 0.8 });
+  if (gourds.length) {
+    b.add('pavilion_gourds', combine(gourds), 'gourd');
+    b.add('pavilion_finials', combine(finials), 'trim', { shade: 0.8 });
+  }
 
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
