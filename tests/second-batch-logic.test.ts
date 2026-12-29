@@ -629,7 +629,7 @@ describe('Manchu platform shoes', () => {
 });
 
 describe('Miao silver horns', () => {
-  it.each([{}, { crown: false }, { stand: false }, { crown: false, stand: false, fan: false }, { width: 40, height: 90 }, { width: 95, height: 40 }])('carries every silver piece on %j', input => {
+  it.each([{}, { crown: false }, { crown: false }, { stand: false }, { crown: false, stand: false, fan: false }, { width: 40, height: 90 }, { width: 95, height: 40 }])('carries every silver piece on %j', input => {
     expect(floatingParts(make('miao-silver-horns', input), .0016)).toEqual([]);
   });
 
@@ -652,6 +652,28 @@ describe('Miao silver horns', () => {
     expect(across(.65)).toBeGreaterThan(.07);
     expect(across(.65)).toBeLessThan(.12);
     expect(across(.985)).toBeLessThan(.03);
+  });
+
+  it.each([{}, { width: 50, height: 45 }, { width: 95, height: 40 }, { width: 40, height: 90 }, { crown: false }, { crown: false, stand: false }, { fan: false }, { dragons: false }])('joins the strips, birds and wheels to the horns on %j', input => {
+    const g = make('miao-silver-horns', { style: 'phoenix', ...input });
+    expect(floatingParts(g, .0016)).toEqual([]);
+    expect(touches(part(g, 'horn_wheels'), part(g, 'horns'))).toBe(true);
+    expect(touches(part(g, 'horn_pins'), part(g, 'horns'))).toBe(true);
+  });
+
+  it('raises four strips above blunt horns', () => {
+    const g = make('miao-silver-horns', { style: 'phoenix', width: 50, height: 45 }), box = (n: string) => new Box3().setFromObject(part(g, n));
+    const horns = box('horns'), strips = only(make('miao-silver-horns', { style: 'phoenix', width: 50, height: 45 }), 'strips');
+    expect(horns.max.x - horns.min.x).toBeCloseTo(.5, 2);
+    expect(box('horn_wheels').max.y - horns.min.y).toBeCloseTo(.45, 1);
+    expect(box('strips').max.y).toBeGreaterThan(box('horn_wheels').max.y + .04);
+    let runs = 0, inside = false;
+    for (let x = -.3; x < .3; x += .002) {
+      const hit = hits(strips, [x, horns.max.y, 1], [0, 0, -1]).length > 0;
+      if (hit && !inside) runs++;
+      inside = hit;
+    }
+    expect(runs).toBe(4);
   });
 
   it('keeps to the chosen size, and the fan inside the horns', () => {

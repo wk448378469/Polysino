@@ -50,6 +50,8 @@ describe('collection', () => {
     ['morin-khuur', { soundboard: 'painted' }, '正中画着团寿', 'round longevity sign'],
     ['morin-khuur', { soundboard: 'skin' }, '绷一张皮', 'skin stretched'],
     ['kyrgyz-felt-hat', { facing: 'white' }, '露着白毡', 'brim stays white'],
+    ['miao-silver-horns', { style: 'phoenix' }, '顶端停着蝴蝶', 'butterflies at the tips'],
+    ['miao-silver-horns', { style: 'phoenix', fan: false }, '取下四根银片', 'strips taken away'],
     ['miao-silver-horns', { crown: false }, '两根细针', 'two thin pins'],
     ['miao-silver-horns', { fan: false }, '两角之间空着', 'nothing set between'],
     ['sulde', { tip: 'trident' }, '火焰', 'flames'],

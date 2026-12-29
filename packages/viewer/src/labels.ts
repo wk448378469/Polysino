@@ -572,6 +572,13 @@ const labels: Record<string, Localized> = {
 // cultural note still describes the full family of forms.
 const variations: Record<string, (p: AnyParamValues) => Localized | undefined> = {
   'miao-silver-horns': p => {
+    if (p.style === 'phoenix') return p.fan === false ? {
+      zh: '取下四根银片，平阔的两臂一眼就看清了。角端不收尖，各顶着一个带齿的圆轮。',
+      en: 'With the four strips taken away, the broad arms stand out. They end bluntly, each under a toothed wheel.',
+    } : {
+      zh: '四根高银片竖在两角之间，片上落着凤鸟，顶端停着蝴蝶。角端平阔，各顶一个带齿的圆轮。',
+      en: 'Four tall strips rise between the horns, with phoenixes on them and butterflies at the tips. Each blunt horn ends in a toothed wheel.',
+    };
     if (p.crown === false) return {
       zh: '取下银帽，可以看到银角下沿的两根细针。平时它们就插在帽子上，把整副银角架起来。',
       en: 'Without the crown, the two thin pins under the horns come into view. They slot into the silver cap and carry the whole piece.',
