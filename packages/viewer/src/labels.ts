@@ -1645,6 +1645,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'tibetan-wooden-bowl': p => {
+    if (p.silver === 'covered') return {
+      zh: '红亮的木碗坐在高高的银座里，座沿一圈小云头贴着木胎。银盖顶上起棱收尖，托着一颗红珠。',
+      en: 'The glossy red bowl sits in a tall silver mount, with small cloud heads lapping up against the wood. The lid rises in flutes to a red bead.',
+    };
     if (p.silver === 'lined') return {
       zh: '这只茶碗深一些，里子和碗足都包了银，碗心嵌着一枚鎏金小钮。木胎只在外壁露出来。',
       en: 'This tea bowl is deeper, with silver over its inside and foot and a small gilt boss in the well. Bare wood shows only on the outer wall.',

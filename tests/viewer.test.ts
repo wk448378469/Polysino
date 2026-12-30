@@ -232,6 +232,7 @@ describe('collection', () => {
     ['yengisar-pottery-jar', { form: 'vase' }, '大花和卷草', 'large flowers and scrolls'],
     ['yengisar-pottery-jar', { lid: false }, '内壁', 'chamber'],
     ['yengisar-pottery-jar', { glazed: false }, '素陶', 'bare clay'],
+    ['tibetan-wooden-bowl', { silver: 'covered' }, '一颗红珠', 'red bead'],
     ['tibetan-wooden-bowl', { silver: 'rim' }, '银边', 'silver'],
     ['tibetan-wooden-bowl', { silver: 'lined' }, '鎏金小钮', 'gilt boss'],
     ['tibetan-wooden-bowl', { grain: false }, '浅凹', 'recess'],

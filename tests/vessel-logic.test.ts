@@ -107,6 +107,27 @@ describe('Tibetan silver-lined tea bowl', () => {
   });
 });
 
+describe('Tibetan covered butter bowl', () => {
+  it.each([[true, .12], [false, .144], [true, .18]])('closes over a hollow bowl under a lid that rests on the rim (grain=%s, %s m)', (grain, diameter) => {
+    const model = bowl({ silver: 'covered', grain, diameter }), k = diameter / 144;
+    const total = new Box3().setFromObject(model).getSize(new Vector3());
+    expect(total.y / total.x).toBeGreaterThan(1.15); expect(total.y / total.x).toBeLessThan(1.35);
+    expect(bounds(model, 'lid').min.y).toBeCloseTo(bounds(model, 'silver_rim').max.y, 6);
+    expect(bounds(model, 'red_bead').min.y).toBeLessThan(bounds(model, 'knob_cups').max.y);
+    // The cloud heads lean on the wood without cutting through to the inside.
+    const wood = new Raycaster(new Vector3(0, 71 * k, 0), new Vector3(Math.sin(.13), 0, Math.cos(.13)));
+    const names = wood.intersectObjects(model.children).map(h => h.object.name);
+    expect(names[0]).toBe('inner_wood');
+    // Without the lid and the applied heads, the bowl is one closed shell, and so is the lid.
+    const lid = ['lid', 'lid_flutes'], extra = ['mount_scallops', 'knob_cups', 'red_bead'];
+    for (const keep of [(n: string) => lid.includes(n), (n: string) => !lid.includes(n) && !extra.includes(n)]) {
+      const g = bowl({ silver: 'covered', grain, diameter });
+      g.remove(...g.children.filter(c => !keep(c.name)));
+      checkShell(g);
+    }
+  });
+});
+
 describe('Yengisar pottery jar', () => {
   it.each([.12, .152, .24])('seats the lid over an open neck at %s m body diameter', diameter => {
     const open = jar({ diameter, lid: false }), closed = jar({ diameter });
