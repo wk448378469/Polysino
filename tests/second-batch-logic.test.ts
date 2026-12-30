@@ -174,6 +174,21 @@ describe('hollow vessels and shells', () => {
     }
   });
 
+  it.each([.54, .7, .78].flatMap(length => ['snake', 'plain'].map(carving => ({ length, carving }))))('twines two snakes between empty cups on %j', input => {
+    const g = make('paiwan-linked-cup', { bar: 'twined', ...input }), cups = part(g, 'cups');
+    expect(floatingParts(g, .0016)).toEqual([]);
+    for (const k of [-1, 1]) for (const x of [-.045, 0, .045]) expect(hits(g, [k * input.length * .26 + x, 1, 0], [0, -1, 0])[0]!.object.name).toBe('cup_insides');
+    // Nothing breaks through the walls into the drink.
+    for (const k of [-1, 1]) for (const x of [-.05, -.03, .03, .05]) for (const y of [.03, .04, .05]) for (const z of [-1, 1])
+      expect(hits(g, [k * input.length * .26 + x, y, 0], [0, 0, z])[0]!.object.name).toBe('cup_insides');
+    const snakes = copiesOf(part(g, 'bar'), 2);
+    for (const snake of snakes) expect(touches(cups, snake)).toBe(true);
+    expect(touches(snakes[0]!, snakes[1]!)).toBe(true);
+    const size = new Box3().setFromObject(g).getSize(new Vector3());
+    expect(size.x).toBeCloseTo(input.length, 3); expect(size.z).toBeCloseTo(.116, 3);
+    expect(new Box3().setFromObject(part(g, 'bar')).min.y).toBeGreaterThan(.004);
+  });
+
   it.each([['women'], ['men']])('closes the %s cap with its lining under the crown', style => {
     const g = only(make('tatar-embroidered-cap', { style }), 'side', 'crown', 'lining', 'hem');
     checkShell(g);

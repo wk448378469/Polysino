@@ -1055,6 +1055,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     return undefined;
   },
   'paiwan-linked-cup': p => {
+    if (p.bar === 'twined') return {
+      zh: '两条蛇绞在一起，把两只杯子连成一体。它们各把头搭在一只杯子的外侧，两头的握把刻成仰卧的人像。',
+      en: 'Two snakes twine together and join the cups, each resting its head on the side of one. The grips are carved as people lying face up.',
+    };
     if (p.carving === 'plain') return {
       zh: '没有蛇纹，木头的形状更清楚。两人各握一端，要同时倾杯才能喝到酒。',
       en: 'Without the snake, the carved form stands out. Two people hold the ends and must tip together to drink.',
