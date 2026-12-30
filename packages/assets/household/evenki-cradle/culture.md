@@ -42,11 +42,15 @@
 
 ## 参考图片
 
-没有找到鄂温克族摇篮的开放授权照片。下面这件是**鄂伦春族**的，只用来对照长圆木帮、中间折起和两边穿绳的做法；它的底板横着拼成，头部衬红布，这些没有用到鄂温克摇篮上。照片来自 Wikimedia Commons，保留原来的许可，不适用本项目的 CC BY 4.0。
+下面两张是鄂温克族摇篮的开放授权参考图，第一张是外贝加尔边疆区的博物馆展陈，第二张是叶尼塞省图鲁汉斯克地区 20 世纪初的历史收藏。它们用于对照摇篮的长圆形帮、抬起的底板和挂置方式，不能直接代表中国鄂温克族的所有地方类型。照片均来自 Wikimedia Commons，按原许可保留署名和相同方式共享要求。
 
 | 文件 | 内容 | 作者 | 许可 | 来源 |
 |---|---|---|---|---|
-| `refs/01-oroqen-comparison.jpg` | 鄂伦春族摇篮，黑龙江省民族博物馆陈列 | Huanokinhejo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E6%91%87%E7%AF%AE_%E9%84%82%E4%BC%A6%E6%98%A5.jpg) |
+| `refs/01-evenki-bassinet.jpg` | 外贝加尔边疆区地方志博物馆展出的鄂温克族摇篮 | Brdbrs | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Evenki_bassinet.jpg) |
+| `refs/02-historical-evenki-cradle.jpg` | 叶尼塞省图鲁汉斯克地区 20 世纪初的鄂温克族摇篮 | Vaija | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Evenks._The_cradle._The_Yenisei_province._Turukhansky_krai._beginning_%D0%A5%D0%A5_century.jpg) |
+| `refs/03-oroqen-comparison.jpg` | 鄂伦春族摇篮，黑龙江省民族博物馆陈列 | Huanokinhejo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E6%91%87%E7%AF%AE_%E9%84%82%E4%BC%A6%E6%98%A5.jpg) |
+
+第一张为 2014 年拍摄的博物馆展品，第二张为 2020 年拍摄的历史收藏照片。两张图的拍摄者都在 Commons 页面声明了 CC BY-SA 4.0，模型仍以中国鄂温克族的尺寸和文字资料为主。
 
 ## 复核来源
 

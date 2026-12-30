@@ -10,7 +10,7 @@ Poe 仅用于直接检索仍未解决的具体疑点。已有依据的条目无�
 
 ## 已完成
 
-- [x] 104 个资产的本地参考图片（共 232 张，登记在各 `culture.md` 的「参考图片」表）
+- [x] 104 个资产的本地参考图片（共 234 张，登记在各 `culture.md` 的「参考图片」表）
 - [x] 所有「待核实」条目复核（101 条：证实 60、改正 31、来源不足 10），改正内容已写入文档
 - [x] 传统蒙古文拼写复核：改正了火撑子 ᠲᠤᠯᠭ᠎ᠠ、蒙古刀 ᠬᠢᠲᠤᠭ᠎ᠠ、敖包 ᠣᠪᠤᠭ᠎ᠠ；其余 5 个证实无误
 - [x] 与百度百科交叉对照（火撑子无词条；其余词条的补充和分歧已写进文档，例如马头琴的「潮尔」别名、托布秀尔长度 80–115 厘米）
@@ -18,12 +18,13 @@ Poe 仅用于直接检索仍未解决的具体疑点。已有依据的条目无�
 
 ## 图片素材缺口（2026-12-30）
 
-当前登记 139 个资产，其中 104 个已有本地 `refs` 图片，共 232 张。仍有 35 个资产没有可再分发的本地图片。多数馆藏页面只有版权受限的照片，或来源页面没有开放授权，不能直接下载进仓库。
+当前登记 139 个资产，其中 104 个已有本地 `refs` 图片，共 234 张。仍有 35 个资产没有可再分发的本地图片。多数馆藏页面只有版权受限的照片，或来源页面没有开放授权，不能直接下载进仓库。
 
-- [ ] 优先补图：`daur-hockey`、`mukulian`、`evenki-reindeer-saddle`、`evenki-cradle`、`evenki-sunflower`、`hezhen-sled`、`hezhen-fish-spear`、`hezhen-storehouse`
+- [ ] 优先补图：`daur-hockey`、`mukulian`、`evenki-reindeer-saddle`、`evenki-sunflower`、`hezhen-sled`、`hezhen-fish-spear`、`hezhen-storehouse`
 - [ ] 第二批补图：`dong-pipa`、`jino-sun-drum`、`pumi-goat-lute`、`qiang-flute`、`salar-mouth-harp`、`tujia-reed-pipe`、`tu-nadun-mask`
 - [ ] 建筑和容器补图：`buyei-slab-house`、`li-boat-house`、`salar-wattle-house`、`uyghur-aywan-house`、`medog-stone-pot`、`mulao-coal-pot`、`hui-hanging-jar`
 - [x] 已补 `yao-long-drum` 的两张开放授权同族鼓类图片，作者、许可证、原始页面和文件名已登记。
+- [x] 已补 `evenki-cradle` 的两张开放授权鄂温克族摇篮图片，作者、许可证、原始页面和地区差异已登记。
 - [ ] 每次补图都要记录作者、许可证、原始页面和文件名。版权不清的馆藏图片继续只保留外链，不放进 `refs`。
 - [ ] 完整缺口清单：`adornment/buyei-applique-band`、`adornment/evenki-sunflower`、`adornment/hani-cowrie-belt`、`adornment/jingxi-ball`、`architecture/hezhen-storehouse`、`architecture/medog-rattan-bridge`、`architecture/oren`、`clothing/maonan-flower-hat`、`clothing/tatar-embroidered-cap`、`dwellings/buyei-slab-house`、`dwellings/li-boat-house`、`dwellings/salar-wattle-house`、`dwellings/uyghur-aywan-house`、`games/daur-hockey`、`games/gelao-bamboo-ball`、`games/tu-wheel-swing`、`household/hui-hanging-jar`、`household/uyghur-flower-felt`、`instruments/blang-bee-drum`、`instruments/blang-ding`、`instruments/deang-water-drum`、`instruments/dong-pipa`、`instruments/jino-sun-drum`、`instruments/mukulian`、`instruments/nu-dabiya`、`instruments/pumi-goat-lute`、`instruments/qiang-flute`、`instruments/salar-mouth-harp`、`instruments/tujia-reed-pipe`、`ritual/tu-nadun-mask`、`tools/dongxiang-felt-bow`、`tools/evenki-reindeer-saddle`、`vessels/medog-stone-pot`、`vessels/mulao-coal-pot`。每个资产补一组代表图即可。
 
@@ -64,7 +65,7 @@ Poe 仅用于直接检索仍未解决的具体疑点。已有依据的条目无�
 - [ ] 驯鹿鞍：鞍桥结构的主要资料（内蒙古区情网）打不开原页面，只看到搜索摘录；连接木板的形状、捆扎方式是推定的；桦皮驮篓的挂法没有查到，没有做
 - [ ] 摇篮：桦皮摇篮没有查到尺寸；撑杆上的盖布暂未做
 - [ ] 太阳花：传统尺寸没有记载，默认 9 厘米是推定值；「太阳姑娘」款式暂未做
-- [ ] 参考图片不足：三件都没有开放授权照片
+- [ ] 参考图片不足：驯鹿鞍、太阳花仍没有开放授权照片，摇篮已补两张 CC BY-SA 4.0 参考图
 - [ ] 最好请鄂温克族的朋友看一眼模型
 
 ### 赫哲族（狗拉雪橇、鱼叉、鱼楼子，2026-12-14）
