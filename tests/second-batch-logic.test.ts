@@ -643,6 +643,16 @@ describe('Kyrgyz felt hat after the photographs', () => {
     };
     for (let q = 0; q < 4; q++) expect(foot((q + .5) * Math.PI / 2) - foot(q * Math.PI / 2 + .001)).toBeGreaterThan(.007);
   });
+  it('fills the ram’s horns with thread and leaves the curls open', () => {
+    const g = make('kyrgyz-felt-hat'), a = Math.PI / 4;
+    const box = new Box3().setFromObject(part(g, 'embroidery_1')), y = (box.min.y + box.max.y) / 2;
+    // Look straight at the middle of the front right panel, x along the felt.
+    const name = (x: number, dy: number) => hits(g, [Math.sin(a) + x * Math.cos(a), y + dy, Math.cos(a) - x * Math.sin(a)], [-Math.sin(a), 0, -Math.cos(a)])[0]!.object.name;
+    for (const dy of [-.02, -.01, 0, .01, .02]) expect(name(0, dy), String(dy)).toBe('embroidery_1');
+    const row = Array.from({ length: 41 }, (_, i) => name(i * .001, 0) === 'embroidery_1');
+    // Stem, felt, curl, felt, horn: thread starts at least three times going outward.
+    expect(row.filter((on, i) => on && !row[i - 1]).length).toBeGreaterThanOrEqual(3);
+  });
   it('mirrors the tall scrolls across the front seam and keeps them on the felt', () => {
     for (const height of [.2, .32]) for (const brim of ['up', 'down']) {
       const g = make('kyrgyz-felt-hat', { motif: 'tall', brim, height, tassel: true });

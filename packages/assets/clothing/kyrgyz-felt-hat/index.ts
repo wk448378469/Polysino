@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'kyrgyz-felt-hat', version: '0.4.0', category: 'clothing', ethnicGroups: ['kyrgyz'],
+  id: 'kyrgyz-felt-hat', version: '0.4.1', category: 'clothing', ethnicGroups: ['kyrgyz'],
   name: { zh: '柯尔克孜族白毡帽', en: 'Kyrgyz white felt hat' },
   summary: {
     zh: '帕米尔和天山之间的柯尔克孜族男子常戴这种高顶白毡帽，史诗《玛纳斯》里也有它的身影。四片羊毛毡缝成方圆相间的帽顶，像一座积雪的山峰。帽檐里子镶黑布，翻起来是一圈黑边，日晒时也可以放下来遮阳。',
@@ -151,11 +151,11 @@ export function createAsset(input: Partial<FeltHatParams> = {}) {
         continue;
       }
       b.add('embroidery_' + (q + 1), combine([
-        // A pair of ram's horns curl out from one stem, with a bud above and below.
-        ...stitch([[0, -31], [6, -23], [3, -15], [2, -5], [5, 6], [13, 13], [23, 12], [30, 4], [30, -7], [23, -14], [14, -12], [11, -4], [16, 2], [22, -1], [20, -6]], 4, 1.2),
-        ...stitch([[0, 31], [6, 24], [3, 17], [5, 6]], 4, 1.4),
-        ...stitch([[13, 13], [17, 20], [24, 20]], 3.2, 1.3),
-        ...stitch([[14, -12], [16, -20], [23, -21]], 3.2, 1.3),
+        // A pair of broad ram's horns curl out from one stem, over a flaring foot and under a bud.
+        ...stitch([[2, -3], [4, 7], [12, 14], [22, 14], [30, 6], [30.5, -6], [23, -14], [14, -12], [12.5, -4], [18, -1]], 6.6, 1.2),
+        ...stitch([[2, 4], [2, -10], [2.4, -20], [2, -27], [.2, -32]], 5.6, 1.5),
+        ...stitch([[2, -13], [8, -19.5], [15, -22.5], [21, -22]], 5, 1.35),
+        ...stitch([[1.6, 7], [1.6, 17], [2.4, 23], [2, 29], [.2, 34]], 5, 1.5),
       ]), 'thread');
     }
   }
