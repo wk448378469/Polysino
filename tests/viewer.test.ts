@@ -189,6 +189,7 @@ describe('collection', () => {
     ['kazakh-syrmak-felt', { pattern: 'floral' }, '八瓣大花', 'eight petals'],
     ['kazakh-syrmak-felt', { pattern: 'diamond' }, '菱形套在一起', 'Diamonds sit inside'],
     ['she-phoenix-crown', { tassels: false }, '取下耳边的流苏', 'Without the tassels'],
+    ['jing-festival-hat', { embroidery: false }, '收起绣花，只看折布', 'Without the embroidery'],
     ['jino-pointed-hood', { cuff: true }, '戴时常把帽沿朝外折起', 'The edge is often folded outward'],
     ['lahu-bamboo-basket', { form: 'bag' }, '扁扁的竹挎包', 'A flat bamboo shoulder bag'],
     ['xibe-bow', { quiver: 'felt' }, '白毡箭袋', 'white felt quiver'],

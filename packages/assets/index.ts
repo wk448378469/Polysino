@@ -96,6 +96,7 @@ import * as yugurTasselHat from './clothing/yugur-tassel-hat/index.ts';
 import * as huiEwer from './household/hui-ewer/index.ts';
 import * as huiHangingJar from './household/hui-hanging-jar/index.ts';
 import * as jinoSunDrum from './instruments/jino-sun-drum/index.ts';
+import * as jingFestivalHat from './clothing/jing-festival-hat/index.ts';
 import * as jinoPointedHood from './clothing/jino-pointed-hood/index.ts';
 import * as tuWheelSwing from './games/tu-wheel-swing/index.ts';
 import * as maonanWoodMask from './ritual/maonan-wood-mask/index.ts';
@@ -213,6 +214,7 @@ export const assets: readonly AssetModule[] = [
   shePhoenixCrown,
   liTubeSkirt,
   jingMonochord,
+  jingFestivalHat,
   waWoodenDrum,
   qiangWatchtower,
   tujiaBrocade,

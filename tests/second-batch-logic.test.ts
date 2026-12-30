@@ -2930,6 +2930,23 @@ describe('Tatar pouch cap', () => {
   });
 });
 
+describe('Jing formal hat', () => {
+  it.each([{}, { tilt: 30 }, { tilt: 75 }, { embroidery: false }])('holds together on %j', input => {
+    expect(floatingParts(make('jing-festival-hat', input), .0016)).toEqual([]);
+  });
+  it('is open at the crown and turns its embroidered side to the front', () => {
+    const g = make('jing-festival-hat'), all = new Box3().setFromObject(g), y = (all.min.y + all.max.y) / 2;
+    expect(hits(g, [0, y - .02, 1], [0, 0, -1])).toEqual([]);
+    expect(['embroidery', 'folded_face']).toContain(hits(g, [.03, all.max.y - .05, 1], [0, 0, -1])[0]!.object.name);
+    expect(hits(g, [.03, all.max.y - .05, -1], [0, 0, 1])[0]!.object.name).toBe('back');
+    // Tilted back on the head: the front edge is high, the rear edge low behind the neck.
+    const rim = part(g, 'rim').geometry.getAttribute('position');
+    const v = Array.from({ length: rim.count }, (_, i) => new Vector3().fromBufferAttribute(rim, i));
+    const top = v.reduce((a, c) => c.y > a.y ? c : a), low = v.reduce((a, c) => c.y < a.y ? c : a);
+    expect(top.z - low.z).toBeGreaterThan(.1);
+  });
+});
+
 describe('Jino pointed hood', () => {
   it.each([{}, { cuff: true }, { drop: .26 }, { drop: .36, cuff: true }])('holds together on %j', input => {
     expect(floatingParts(make('jino-pointed-hood', input), .0016)).toEqual([]);

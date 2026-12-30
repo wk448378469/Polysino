@@ -206,6 +206,10 @@ const labels: Record<string, Localized> = {
     zh: '藤圈撑起一条敞口的长网，脚下是藤，两边也是藤。全桥没有桥墩，重量都交给两岸。',
     en: 'Oval hoops hold open a long net of cane, underfoot and on both sides. There are no piers. The banks carry all the weight.',
   },
+  'jing-festival-hat': {
+    zh: '先看额前那个小尖，两片布边就在这里相接。往外是一圈圈布褶，金线绣的卷草向两边展开，外沿一排细线像光芒一样散开。',
+    en: 'Start at the small peak over the brow, where two folds of cloth meet. Rings of pleats spread out from there. Gold scrolls curl to both sides, and fine rays run out to the rim.',
+  },
   'jing-monochord': {
     zh: '整张琴只有一根弦，从琴尾斜着拉到一根细摇杆上。推动摇杆，弦忽松忽紧，音也跟着滑动。',
     en: 'One string climbs from the tail to a slender rod. Bend the rod and the pitch slides with the changing tension.',
@@ -1495,6 +1499,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     : p.sympathetic === false
     ? { zh: '四根主弦', en: 'Four strings' }
     : { zh: '四根主弦，七根共鸣弦', en: 'Four strings and seven sympathetic' },
+  'jing-festival-hat': p => {
+    if (p.embroidery === false) return {
+      zh: '收起绣花，只看折布：一圈圈布褶从帽口叠到外沿，额前两片布边相接，收成一个小尖。',
+      en: 'Without the embroidery, the folding is easy to see: rings of pleats run from the opening to the rim, and two folds meet in a peak over the brow.',
+    };
+    return undefined;
+  },
   'jing-monochord': p => {
     if (p.body === 'bamboo') return {
       zh: '粗竹剖去三分之一，剩下的扣过来就是琴身，竹节还留在上面。从两头能看见底下是敞开的。',

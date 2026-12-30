@@ -24,7 +24,7 @@
 - [x] 哈萨克族 · `dombra`、`kazakh-kobyz`、`kazakh-syrmak-felt`
 - [x] 畲族 · `she-bamboo-hat`、`she-phoenix-crown`
 - [x] 黎族 · `li-tube-skirt`、`li-boat-house`
-- [x] 京族 · `jing-monochord`
+- [x] 京族 · `jing-monochord`、`jing-festival-hat`
 - [x] 佤族 · `wa-wooden-drum`、`wa-silver-box`、`ximeng-drum`
 - [x] 羌族 · `qiang-watchtower`、`qiang-flute`
 - [x] 土家族 · `tujia-brocade`、`tujia-reed-pipe`
