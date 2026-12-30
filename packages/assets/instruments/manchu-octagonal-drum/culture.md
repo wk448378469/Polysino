@@ -19,6 +19,7 @@
 - 底边浅木镶深木的做法只见于一张实物照片，不一定每只鼓都有。
 - 展示架是为陈列加的，架脚避开了铜钹。
 - 东京艺术大学的说明写八边都开孔，与多数资料说的七边不同，模型取七边。
+- `refs/01` 里艺人手上的一面（2026-12-30 看过）：框板深色，每边一个两头尖的长圆孔，孔边和框板四周嵌着浅色细线，拴一大束长长的红穗。孔的位置、持鼓的方式和红穗与模型相符；嵌线没有做，穗子也比模型的浓密。
 
 ## 来源
 
@@ -28,6 +29,14 @@
 - [东京艺术大学小泉文夫纪念资料室 · Octagonal drum](https://www.geidai.ac.jp/labs/koizumi/english/gcato/html-text/186.html)，馆藏直径和厚度。
 - [百科词条 · 八角鼓](https://baike.weixin.qq.com/v184416.htm)，尺寸范围、海棠花形透孔、骨片镶边、双穗，2026-12-23 读原文，看过所附实物照片。照片授权不明，没有收入。
 
+## 参考图片
+
+参考图片在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按许可证署名。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-performer.jpg` | 满族八角鼓艺人演出，左下手中是八角鼓 | Šolon | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E5%85%AB%E8%A7%92%E9%BC%93%E6%BC%94%E5%87%BA%E7%85%A7.jpg) |
+
 ## English summary
 
-A small eight-sided frame drum used by Manchu bannermen to accompany sung narratives. One side is covered with python skin. Seven sides have flower-shaped openings, each with a pair of brass cymbals threaded on a wire parallel to the drum's axis, so the discs stand half out of the frame. The eighth carries a grip pin and two tassels. The skin wraps over the edge to a line of bone. The diameter follows records of 16.5 to 19 cm. Cymbal size is judged from a photograph. The stand and simplified skin pattern belong to this display.
+A small eight-sided frame drum used by Manchu bannermen to accompany sung narratives. One side is covered with python skin. Seven sides have flower-shaped openings, each with a pair of brass cymbals threaded on a wire parallel to the drum's axis, so the discs stand half out of the frame. The eighth carries a grip pin and two tassels. The skin wraps over the edge to a line of bone. The diameter follows records of 16.5 to 19 cm. Cymbal size is judged from a photograph. The stand and simplified skin pattern belong to this display. In the reference photograph the frame also has fine pale lines inlaid round each opening, which are left out here.
