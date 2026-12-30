@@ -17,6 +17,7 @@
 | 花环花帽 | 本目录两张照片里的绿绒金线花帽：每片一圈开口的枝叶，围着层层相套的四瓣花，帽口上方一道长叶和小圆花组成的花边，黑布帽口 | 款式之一，枝叶和花边按照片排列，针脚简化 |
 | 串珠花帽 | 图案全用珍珠串成，过去富裕人家女子喜欢戴 | 款式之一，花叶用米珠，枝条用金线 |
 | 满地散花 | 和田一带的塔什干花帽，四角突起，状如升斗，用大地散花图案 | 款式之一，小花布满帽面 |
+| 艾德莱斯绸花帽 | 乌鲁木齐国际大巴扎一家帽店里摞着的一叠四片花帽（`refs/04`）：红地艾德莱斯绸做帽面，白色长尖花里套蓝色和绿色，花从帽墙直通帽顶，黑布帽口，没有绣花 | 款式之一（2026-12-30 补），花的疏密是示意 |
 | 帽口 | 镶黑绒布边，里子用花布 | 深色宽边，浅色帽里 |
 
 ## 乌孜别克族的花帽
@@ -39,6 +40,7 @@
 - 有资料说于田、民丰一带另有一种高约五六厘米、口径不足十厘米的小花帽（只读到搜索摘要），没有做。
 - 花叶重新编排，不复刻任何一件馆藏；塔什干花帽的色块大小和排列是示意，绿绒帽上的亮片没有做。
 - 满地散花只有文字依据，花的样子是推想的。
+- 艾德莱斯绸花帽只见到店里的陈列，从小到大摞成一叠，最大的几顶可能只作陈列；尺寸仍借用 V&A 的女帽。
 
 ## 来源
 
@@ -74,9 +76,10 @@
 | `refs/01-urumqi.jpg` | 在乌鲁木齐买到的绿绒金线花帽，店家说跳舞时戴 | Jasper Lee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uyghur_doppa_from_%C3%9Cr%C3%BCmqi.jpg) |
 | `refs/02-top.jpg` | 同一顶花帽，从上往下看 | Jasper Lee | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uyghur_doppa_top-down_view.jpg) |
 | `refs/03-chust-cap-bukhara.jpg` | 乌兹别克斯坦布哈拉售卖的黑底白花四棱帽，每边四个拱形纹 | MarjonaKhidirova | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Chust_doppi_in_Bukhara,_Uzbekistan_(10_July_2023).jpg) |
+| `refs/04-atlas-caps.jpg` | 乌鲁木齐国际大巴扎帽店里的艾德莱斯绸花帽，上方挂着白地红花的满绣花帽（已裁切） | HaziiDozen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E6%96%B0%E7%96%86%E5%9B%BD%E9%99%85%E5%A4%A7%E5%B7%B4%E6%89%8E%E5%B8%BD%E5%AD%90%E4%B8%93%E5%8D%96%E5%BA%97.jpg) |
 
 前两张里的这顶也是四片帽坯、方口、接缝起棱，和模型的结构一致。花环款式照它的花样做（2026-12-28 补）。
 
 ## English summary
 
-A doppa is a square-mouthed skullcap sewn from four matching panels. Raised seams run from the corners to the crown, and the cap folds flat along them. The default badam cap follows the layout of two in the V&A: black silk with one large almond in white on each panel, its tail sweeping from corner to corner, above four arches a side. The tent-stitched cap, known as a tashkent doppa, has a geometric red rose on green. The wreath cap follows the green velvet one in the photographs, bought in Urumqi. The pearl cap follows one at Minzu University of China, with leaves and blossoms in small beads. The scattered-flower cap rests on written descriptions only. Two women's caps in the V&A measure 14 cm square and 10 cm high; the model uses this size for the other styles as well. The patterns were newly arranged. Uzbeks in Xinjiang share two of these styles, the black and white badam cap and the tashkent cap, and women often wear a light scarf over theirs. The third photograph shows a cap of the badam type on sale in Bukhara, Uzbekistan.
+A doppa is a square-mouthed skullcap sewn from four matching panels. Raised seams run from the corners to the crown, and the cap folds flat along them. The default badam cap follows the layout of two in the V&A: black silk with one large almond in white on each panel, its tail sweeping from corner to corner, above four arches a side. The tent-stitched cap, known as a tashkent doppa, has a geometric red rose on green. The wreath cap follows the green velvet one in the photographs, bought in Urumqi. The pearl cap follows one at Minzu University of China, with leaves and blossoms in small beads. The scattered-flower cap rests on written descriptions only. The atlas silk cap follows a stack of caps in a hat shop at the Grand Bazaar in Urumqi, made of red ikat with a black band and no embroidery. Two women's caps in the V&A measure 14 cm square and 10 cm high; the model uses this size for the other styles as well. The patterns were newly arranged. Uzbeks in Xinjiang share two of these styles, the black and white badam cap and the tashkent cap, and women often wear a light scarf over theirs. The third photograph shows a cap of the badam type on sale in Bukhara, Uzbekistan.

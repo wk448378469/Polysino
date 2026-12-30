@@ -127,7 +127,7 @@ function distanceTo(root: Object3D, name: string) {
 
 describe('doppa construction', () => {
   it.each([.084, .1, .112])('keeps the pattern on four panels round a head-sized mouth at height %s', height => {
-    for (const style of ['badam', 'tent', 'wreath', 'pearl', 'scattered']) {
+    for (const style of ['badam', 'tent', 'wreath', 'pearl', 'scattered', 'atlas']) {
       const root = getAsset('uyghur-doppa')!.createAsset({ height, style });
       for (const side of ['front', 'back', 'left', 'right']) {
         const cloth = distanceTo(root, 'panel_' + side), d = vertices(root, 'embroidery_' + side).map(cloth);
@@ -142,6 +142,21 @@ describe('doppa construction', () => {
       expect(up[0]!.point.y).toBeGreaterThan(height * .75);
     }
   });
+});
+
+it.each([.084, .1, .112])('keeps the dyed bands of the atlas doppa above the cloth and inside the seams at height %s', height => {
+  const root = getAsset('uyghur-doppa')!.createAsset({ style: 'atlas', height });
+  const dyed = ['embroidery_front', 'dyed_blue', 'dyed_green'], look = new Vector3(0, -.35, -1).normalize();
+  for (const name of dyed) {
+    // Look at the middle of every front face from outside: nothing but dye may cover it.
+    const v = vertices(root, name).filter((_, i, all) => { const k = i - i % 3; return all.slice(k, k + 3).every(q => q.z > Math.abs(q.x) - .002); });
+    expect(v.length, name).toBeGreaterThan(30);
+    for (let i = 0; i < v.length; i += 3) {
+      const mid = v[i]!.clone().add(v[i + 1]!).add(v[i + 2]!).divideScalar(3);
+      const hit = new Raycaster(mid.clone().addScaledVector(look, -.2), look).intersectObjects(root.children)[0]!;
+      expect(dyed.concat('mouth_band', 'seam_ridges'), `${name} ${mid.toArray()}`).toContain(hit.object.name);
+    }
+  }
 });
 
 it('opens each doppa wreath toward the crown and centers a flower in it', () => {

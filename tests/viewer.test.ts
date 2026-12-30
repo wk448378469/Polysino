@@ -109,6 +109,7 @@ describe('collection', () => {
     ['bai-tie-dye-cloth', { pattern: 'rings' }, '互相套着的圆环', 'interlocking rings'],
     ['uyghur-qalun', { form: 'pins' }, '弯铁条琴码', 'bent iron bridge'],
     ['uyghur-khushtar', { decoration: 'inlaid' }, '黑白尖齿', 'Black and white teeth'],
+    ['uyghur-doppa', { style: 'atlas' }, '艾德莱斯绸花帽', 'Atlas silk cap'],
     ['uyghur-doppa', { style: 'wreath' }, '花环花帽', 'Wreath cap'],
     ['uyghur-atlas-silk', { pattern: 'ringed' }, '黑圈白芯，大小相间', 'Ringed drops, large and small'],
     ['mongolian-knife', { chopsticks: false }, '插着一把刀', 'holds the knife'],
