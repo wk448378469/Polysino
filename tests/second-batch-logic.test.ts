@@ -2633,15 +2633,26 @@ describe('iron-ring rattle', () => {
   });
 });
 
-describe('the prayer wheel keeps its weight tied to the drum in both forms', () => {
-  for (const form of ['flared', 'flat']) for (const turning of [true, false]) {
+describe('the prayer wheel keeps its weight tied to the drum in every form', () => {
+  for (const form of ['flared', 'flat', 'discs']) for (const turning of [true, false]) {
     it(`${form}, ${turning ? 'turning' : 'at rest'}`, () => {
       const wheel = make('tibetan-prayer-wheel', { form, turning });
       expect(floatingParts(wheel, .0016)).toEqual([]);
       expect(touches(part(wheel, 'chain'), part(wheel, 'weight'))).toBe(true);
-      expect(touches(part(wheel, 'chain'), part(wheel, form === 'flat' ? 'drum_bands' : 'drum_panels'))).toBe(true);
+      expect(touches(part(wheel, 'chain'), part(wheel, form === 'flared' ? 'drum_panels' : 'drum_bands'))).toBe(true);
     });
   }
+  it('sets the plain drum between two broad discs, with room to grip at every size', () => {
+    for (const length of [.2, .3, .4]) for (const drumDiameter of [5, 8, 11]) for (const turning of [true, false]) for (const stand of [true, false]) {
+      const wheel = make('tibetan-prayer-wheel', { form: 'discs', length, drumDiameter, turning, stand });
+      const span = (n: string) => new Box3().setFromObject(part(wheel, n)).getSize(new Vector3());
+      expect(floatingParts(wheel, .0016)).toEqual([]);
+      for (const disc of ['drum_base', 'lid']) expect(span(disc).x / span('drum').x).toBeGreaterThan(1.4);
+      expect(span('handle').y).toBeGreaterThan(.03);
+      // The chain clears both discs.
+      for (const disc of ['drum_base', 'lid']) for (const n of ['chain', 'weight']) expect(touches(part(wheel, n), part(wheel, disc))).toBe(false);
+    }
+  });
 });
 
 describe('the butter-tea churn', () => {

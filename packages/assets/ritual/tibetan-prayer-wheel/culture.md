@@ -11,7 +11,7 @@
 | 部位 | 传统形制 | 模型里的处理 |
 |---|---|---|
 | 经筒 | 圆柱形金属筒，多有凸起花纹，里面装经卷 | `drum`、`drum_bands`、`drum_panels`；经卷在筒内，不可见 |
-| 筒式 | 开放授权照片里的三件，盖和底都张出宽檐；维多利亚与艾尔伯特博物馆的几件多是平盖直筒，盖面有浅浮雕莲瓣，中间一道箍把字分成上下两圈 | `form`：`flared` 宽檐伞盖，`flat` 平盖双层 |
+| 筒式 | 开放授权照片里的三件，盖和底都张出宽檐；维多利亚与艾尔伯特博物馆的几件多是平盖直筒，盖面有浅浮雕莲瓣，中间一道箍把字分成上下两圈 | `form`：`flared` 宽檐伞盖，`flat` 平盖双层，`discs` 双盘素筒（2026-12-30 照 `refs/02` 补：窄筒夹在上下两片宽而薄的圆盘之间，中间三道细环，盖是瓜棱小穹顶，柄尾是外撇的金属座） |
 | 大小 | 馆藏实例：银鎏金的一件高 33、宽 10 厘米；银筒乌木柄的一件高 25.7、筒径 6.35 厘米；骨制的一件高 24.8、筒径 5.7 厘米；单独的经筒长 7.6–10.2、直径 6–9.5 厘米。另有实例：一件长约 30 厘米、筒径约 8 厘米；一件 19 世纪的长约 20 厘米、筒径不到 5 厘米 | `length` 默认 0.30 m，`drumDiameter` 默认 8 cm |
 | 轴与垫 | 经筒套在手柄的金属轴上，轴承处常垫海螺片 | `pin`、`bearing` |
 | 坠子 | 筒侧用绳或短链系小坠，靠惯性让经筒持续转动；平盖双层的筒，链环多装在中间那道箍上，链子同筒身差不多长 | `chain`、`weight`；`turning` 切换甩开和下垂 |
@@ -24,7 +24,8 @@
 
 ## 容易做错的地方
 
-- 平盖双层的筒没有张出的宽檐，也不镶红绿石；两种筒式的部件不要混用。
+- 平盖双层的筒没有张出的宽檐，也不镶红绿石；各种筒式的部件不要混用。
+- 双盘素筒的照片没有写尺寸，各部分按照片比例做，全长 27 厘米是估计。柄尾金属座上的刻纹没有做。
 - 坠子系在筒身侧面，不在手柄上。
 - 转动方向从上往下看是顺时针；动画不要做反。模型里坠子落在转动方向的后面。
 - 木座是展示用的，不是经筒的一部分。
@@ -75,4 +76,4 @@
 
 ## English summary
 
-The hand prayer wheel is a sacred object of Tibetan Buddhism. A metal drum holding a scroll of printed prayers turns on a pin set in the handle, often on a bearing of conch shell; a small weight on a chain keeps it spinning with a slight motion of the wrist. Each turn counts as one recitation of the prayers inside. It is turned clockwise as seen from above, and one does not step over it. Real drums carry a six-syllable mantra; the raised panels here are left blank on purpose, because imitation script would be out of place on a sacred object. Two drum forms are offered: one with a flared, parasol-like lid, and one with straight sides, a flat lotus lid and a middle band between two rows of panels, after several pieces in the Victoria and Albert Museum. The stand is only for display.
+The hand prayer wheel is a sacred object of Tibetan Buddhism. A metal drum holding a scroll of printed prayers turns on a pin set in the handle, often on a bearing of conch shell; a small weight on a chain keeps it spinning with a slight motion of the wrist. Each turn counts as one recitation of the prayers inside. It is turned clockwise as seen from above, and one does not step over it. Real drums carry a six-syllable mantra; the raised panels here are left blank on purpose, because imitation script would be out of place on a sacred object. Three drum forms are offered: one with a flared, parasol-like lid, a plain one between two broad thin discs after an early 20th-century piece, and one with straight sides, a flat lotus lid and a middle band between two rows of panels, after several pieces in the Victoria and Albert Museum. The stand is only for display.

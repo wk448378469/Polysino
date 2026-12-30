@@ -14,6 +14,7 @@ import {
   defineParams,
   lathe,
   lerp,
+  quadMesh,
   resolveParams,
   rod,
   type AssetMeta,
@@ -23,7 +24,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'tibetan-prayer-wheel',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'ritual',
   ethnicGroups: ['tibetan'],
   name: { zh: '手持转经筒', en: 'Hand prayer wheel' },
@@ -47,16 +48,17 @@ export const params = defineParams({
   form: {
     type: 'choice',
     default: 'flared',
-    options: ['flared', 'flat'],
+    options: ['flared', 'flat', 'discs'],
     affects: 'geometry',
     label: { zh: '筒式', en: 'Drum form' },
     optionLabels: {
       flared: { zh: '宽檐伞盖', en: 'Flared lid' },
       flat: { zh: '平盖双层', en: 'Flat lid, two rows' },
+      discs: { zh: '双盘素筒', en: 'Plain, between two discs' },
     },
     describe: {
-      zh: '宽檐的盖子像伞一样隆起；平盖的筒身直上直下，中间一道箍把字板分成上下两圈。',
-      en: 'A flared lid rises like a parasol. The flat-lidded drum has straight sides, with a middle band parting two rows of panels.',
+      zh: '宽檐的盖子像伞一样隆起；平盖的筒身直上直下，中间一道箍把字板分成上下两圈；双盘素筒没有花纹，夹在两片宽而薄的圆盘中间，盖像瓜棱小穹顶。',
+      en: 'A flared lid rises like a parasol. The flat-lidded drum has straight sides, with a middle band parting two rows of panels. The plain drum sits between two broad thin discs, under a small ribbed dome.',
     },
   },
   length: {
@@ -93,7 +95,7 @@ export const params = defineParams({
     default: true,
     affects: 'geometry',
     label: { zh: '镶嵌', en: 'Inlay' },
-    describe: { zh: '伞盖上镶的珊瑚和绿松石；平盖不镶。', en: 'Coral and turquoise set in the flared lid; the flat lid has none.' },
+    describe: { zh: '伞盖上镶的珊瑚和绿松石；另两种筒式不镶。', en: 'Coral and turquoise set in the flared lid; the other two forms have none.' },
   },
   stand: {
     type: 'toggle',
@@ -139,12 +141,14 @@ export type TibetanPrayerWheelParams = ParamValues<typeof params>;
 export const presets = {
   copper: {},
   silver: { form: 'flat', length: 0.33, drumDiameter: 9, inlay: false, drumColor: '#a9aaa6', trimColor: '#d3d2c8', handleColor: '#3a2620' },
+  discs: { form: 'discs', length: 0.27, drumDiameter: 5.5, turning: false, drumColor: '#6b5442', trimColor: '#8a7454', handleColor: '#2e1a18' },
   plain: { drumDiameter: 7, inlay: false, drumColor: '#7c5236', trimColor: '#a58a56', turning: false },
 } satisfies Record<string, Partial<TibetanPrayerWheelParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   copper: { zh: '红铜', en: 'Copper' },
   silver: { zh: '银饰', en: 'Silver' },
+  discs: { zh: '双盘素筒', en: 'Two discs' },
   plain: { zh: '素面静置', en: 'Plain, at rest' },
 };
 
@@ -161,18 +165,23 @@ export function createAsset(input: Partial<TibetanPrayerWheelParams> = {}) {
   const R = p.drumDiameter / 200;
   const base = p.stand ? 0.012 : 0;
   const flat = p.form === 'flat';
-  const drumH = Math.min(R * (flat ? 1.85 : 1.75), p.length * 0.3);
-  const lidH = R * (flat ? 0.07 : 0.45);
-  const tipH = R * (flat ? 0.55 : 0.95);
+  const discs = p.form === 'discs';
+  const drumH = Math.min(R * (flat ? 1.85 : discs ? 1.55 : 1.75), p.length * 0.3);
+  // The tall cap of the third form is held back on short, wide wheels so the handle stays long enough to grip.
+  const cap = Math.min(R, p.length * 0.16);
+  const lidH = discs ? cap * 0.8 : R * (flat ? 0.07 : 0.45);
+  const tipH = discs ? cap * 1.45 : R * (flat ? 0.55 : 0.95);
   const grip = p.length - drumH - lidH - tipH - 0.018; // handle length
   const at = (g: BufferGeometry, y: number) => g.translate(0, y, 0);
 
   if (p.stand) {
     const s = Math.max(0.045, R * 1.15);
-    b.add('stand', lathe([[0, 0], [s, 0], [s, 0.008], [s * 0.82, 0.014], [0.019, 0.016], [0.0165, 0.034], [0.012, 0.034]], 12), 'handle', { shade: 0.8 });
+    // The flaring foot of the third form stands in a shallower socket.
+    b.add('stand', lathe([[0, 0], [s, 0], [s, 0.008], [s * 0.82, 0.014], ...(discs ? [[0.022, 0.016], [0.021, 0.02], [0.012, 0.02]] : [[0.019, 0.016], [0.0165, 0.034], [0.012, 0.034]]) as [number, number][]], 12), 'handle', { shade: 0.8 });
   }
   // Handle: metal butt, turned wood, metal ferrule, then the shell bearing.
-  b.add('handle_butt', at(lathe([[0, 0], [0.0135, 0], [0.0145, 0.006], [0.0115, grip * 0.14], [0, grip * 0.14]], 10), base), 'trim');
+  if (discs) b.add('handle_butt', at(lathe([[0, 0], [0.0185, 0], [0.0185, 0.002], [0.0145, 0.009], [0.0125, grip * 0.2], [0, grip * 0.2]], 12), base), 'trim');
+  else b.add('handle_butt', at(lathe([[0, 0], [0.0135, 0], [0.0145, 0.006], [0.0115, grip * 0.14], [0, grip * 0.14]], 10), base), 'trim');
   b.add('handle', at(lathe([[0.0105, grip * 0.12], [0.0122, grip * 0.35], [0.0108, grip * 0.7], [0.0118, grip * 0.88], [0.0105, grip * 0.9]], 10), base), 'handle');
   b.add('ferrule', at(lathe([[0.0118, grip * 0.87], [0.0142, grip * 0.9], [0.0118, grip * 0.94], [0.0075, grip], [0, grip]], 10), base), 'trim');
   const bear = base + grip;
@@ -212,6 +221,20 @@ export function createAsset(input: Partial<TibetanPrayerWheelParams> = {}) {
     }
     b.add('lid_petals', combine(petals), 'trim', { shade: 0.95 });
     b.add('finial', at(lathe([[R * 0.2, -0.0005], [R * 0.13, tipH * 0.16], [R * 0.21, tipH * 0.42], [R * 0.19, tipH * 0.6], [R * 0.07, tipH * 0.86], [0, tipH]], 8), y1 + lidH), 'trim');
+  } else if (discs) {
+    // A plain drum between two broad thin discs, with three fine rings round its middle.
+    const disc = (y: number) => at(lathe([[0, 0], [R * 0.7, 0], [R * 1.44, R * 0.05], [R * 1.48, R * 0.09], [R * 1.44, R * 0.13], [R * 0.7, R * 0.1], [0, R * 0.1]], 18), y);
+    b.add('drum_base', disc(y0), 'trim', { shade: 0.9 });
+    b.add('drum', at(lathe([[R, R * 0.09], [R, drumH + R * 0.01]], N), y0), 'drum');
+    const ring = (a: number, r: number) => at(lathe([[R * 0.995, a - R * 0.07], [R * r, a], [R * 0.995, a + R * 0.07]], N), y0);
+    b.add('drum_bands', combine([ring(drumH * 0.42, 1.06), ring(drumH * 0.52, 1.09), ring(drumH * 0.62, 1.06)]), 'trim');
+    b.add('lid', disc(y1), 'trim');
+    // The ribbed dome: the radius swells between twelve grooves.
+    const [d0, dh] = [y1 + R * 0.08, lidH - R * 0.08], rows = [[0.76, 0], [0.7, 0.4], [0.5, 0.76], [0.18, 1]].map(([r, h]) =>
+      Array.from({ length: 24 }, (_, i): Vector3Tuple => { const a = i / 24 * Math.PI * 2, q = R * r! * (i % 2 ? 0.88 : 1); return [Math.sin(a) * q, d0 + dh * h!, Math.cos(a) * q]; }));
+    b.add('lid_dome', quadMesh(rows.slice(1).flatMap((hi, k) => hi.map((_, i) => { const j = (i + 1) % 24, lo = rows[k]!; return [lo[i]!, lo[j]!, hi[j]!, hi[i]!]; }))), 'drum');
+    const f = tipH;
+    b.add('finial', at(lathe([[R * 0.24, -R * 0.03], [R * 0.13, f * 0.08], [R * 0.13, f * 0.24], [cap * 0.36, f * 0.4], [cap * 0.4, f * 0.52], [cap * 0.27, f * 0.7], [cap * 0.08, f * 0.84], [0, f]], 10), y1 + lidH), 'trim');
   } else {
     b.add('drum_base', at(lathe([[0, 0], [R * 0.5, 0], [R * 1.14, drumH * 0.08], [R * 1.14, drumH * 0.13], [R, drumH * 0.16]], N), y0), 'trim', { shade: 0.9 });
     b.add('drum', at(lathe([[R, drumH * 0.14], [R, drumH]], N), y0), 'drum');
@@ -259,11 +282,13 @@ export function createAsset(input: Partial<TibetanPrayerWheelParams> = {}) {
 
   // Chain from an eye on the drum's side to the weight. Seen from above the drum
   // turns clockwise (angle grows from +X to +Z), so the weight trails behind.
-  const eyeY = y0 + drumH * (flat ? 0.505 : 0.55);
+  const eyeY = y0 + drumH * (flat ? 0.505 : discs ? 0.52 : 0.55);
   const a0 = 0.5;
   const len = R * (flat ? 1.7 : 1.5); // about as long as the drum on museum pieces
   const steps = 5;
   const pt = (t: number): Vector3Tuple => {
+    // At rest the chain drapes over the edge of the lower disc.
+    if (!p.turning && discs) { const r = R * (1.1 + 0.55 * Math.min(1, t * len / (eyeY - y0 - R * 0.25))); return [Math.cos(a0) * r, eyeY - len * t, Math.sin(a0) * r]; }
     if (!p.turning) return [Math.cos(a0) * (R * 1.1 + R * 0.14 * Math.min(1, t * 3)), eyeY - len * t, Math.sin(a0) * (R * 1.1 + R * 0.14 * Math.min(1, t * 3))];
     const a = a0 - 0.3 * t;
     const r = R * 1.08 + len * 0.96 * t;
