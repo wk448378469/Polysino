@@ -2816,6 +2816,12 @@ describe('Tatar pouch cap', () => {
     expect(pouch.min.z).toBeLessThan(band.min.z - .04);
     expect(bounds(g, 'fringe').min.y).toBeGreaterThan(.005);
   });
+  it('carries the crown back level to a fold that ends in two corners', () => {
+    const g = only(make('tatar-pouch-cap'), 'band', 'pouch'), band = bounds(g, 'band'), z = band.getCenter(new Vector3()).z;
+    const top = (x: number, dz: number) => hits(g, [x, 1, z + dz], [0, -1, 0])[0]!.point.y;
+    expect(Math.abs(top(.001, .03) - top(.001, -.07))).toBeLessThan(.015);
+    for (const x of [-.078, .078]) expect(top(x, -.1)).toBeGreaterThan(band.max.y + .005);
+  });
   it('is open underneath, and its band sits higher on the brow than at the nape', () => {
     const g = only(make('tatar-pouch-cap'), 'band', 'pouch', 'lining'), band = bounds(g, 'band'), z = band.getCenter(new Vector3()).z;
     expect(hits(g, [.03, 0, z], [0, 1, 0])[0]!.object.name).toBe('lining');

@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'tatar-pouch-cap', version: '0.1.0', category: 'clothing', ethnicGroups: ['tatar'],
+  id: 'tatar-pouch-cap', version: '0.1.1', category: 'clothing', ethnicGroups: ['tatar'],
   name: { zh: '塔塔尔族口袋帽', en: 'Tatar pouch cap' },
   summary: {
     zh: '塔塔尔族女帽样式很多，这种像一只软口袋。帽箍绕着额头，贴满白色卷草花，缝线间缀着亮珠。绒布兜身从头顶往后折，垂到颈后，弧形的兜边缀一圈白流苏，转头时跟着晃动。',
@@ -58,8 +58,9 @@ export function createAsset(input: Partial<TatarPouchCapParams> = {}) {
   // Cross-sections from the hem to the tip: center, half width, half depth, and how far the cloth has turned over backward.
   const k = p.drop / .17, fall = (y: number) => .09 - (.09 - y) * k;
   const rings: [Vector3Tuple, number, number, number][] = [
-    [[0, 0, 0], .083, .1, .25], [[0, .083, 0], .085, .1, .05], [[-.002, .104, -.014], .07, .076, .2],
-    [[-.008, .098, -.062], .066, .038, .9], [[-.014, .084, -.112], .068, .03, 1.9], [[-.02, fall(.03), -.142], .067, .023, 2.7],
+    [[0, 0, 0], .083, .1, .25], [[0, .083, 0], .085, .1, .05], [[-.002, .112, -.012], .074, .08, .08],
+    // The fold behind the crown is flat and wide, so its two ends stand out as corners.
+    [[-.008, .119, -.1], .09, .011, 1.2], [[-.014, .074, -.128], .077, .02, 2.5], [[-.02, fall(.03), -.142], .067, .023, 2.7],
     [[-.024, fall(-.02), -.144], .057, .015, 3.1], [[-.026, fall(-.058), -.139], .037, .009, 3.1], [[-.026, fall(-.08), -.135], .008, .004, 3.1],
   ];
   const at = (i: number, r: number, off = 0): Vector3Tuple => {
@@ -110,9 +111,9 @@ export function createAsset(input: Partial<TatarPouchCapParams> = {}) {
   orange.push(surfaceRibbon(cloth, stem, .0125, .0008));
   white.push(surfaceRibbon(cloth, stem, .0085, .0018));
   for (const s of [-1, 1]) { bloom(s * .3, .62, .0215, 7, s * .5); bloom(s * .84, .6, .0185, 6, s * .8); bloom(s * 1.36, .64, .0155, 5, s * .6); }
-  bloom(0, 3.35, .027, 7, .5);
-  bloom(-.75, 2.55, .013, 5, -.6);
-  bloom(.75, 2.55, .013, 5, .6);
+  bloom(0, 2.62, .021, 7, .5);
+  bloom(-1.02, 2.72, .016, 6, -.6);
+  bloom(1.02, 2.72, .016, 6, .6);
   for (const s of [-1, 1]) for (const [u, v] of [[.04, .9], [.04, .36], [.58, .92], [.58, .36], [1.11, .92], [1.12, .36], [1.6, .75], [.42, 2.25]] as const) {
     const [x, y, z] = cloth(s * u, v); beads.push(new OctahedronGeometry(.0026).translate(x, y, z));
   }
