@@ -332,6 +332,15 @@ describe('Mongolian tea jug', () => {
   }
 });
 
+describe('Naxi seven-star cape', () => {
+  it.each([.6, .67, .8])('measures the museum width and the chosen length at %s m', height => {
+    const g = make('naxi-star-cape', { height });
+    const band = new Box3().setFromObject(part(g, 'wool_band')), fleece = new Box3().setFromObject(part(g, 'fleece'));
+    expect(band.max.x - band.min.x).toBeCloseTo(.79, 3);
+    expect(Math.abs(band.max.y - fleece.min.y - height)).toBeLessThan(.002);
+  });
+});
+
 describe('Ordos headdress', () => {
   it.each([{}, { backPanel: 'none' }, { backPanel: 'large', cap: true }, { stand: false }, { pendantLength: .3 }, { pendantLength: .5 }, { sleeve: 'silver' }])('hangs every bead and plate from the band on %j', input => {
     const g = make('ordos-headdress', { stand: false, ...input });

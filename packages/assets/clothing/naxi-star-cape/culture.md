@@ -14,7 +14,7 @@
 
 ## 模型取舍
 
-- 轮廓、下摆和圆盘的画法按云南民族博物馆展出的整套服装重做，长宽按照片比例估计。小圆盘取直径约 7 厘米，大圆盘约 13 厘米。
+- 轮廓、下摆和圆盘的画法按云南民族博物馆展出的整套服装重做。长宽按上海博物馆所藏的一件：长 67 厘米、宽 79 厘米（2026-12-30 改，旧版按照片估计，长宽约 80 × 86 厘米，偏大）。馆方没有说明怎么量，模型把长理解为黑呢上沿到羊毛边，宽理解为黑呢两翼之间。小圆盘取直径约 6.6 厘米，大圆盘约 12 厘米。
 - 参考照片都是七星式，肩头大圆盘的位置只有文字依据。
 - “七星”也有与青蛙图腾相关的解释，模型不判断哪种说法更早。
 - 为了看清正面，披肩用自己的带子挂在横杆上。
@@ -24,7 +24,7 @@
 2026-12-22 检索。
 
 - [张庆松 · 纳西族羊皮披肩研究](https://www.sky.yn.gov.cn/ztzl/yq30zn/zgwj/zjyjs/01179214629386537230)，形制与图案解释（读过部分章节）。
-- [上海博物馆 · 纳西族七星羊皮披肩](https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00004647)，七对皮条与旧式大圆盘。
+- [上海博物馆 · 纳西族七星羊皮披肩](https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00004647)，长宽、七对皮条与旧式大圆盘；馆方写明这是泸沽湖云南一侧纳西族的服饰。
 - [东亚艺术博物馆 · Naxi cape](https://collections.meaa.org.uk/view-item?i=156)，只读到搜索摘录，馆藏形制。
 
 ## 参考图片
@@ -39,4 +39,4 @@
 
 ## English summary
 
-Naxi women in Lijiang wear this sheepskin on the back for work and festive dress. Seven embroidered discs each hold two thongs. Older capes add larger discs for the sun and moon. Disc sizes vary between sources. The model uses 7 and 13 cm. The ringed discs, winged wool band and three-part hem follow a costume in the Yunnan Nationalities Museum. The large discs rest on written descriptions alone, and overall size is judged from photographs. The rack is for display.
+Naxi women in Lijiang wear this sheepskin on the back for work and festive dress. Seven embroidered discs each hold two thongs. Older capes add larger discs for the sun and moon. Disc sizes vary between sources. The model uses 6.6 and 12 cm. The ringed discs, winged wool band and three-part hem follow a costume in the Yunnan Nationalities Museum. The large discs rest on written descriptions alone, and overall size follows a cape in the Shanghai Museum, 67 cm long and 79 cm wide. The rack is for display.

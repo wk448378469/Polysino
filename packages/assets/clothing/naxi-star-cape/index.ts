@@ -5,22 +5,22 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'naxi-star-cape', version: '0.1.0', category: 'clothing', ethnicGroups: ['naxi'],
+  id: 'naxi-star-cape', version: '0.2.0', category: 'clothing', ethnicGroups: ['naxi'],
   name: { zh: '纳西族七星羊皮披肩', en: 'Naxi seven-star cape' },
   summary: {
     zh: '丽江的纳西族妇女背东西时，背上垫着一整张羊皮。黑呢下沿并排钉着七只彩绣圆盘，每只垂下一对羊皮细带。旧式披肩的肩头还有两只大圆盘，说是日和月，合起来便是“披星戴月”。',
     en: 'Naxi women in Lijiang wear a whole sheepskin on the back to cushion their loads. Seven embroidered discs sit in a row along a band of black wool, each with a pair of leather thongs. Older capes add two large discs at the shoulders for the sun and moon, so the wearer carries the night sky as she works.',
   },
   tags: ['云南', '丽江', '羊皮', '七星', '披星戴月', '刺绣', 'Yunnan', 'Lijiang', 'sheepskin', 'cape', 'embroidery', 'Big Dipper'],
-  dimensions: [1.3, 1.016, 0.34], triangleBudget: 2000, license: 'CC-BY-4.0',
+  dimensions: [1.194, 0.868, 0.312], triangleBudget: 2000, license: 'CC-BY-4.0',
 };
 
 export const params = defineParams({
   sunMoon: { type: 'toggle', default: true, affects: 'geometry', label: { zh: '日月盘', en: 'Sun and moon' }, describe: { zh: '旧式披肩肩头的两只大圆盘。', en: 'The two large shoulder discs of older capes.' } },
   height: {
-    type: 'range', default: 0.78, min: 0.7, max: 0.9, step: 0.01, unit: 'm', affects: 'geometry',
+    type: 'range', default: 0.67, min: 0.6, max: 0.8, step: 0.01, unit: 'm', affects: 'geometry',
     label: { zh: '披肩长', en: 'Length' },
-    describe: { zh: '按展出的整套服装估计。', en: 'Judged from a complete costume on display.' },
+    describe: { zh: '从黑呢上沿量到羊毛边。上海博物馆的一件长 67 厘米、宽 79 厘米。', en: 'From the top of the wool band to the edge of the fleece. One in the Shanghai Museum is 67 cm long and 79 cm wide.' },
   },
   skinColor: { type: 'color', default: '#e9dfc8', label: { zh: '羊皮', en: 'Sheepskin' }, describe: { zh: '硝白后的光面。', en: 'The tanned smooth side.' } },
   fleeceColor: { type: 'color', default: '#3d2f27', label: { zh: '羊毛', en: 'Fleece' }, describe: { zh: '从边缘露出的毛。', en: 'Wool showing round the edge.' } },
@@ -44,7 +44,9 @@ export function createAsset(input: Partial<NaxiStarCapeParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('skin', p.skinColor).zone('fleece', p.fleeceColor).zone('wool', p.woolColor).zone('thread', p.discColor)
     .zone('turquoise', '#4bb7ae').zone('white', '#f1ede2').zone('ink', '#25262d').zone('wood', '#8a6340');
-  const H = p.height, bar = H + .22, top = bar - .1, band = .31;
+  // Drawn 86 cm wide, then reduced to the 79 cm of the museum piece. The length
+  // includes the fleece, whose lowest facet lies just beside the middle of the tongue.
+  const S = .79 / .86, H = (p.height / S - .0264) / .9907, bar = H + .22, top = bar - .1, band = .31;
   // The back bends round the wearer from side to side, so one row of facets
   // is enough for each layer. o is the distance out from the leather face.
   const bend = (o: number): SurfacePoint => (x, y) => [x, y, .01 - .5 * x * x + o];
@@ -104,6 +106,7 @@ export function createAsset(input: Partial<NaxiStarCapeParams> = {}) {
   b.add('strap_stitches', combine(stitches), 'thread');
   b.add('strap_embroidery', combine(ink), 'ink');
   b.add('stand', rack(1.2, bar, .34), 'wood');
+  b.scale(S);
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }
