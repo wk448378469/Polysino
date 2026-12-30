@@ -1,11 +1,11 @@
 import type { Vector3Tuple } from 'three';
 import {
-  AssetBuilder, box, combine, defineParams, extrudeFront, loft, pipe, resolveParams, ring, surfaceDisc, triMesh,
+  AssetBuilder, box, combine, defineParams, extrudeFront, loft, pipe, quadMesh, resolveParams, ring, surfaceDisc, triMesh,
   type AssetMeta, type Localized, type ParamValues, type Point2, type SurfacePoint,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'baoan-knife', version: '0.2.0', category: 'tools', ethnicGroups: ['bonan'],
+  id: 'baoan-knife', version: '0.3.0', category: 'tools', ethnicGroups: ['bonan'],
   name: { zh: '保安族腰刀', en: 'Bonan belt knife' },
   summary: {
     zh: '甘肃积石山下的大河家，保安族铁匠世代打刀。一把好刀要经过四十到八十道工序，坯料夹钢，再反复烧炼淬水。「什样锦」的刀柄用黑牛角和金属片一层层叠合，点上圆点，磨平抛光。柄尾展开成扇形，一道道弧线像水波。',
@@ -21,6 +21,12 @@ export const params = defineParams({
     label: { zh: '摆放', en: 'Display' },
     optionLabels: { beside: { zh: '刀鞘分开', en: 'Beside the sheath' }, sheathed: { zh: '入鞘', en: 'Sheathed' } },
     describe: { zh: '刀与鞘并排，或插入鞘中。', en: 'Knife and sheath side by side, or together.' },
+  },
+  blade: {
+    type: 'choice', options: ['slant', 'curved'], default: 'slant', affects: 'geometry',
+    label: { zh: '刀身', en: 'Blade' },
+    optionLabels: { slant: { zh: '斜尖七星', en: 'Slanting point, seven stars' }, curved: { zh: '弧尖长槽', en: 'Curved point, long groove' } },
+    describe: { zh: '刀尖斜切、刀面打七颗星，或刃口弯向刀尖、刀面一道长槽。', en: 'A point cut at a slant with seven stars, or an edge that curves to the point with a long groove.' },
   },
   handle: {
     type: 'choice', options: ['layered', 'horn'], default: 'layered', affects: 'geometry',
@@ -53,7 +59,7 @@ export const params = defineParams({
 
 export type BonanKnifeParams = ParamValues<typeof params>;
 export const presets = {
-  layered: {}, seven: { bands: 'seven', sheathColor: '#b86f3c', bandColor: '#cfd0cb' }, horn: { handle: 'horn', bands: 'five', bandColor: '#d8b45c' },
+  layered: {}, seven: { bands: 'seven', blade: 'curved', sheathColor: '#7d5a3c', bandColor: '#cfd0cb', metalColor: '#d3cfc2', dotColor: '#e0c98a' }, horn: { handle: 'horn', bands: 'five', bandColor: '#d8b45c' },
   sheathed: { display: 'sheathed' },
 } satisfies Record<string, Partial<BonanKnifeParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
@@ -68,9 +74,17 @@ export function createAsset(input: Partial<BonanKnifeParams> = {}) {
   const beside = p.display === 'beside', kx = beside ? -34 : 0, sx = beside ? 30 : 0, mouth = 222;
   const place = <T extends { translate(x: number, y: number, z: number): T }>(g: T) => g.translate(kx, mouth - 14, 0);
   // Straight back and edge; the point is one slanting cut.
-  const outline: Point2[] = [[14, 1], [-14, 1], [-14, -160], [-9, -174], [14, -200]];
+  // Or, on the Shanghai Museum's knife, the edge curves up to a point just under the back.
+  const curved = p.blade === 'curved';
+  const outline: Point2[] = curved ? [[14, 1], [-14, 1], [-14, -146], [-11.5, -166], [-5, -184], [7, -200], [13, -160], [14, -124]] : [[14, 1], [-14, 1], [-14, -160], [-9, -174], [14, -200]];
   b.add('blade', place(extrudeFront(outline, 3.6, { bevel: .8 })), 'steel');
-  if (beside) {
+  if (beside && curved) {
+    const groove: Point2[] = [[8, -47], [4, -47], [3, -52], [3.6, -122], [6, -128], [8.6, -122], [9, -52]];
+    b.add('blade_groove', place(triMesh([1, -1].flatMap(k => groove.slice(1, -1).map((q, i) => {
+      const tri = [groove[0]!, groove[i + 2]!, q].map(([x, y]): Vector3Tuple => [x, y, k * 1.95]);
+      return k > 0 ? tri.reverse() : tri;
+    })))), 'steel', { shade: .66 });
+  } else if (beside) {
     const face = (k: number): SurfacePoint => (u, v) => [k * u, v, k * 1.8];
     b.add('blade_stars', place(combine([1, -1].flatMap(k => Array.from({ length: 7 }, (_, i) => surfaceDisc(face(k), k * 4, -16 - i * 8, 2.4, .25, 10, .5))))), 'shadow');
   }
@@ -125,9 +139,21 @@ export function createAsset(input: Partial<BonanKnifeParams> = {}) {
   b.add('sheath_tip', loft([S(0, -2.5), S(2, 1), S(11, 1), S(12, -.2)], { sides: 12, capEnd: false }), 'band');
   b.add('sheath_mouth', pipe([S(mouth - 10, 1.5), S(mouth, 1.5)], 4.6, { sides: 12 }), 'band');
   // Each band is a pair of ridges, or one flat hoop when there are seven. The mouth counts as the first.
-  const n = { three: 3, five: 5, seven: 7 }[p.bands], step = { three: 44, five: 27, seven: 29 }[p.bands];
+  const n = { three: 3, five: 5, seven: 7 }[p.bands], step = { three: 44, five: 27, seven: 22 }[p.bands];
   const rows = Array.from({ length: n - 1 }, (_, i) => mouth - 5 - (i + 1) * step);
-  b.add('sheath_bands', combine(rows.map(y => loft([S(y - 4.5, -.2), S(y - 2.5, 1.5), ...(n < 7 ? [S(y, .5)] : []), S(y + 2.5, 1.5), S(y + 4.5, -.2)], { sides: 12, capStart: false, capEnd: false }))), 'band');
+  b.add('sheath_bands', combine(rows.map(y => loft(n === 7 ? [S(y - 7, -.2), S(y - 5.5, 1.5), S(y + 5.5, 1.5), S(y + 7, -.2)] : [S(y - 4.5, -.2), S(y - 2.5, 1.5), S(y, .5), S(y + 2.5, 1.5), S(y + 4.5, -.2)], { sides: 12, capStart: false, capEnd: false }))), 'band');
+  if (n === 7) {
+    // Seven bands crowd towards the mouth; below them the bare sheath is ribbed lengthwise.
+    const y0 = 11.6, y1 = rows.at(-1)! - 5, ribs: Vector3Tuple[][] = [];
+    for (const k of [1, -1]) for (const c of [-9, 0, 9]) {
+      const at = (x: number, y: number, up: number): Vector3Tuple => [sx + x, y, k * (depth(y) * Math.sqrt(1 - (x / width(y)) ** 2) + up)];
+      for (const [a, ua, d, ud] of [[c - 3, -.5, c, 1.3], [c, 1.3, c + 3, -.5]] as const) {
+        const q = [at(a, y0, ua), at(d, y0, ud), at(d, y1, ud), at(a, y1, ua)];
+        ribs.push(k > 0 ? q : q.reverse());
+      }
+    }
+    b.add('sheath_ribs', quadMesh(ribs), 'sheath', { shade: .85 });
+  }
   // A twisted wire runs down the back edge of the sheath.
   const wire = 15, wy = (i: number) => 9 + (mouth - 17) * i / (wire - 1);
   b.add('sheath_cord', loft(Array.from({ length: wire }, (_, i) => ({ at: [sx + width(wy(i)) + .5, wy(i), 0] as Vector3Tuple, rx: i % 2 ? 1.9 : 1.1, ry: i % 2 ? 1.1 : 1.9 })), { sides: 4 }), 'band', { shade: .92 });

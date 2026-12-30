@@ -2497,6 +2497,18 @@ describe('Bonan belt knife', () => {
     expect(lowest).toBeGreaterThan(new Box3().setFromObject(part(model, 'sheath_tip')).max.y);
     expect(touches(part(model, 'hanging_ring'), sheath)).toBe(true);
     expect(touches(part(model, 'sheath_cord'), sheath)).toBe(true);
+    const all = new Box3().setFromObject(sheath), bare = (lowest - all.min.y) / (all.max.y - all.min.y);
+    if (n === 7) { expect(bare).toBeGreaterThan(.3); expect(bare).toBeLessThan(.42); }
+  });
+  it.each(['slant', 'curved'] as const)('fits the %s blade inside the sheath', blade => {
+    const g = make('baoan-knife', { blade, display: 'sheathed', bands: 'seven' });
+    expect(touches(part(g, 'blade'), part(g, 'sheath'))).toBe(false);
+    const open = make('baoan-knife', { blade, bands: 'seven' });
+    expect(touches(part(open, 'sheath_ribs'), part(open, 'sheath'))).toBe(true);
+    // The mark on each face sits on the steel, whichever blade it is.
+    const mark = blade === 'curved' ? 'blade_groove' : 'blade_stars', b = new Box3().setFromObject(part(open, mark)), steel = new Box3().setFromObject(part(open, 'blade'));
+    expect(b.min.x).toBeGreaterThan(steel.min.x); expect(b.max.x).toBeLessThan(steel.max.x);
+    expect(b.max.z - steel.max.z).toBeGreaterThan(0); expect(b.max.z - steel.max.z).toBeLessThan(.0004);
   });
 });
 

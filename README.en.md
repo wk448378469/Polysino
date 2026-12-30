@@ -267,7 +267,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Bonan belt knife](packages/assets/tools/baoan-knife/culture.md) | Tools | sheathed or beside, handle, sheath bands, length, ring |
+| [Bonan belt knife](packages/assets/tools/baoan-knife/culture.md) | Tools | sheathed or beside, blade, handle, sheath bands, length, ring |
 
 ### Lisu
 

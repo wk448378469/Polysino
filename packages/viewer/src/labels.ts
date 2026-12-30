@@ -1385,8 +1385,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'The grip is plain black horn with a few dots set in it. The butt still opens into a fan, edged with metal.',
     };
     if (p.bands === 'seven') return {
-      zh: '七道箍从鞘口一直排到鞘尾。上海博物馆的一把，就是铜鞘包着七道银箍。',
-      en: 'Seven bands run from the mouth to the foot of the sheath. One in the Shanghai Museum has seven silver bands on copper.',
+      zh: '七道箍挤在鞘口一侧，下面露出带竖棱的光鞘。上海博物馆的一把，就是铜鞘包着七道银箍。',
+      en: 'Seven bands crowd towards the mouth and leave the ribbed lower end bare. One in the Shanghai Museum has seven silver bands on copper.',
+    };
+    if (p.blade === 'curved') return {
+      zh: '刃口弯弯地收向刀尖，刀面顺着刀背开一道长槽。',
+      en: 'The edge curves up to the point, and a long groove follows the back of the blade.',
     };
   },
   'ximeng-drum': p => {
