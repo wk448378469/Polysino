@@ -1511,6 +1511,14 @@ describe('gourd flute', () => {
 
   it('keeps every stage part attached', () => {
     expect(floatingParts(make('hulusi', { style: 'stage' }), .001)).toEqual([]);
+    // Every finger hole opens onto the dark wall of the bore.
+    const open = make('hulusi', { tassel: false }), box = new Box3().setFromObject(part(open, 'bore_shadow'));
+    expect(new Box3().setFromObject(part(open, 'melody')).containsBox(box)).toBe(true);
+    const reveal = part(open, 'finger_holes').geometry.getAttribute('position');
+    const ys = Array.from({ length: reveal.count }, (_, i) => reveal.getY(i)), foot = new Box3().setFromObject(part(open, 'melody')).min.y;
+    const upper = ys.filter(y => y > foot + .05);
+    expect(Math.min(...upper)).toBeGreaterThan(box.min.y);
+    expect(Math.max(...upper)).toBeLessThan(box.max.y);
     expect(touches(part(make('hulusi'), 'tassel_cord'), part(make('hulusi'), 'melody'))).toBe(true);
   });
 });

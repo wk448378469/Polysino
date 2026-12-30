@@ -3,7 +3,7 @@ import type { Vector3Tuple } from 'three';
 import { AssetBuilder, combine, defineParams, lathe, loft, pipe, pipeWithHoles, quadMesh, resolveParams, ring, rod, type AssetMeta, type ParamValues } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'hulusi', version: '0.1.0', category: 'instruments',
+  id: 'hulusi', version: '0.1.1', category: 'instruments',
   ethnicGroups: ['dai', 'deang', 'achang'],
   name: { zh: '葫芦丝', en: 'Gourd flute' },
   summary: {
@@ -86,6 +86,9 @@ export function createAsset(input: Partial<ParamValues<typeof params>> = {}) {
   b.add('melody', combine([front.tube, back.tube]), 'bambooColor');
   b.add('finger_holes', front.holes, 'bambooColor', { shade: .45 });
   b.add('thumb_hole', back.holes, 'bambooColor', { shade: .45 });
+  // The far wall of the bore is dark, so the open holes read as black.
+  const dark = (y0: number, y1: number, k: number) => { const q: Vector3Tuple[] = [[-.0057, y0, -.004 * k], [.0057, y0, -.004 * k], [.0057, y1, -.004 * k], [-.0057, y1, -.004 * k]]; return k > 0 ? q : q.reverse(); };
+  b.add('bore_shadow', quadMesh([dark(.07, .18, 1), dark(.1835, .1985, -1)]), 'bambooColor', { shade: .16 });
 
   // A drone is cut away at the end, leaving a strip beside the melody pipe.
   const drone = (k: number, cut: number, r: number) => {
