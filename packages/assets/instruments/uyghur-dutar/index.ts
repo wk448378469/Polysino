@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-dutar', version: '0.2.0', category: 'instruments', ethnicGroups: ['uyghur'],
+  id: 'uyghur-dutar', version: '0.3.0', category: 'instruments', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族都塔尔', en: 'Uyghur dutar' },
   summary: {
     zh: '名字就是「两根弦」。琴箱深得像半个瓜，用薄木条一片片拼成；琴颈又细又长，立起来能到成年人胸口。在家里、婚礼上，边弹边唱都用它，声音低而柔。',
@@ -23,6 +23,11 @@ export const meta: AssetMeta = {
 };
 
 export const params = defineParams({
+  body: {
+    type: 'choice', options: ['slender', 'broad'], default: 'slender', affects: 'geometry', label: { zh: '琴腹', en: 'Body' },
+    optionLabels: { slender: { zh: '细长', en: 'Slender' }, broad: { zh: '宽大', en: 'Broad' } },
+    describe: { zh: '细长的一种照馆藏大琴，琴腹约占全长三分之一；宽大的一种照实物照片，琴腹占到全长四成多，也更宽。', en: 'The slender body follows a large museum dutar and takes up about a third of the length. The broad one follows a photograph: it is wider and takes up well over two fifths.' },
+  },
   length: {
     type: 'range', default: 1.4, min: .8, max: 1.45, step: .05, unit: 'm', affects: 'geometry', label: { zh: '全长', en: 'Length' },
     describe: { zh: '都塔尔有大有小，民间常见的只有八十多厘米。', en: 'Dutars come in many sizes. Everyday ones may be little more than eighty centimetres long.' },
@@ -40,19 +45,22 @@ export type UyghurDutarParams = ParamValues<typeof params>;
 export const presets = {
   inlaid: {},
   plain: { inlay: false, woodColor: '#8a5530', faceColor: '#d0a066' },
+  broad: { body: 'broad', length: 1.2, woodColor: '#6b2f24', faceColor: '#b8956a' },
   small: { length: .8, woodColor: '#75402a', faceColor: '#c08a4e' },
 } satisfies Record<string, Partial<UyghurDutarParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  inlaid: { zh: '骨饰大琴', en: 'Large, inlaid' }, plain: { zh: '素面', en: 'Plain' }, small: { zh: '小琴', en: 'Small' },
+  inlaid: { zh: '骨饰大琴', en: 'Large, inlaid' }, plain: { zh: '素面', en: 'Plain' }, broad: { zh: '大琴腹', en: 'Broad body' }, small: { zh: '小琴', en: 'Small' },
 };
 
 const BOWL: readonly BowlRing[] = [
   [0, .022, .05], [.012, .056, .11], [.036, .092, .17], [.072, .12, .213], [.12, .135, .237], [.18, .128, .228],
   [.25, .104, .188], [.32, .072, .132], [.385, .045, .083], [.44, .027, .052], [.48, .019, .036],
 ];
-const JOIN = .48, NUT = 1.25, TOP = 1.4;
-const half = (y: number) => .019 - .008 * (y - JOIN) / (TOP - JOIN);
-const deep = (y: number) => .029 - .007 * (y - JOIN) / (TOP - JOIN);
+/** Read from the front view in refs/01; the depth keeps the ratio of the museum piece. */
+const BROAD: readonly BowlRing[] = ([
+  [0, .03], [.02, .072], [.06, .121], [.12, .152], [.2, .163], [.28, .158], [.36, .138], [.44, .104], [.515, .064], [.57, .036], [.61, .019],
+] as const).map(([y, w]): BowlRing => [y, w, w === .019 ? .036 : w * 1.77]);
+const NUT = 1.25, TOP = 1.4;
 
 /** A horn-shaped peg along +x, starting at x = 0 inside the wood. */
 const hornPeg = (): BufferGeometry => combine([
@@ -66,26 +74,30 @@ export function createAsset(input: Partial<UyghurDutarParams> = {}) {
   const b = new AssetBuilder(meta.id).zone('wood', p.woodColor).zone('face', p.faceColor).zone('bone', p.boneColor)
     .zone('dark', '#2a1d19').zone('string', '#e2d8c0');
   const BOARD = .003, F = .003; // the neck stands 3 mm proud of the board, whose front is z = 0
-  const right = BOWL.map(([y, w]): Point2 => [w, y]);
-  b.add('resonator', bowlShell(BOWL, 10).translate(0, 0, -BOARD), 'wood');
+  const broad = p.body === 'broad', bowl = broad ? BROAD : BOWL, JOIN = bowl[bowl.length - 1]![0];
+  const half = (y: number) => .019 - .008 * (y - JOIN) / (TOP - JOIN), deep = (y: number) => .029 - .007 * (y - JOIN) / (TOP - JOIN);
+  /** Ornament on the neck keeps its place between the joint and the head. */
+  const along = (y: number) => JOIN + (y - .48) * (TOP - JOIN) / (TOP - .48);
+  const right = bowl.map(([y, w]): Point2 => [w, y]);
+  b.add('resonator', bowlShell(bowl, 10).translate(0, 0, -BOARD), 'wood');
   b.add('soundboard', plate([...right, ...right.map(([x, y]): Point2 => [-x, y]).reverse()], -BOARD, BOARD), 'face');
   b.add('neck', bowlShell([[JOIN - .012, half(JOIN), .034], [JOIN + .04, half(JOIN + .04), deep(JOIN + .04)], [TOP, half(TOP), deep(TOP)]], 6).translate(0, 0, F), 'wood');
 
   if (p.inlay) {
     // Bone chips set into a dark border along the edge of the board.
-    const { band, chips } = chipBorder(right, .0065, 41);
-    b.add('border', band, 'dark');
-    b.add('border_chips', chips, 'bone');
+    const { band, chips } = chipBorder(right, broad ? .003 : .0065, 41);
+    b.add('border', band, broad ? 'bone' : 'dark');
+    if (!broad) b.add('border_chips', chips, 'bone');
     const leaf = (y: number, w: number, up: number, down: number): Point2[] => [[0, y - down], [w, y], [w * .3, y + up * .35], [0, y + up], [-w * .3, y + up * .35], [-w, y]];
-    b.add('inlay', combine([leaf(.565, .0085, .1, .03), leaf(.77, .008, .06, .02), leaf(.93, .0075, .055, .018), leaf(1.09, .007, .05, .016), leaf(1.295, .006, .03, .012)].map(q => plate(q, F - .0003, .0007))), 'bone');
-    b.add('joint_block', plate([[-.0165, .474], [.0165, .474], [.016, .522], [-.016, .522]], F - .0003, .0006), 'bone');
-    b.add('joint_panel', plate([[-.0125, .479], [.0125, .479], [.012, .517], [-.012, .517]], F, .0006), 'dark');
-    b.add('joint_diamond', plate([[0, .482], [.0085, .498], [0, .514], [-.0085, .498]], F + .0003, .0006), 'bone');
+    b.add('inlay', combine([leaf(along(.565), .0085, broad ? .085 : .1, .03 - (broad ? .006 : 0)), leaf(along(.77), .008, .06, .02), leaf(along(.93), .0075, .055, .018), leaf(along(1.09), .007, .05, .016), leaf(along(1.295), .006, .03, .012)].map(q => plate(q, F - .0003, .0007))), 'bone');
+    b.add('joint_block', plate([[-.0165, .474], [.0165, .474], [.016, .522], [-.016, .522]], F - .0003, .0006).translate(0, JOIN - .48, 0), 'bone');
+    b.add('joint_panel', plate([[-.0125, .479], [.0125, .479], [.012, .517], [-.012, .517]], F, .0006).translate(0, JOIN - .48, 0), 'dark');
+    b.add('joint_diamond', plate([[0, .482], [.0085, .498], [0, .514], [-.0085, .498]], F + .0003, .0006).translate(0, JOIN - .48, 0), 'bone');
   }
 
-  // Sixteen tied frets, a semitone apart, wrapped right round the neck.
-  const BR = .092, scale = NUT - BR;
-  b.add('frets', combine(Array.from({ length: 16 }, (_, i) => {
+  // Tied frets a semitone apart, wrapped right round the neck: sixteen, or as many as clear the broad body.
+  const BR = broad ? .13 : .092, scale = NUT - BR;
+  b.add('frets', combine(Array.from({ length: broad ? 12 : 16 }, (_, i) => {
     const y = BR + scale * 2 ** (-(i + 1) / 12);
     return bowlShell([-.0011, .0011].map((d): BowlRing => [y + d, half(y) + .0006, deep(y) + .0014]), 6).translate(0, 0, F + .0009);
   })), 'dark');

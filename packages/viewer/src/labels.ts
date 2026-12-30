@@ -1521,6 +1521,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     ? { zh: '素面琴头', en: 'Plain head' }
     : { zh: '贝饰琴头', en: 'Shell-inlaid head' },
   'uyghur-dutar': p => {
+    if (p.body === 'broad') return {
+      zh: '这一把琴腹又长又宽，占到全长四成多，琴颈就显得短。琴箱从侧面看仍像半个瓜。' + (p.inlay === false ? '' : '琴颈接琴腹的地方嵌着一方骨饰。'),
+      en: 'The body of this one is long and broad, taking up well over two fifths of the length, so the neck looks short. From the side the bowl is still like half a melon.' + (p.inlay === false ? '' : ' A square of bone inlay marks where the neck meets the body.'),
+    };
     const small = Number(p.length ?? 1.4) < 1.1;
     return p.inlay === false
       ? (small ? { zh: '素面小琴', en: 'Small, plain' } : { zh: '素面大琴', en: 'Large, plain' })

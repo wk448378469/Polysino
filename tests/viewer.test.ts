@@ -186,6 +186,7 @@ describe('collection', () => {
     ['mongolian-deel', { front: 'square' }, '直角折下', 'square corner'],
     ['hezhen-fish-skin-coat', { form: 'open' }, '正中对开', 'meet in the middle'],
     ['hezhen-fish-skin-coat', { form: 'faced' }, '六对绳扣', 'six pairs of cords'],
+    ['uyghur-dutar', { body: 'broad' }, '琴腹又长又宽', 'long and broad'],
     ['dombra', { body: 'leaf' }, '三个小音孔', 'three small sound holes'],
     ['yi-four-string', { board: 'carved' }, '满面雕花', 'Openwork carving'],
     ['wa-wooden-drum', { house: true }, '四面没有墙', 'without walls'],

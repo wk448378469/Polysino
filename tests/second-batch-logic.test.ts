@@ -1945,9 +1945,16 @@ describe('dutar', () => {
     expect(size(g, 'soundboard').max.z - bowl.min.z).toBeCloseTo(0.24, 2);
     copiesOf(part(g, 'frets'), 16);
   });
+  it('gives the broad body the proportions of the photographed dutar, with no fret over the bowl', () => {
+    const g = make('uyghur-dutar', { body: 'broad', length: 1.4 }), board = size(g, 'soundboard');
+    expect((board.max.y - board.min.y) / 1.4).toBeCloseTo(0.44, 1);
+    expect((board.max.x - board.min.x) / 1.4).toBeCloseTo(0.233, 2);
+    expect(size(g, 'frets').min.y).toBeGreaterThan(size(g, 'joint_block').max.y);
+    copiesOf(part(g, 'frets'), 12);
+  });
   it('holds every piece at each size, and each string meets bridge, nut and peg', () => {
-    for (const length of [0.8, 1.4, 1.45]) for (const inlay of [true, false]) {
-      const g = make('uyghur-dutar', { length, inlay });
+    for (const body of ['slender', 'broad']) for (const length of [0.8, 1.4, 1.45]) for (const inlay of [true, false]) {
+      const g = make('uyghur-dutar', { body, length, inlay });
       expect(floatingParts(g, 0.0016)).toEqual([]);
       for (const s of ['string_low', 'string_high']) for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) expect(touches(part(g, s), part(g, name), 0.001), s + ' ' + name).toBe(true);
     }
