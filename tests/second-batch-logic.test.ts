@@ -1981,12 +1981,20 @@ describe('dombra', () => {
     expect(reaches(flat)).toBe(true);
     expect(reaches(pear)).toBe(false);
   });
+  it('widens the narrow old body slowly from the neck, with three holes and a short foot', () => {
+    const g = make('dombra', { body: 'leaf', inlay: false }), board = size(g, 'soundboard'), z = board.max.z + 1;
+    expect(board.max.x - board.min.x).toBeCloseTo(0.172, 2);
+    const half = (y: number) => { let x = 0.1; while (x > 0 && !hits(only(make('dombra', { body: 'leaf' }), 'soundboard'), [x, board.min.y + y, z], [0, 0, -1]).length) x -= 0.002; return x; };
+    const [foot, wide, shoulder, throat] = [0.004, 0.18, 0.34, 0.42].map(half) as [number, number, number, number];
+    expect(wide).toBeGreaterThan(shoulder); expect(shoulder).toBeGreaterThan(throat); expect(foot).toBeLessThan(wide * 0.65);
+    for (const [x, y] of [[0, 0.321], [-0.009, 0.305], [0.009, 0.305]]) expect(board.max.z - hits(g, [x! + 0.001, board.min.y + y!, z], [0, 0, -1])[0]!.point.z).toBeGreaterThan(0.03);
+  });
   it('opens the sound hole, ties the chosen frets and turns the pegs from behind', () => {
-    for (const body of ['jambyl', 'abai']) for (const [frets, n] of [['nine', 9], ['thirteen', 13]] as const) for (const inlay of [true, false]) {
+    for (const body of ['jambyl', 'abai', 'leaf']) for (const [frets, n] of [['nine', 9], ['thirteen', 13]] as const) for (const inlay of [true, false]) {
       const g = make('dombra', { body, frets, inlay }), board = size(g, 'soundboard');
       expect(floatingParts(g, 0.0016)).toEqual([]);
       copiesOf(part(g, 'frets'), n);
-      const hit = hits(g, [0.001, board.min.y + (body === 'abai' ? 0.26 : 0.278), 1], [0, 0, -1])[0]!;
+      const hit = hits(g, [0.001, board.min.y + ({ jambyl: 0.278, abai: 0.26, leaf: 0.321 }[body]!), 1], [0, 0, -1])[0]!;
       expect(board.max.z - hit.point.z, `${body} hole`).toBeGreaterThan(0.03);
       expect(size(g, 'head').min.z - size(g, 'tuning_pegs').min.z).toBeGreaterThan(0.02);
       for (const s of ['string_low', 'string_high']) for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) {

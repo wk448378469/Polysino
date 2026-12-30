@@ -1464,7 +1464,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   } : p.head === 'plain'
     ? (p.body === 'octagonal' ? { zh: '小平头，八角琴箱', en: 'Plain head, octagonal body' } : { zh: '小平头，圆琴箱', en: 'Plain head, round body' })
     : (p.body === 'octagonal' ? { zh: '龙头，八角琴箱', en: 'Dragon head, octagonal body' } : { zh: '龙头，圆琴箱', en: 'Dragon head, round body' }),
-  dombra: p => p.body === 'abai'
+  dombra: p => p.body === 'leaf'
+    ? { zh: '窄身老琴。琴身像一片长叶，从琴杆慢慢放宽，底边平切。面板上找一找，三个小音孔排成三角。', en: 'A narrow old form. The body widens slowly from the neck like a long leaf and is cut straight at the foot. Look for three small sound holes set in a triangle.' }
+    : p.body === 'abai'
     ? (p.frets === 'nine' ? { zh: '阿拜式，九品', en: 'Abai, nine frets' } : { zh: '阿拜式，十三品', en: 'Abai, thirteen frets' })
     : (p.frets === 'nine' ? { zh: '江布尔式，九品', en: 'Jambyl, nine frets' } : { zh: '江布尔式，十三品', en: 'Jambyl, thirteen frets' }),
   'uyghur-tanbur': p => p.form === 'southern'

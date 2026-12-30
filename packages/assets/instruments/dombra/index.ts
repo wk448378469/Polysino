@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'dombra', version: '0.2.0', category: 'instruments', ethnicGroups: ['kazakh'],
+  id: 'dombra', version: '0.3.0', category: 'instruments', ethnicGroups: ['kazakh'],
   name: { zh: '哈萨克族冬不拉', en: 'Kazakh dombra' },
   summary: {
     zh: '两根弦、一根细长的琴杆，轻得可以挂在马背上带走。民间歌手抱着它即兴对唱，也用它独奏讲故事的乐曲。常见两种琴身，都用哈萨克族名人的名字称呼：梨形的叫「江布尔」，圆肩平底的叫「阿拜」。',
@@ -24,10 +24,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   body: {
-    type: 'choice', default: 'jambyl', options: ['jambyl', 'abai'], affects: 'geometry',
-    optionLabels: { jambyl: { zh: '江布尔式', en: 'Jambyl' }, abai: { zh: '阿拜式', en: 'Abai' } },
+    type: 'choice', default: 'jambyl', options: ['jambyl', 'abai', 'leaf'], affects: 'geometry',
+    optionLabels: { jambyl: { zh: '江布尔式', en: 'Jambyl' }, abai: { zh: '阿拜式', en: 'Abai' }, leaf: { zh: '窄身老琴', en: 'Narrow old form' } },
     label: { zh: '琴身', en: 'Body' },
-    describe: { zh: '江布尔式是梨形，背面圆鼓。阿拜式圆肩，往下收窄，底边平直，琴身扁平。', en: 'The Jambyl body is pear-shaped with a rounded back. The Abai body is flat, with round shoulders that narrow to a straight foot.' },
+    describe: { zh: '江布尔式是梨形，背面圆鼓。阿拜式圆肩，往下收窄，底边平直，琴身扁平。窄身老琴的肩部从琴杆慢慢放宽，像一片长叶，开三个小音孔。', en: 'The Jambyl body is pear-shaped with a rounded back. The Abai body is flat, with round shoulders that narrow to a straight foot. The narrow old form widens slowly from the neck like a long leaf, with three small sound holes.' },
   },
   frets: {
     type: 'choice', default: 'thirteen', options: ['nine', 'thirteen'], affects: 'geometry',
@@ -48,7 +48,7 @@ export type DombraParams = ParamValues<typeof params>;
 export const presets = {
   jambyl: {},
   abai: { body: 'abai', woodColor: '#6a4229', faceColor: '#b98552' },
-  old: { body: 'abai', frets: 'nine', inlay: false, woodColor: '#5c3a26', faceColor: '#94673f' },
+  old: { body: 'leaf', frets: 'nine', inlay: false, woodColor: '#5c3a26', faceColor: '#94673f' },
 } satisfies Record<string, Partial<DombraParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   jambyl: { zh: '江布尔式', en: 'Jambyl' }, abai: { zh: '阿拜式', en: 'Abai' }, old: { zh: '素面老琴', en: 'Old and plain' },
@@ -60,6 +60,8 @@ const PEAR: readonly BowlRing[] = [
 ];
 /** Right half of the flat body, foot to neck. */
 const FLAT: readonly Point2[] = [[.077, 0], [.08, .07], [.089, .14], [.1, .2], [.103, .25], [.095, .295], [.075, .335], [.048, .362], [.0195, .376]];
+/** Half of the narrow body, measured from a photographed instrument of the late 19th century. */
+const LEAF: readonly Point2[] = [[.042, 0], [.057, .018], [.0665, .048], [.0805, .102], [.0865, .156], [.0865, .21], [.082, .264], [.069, .318], [.057, .345], [.043, .372], [.034, .399], [.024, .437], [.019, .475]];
 const NUT = .938, TOP = 1.03;
 
 const flip = (q: readonly Point2[]) => q.map(([x, y]): Point2 => [-x, y]).reverse();
@@ -76,29 +78,31 @@ const ribbon = (path: Point2[], width: number): Point2[] => {
 };
 
 export function createAsset(input: Partial<DombraParams> = {}) {
-  const p = resolveParams(params, input), pear = p.body === 'jambyl';
+  const p = resolveParams(params, input), pear = p.body === 'jambyl', leaf = p.body === 'leaf';
   const b = new AssetBuilder(meta.id).zone('wood', p.woodColor).zone('face', p.faceColor).zone('accent', p.accentColor).zone('string', '#e2dac6');
   const BOARD = .003, F = .002; // the board's front is z = 0 and the neck stands 2 mm proud
-  const right = pear ? PEAR.map(([y, w]): Point2 => [w, y]) : FLAT;
-  const JOIN = right.at(-1)![1], eye = pear ? .28 : .262;
+  const right = pear ? PEAR.map(([y, w]): Point2 => [w, y]) : leaf ? LEAF : FLAT;
+  const JOIN = right.at(-1)![1], eye = pear ? .28 : leaf ? .313 : .262;
   const half = (y: number) => .0175 - .0045 * (y - JOIN) / (NUT - JOIN);
-  const hole = (r: number) => Array.from({ length: 10 }, (_, i): Point2 => [Math.cos(i * Math.PI / 5) * r, eye + Math.sin(i * Math.PI / 5) * r]);
+  const hole = (x: number, y: number, r: number, n: number) => Array.from({ length: n }, (_, i): Point2 => [x + Math.cos(i * 2 * Math.PI / n) * r, y + Math.sin(i * 2 * Math.PI / n) * r]);
+  /** One round hole, or three small ones in a triangle; `grow` clears them in the plate above. */
+  const holes = (grow: number) => leaf ? [[0, .0105], [-.009, -.006], [.009, -.006]].map(([x, y]) => hole(x!, eye + y!, .0036 + grow, 7)) : [hole(0, eye, .0075 + grow, 10)];
 
   if (pear) {
     b.add('soundbox', bowlShell(PEAR, 7, { open: true }).translate(0, 0, -BOARD), 'wood');
     b.add('soundbox_hollow', bowlShell(PEAR.slice(2, 9).map(([y, w, d]): BowlRing => [y, w - .008, d - .01]), 7, { open: true, inward: true }).translate(0, 0, -BOARD), 'wood', { shade: .5 });
   } else {
-    const inner = FLAT.map(([x, y]): Point2 => [x * .92, .007 + y * .957]);
-    b.add('soundbox', extrudeShape(shapeFrom(mirror(FLAT), [mirror(inner)]), .05).translate(0, 0, -BOARD - .025), 'wood');
-    b.add('back_board', plate(mirror(FLAT), -BOARD - .055, .005), 'wood', { shade: .9 });
+    const inner = right.map(([x, y]): Point2 => [x * .92, .007 + y * .957]);
+    b.add('soundbox', extrudeShape(shapeFrom(mirror(right), [mirror(inner)]), .05).translate(0, 0, -BOARD - .025), 'wood');
+    b.add('back_board', plate(mirror(right), -BOARD - .055, .005), 'wood', { shade: .9 });
   }
-  b.add('soundboard', extrudeShape(shapeFrom(mirror(right), [hole(.0075)]), BOARD).translate(0, 0, -BOARD / 2), 'face');
+  b.add('soundboard', extrudeShape(shapeFrom(mirror(right), holes(0)), BOARD).translate(0, 0, -BOARD / 2), 'face');
 
   if (p.inlay) {
     const low = eye + .034, edge = right.filter(([, y]) => y > low + .004).map(([x, y]): Point2 => [x - .003, y]);
     const at = right.findIndex(([, y]) => y >= low), [u, v] = [right[at - 1]!, right[at]!];
     const brim = u[0] + (v[0] - u[0]) * (low - u[1]) / (v[1] - u[1]) - .003;
-    b.add('shoulder_plate', extrudeShape(shapeFrom(mirror([[0, eye - .02], [.011, eye - .015], [.016, eye], [brim * .42, eye + .018], [brim * .68, eye + .01], [brim, low], ...edge]), [hole(.0078)]), .0014).translate(0, 0, .0004), 'accent');
+    b.add('shoulder_plate', extrudeShape(shapeFrom(mirror([[0, eye - .02], [.011, eye - .015], [.016, eye], [brim * .42, eye + .018], [brim * .68, eye + .01], [brim, low], ...edge]), holes(.0003)), .0014).translate(0, 0, .0004), 'accent');
     // Two pairs of horns rising from a stem.
     const horn = (y: number, s: number): Point2[] => ([[0, 0], [.012, .006], [.022, .017], [.031, .013], [.033, .003], [.027, -.003], [.021, .001], [.022, .007]] as Point2[]).map(([x, v]) => [.0016 + x * s, y + v * s]);
     const horns = pear ? [[eye + .03, 1.15], [eye + .066, .68]] as const : [[eye + .024, 1.25], [eye + .06, .8]] as const;
@@ -115,7 +119,7 @@ export function createAsset(input: Partial<DombraParams> = {}) {
   if (p.inlay) b.add('head_edge', extrudeShape(shapeFrom(mirror(head.map(([x, y]): Point2 => [x + .002, y + (y > TOP - .004 ? .0018 : 0)])), [mirror(head.map(([x, y], i): Point2 => [x - .0005, y - (i > 4 ? .0006 : -.0001 * (i === 0 ? 1 : 0))]))]), .013).translate(0, 0, F - .008), 'accent');
 
   // Gut frets tied right round the neck.
-  const BR = .067, CROWN = .0115, scale = NUT - BR;
+  const BR = leaf ? .198 : .067, CROWN = .0115, scale = NUT - BR;
   const steps = p.frets === 'nine' ? [2, 3, 5, 7, 8, 10, 12, 14, 15] : Array.from({ length: 13 }, (_, i) => i + 1);
   b.add('frets', combine(steps.map(s => {
     const y = BR + scale * 2 ** (-s / 12), d = .022 - .003 * (y - JOIN - .05) / (NUT - JOIN - .05);

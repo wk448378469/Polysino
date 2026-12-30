@@ -12,7 +12,8 @@
 | 尺寸 | 中国民族文化资源库著录一件新疆的冬不拉，长 103 厘米，音箱宽 24.5 厘米 | 江布尔式照这个尺寸 |
 | 江布尔式 | 音箱椭圆形，以阿肯江布尔的名字命名 | 梨形，背面由七条木板拼成圆鼓形 |
 | 阿拜式 | 文字资料说音箱是三角形，以诗人阿拜的名字命名；阿克塞县哈萨克族博物馆展柜里标着「阿拜冬不拉」的那把，圆肩，往下收窄，底边平直 | 照展柜里的实物做，琴身扁平 |
-| 音孔 | 面板中央偏上开一个圆形小孔 | 真正挖通 |
+| 窄身老琴 | 阿拉木图展出的一把十九世纪末冬不拉（`refs/02`）：琴身窄长，像一片叶子，肩部从琴杆慢慢放宽，最宽处偏下，底边窄而平；三个小音孔排成三角；琴码在琴身中部 | `body` 选窄身老琴，轮廓从照片逐点量出（2026-12-30 补），「素面老琴」预设改用它 |
+| 音孔 | 面板中央偏上开一个圆形小孔；窄身老琴是三个小孔 | 真正挖通 |
 | 品 | 老琴 8 至 11 个，用羊肠线缠成；另有 13 品、18 品的馆藏记录 | 九品或十三品，绕琴杆一圈 |
 | 弦 | 两根，原来用羊肠，现在多用尼龙缠钢丝 | 从琴底的小钮经琴码、弦枕到弦轴 |
 | 弦轴 | 两个 | 从琴头背面插入，弦绕在正面露出的一端 |
@@ -24,13 +25,14 @@
 ## 容易做错的地方
 
 - 弦轴的把手在琴头背面，正面只看到两个小圆头。
-- 琴码很低，靠近琴底，不在面板中间。
+- 江布尔式和阿拜式的琴码很低，靠近琴底，不在面板中间。窄身老琴的琴码照展出时的位置放，琴码可以移动，演奏时未必在这里。
 - 阿拜式不是尖头朝上的三角形，肩部是圆的，底边是平的。
 
 ## 推测和简化
 
 - 阿拜式的长度没有查到数字，按同样的 103 厘米处理；宽度按展柜照片的比例推出，约 20 厘米。
-- 两种琴身的厚度都是估计。
+- 窄身老琴的长度也按 103 厘米处理，按照片比例琴身最宽约 17 厘米。照片没有拍到琴头，琴头沿用另两种的样子。它是哈萨克斯坦的琴，新疆有没有同样的琴身，还没有查到。
+- 三种琴身的厚度都是估计。
 - 品的位置按半音排列，是估计；馆藏老琴的定音未必如此。
 - 面板上的羊角纹是重新画的，没有照搬哪一件。
 
@@ -64,4 +66,4 @@
 
 ## English summary
 
-The dombra has two strings, a slender neck with tied frets, and two pegs pushed in from the back of the head. The Jambyl body is pear-shaped with a rounded staved back; its size follows a recorded Xinjiang piece 103 cm long and 24.5 cm wide. Written sources call the Abai body triangular, but the instrument labelled "Abai dombra" in the Aksai Kazakh museum has round shoulders that narrow to a straight foot, and the model follows that. Old instruments have about eight to eleven gut frets, later ones more. The length of the Abai form, the depth of both bodies and the fret positions are estimates, and the horn pattern is a new drawing.
+The dombra has two strings, a slender neck with tied frets, and two pegs pushed in from the back of the head. The Jambyl body is pear-shaped with a rounded staved back; its size follows a recorded Xinjiang piece 103 cm long and 24.5 cm wide. Written sources call the Abai body triangular, but the instrument labelled "Abai dombra" in the Aksai Kazakh museum has round shoulders that narrow to a straight foot, and the model follows that. The narrow old form follows a late 19th-century instrument shown in Almaty, with a leaf-shaped body, three small sound holes and a narrow straight foot. Old instruments have about eight to eleven gut frets, later ones more. The length of the Abai and narrow forms, the depth of the bodies and the fret positions are estimates, and the horn pattern is a new drawing.
