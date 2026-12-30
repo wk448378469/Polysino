@@ -38,7 +38,12 @@
 
 ## 参考图片
 
-Wikimedia Commons 上没有找到中国鄂温克族驯鹿鞍的开放授权照片，待补。
+下面这张公共领域历史照片来自叶尼塞省地区，画面可用于对照鄂温克人骑乘驯鹿时的坐姿、驯鹿背部承重点和鞍具所在位置。它不是内蒙古敖鲁古雅使鹿鄂温克的鞍具实物，鞍桥尺寸仍以中国馆藏资料为主。
+
+| 文件 | 内容 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| `refs/01-evenki-riding-reindeer.jpg` | 1907 年叶尼塞省鄂温克家庭骑驯鹿 | A. A. Makarenko | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Evenki_family_riding_reindeer_-_1907.jpg) |
+
 
 ## 复核来源
 

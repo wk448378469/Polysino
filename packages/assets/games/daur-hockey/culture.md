@@ -41,7 +41,12 @@
 
 ## 参考图片
 
-Wikimedia Commons 上没有找到传统球棍和球的开放授权照片，待补。
+这张照片拍摄于内蒙古博物院的蒙古族文化展厅，展示了标为达斡尔族的传统曲棍球球棍。它用于对照整木球棍、长直柄和弯曲扁平击球端，球的尺寸和使用动作仍以文献为主。
+
+| 文件 | 内容 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| `refs/01-daur-hockey-sticks.jpg` | 内蒙古博物院展出的达斡尔族曲棍球球棍 | Gary Lee Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Daur_%22Hockey%22_Sticks_%2819793069015%29.jpg) |
+
 
 ## 复核来源
 
