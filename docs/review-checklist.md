@@ -20,14 +20,16 @@ Poe 仅用于直接检索仍未解决的具体疑点。已有依据的条目无�
 
 当前登记 139 个资产，其中 106 个已有本地 `refs` 图片，共 236 张。仍有 33 个资产没有可再分发的本地图片。多数馆藏页面只有版权受限的照片，或来源页面没有开放授权，不能直接下载进仓库。
 
-- [ ] 优先补图：`mukulian`、`evenki-sunflower`、`hezhen-sled`、`hezhen-fish-spear`、`hezhen-storehouse`
+- [ ] 优先补图：`evenki-sunflower`、`hezhen-storehouse`
 - [ ] 第二批补图：`dong-pipa`、`jino-sun-drum`、`pumi-goat-lute`、`qiang-flute`、`salar-mouth-harp`、`tujia-reed-pipe`、`tu-nadun-mask`
 - [ ] 建筑和容器补图：`buyei-slab-house`、`li-boat-house`、`salar-wattle-house`、`uyghur-aywan-house`、`medog-stone-pot`、`mulao-coal-pot`、`hui-hanging-jar`
 - [x] 已补 `yao-long-drum` 的两张开放授权同族鼓类图片，作者、许可证、原始页面和文件名已登记。
 - [x] 已补 `evenki-cradle` 的两张开放授权鄂温克族摇篮图片，作者、许可证、原始页面和地区差异已登记。
 - [x] 已补 `evenki-reindeer-saddle` 和 `daur-hockey` 各一张可再分发参考图，作者、许可证、原始页面和适用范围已登记。
+- [x] 已补 `mukulian` 一张 CC BY-SA 4.0 金属口弦同类参考图，并明确未将其标作达斡尔族实物。
+- [x] `hezhen-sled` 与 `hezhen-fish-spear` 已有本地参考图，来源和许可证已登记。
 - [ ] 每次补图都要记录作者、许可证、原始页面和文件名。版权不清的馆藏图片继续只保留外链，不放进 `refs`。
-- [ ] 完整缺口清单：`adornment/buyei-applique-band`、`adornment/evenki-sunflower`、`adornment/hani-cowrie-belt`、`adornment/jingxi-ball`、`architecture/hezhen-storehouse`、`architecture/medog-rattan-bridge`、`architecture/oren`、`clothing/maonan-flower-hat`、`clothing/tatar-embroidered-cap`、`dwellings/buyei-slab-house`、`dwellings/li-boat-house`、`dwellings/salar-wattle-house`、`dwellings/uyghur-aywan-house`、`games/gelao-bamboo-ball`、`games/tu-wheel-swing`、`household/hui-hanging-jar`、`household/uyghur-flower-felt`、`instruments/blang-bee-drum`、`instruments/blang-ding`、`instruments/deang-water-drum`、`instruments/dong-pipa`、`instruments/jino-sun-drum`、`instruments/mukulian`、`instruments/nu-dabiya`、`instruments/pumi-goat-lute`、`instruments/qiang-flute`、`instruments/salar-mouth-harp`、`instruments/tujia-reed-pipe`、`ritual/tu-nadun-mask`、`tools/dongxiang-felt-bow`、`vessels/medog-stone-pot`、`vessels/mulao-coal-pot`。每个资产补一组代表图即可。
+- [ ] 完整缺口清单：`adornment/buyei-applique-band`、`adornment/evenki-sunflower`、`adornment/hani-cowrie-belt`、`adornment/jingxi-ball`、`architecture/hezhen-storehouse`、`architecture/medog-rattan-bridge`、`architecture/oren`、`clothing/maonan-flower-hat`、`clothing/tatar-embroidered-cap`、`dwellings/buyei-slab-house`、`dwellings/li-boat-house`、`dwellings/salar-wattle-house`、`dwellings/uyghur-aywan-house`、`games/gelao-bamboo-ball`、`games/tu-wheel-swing`、`household/hui-hanging-jar`、`household/uyghur-flower-felt`、`instruments/blang-bee-drum`、`instruments/blang-ding`、`instruments/deang-water-drum`、`instruments/dong-pipa`、`instruments/jino-sun-drum`、`instruments/nu-dabiya`、`instruments/pumi-goat-lute`、`instruments/qiang-flute`、`instruments/salar-mouth-harp`、`instruments/tujia-reed-pipe`、`ritual/tu-nadun-mask`、`tools/dongxiang-felt-bow`、`vessels/medog-stone-pot`、`vessels/mulao-coal-pot`。每个资产补一组代表图即可。
 
 ## 还没解决
 

@@ -37,7 +37,11 @@
 
 ## 参考图片
 
-Wikimedia Commons 上没有找到木库莲的开放授权照片，待补。
+下面这张是开放授权的黄铜口弦同类参考图，不是达斡尔族木库莲的实物。它只用于核对金属口弦的钳形琴架、单片琴簧和尾端圆环，尺寸、材料组合和纹饰仍以达斡尔族博物馆资料为准。
+
+| 文件 | 内容 | 作者 | 许可 | 来源 |
+|---|---|---|---|---|
+| `refs/01-brass-jaw-harp.jpg` | 黄铜口弦同类照片 | Jagdishgita | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Brass_jews_harp.jpg) |
 
 ## 复核来源
 
