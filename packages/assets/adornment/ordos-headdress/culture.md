@@ -35,7 +35,7 @@
 ## 礼俗
 
 - 只有已婚妇女戴。未婚姑娘梳一条辫子垂在脑后。婚礼上由两位长者为新娘「分发」，把辫子从头顶正中分成左右两束，装进希布阁，戴上全套头饰。「鄂尔多斯婚礼」2006 年列入第一批国家级非遗名录，「蒙古族服饰」2008 年列入。
-- 头饰多是娘家准备的嫁妆，是家族财富的标志，也作为传家宝代代相传。远嫁的女儿把它看作「娘家人」。
+- 头饰多是娘家准备的嫁妆，是家族财富的标志，也作为传家宝代代相传。上海博物馆的说明写，历史上一套头饰往往值好几群马或几百头骆驼。远嫁的女儿把它看作「娘家人」。
 - 已婚妇女白天戴着头饰，当众随意摘下被视为不敬；不露着头顶出门。
 - 有资料说妇女 30 岁后取下眉心珠、40 岁后取下垂穗，丈夫去世后不再佩戴。这只见于游记和科普文章，待核实。
 
@@ -49,6 +49,7 @@
 
 - 百度百科：蒙古族服饰（「鄂尔多斯以珠宝头饰著称」） — <https://baike.baidu.com/item/%E8%92%99%E5%8F%A4%E6%97%8F%E6%9C%8D%E9%A5%B0/3498368>
 - 百度百科：鄂尔多斯婚礼 — <https://baike.baidu.com/item/%E9%84%82%E5%B0%94%E5%A4%9A%E6%96%AF%E5%A9%9A%E7%A4%BC/5026957>
+- 上海博物馆 · 蒙古族镶银嵌珊瑚珠头面（2026-12-30 读过原文）：产地鄂尔多斯，体积大、分量重、装饰繁密，“为各盟之最”；旧时一套头饰值好几群马或几百头骆驼 — <https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00000401>
 - 参考图片：见下方「参考图片」一节
 
 模型依据的是通用形制，不复刻任何一件具体的馆藏头饰。
@@ -61,9 +62,9 @@
 |---|---|---|---|---|
 | `refs/01-inner-mongolia-museum.jpg` | **察哈尔**妇女头饰（展签写明“察哈尔”），不是鄂尔多斯的，只用来对比：没有后帘和希布阁，两鬓是半圆银牌接细长垂穗 | Gary Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Mongolian_Silver_Headdress_(19170949713).jpg) |
 | `refs/02-inner-mongolia-museum-display.jpg` | 内蒙古博物院陈列的整套头饰，胸前有缀珊瑚的扁垫和长布套，与希布阁形制相近（照片未注明部落） | Gary Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Mongol_Headdress_(19794535105).jpg) |
-| `refs/03-silver-sheaths.jpg` | 上海博物馆少数民族工艺馆陈列的一整套：额箍、额前珠帘、两鬓垂串、耳后小片、后帘和带银筒的希布阁都在，形制与鄂尔多斯头饰相合（照片里没有展签，部落是按形制判断的） | Gary Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:China_Minority_Culture_%2810182729346%29.jpg) |
+| `refs/03-silver-sheaths.jpg` | 上海博物馆少数民族工艺馆陈列的一整套：额箍、额前珠帘、两鬓垂串、耳后小片、后帘和带银筒的希布阁都在，馆方著录为“蒙古族镶银嵌珊瑚珠头面”，产地鄂尔多斯，“属鄂尔多斯类型”。照片里没有展签，是按陈列位置和形制与著录对上的 | Gary Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:China_Minority_Culture_%2810182729346%29.jpg) |
 
-Commons 上没有找到明确标为鄂尔多斯头饰的开放授权照片，建议补充自己拍摄的照片（例如鄂尔多斯博物院、内蒙古博物院的展品）。
+`refs/03` 的整套头饰最适合拿来对照模型：额箍、珠帘、垂串、耳后小片、后帘和希布阁平铺着，都看得见。它的十来个银托全嵌珊瑚，后帘是一块上窄下宽的珊瑚片，嵌两块方形松石，下沿缀一排松石和珊瑚珠；耳后小片各嵌两块松石。模型的银托珊瑚、松石相间，后帘嵌三块，耳后小片各嵌一块，照的是另外两家博物馆的资料和面数限制。
 
 ## 复核来源
 
@@ -81,6 +82,6 @@ Commons 上没有找到明确标为鄂尔多斯头饰的开放授权照片，建
 
 ## English summary
 
-The Ordos headdress is worn by married women of the Ordos Mongols and is called the crown of Mongolian headdresses. On a stiff base of layered cloth, a silver headband edged with coral beads carries nine or ten mounts set with hemispherical coral or turquoise; a fringe of beads hangs over the brow, ending in a large bead between the eyes; from the temples, 40 cm pendants of coral, turquoise and lapis beads lead to three silver discs and tassels ending in silver bats and bells; a coral panel hangs behind the head. On the chest hang the two braid sheaths: after the wedding rite of parting the bride’s hair into two, each braid is wound on a cloth-wrapped rod (traditionally cut from a ger roof pole) inside an embroidered conical sleeve below a coral-covered pad. A set shown in the Shanghai Museum has openwork silver tubes over the wrapped braids instead, each ending in a pointed five-sided plaque; the model offers this form without the piercing. A full set weighs 2–4 kg, up to 7.5 kg for nobility. It is part of the dowry and an heirloom; married women wear it by day and never go out with the crown of the head bare.
+The Ordos headdress is worn by married women of the Ordos Mongols and is called the crown of Mongolian headdresses. On a stiff base of layered cloth, a silver headband edged with coral beads carries nine or ten mounts set with hemispherical coral or turquoise; a fringe of beads hangs over the brow, ending in a large bead between the eyes; from the temples, 40 cm pendants of coral, turquoise and lapis beads lead to three silver discs and tassels ending in silver bats and bells; a coral panel hangs behind the head. On the chest hang the two braid sheaths: after the wedding rite of parting the bride’s hair into two, each braid is wound on a cloth-wrapped rod (traditionally cut from a ger roof pole) inside an embroidered conical sleeve below a coral-covered pad. An Ordos set in the Shanghai Museum has openwork silver tubes over the wrapped braids instead, each ending in a pointed five-sided plaque; the model offers this form without the piercing. A full set weighs 2–4 kg, up to 7.5 kg for nobility. It is part of the dowry and an heirloom; married women wear it by day and never go out with the crown of the head bare.
 
 **For games and scenes:** put it only on married women, never on unmarried girls, and do not make it loot or treasure to be broken up and sold.
