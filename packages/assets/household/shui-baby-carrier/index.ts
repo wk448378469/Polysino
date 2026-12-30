@@ -11,7 +11,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'shui-baby-carrier', version: '0.2.0', category: 'household', ethnicGroups: ['shui'],
+  id: 'shui-baby-carrier', version: '0.2.1', category: 'household', ethnicGroups: ['shui'],
   name: { zh: '水族马尾绣背带', en: 'Shui horsetail-embroidered baby carrier' },
   summary: {
     zh: '贵州三都的水族妇女挑出白马尾，缠上白丝线，做成又硬又亮的绣线。她们用它盘出蝴蝶、石榴的轮廓，再拿彩线把里头填满。相传有只大蝴蝶展翅替田埂上的娃娃挡过毒日头，所以背带中央总绣着它。头一个孩子出生，外婆便送来这样一条。',
@@ -39,12 +39,14 @@ export const params = defineParams({
 export type ShuiBabyCarrierParams = ParamValues<typeof params>;
 export const presets = {
   red: {},
+  orange: { clothColor: '#a9512c', groundColor: '#17181b', cordColor: '#e3d8c2', mainColor: '#b84a4a' },
   indigo: { clothColor: '#2b3350', groundColor: '#15181f', mainColor: '#b8457e' },
   upper: { tail: false },
   medallion: { form: 'medallion', clothColor: '#b98d5f', groundColor: '#17181b', cordColor: '#ddcfa6', mainColor: '#c5342b' },
 } satisfies Record<string, Partial<ShuiBabyCarrierParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   red: { zh: '红锦背带', en: 'Red brocade' },
+  orange: { zh: '橙锦背带', en: 'Orange brocade' },
   indigo: { zh: '青布背带', en: 'Indigo' },
   upper: { zh: '无尾背带', en: 'Without a tail' },
   medallion: { zh: '团花背带', en: 'Medallion carrier' },

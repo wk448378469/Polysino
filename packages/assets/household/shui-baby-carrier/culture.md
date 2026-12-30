@@ -13,6 +13,8 @@
 - 背带手和绣片边上是连续的螺蛳纹，取多子之意。绣面上钉小铜片，叫「金钱」。
 - 整件由 22 块小绣片拼成，做完要 52 道工序。
 
+上海博物馆的一件（`refs/01`）分区几乎一样：也是五个方绣片、一条横片、中间一只蝴蝶，尾片中央一轮太阳，四周绕着弯线。它的滚边是橙褐色织锦，尾片底色更黑，“橙锦背带”按它配色。背带手是深色底，末端圆头，绣满以后几乎看不到底布；模型的绣片之间仍留着底布，花纹也疏得多。照片上的展签看不清，归为水族是凭分区和绣法判断的，**待核实**。
+
 ## 团花回纹款
 
 依照美国明尼阿波利斯美术馆的一件水族背带（2007.97.85）。
@@ -46,6 +48,14 @@
 - [民族文化宫 · 水族马尾绣背儿带](https://www.cpon.cn/cms/a/7099.html)，2026-12-23 读过原文并看过图片，尺寸、分区、纹样含义与工序。
 - [明尼阿波利斯美术馆 · Baby carrier，2007.97.85](https://collections.artsmia.org/art/61731)，2026-12-28 读过著录并看过照片，团花款的尺寸、材质与分段。
 
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小，只截取背带的部分。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-butterfly-carrier.jpg` | 背带，分区和绣法与水族马尾绣背带一致，展签看不清，上海博物馆少数民族工艺馆 | Gary Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:China_Minority_Culture_%2810182670776%29.jpg) |
+
 ## English summary
 
-A baby carrier by Shui women of Sandu, Guizhou. Silk-wrapped horsetail is stitched down in raised outlines and filled with coloured silk. The layout and size follow a carrier from Sandu in the Cultural Palace of Nationalities: a T-shaped cloth 57 cm wide at the top and 106 cm long, with straps 60 cm long. Five squares and a long strip sit above a great butterfly. On the tail a sun holds the tree of life, with butterflies, eagles, gourds and thunder scrolls around it. The motifs are drawn afresh, and the character for long life is left out. A second form follows a Shui carrier in the Minneapolis Institute of Art, 115 × 43.8 cm: a red-edged medallion on black, a ring of petals framed by a green key fret, and a plain black tail. Its record does not mention horsetail, and its photograph shows no straps. The version without a tail is only for viewing the upper part.
+A baby carrier by Shui women of Sandu, Guizhou. Silk-wrapped horsetail is stitched down in raised outlines and filled with coloured silk. The layout and size follow a carrier from Sandu in the Cultural Palace of Nationalities: a T-shaped cloth 57 cm wide at the top and 106 cm long, with straps 60 cm long. Five squares and a long strip sit above a great butterfly. On the tail a sun holds the tree of life, with butterflies, eagles, gourds and thunder scrolls around it. A carrier in the Shanghai Museum has the same layout, with orange-brown brocade, and gives one of the color sets; its label cannot be read in the photograph, so calling it Shui rests on the layout and stitching. The motifs are drawn afresh, and the character for long life is left out. A second form follows a Shui carrier in the Minneapolis Institute of Art, 115 × 43.8 cm: a red-edged medallion on black, a ring of petals framed by a green key fret, and a plain black tail. Its record does not mention horsetail, and its photograph shows no straps. The version without a tail is only for viewing the upper part.
