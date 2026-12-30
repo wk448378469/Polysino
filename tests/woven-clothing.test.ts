@@ -7,8 +7,25 @@ import { checkShell } from './mesh-assertions.ts';
 const bounds = (g: Group, name: string) => new Box3().setFromObject(g.getObjectByName(name)!);
 
 describe('Xiapu woven hat', () => {
+  it('hangs four points down the crown and lays the star on the brim', () => {
+    const g = hat({ trim: 'none' }), down = new Vector3(0, -1, 0);
+    const top = (r: number, a: number) => new Raycaster(new Vector3(r * Math.sin(a), 1, r * Math.cos(a)), down).intersectObjects(g.children)[0]!.object.name;
+    for (let i = 0; i < 4; i++) {
+      expect(top(.045, i * Math.PI / 2 + .02)).toBe('crown_chevron');
+      expect(top(.045, i * Math.PI / 2 + Math.PI / 4)).toBe('crown_weave');
+    }
+    const star = (g.getObjectByName('brim_star') as Mesh).geometry.getAttribute('position');
+    const brim = g.children.filter(o => o.name.startsWith('brim_weave') || o.name === 'crown_foot');
+    for (let i = 0; i < star.count; i++) {
+      const hit = new Raycaster(new Vector3(star.getX(i), 1, star.getZ(i)), down).intersectObjects(brim)[0]!;
+      expect(star.getY(i) - hit.point.y).toBeGreaterThan(0);
+      expect(star.getY(i) - hit.point.y).toBeLessThan(.0012);
+    }
+  });
   it.each([.32, .4, .48])('keeps the peak hollow and the rim bound at %s m', diameter => {
     const g = hat({ diameter, trim: 'none' });
+    // The star is laid on the brim and is measured by the next test.
+    g.remove(g.getObjectByName('brim_star')!);
     checkShell(g);
     const scale = diameter / 400;
     expect(new Box3().setFromObject(g).max.y).toBeCloseTo(137 * scale, 6);
@@ -35,6 +52,7 @@ describe('Xiapu woven hat', () => {
 
   it.each(['ties', 'tassels'] as const)('anchors both ribbons to the inner hoop with %s', trim => {
     const g = hat({ trim });
+    g.remove(g.getObjectByName('brim_star')!);
     checkShell(g);
     const hoop = bounds(g, 'hoop_edge');
     for (const side of ['left_', 'right_']) {

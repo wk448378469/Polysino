@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'she-bamboo-hat', version: '0.1.0', category: 'clothing', ethnicGroups: ['she'],
+  id: 'she-bamboo-hat', version: '0.2.0', category: 'clothing', ethnicGroups: ['she'],
   name: { zh: '畲族花斗笠', en: 'She woven bamboo hat' },
   summary: {
     zh: '在福建霞浦，畲族手艺人把竹子劈成细篾，配色编出一顶轻巧的花斗笠。上海博物馆收藏的这顶，单是上层就用了两百多条篾。远看，深色折纹围住尖顶。近看，笠沿也有一圈疏密相间的包边。模型把细篾归并成色块，绸带垂下，露出带端的彩珠和穗子。',
@@ -55,6 +55,43 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
 
 const sides = 24;
 
+/** Radius and height of the brim's upper face, from the piping to the crown. */
+const BRIM = [[165, 11], [138, 10], [108, 9.5], [78, 12]] as const;
+
+/** Dark strips draw a four-pointed star on the brim, with a pair of rays between the points. */
+function brimStar(b: AssetBuilder) {
+  const height = (r: number) => {
+    const k = Math.max(1, BRIM.findIndex(q => q[0] <= r)), [r0, y0] = BRIM[k - 1]!, [r1, y1] = BRIM[k]!;
+    return y0 + (y1 - y0) * (r0 - r) / (r0 - r1) + .5;
+  };
+  const quads: Vector3Tuple[][] = [];
+  const line = (x0: number, z0: number, x1: number, z1: number, w: number) => {
+    // Cut at each ring so that the strip bends with the brim.
+    const at = (t: number) => [x0 + (x1 - x0) * t, z0 + (z1 - z0) * t] as const, radius = (t: number) => Math.hypot(...at(t));
+    const cuts = [0, 1];
+    for (const [r] of BRIM) if ((radius(0) - r) * (radius(1) - r) < 0) {
+      let [a, c] = [0, 1];
+      for (let i = 0; i < 24; i++) { const m = (a + c) / 2; if ((radius(m) - r) * (radius(0) - r) > 0) a = m; else c = m; }
+      cuts.push(a);
+    }
+    cuts.sort((p, q) => p - q);
+    const d = Math.hypot(x1 - x0, z1 - z0), nx = -(z1 - z0) / d * w / 2, nz = (x1 - x0) / d * w / 2;
+    cuts.slice(1).forEach((t1, i) => {
+      const [a, c] = [cuts[i]!, t1], v = (t: number, k: number): Vector3Tuple => { const [x, z] = at(t); return [x + nx * k, height(radius(t)), z + nz * k]; };
+      quads.push([v(a, 1), v(c, 1), v(c, -1), v(a, -1)]);
+    });
+  };
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2, c = Math.cos(a), s = Math.sin(a), put = (x: number, z: number) => [x * c + z * s, z * c - x * s] as const;
+    for (const k of [-1, 1]) {
+      line(...put(0, 132), ...put(k * 59, 59), 3);
+      const o = k * 8 * Math.SQRT1_2;
+      line(...put(110 + o, 110 - o), ...put(59 + o, 59 - o), 2.6);
+    }
+  }
+  b.add('brim_star', quadMesh(quads), 'binding', { shade: .5 });
+}
+
 // Trace one continuous section in millimetres from under the tip, around
 // the head opening and rolled rim, then back up the patterned exterior.
 function weave(b: AssetBuilder) {
@@ -90,20 +127,20 @@ function weave(b: AssetBuilder) {
   strip('rim_stripe', circle(173, 11), 'binding');
   strip('inner_braid', circle(168, 11), 'bamboo');
   strip('inner_piping', circle(165, 11), 'pattern');
-  for (let i = 0; i < 6; i++) {
-    strip('brim_weave_' + i, circle(153 - i * 15, 9 + Math.abs(i - 2), i % 2 ? 0 : .55),
-      'bamboo', i % 2 ? .91 : .59, 'reed');
-  }
+  // The brim is one even field of fine strips, so its facets differ only a little.
+  BRIM.slice(1).forEach(([r, y], i) => strip('brim_weave_' + i, circle(r, y), 'reed', .9, 'reed'));
+  brimStar(b);
   strip('crown_foot', circle(72, 21, .5), 'binding', 1, 'bamboo');
-  // Six repeats. Both edges follow the taper of the same cone.
-  const zigzag = (base: number) => (i: number) => {
-    const y = base + Math.abs(i % 4 - 2) * 14;
+  // Four great points hang down the cone, front, back and sides. Their straight
+  // upper edges leave a pale square round the peak, its corners between the points.
+  const points = (low: number, rise: number) => (i: number) => {
+    const y = low + rise * Math.min(i % 6, 6 - i % 6) / 3;
     return circle(86.5 - .68 * y, y)(i);
   };
-  strip('crown_lattice', zigzag(26), 'reed', 1, 'bamboo');
-  strip('lower_chevron', zigzag(31), 'pattern');
-  strip('chevron_outline', zigzag(33.5), 'bamboo');
-  strip('crown_chevron', zigzag(56), 'pattern');
+  strip('crown_weave', points(27, 40), 'bamboo', .8);
+  strip('lower_chevron', points(31, 39.5), 'pattern');
+  strip('chevron_outline', points(34, 39), 'bamboo');
+  strip('crown_chevron', points(87.5, -13.8), 'pattern');
   strip('crown_slope', circle(24, 89), 'bamboo', .9);
   strip('peak', circle(9, 110), 'bamboo');
   strip('tip_collar', circle(8, 112), 'reed');
