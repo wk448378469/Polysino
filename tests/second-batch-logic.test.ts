@@ -2234,7 +2234,7 @@ describe('Medog stone pot', () => {
 
 describe('Bai tie-dye cloth', () => {
   it('shows the same dyed pattern on both faces, never buried in a fold', () => {
-    for (const pattern of ['medallion', 'rings', 'butterflies', 'spiders']) for (const folds of [0, 2, 3]) {
+    for (const pattern of ['medallion', 'rings', 'panel', 'butterflies', 'spiders']) for (const folds of [0, 2, 3]) {
       const g = make('bai-tie-dye-cloth', { pattern, folds });
       const seen = (x: number, y: number, s: number) => hits(g, [x, y, s], [0, 0, -s])[0]?.object.name;
       const p = part(g, 'resist_white').geometry.getAttribute('position');
@@ -2247,6 +2247,16 @@ describe('Bai tie-dye cloth', () => {
       }
       expect(front / n, `${pattern} ${folds}`).toBeGreaterThan(0.97);
       expect(back / n, `${pattern} ${folds}`).toBeGreaterThan(0.97);
+    }
+  });
+  it('hangs the long panel upright, with the whole pattern inside its edges', () => {
+    for (const size of [0.9, 1.6]) {
+      const g = make('bai-tie-dye-cloth', { pattern: 'panel', size }), b = new Box3().setFromObject(part(g, 'cloth')), dye = new Box3().setFromObject(part(g, 'resist_white'));
+      expect(b.max.y - b.min.y).toBeCloseTo(size, 3);
+      expect((b.max.x - b.min.x) / size).toBeCloseTo(0.69, 2);
+      expect(dye.min.x).toBeGreaterThan(b.min.x); expect(dye.max.x).toBeLessThan(b.max.x);
+      expect(dye.min.x + dye.max.x).toBeCloseTo(0, 3);
+      expect(floatingParts(g, 0.003)).toEqual([]);
     }
   });
   it('is a square held by its pegs', () => {

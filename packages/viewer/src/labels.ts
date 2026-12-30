@@ -1422,6 +1422,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     : { zh: '女式长袍 · 圆领', en: 'Woman’s robe · round neck' },
   'bai-tie-dye-cloth': p => p.pattern === 'butterflies'
     ? { zh: '小蝴蝶满地排开，四边是毛虫花', en: 'Little butterflies all over, edged with caterpillar ties' }
+    : p.pattern === 'panel'
+      ? { zh: '长幅正中一朵圆花，两只大蝴蝶一上一下，触须都伸向花。外面两道细框，夹着一圈连环', en: 'Two large butterflies reach toward the round flower in the middle, inside two frames with a chain of rings between them' }
     : p.pattern === 'rings'
       ? { zh: '叶形首尾相接，连成互相套着的圆环，四角各有一只蝴蝶', en: 'Leaf shapes meet tip to tip to form interlocking rings, with a butterfly at each corner' }
     : p.pattern === 'spiders'

@@ -14,6 +14,7 @@
 | 颜色 | 以蓝白为主调，多为蓝底白花 | 深蓝底，白花，扎口周围留一层浅蓝 |
 | 老扎法 | 最早只有小蝴蝶、毛虫花、蜘蛛花三种，周城妇女都会 | 三种都有，`pattern` 可选小蝴蝶或蜘蛛花满地排开，毛虫花作边 |
 | 连环格 | 本目录照片右边那幅，中间一片片叶形首尾相接，连成互相套着的圆环 | `pattern` 可选连环格 |
+| 圆花蝴蝶长幅 | 本目录照片左边那幅，长方形，宽约为长的七成：外圈一枝枝三叶小枝，两道细框夹着一圈连环，正中双圈圆花，上下各一只大蝴蝶，触须都朝着圆花 | `pattern` 可选长幅（2026-12-30 补），「桃红长幅」预设用照片里的颜色 |
 | 团花 | 照片里的大幅布，正中一朵花，外面套几圈花瓣和细线，四角斜着排带子和小花 | 默认花样照这个布局，图样重新编排 |
 
 ## 制作
@@ -53,8 +54,8 @@
 |---|---|---|---|---|
 | `refs/01-dali.jpg` | 大理古城晾挂的两幅扎染布，右边蓝底白花 | Alexander Savin | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E7%99%BD%E6%97%8F%E6%89%8E%E6%9F%93.jpg) |
 
-蓝底白花、边上一圈枝叶、四角各有一朵花，都是扎染布常见的布局。「连环格」款照右边那幅做（2026-12-28 补）：中间十乘十片叶形交错成环，外加细框，四边各一朵花配两枝叶，四角各一只蝴蝶；叶形里的针脚纹没有做。
+蓝底白花、边上一圈枝叶、四角各有一朵花，都是扎染布常见的布局。「连环格」款照右边那幅做（2026-12-28 补）：中间十乘十片叶形交错成环，外加细框，四边各一朵花配两枝叶，四角各一只蝴蝶；叶形里的针脚纹没有做。「圆花蝴蝶长幅」照左边那幅做，桃红色用的什么染料，照片没有写；实际尺寸也没有写，`size` 指长边，预设 1.4 米是估计。花瓣里的针脚纹同样没有做。
 
 ## English summary
 
-A square of indigo cloth from Zhoucheng, a Bai village in Dali, for use as a table cover or a door curtain. The cotton is stitched and bound into a tight bundle, dipped in indigo again and again, then untied. Tightly bound parts stay white and looser ones turn pale blue, so the pattern shows on both faces. The default layout follows large cloths in photographs: a central flower, rings of petals and slanting corner bands, newly arranged for this model. The butterfly, caterpillar and spider ties are recorded by name as the oldest three. Their shapes here are an interpretation.
+A square of indigo cloth from Zhoucheng, a Bai village in Dali, for use as a table cover or a door curtain. The cotton is stitched and bound into a tight bundle, dipped in indigo again and again, then untied. Tightly bound parts stay white and looser ones turn pale blue, so the pattern shows on both faces. The default layout follows large cloths in photographs: a central flower, rings of petals and slanting corner bands, newly arranged for this model. The long panel follows a red cloth photographed in Dali, with a round flower between two large butterflies inside a chain of rings. The butterfly, caterpillar and spider ties are recorded by name as the oldest three. Their shapes here are an interpretation.

@@ -1,6 +1,6 @@
 /**
- * Bai tie-dye cloth (白族扎染布) from Zhoucheng, Dali: a square table cover, pegged
- * up to dry. Dye soaks through, so the pattern shows on both faces.
+ * Bai tie-dye cloth (白族扎染布) from Zhoucheng, Dali: a square table cover or a long panel,
+ * pegged up to dry. Dye soaks through, so the pattern shows on both faces.
  * Sources: ./culture.md
  *
  * Meters, Y up, front +Z. Patterns are laid out on a unit square centred on 0.
@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'bai-tie-dye-cloth', version: '0.3.0', category: 'household', ethnicGroups: ['bai'],
+  id: 'bai-tie-dye-cloth', version: '0.4.0', category: 'household', ethnicGroups: ['bai'],
   name: { zh: '白族扎染布', en: 'Bai tie-dye cloth' },
   summary: {
     zh: '大理周城的蓝白方巾，可以铺桌，也可以挂作门帘。先用针线把布一处处缝紧、扎牢，再下靛蓝染缸，扎住的地方染不透，拆线后就是白花。老手艺最早只有三种扎法：小蝴蝶、毛虫花和蜘蛛花。',
@@ -24,14 +24,14 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   pattern: {
-    type: 'choice', default: 'medallion', options: ['medallion', 'rings', 'butterflies', 'spiders'], affects: 'geometry',
-    optionLabels: { medallion: { zh: '团花', en: 'Medallion' }, rings: { zh: '连环格', en: 'Interlocking rings' }, butterflies: { zh: '小蝴蝶', en: 'Little butterflies' }, spiders: { zh: '蜘蛛花', en: 'Spider flowers' } },
+    type: 'choice', default: 'medallion', options: ['medallion', 'rings', 'panel', 'butterflies', 'spiders'], affects: 'geometry',
+    optionLabels: { medallion: { zh: '团花', en: 'Medallion' }, rings: { zh: '连环格', en: 'Interlocking rings' }, panel: { zh: '圆花蝴蝶长幅', en: 'Long panel with butterflies' }, butterflies: { zh: '小蝴蝶', en: 'Little butterflies' }, spiders: { zh: '蜘蛛花', en: 'Spider flowers' } },
     label: { zh: '花样', en: 'Pattern' },
-    describe: { zh: '团花从中心一圈圈往外排；连环格是一片片叶形交错成环，外面围着枝叶，四角各有一只蝴蝶；小蝴蝶和蜘蛛花是老扎法，一朵朵铺满布面。', en: 'The medallion spreads outward in rings. Interlocking rings are made of leaf shapes, with sprays round the edge and a butterfly at each corner. Butterflies and spider flowers are old ties, repeated all over the cloth.' },
+    describe: { zh: '团花从中心一圈圈往外排；连环格是一片片叶形交错成环，外面围着枝叶，四角各有一只蝴蝶；长幅是长方形，正中一朵圆花，上下各一只大蝴蝶；小蝴蝶和蜘蛛花是老扎法，一朵朵铺满布面。', en: 'The medallion spreads outward in rings. Interlocking rings are made of leaf shapes, with sprays round the edge and a butterfly at each corner. The long panel has a round flower between two large butterflies. Butterflies and spider flowers are old ties, repeated all over the cloth.' },
   },
   size: {
     type: 'range', default: 1.15, min: .9, max: 1.6, step: .05, unit: 'm', affects: 'geometry', label: { zh: '边长', en: 'Side' },
-    describe: { zh: '常见方桌巾边长 1.15 米。', en: 'A common square table cover is 1.15 m on each side.' },
+    describe: { zh: '常见方桌巾边长 1.15 米；长幅指长边。', en: 'A common square table cover is 1.15 m on each side. For the long panel this is the longer side.' },
   },
   folds: {
     type: 'range', default: 2, min: 0, max: 3, step: 1, affects: 'geometry', label: { zh: '布面褶皱', en: 'Folds' },
@@ -46,11 +46,12 @@ export type BaiTieDyeClothParams = ParamValues<typeof params>;
 export const presets = {
   medallion: {},
   rings: { pattern: 'rings', indigoColor: '#17264a' },
+  panel: { pattern: 'panel', size: 1.4, indigoColor: '#c4204f', whiteColor: '#f4dfe4' },
   butterflies: { pattern: 'butterflies', indigoColor: '#24426f' },
   spiders: { pattern: 'spiders', indigoColor: '#18294d' },
 } satisfies Record<string, Partial<BaiTieDyeClothParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  medallion: { zh: '团花方巾', en: 'Medallion cover' }, rings: { zh: '连环格方巾', en: 'Interlocking rings' }, butterflies: { zh: '满地蝴蝶', en: 'All-over butterflies' }, spiders: { zh: '满地蜘蛛花', en: 'All-over spider flowers' },
+  medallion: { zh: '团花方巾', en: 'Medallion cover' }, rings: { zh: '连环格方巾', en: 'Interlocking rings' }, panel: { zh: '桃红长幅', en: 'Long panel in red' }, butterflies: { zh: '满地蝴蝶', en: 'All-over butterflies' }, spiders: { zh: '满地蜘蛛花', en: 'All-over spider flowers' },
 };
 
 /** Convex polygons, counter-clockwise. `pale` is the half-dyed blue round a tie. */
@@ -107,6 +108,23 @@ const circle = (r: number, w: number, n: number): Point2[][] => Array.from({ len
   return [polar(r - w / 2, a), polar(r + w / 2, a), polar(r + w / 2, b), polar(r - w / 2, b)];
 });
 
+/** The same shape with half the faces. */
+const lozenge = (a: Point2, c: Point2, w: number): Point2[] => { const q = petal(a, c, w); return [q[0]!, [(q[1]![0] + q[2]![0]) / 2, (q[1]![1] + q[2]![1]) / 2], q[3]!, [(q[4]![0] + q[5]![0]) / 2, (q[4]![1] + q[5]![1]) / 2]]; };
+/** A large butterfly, `up` = 1 or -1 for the way its feelers point: an outline with white panes inside. */
+const greatButterfly = (d: Dye, y0: number, up: number) => {
+  const EDGE: Point2[] = [[.012, .042], [.05, .05], [.085, .07], [.12, .078], [.108, .03], [.082, -.01], [.056, -.038], [.058, -.062], [.042, -.08], [.018, -.08], [0, -.066]];
+  const FEELER: Point2[] = [[.006, .042], [.022, .064], [.042, .07], [.046, .082], [.034, .083]];
+  // Mirroring turns a polygon over, so put its corners back in order.
+  const place = (q: Point2[], k: number): Point2[] => { const m = q.map(([x, y]): Point2 => [k * x, y0 + up * y]); return k * up < 0 ? m.reverse() : m; };
+  const line = (path: Point2[], w: number, k: number) => path.slice(1).map((z, i) => place(bar(path[i]!, z, w), k));
+  const pane = (x: number, y: number, a: number, l: number, w: number) => leaf([x, y], a, -l, l, w);
+  for (const k of [-1, 1]) {
+    d.white.push(...line(EDGE, .0055, k), ...line(FEELER, .0055, k));
+    for (const [x, y, a, l, w] of [[.082, .048, .62, .027, .012], [.058, .015, .3, .027, .012], [.036, -.028, -.5, .021, .012], [.034, -.06, 0, .016, .011], [.021, .012, 1.2, .015, .008]] as const) d.white.push(place(pane(x, y, a, l, w), k));
+  }
+  d.white.push(place(leaf([0, -.05], Math.PI / 2, 0, .09, .0065), 1));
+};
+
 function dyed(pattern: BaiTieDyeClothParams['pattern']): Dye {
   const d: Dye = { white: [], pale: [] }, E = .463;
   const sides: [Point2, Point2][] = [[[-E, -E], [E, -E]], [[E, -E], [E, E]], [[E, E], [-E, E]], [[-E, E], [-E, -E]]];
@@ -162,6 +180,39 @@ function dyed(pattern: BaiTieDyeClothParams['pattern']): Dye {
       butterfly(d, heart, .088, a + Math.PI / 2);
       for (const m of [-1, 1]) d.pale.push(bar(polar(.04, a + Math.PI + m * .08, heart), polar(.098, a + Math.PI + m * .24, heart), .005));
     }
+  } else if (pattern === 'panel') {
+    // Two frames with a chain of rings between them. Upright lines lie flat along a fold, so they need few pieces.
+    const frame = (x: number, y: number, w: number) => {
+      for (const k of [-1, 1]) d.white.push(...seam([-x, k * y], [x, k * y], w, 14), ...seam([k * x, -y], [k * x, y], w, 2));
+    };
+    frame(.222, .397, .0065); frame(.15, .325, .0065);
+    const [mx, my, R] = [.186, .361, .022], cell = ([x, y]: Point2, along: Point2, l: number) => {
+      const [ax, ay] = along, P = (t: number, s: number): Point2 => [x + ax * t - ay * s, y + ay * t + ax * s], tips = [P(-l / 2, 0), P(0, -R), P(l / 2, 0), P(0, R)];
+      tips.forEach((a, i) => { d.white.push(lozenge(a, tips[(i + 1) % 4]!, .0062)); });
+    };
+    for (const k of [-1, 1]) {
+      for (let i = 0; i < 6; i++) cell([(i - 2.5) * mx / 3, k * my], [1, 0], mx / 3);
+      for (let i = 0; i < 11; i++) cell([k * mx, (i - 5) * my * 2 / 11], [0, 1], my * 2 / 11);
+    }
+    // Three-leaved sprigs stand round the outer frame.
+    const sprig = (c: Point2, a: number, r: number) => { for (const t of [-.85, 0, .85]) d.white.push(ray(c, a + t, r * .12, t ? r * .85 : r, r * .22)); };
+    for (const k of [-1, 1]) {
+      for (let i = 0; i < 6; i++) sprig([(i - 2.5) * .066, k * .402], k * Math.PI / 2, .036);
+      for (let i = 0; i < 10; i++) sprig([k * .227, (i - 4.5) * .077], k > 0 ? 0 : Math.PI, .036);
+      for (const m of [-1, 1]) sprig([k * .227, m * .402], Math.atan2(m, k), .036);
+    }
+    // A round flower in a double ring.
+    d.white.push(...circle(.128, .006, 24), ...circle(.106, .004, 24));
+    for (let i = 0; i < 24; i++) d.white.push(ray([0, 0], (i + .5) / 24 * Math.PI * 2, .109, .124, .0045));
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      d.white.push(disc(polar(.07, a), .0235, 6), disc(polar(.036, a + Math.PI / 8), .0125, 6));
+    }
+    d.pale.push(...circle(.052, .004, 16)); d.white.push(disc([0, 0], .017));
+    for (const k of [-1, 1]) {
+      greatButterfly(d, k * .222, -k);
+      for (const m of [-1, 1]) for (const [x, y] of [[.128, .285], [.112, .262], [.13, .118], [.112, .1]] as const) sprig([m * x, k * y], Math.PI / 2, .011);
+    }
   } else {
     const n = pattern === 'butterflies' ? 6 : 7, step = .84 / n;
     for (let j = 0; j < n; j++) for (let i = 0; i < n - j % 2; i++) {
@@ -174,19 +225,19 @@ function dyed(pattern: BaiTieDyeClothParams['pattern']): Dye {
 }
 
 export function createAsset(input: Partial<BaiTieDyeClothParams> = {}) {
-  const p = resolveParams(params, input), S = p.size, r = .012, THICK = .0012, BAR = S + .1;
-  const pale = new Color(p.indigoColor).lerp(new Color('#9cc4e4'), .62);
+  const p = resolveParams(params, input), S = p.size, r = .012, THICK = .0012, BAR = S + .1, long = p.pattern === 'panel', W = long ? S * .69 : S;
+  const pale = new Color(p.indigoColor).lerp(new Color(long ? p.whiteColor : '#9cc4e4'), .62);
   const b = new AssetBuilder(meta.id).zone('indigo', p.indigoColor).zone('white', p.whiteColor).zone('pale', '#' + pale.getHexString()).zone('wood', p.woodColor);
 
-  const { cloth, print } = peggedCloth(S, BAR, r + THICK / 2, p.folds, .024, THICK);
+  const { cloth, print } = peggedCloth(S, BAR, r + THICK / 2, p.folds, .024, THICK, W);
   b.add('cloth', cloth, 'indigo');
 
   const d = dyed(p.pattern);
   b.add('half_dyed', print(d.pale, .0012), 'pale');
   b.add('resist_white', print(d.white, .0025), 'white');
 
-  b.add('drying_rack', rack(S + .2, BAR, .3, r), 'wood');
-  b.add('pegs', combine([-.46, -.23, 0, .23, .46].map(u => box([.016, .062, .036], [u * S, BAR - .008, .002]))), 'wood', { shade: 1.3 });
+  b.add('drying_rack', rack(W + .2, BAR, .3, r), 'wood');
+  b.add('pegs', combine([-.46, -.23, 0, .23, .46].map(u => box([.016, .062, .036], [u * W, BAR - .008, .002]))), 'wood', { shade: 1.3 });
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }
