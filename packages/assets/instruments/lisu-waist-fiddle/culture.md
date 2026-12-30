@@ -10,7 +10,7 @@
 
 ## 看点与建模
 
-- 琴身用一整块香樟木或枫木挖成，背面圆弧形，正面蒙松木薄板，下宽上窄。
+- 琴身用一整块香樟木或枫木挖成，背面圆弧形，正面蒙松木薄板，下宽上窄，两侧是微微外鼓的弧线。
 - 琴头是方柱，两侧各一个弦轴。两根弦，定弦相差四度或五度。
 - 全长多为 45 厘米左右，小的 30 厘米，大的 60 厘米。中国艺术研究院音乐研究所藏的一件全长 59 厘米，琴箱长 21 厘米。
 - 云南民族博物馆的两把，面板上分别钻了九个和七个小圆孔，弦尾系在尾柱根部。默认的外形和两种音孔排法依照这两把。
@@ -18,6 +18,7 @@
 ## 模型取舍
 
 - 琴箱长按全长的四成做，介于上面那件馆藏（约三成六）和照片目测（四成多）之间。照片有透视，不能直接量。
+- 琴箱上端取下端宽度的一半，两侧外鼓的幅度，都按 `refs/01` 目测（2026-12-30 重新量过照片；两把琴的侧边都是弧线，透视不会把直线变弯）。
 - 琴箱宽度、厚度和弓长是估计。弓搭在弦上，是拉奏时的位置。
 - 资料还提到十字形音孔，没有找到图样，没有做。
 
@@ -39,4 +40,4 @@
 
 ## English summary
 
-The Lisu of Nujiang and Weixi in Yunnan hollow this two-string fiddle from one block of camphor or maple, round behind, and cover it with a pine board. The head is a square column with one peg on each side. Most are about 45 cm long, with a range of 30 to 60 cm; one in the Chinese National Academy of Arts measures 59 cm, with a 21 cm body. Standing players tuck the tail post into the belt. The outline and the two patterns of sound holes follow a pair in the Yunnan Nationalities Museum. Body width, depth and bow length are estimates. The encyclopedia entries giving the measurements were read as excerpts only.
+The Lisu of Nujiang and Weixi in Yunnan hollow this two-string fiddle from one block of camphor or maple, round behind, and cover it with a pine board. The head is a square column with one peg on each side. Most are about 45 cm long, with a range of 30 to 60 cm; one in the Chinese National Academy of Arts measures 59 cm, with a 21 cm body. Standing players tuck the tail post into the belt. The gently bowed sides and the two patterns of sound holes follow a pair in the Yunnan Nationalities Museum. Body width, depth and bow length are estimates. The encyclopedia entries giving the measurements were read as excerpts only.

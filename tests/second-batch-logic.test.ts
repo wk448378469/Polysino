@@ -1197,6 +1197,18 @@ describe('Lisu waist fiddle', () => {
     expect(floatingParts(g, .001)).toEqual([]);
   });
 
+  it('bows the sides of the body outward', () => {
+    const g = only(make('lisu-waist-fiddle'), 'soundboard'), L = .45;
+    const half = (y: number) => {
+      let x = 0;
+      while (hits(g, [x, y * L, 1], [0, 0, -1]).length) x += .0005;
+      return x / L;
+    };
+    const [foot, mid, top] = [half(.192), half(.39), half(.588)];
+    expect(top / foot).toBeCloseTo(.5, 1);
+    expect(mid - (foot + top) / 2).toBeGreaterThan(.005);
+  });
+
   it('is hollow behind the sound holes', () => {
     const g = only(make('lisu-waist-fiddle'), 'soundboard', 'body_hollow');
     const y = .455 * .45, step = .0135 * .45;

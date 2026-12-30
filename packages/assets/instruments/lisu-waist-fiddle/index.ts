@@ -13,7 +13,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'lisu-waist-fiddle', version: '0.1.0', category: 'instruments', ethnicGroups: ['lisu'],
+  id: 'lisu-waist-fiddle', version: '0.1.1', category: 'instruments', ethnicGroups: ['lisu'],
   name: { zh: '傈僳族吉吱', en: 'Lisu waist fiddle' },
   summary: {
     zh: '一整块香樟木或枫木挖成的两弦琴，背面圆，正面蒙一片上窄下宽的松木板。底下伸出一截尾柱，站着拉琴时插进腰带里，所以汉语也叫它「腰胡」。弓是一根弯竹拴上马尾，样子像弩弓。',
@@ -84,18 +84,20 @@ export function createAsset(input: Partial<LisuWaistFiddleParams> = {}) {
   const front = 0.0035; // the soundboard is 3.5 mm thick and lies on the rim at z = 0
   const wall = 0.012 * L;
 
-  // The bowl is hollowed from the block; rim, inside and outside all close.
-  const at = (t: number): Section => ({ y: y0 + (y1 - y0) * t, w: (0.112 - 0.062 * t) * L, d: (0.066 - 0.018 * t) * L });
-  const outer = [0, 0.5, 1].map((t) => arc(at(t), 0));
-  const inner = [0.04, 0.5, 0.94].map((t) => { const s = at(t); return arc({ y: s.y, w: s.w - wall, d: s.d - wall }, 0); });
+  // The bowl is hollowed from the block; rim, inside and outside all close. Its sides bow outward.
+  const HALF = 0.112, STEPS = [0, 0.3, 0.65, 1], TOP = STEPS.length - 1;
+  const half = (t: number) => (HALF - 0.056 * t + 0.036 * t * (1 - t)) * L;
+  const at = (t: number): Section => ({ y: y0 + (y1 - y0) * t, w: half(t), d: (0.066 - 0.018 * t) * L });
+  const outer = STEPS.map((t) => arc(at(t), 0));
+  const inner = [0.04, 0.3, 0.65, 0.94].map((t) => { const s = at(t); return arc({ y: s.y, w: s.w - wall, d: s.d - wall }, 0); });
   const edge = (r: Vector3Tuple[][], k: number) => r.map((q) => q[k ? ARC : 0]!);
   const [or, ol, ir, il] = [edge(outer, 0), edge(outer, 1), edge(inner, 0), edge(inner, 1)];
   const rim: Vector3Tuple[][] = [
-    ...[0, 1].flatMap((i) => [[ir[i]!, or[i]!, or[i + 1]!, ir[i + 1]!], [ol[i]!, il[i]!, il[i + 1]!, ol[i + 1]!]]),
-    [ol[0]!, or[0]!, ir[0]!, il[0]!], [il[2]!, ir[2]!, or[2]!, ol[2]!],
+    ...STEPS.slice(1).flatMap((_, i) => [[ir[i]!, or[i]!, or[i + 1]!, ir[i + 1]!], [ol[i]!, il[i]!, il[i + 1]!, ol[i + 1]!]]),
+    [ol[0]!, or[0]!, ir[0]!, il[0]!], [il[TOP]!, ir[TOP]!, or[TOP]!, ol[TOP]!],
   ];
-  b.add('body', quadMesh([...skin(outer), ...lid(outer[0]!, false), ...lid(outer[2]!, true), ...rim]), 'wood');
-  b.add('body_hollow', quadMesh([...skin(inner, true), ...lid(inner[0]!, true), ...lid(inner[2]!, false)]), 'wood', { shade: 0.7 });
+  b.add('body', quadMesh([...skin(outer), ...lid(outer[0]!, false), ...lid(outer[TOP]!, true), ...rim]), 'wood');
+  b.add('body_hollow', quadMesh([...skin(inner, true), ...lid(inner[0]!, true), ...lid(inner[TOP]!, false)]), 'wood', { shade: 0.7 });
 
   const [hy, hs] = [0.455 * L, 0.0135 * L];
   const spots: Point2[] = p.holes === 'diamond'
@@ -103,12 +105,12 @@ export function createAsset(input: Partial<LisuWaistFiddleParams> = {}) {
     : [[0, 1.8], [-1.1, 0.4], [1.1, 0.4], [0, 0], [-2.2, -1.2], [0, -1.4], [2.2, -1.2]];
   const hr = 0.0046 * L;
   b.add('soundboard', extrudeShape(shapeFrom(
-    [[-0.112 * L, y0], [0.112 * L, y0], [0.05 * L, y1], [-0.05 * L, y1]],
+    [...STEPS.map((t): Point2 => [half(t), at(t).y]), ...[...STEPS].reverse().map((t): Point2 => [-half(t), at(t).y])],
     spots.map(([x, y]) => Array.from({ length: 6 }, (_, i): Point2 => [x * hs + hr * Math.cos((i * Math.PI) / 3), hy + y * hs + hr * Math.sin((i * Math.PI) / 3)])),
   ), front).translate(0, 0, front / 2), 'face');
 
   // Neck: the same rounded section, sweeping in from the shoulders.
-  const neck = [[0.59, 0.05, 0.048], [0.63, 0.041, 0.047], [0.68, 0.033, 0.043], [0.75, 0.0285, 0.039], [0.862, 0.027, 0.036]]
+  const neck = [[0.59, 0.056, 0.048], [0.63, 0.045, 0.047], [0.68, 0.033, 0.043], [0.75, 0.0285, 0.039], [0.862, 0.027, 0.036]]
     .map(([y, w, d]) => arc({ y: y! * L, w: w! * L, d: d! * L + front }, front));
   b.add('neck', quadMesh([...skin(neck), ...lid(neck[0]!, false), ...lid(neck[4]!, true),
     ...neck.slice(1).map((hi, i) => [neck[i]![ARC]!, neck[i]![0]!, hi[0]!, hi[ARC]!])]), 'wood', { shade: 1.12 });
