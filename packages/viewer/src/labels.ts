@@ -1696,8 +1696,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   },
   'yi-lacquer-dish': p => {
     if (p.foot === 'set') return {
-      zh: '一只托盘端着整套酒具。八只高足小杯围在前面，后面立着圆肚子的酒壶，肩上斜伸出一根长管。',
-      en: 'One tray carries the whole wine set. Eight small footed cups stand in front of a round-bellied jug, with a long tube slanting from its shoulder.',
+      zh: '一只托盘端着整套酒具。八只高足小杯围在前面，后面立着圆肚子的酒壶。壶肩斜伸出的长管是吸酒用的，酒要从壶底灌进去。',
+      en: 'One tray carries the whole wine set. Eight small footed cups stand in front of a round-bellied jug, with a drinking tube slanting from its shoulder. Such jugs are filled through the bottom.',
     };
     if (p.foot === 'tray') return {
       zh: '这是放酒具的托盘，平平地贴着桌面，没有足。外壁全是黑漆，花纹都留给了朝上的一面，宽口沿上排着一圈长长的锯齿。',

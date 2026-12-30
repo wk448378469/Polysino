@@ -22,7 +22,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'yi-lacquer-dish',
-  version: '0.4.0',
+  version: '0.4.1',
   category: 'vessels',
   ethnicGroups: ['yi'],
   name: { zh: '彝族彩绘漆盘', en: 'Yi lacquer dish' },
@@ -41,7 +41,7 @@ export const params = defineParams({
     type: 'choice', options: ['high', 'low', 'tray', 'set'], default: 'high', affects: 'geometry',
     label: { zh: '器形', en: 'Profile' },
     optionLabels: { high: { zh: '高足敞口', en: 'Tall foot' }, low: { zh: '矮足浅腹', en: 'Low foot' }, tray: { zh: '平底托盘', en: 'Flat tray' }, set: { zh: '整套酒具', en: 'Wine set' } },
-    describe: { zh: '高足款口沿外撇，矮足款盘身较浅、下腹更圆。托盘没有足，用来放酒具；整套酒具是托盘上放八只高足小杯和一把酒壶。', en: 'The tall dish flares at the lip. The low dish has a shallower bowl with a rounder belly. The tray has no foot and carries a wine set. The full set adds eight footed cups and a jug.' },
+    describe: { zh: '高足款口沿外撇，矮足款盘身较浅、下腹更圆。托盘没有足，用来放酒具；整套酒具是托盘上放八只高足小杯和一把酒壶，酒壶肩上的长管是吸酒用的。', en: 'The tall dish flares at the lip. The low dish has a shallower bowl with a rounder belly. The tray has no foot and carries a wine set. The full set adds eight footed cups and a jug with a drinking tube.' },
   },
   diameter: {
     type: 'range', default: .3, min: .2, max: .36, step: .01, unit: 'm', affects: 'geometry',
@@ -152,7 +152,8 @@ export function createAsset(input: Partial<YiLacquerDishParams> = {}) {
       b.add('cup_rims', cups([[30, 64], [30, 76], [27, 76]]), red);
       b.add('cup_insides', cups([[27, 76], [22, 47], [0, 45]]), red, { shade: .9 });
 
-      // A round-bellied jug with ringed neck, a slanting tube at the shoulder and a bare wooden knob.
+      // A round-bellied jug with ringed neck, a drinking tube slanting from the shoulder and a bare
+      // wooden knob. Such jugs are filled through a hole in the bottom, so the top does not open.
       const jug = (path: Point2[], n = 10) => lathe(path, n).translate(0, FLOOR, -80);
       b.add('jug_body', combine([jug([[0, 0], [22, 0], [13, 22], [33, 36], [43, 60]]), jug([[43, 65], [38, 84]]), jug([[34, 90], [15, 101], [14, 108]])]), 'black');
       b.add('jug_bands', combine([jug([[43, 60], [43, 65]]), jug([[38, 84], [34, 90]])]), red);
