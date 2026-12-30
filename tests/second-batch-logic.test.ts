@@ -181,6 +181,9 @@ describe('hollow vessels and shells', () => {
     // Nothing breaks through the walls into the drink.
     for (const k of [-1, 1]) for (const x of [-.05, -.03, .03, .05]) for (const y of [.03, .04, .05]) for (const z of [-1, 1])
       expect(hits(g, [k * input.length * .26 + x, y, 0], [0, 0, z])[0]!.object.name).toBe('cup_insides');
+    // Every line cut into the figures lies on the wood.
+    const lines = part(g, 'grip_lines').geometry.getAttribute('position'), wood = only(make('paiwan-linked-cup', { bar: 'twined', ...input }), 'grips', 'cups');
+    for (let i = 0; i < lines.count; i++) expect(lines.getY(i) - hits(wood, [lines.getX(i), 1, lines.getZ(i)], [0, -1, 0])[0]!.point.y).toBeLessThan(.0009);
     const snakes = copiesOf(part(g, 'bar'), 2);
     for (const snake of snakes) expect(touches(cups, snake)).toBe(true);
     expect(touches(snakes[0]!, snakes[1]!)).toBe(true);

@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'paiwan-linked-cup', version: '0.4.0', category: 'vessels', ethnicGroups: ['gaoshan'],
+  id: 'paiwan-linked-cup', version: '0.4.1', category: 'vessels', ethnicGroups: ['gaoshan'],
   name: { zh: '排湾族连杯', en: 'Paiwan linked cup' },
   summary: {
     zh: '一整块木头刻出两只菱形杯子，中间连着横梁，两头是握把。两个人并肩站，各握一端，得同时举起、同时倾杯，酒才喝得进嘴。婚礼、宴会和祭典上用它共饮。刻着百步蛇的从前属于头目和贵族，平民用素面的。',
@@ -142,7 +142,9 @@ export function createAsset(input: Partial<PaiwanLinkedCupParams> = {}) {
       loft([[.95, .0485, .0016], [.875, .0505, .003]].map(([f, y, w]) => ({ at: [along(f!), y!, 0] as Vector3Tuple, rx: w!, ry: .0028 })), { sides: 4, side: [0, 0, 1] }),
     ])), 'wood');
     const line = (f0: number, f1: number, z0: number, z1: number, y0: number, y1 = y0): Vector3Tuple[] => [[along(f0), y0, z1], [along(f1), y1, z1], [along(f1), y1, z0], [along(f0), y0, z0]];
-    b.add('grip_lines', pair(() => quadMesh([line(.05, .37, -.0011, .0011, .0486, .0489), ...[-1, 1].map(k => line(.905, .925, k * .0055 - .002, k * .0055 + .002, .0493)), line(.855, .866, -.0035, .0035, .0497)])), 'dark');
+    // Eyes and mouth follow the slope of the face on either side of the nose.
+    const face = (f0: number, f1: number, z0: number, z1: number, top: number) => line(f0, f1, z0, z1, top).map(([x, y, z]): Vector3Tuple => [x, y - .363 * Math.abs(z), z]);
+    b.add('grip_lines', pair(() => quadMesh([line(.05, .37, -.0011, .0011, .0484, .0488), ...[-1, 1].flatMap(k => [face(.905, .925, k * .0055 - .002, k * .0055 + .002, .0495), face(.855, .866, Math.min(0, k * .0035), Math.max(0, k * .0035), .0498)])])), 'dark');
   } else if (p.carving === 'snake') {
     // The hundred-pacer is known by the chain of dark diamonds along its body.
     const marks: Vector3Tuple[][] = [], eyes: BufferGeometry[] = [], half = near - .022, m = 9;
