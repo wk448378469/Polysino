@@ -1743,6 +1743,17 @@ describe('khushtar', () => {
 });
 
 describe('aijieke', () => {
+  it('lays the inlay flat on a wooden fingerboard, clear of the strings', () => {
+    const g = make('uyghur-aijieke', { bow: false }), box = (n: string) => new Box3().setFromObject(part(g, n));
+    const [board, marks] = [box('fingerboard'), box('neck_motifs')];
+    expect(marks.max.z - board.max.z).toBeGreaterThan(0);
+    expect(marks.max.z - board.max.z).toBeLessThan(.001);
+    expect(marks.min.y).toBeGreaterThan(board.min.y);
+    expect(marks.max.y).toBeLessThan(board.max.y);
+    for (const n of ['neck_motifs', 'neck_collar']) expect(touches(part(g, 'main_strings'), part(g, n)), n).toBe(false);
+    expect(make('uyghur-aijieke', { form: 'hami' }).getObjectByName('neck_motifs')).toBeUndefined();
+  });
+
   const size = (g: Group, name: string) => new Box3().setFromObject(part(g, name));
   const height = (g: Group) => { const b = new Box3().setFromObject(g); return b.max.y - b.min.y; };
   it('has the published sizes', () => {

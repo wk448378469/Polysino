@@ -13,7 +13,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-aijieke', version: '0.3.0', category: 'instruments', ethnicGroups: ['uyghur'],
+  id: 'uyghur-aijieke', version: '0.3.1', category: 'instruments', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族艾捷克', en: 'Uyghur aijieke (gijak)' },
   summary: {
     zh: '木卡姆乐队里的拉弦琴。圆圆的琴箱用深浅两色木条拼成，里面还绷着一层皮，木板和皮一起发声。哈密的艾捷克又是另一副样子：琴筒细长，弓毛夹在两根弦当中，十根细弦在下面跟着响。',
@@ -37,7 +37,7 @@ export const params = defineParams({
   woodColor: { type: 'color', default: '#7a4526', label: { zh: '深色木', en: 'Dark wood' }, describe: { zh: '琴箱、琴杆和琴头。', en: 'Body, neck and head.' } },
   lightColor: { type: 'color', default: '#c98f45', label: { zh: '浅色木', en: 'Light wood' }, describe: { zh: '面板和相间的浅色木条。', en: 'Face board and the light staves between the dark ones.' } },
   skinColor: { type: 'color', default: '#d8c6a0', label: { zh: '皮膜', en: 'Skin' }, describe: { zh: '哈密琴的皮面，或四弦琴箱内的皮膜。', en: 'The face of the Hami form, or the skin inside the four-string body.' } },
-  darkColor: { type: 'color', default: '#2b211d', label: { zh: '指板与底柱', en: 'Fingerboard and post' }, describe: { zh: '涂黑的指板、系弦板和底柱。', en: 'Blackened fingerboard, tailpiece and foot post.' } },
+  darkColor: { type: 'color', default: '#2b211d', label: { zh: '面圈与底柱', en: 'Face ring and post' }, describe: { zh: '深色的面圈、系弦板和底柱。', en: 'Dark ring round the face, tailpiece and foot post.' } },
 });
 
 export type UyghurAijiekeParams = ParamValues<typeof params>;
@@ -106,13 +106,21 @@ export function createAsset(input: Partial<UyghurAijiekeParams> = {}) {
   b.add('neck', loft([{ at: [0, d.neckEnd, d.neck - depth / 2], rx: wide, ry: depth / 2 }, { at: [0, d.nut + .001, d.neck - depth / 2], rx: d.half, ry: depth / 2 }], { rect: true }), 'wood');
   const board = hami ? d.neck : d.neck + .0055;
   if (!hami) {
-    b.add('fingerboard', loft([{ at: [0, .041, d.neck + .0025], rx: wide, ry: .003 }, { at: [0, d.nut - .001, d.neck + .0025], rx: d.half, ry: .003 }], { rect: true }), 'dark');
+    b.add('fingerboard', loft([{ at: [0, .041, d.neck + .0025], rx: wide, ry: .003 }, { at: [0, d.nut - .001, d.neck + .0025], rx: d.half, ry: .003 }], { rect: true }), 'wood', { shade: .72 });
     // Pale inlay follows both edges.
     b.add('neck_inlay', quadMesh([-1, 1].map((k) => {
       const [y0, y1] = [.043, d.nut - .004], iz = board + .0004, e = (y: number, o: number) => k * (half(y) - o);
       const q: Vector3Tuple[] = [[e(y0, .0042), y0, iz], [e(y0, .0018), y0, iz], [e(y1, .0014), y1, iz], [e(y1, .003), y1, iz]];
       return k > 0 ? q : q.reverse();
     })), 'bone');
+    // Darts and small blossoms run up the middle: [tip, shoulder, base, half width].
+    const marks = [[.11, .062, .055, .0068], [.123, .12, .117, .003], [.133, .13, .127, .003], [.142, .164, .169, .0052], [.1795, .1765, .1735, .003],
+      [.211, .189, .184, .005], [.223, .22, .217, .003], [.233, .23, .227, .003], [.242, .3, .306, .0052]] as const, mz = board + .0004;
+    b.add('neck_motifs', quadMesh(marks.map(([tip, sh, base, w]) => {
+      const q: Vector3Tuple[] = [[0, tip, mz], [-w, sh, mz], [0, base, mz], [w, sh, mz]];
+      return tip > base ? q : q.reverse();
+    })), 'bone');
+    b.add('neck_collar', lathe([[0, d.nut - .0095], [.0165, d.nut - .0095], [.0186, d.nut - .0055], [.0165, d.nut - .0015], [0, d.nut - .0015]], 8).translate(0, 0, d.neck - depth / 2), 'wood', { shade: .85 });
   }
   b.add('nut', box([d.half * 2, .004, board - d.neck + .0055], [0, d.nut + .001, (d.neck + board + .0035) / 2]), 'bone');
 
