@@ -37,14 +37,14 @@ export const params = defineParams({
     describe: { zh: '用的是小提琴弓。', en: 'A violin bow is used.' },
   },
   woodColor: { type: 'color', default: '#8a4a26', label: { zh: '琴身', en: 'Body' }, describe: { zh: '桑木或杏木的琴箱、琴颈和琴头。', en: 'Bowl, neck and head of mulberry or apricot wood.' } },
-  topColor: { type: 'color', default: '#c07a3c', label: { zh: '面板', en: 'Soundboard' }, describe: { zh: '鱼鳞松薄板。', en: 'Thin spruce board.' } },
+  topColor: { type: 'color', default: '#d8ac68', label: { zh: '面板', en: 'Soundboard' }, describe: { zh: '鱼鳞松薄板。', en: 'Thin spruce board.' } },
   darkColor: { type: 'color', default: '#2c211d', label: { zh: '指板与弦轴', en: 'Fingerboard and pegs' }, describe: { zh: '涂成黑色的硬木部件。', en: 'Hardwood parts painted black.' } },
 });
 
 export type UyghurKhushtarParams = ParamValues<typeof params>;
 export const presets = {
   chestnut: {},
-  pale: { woodColor: '#b0743f', topColor: '#d9a865' },
+  pale: { woodColor: '#b0743f', topColor: '#e8cb92' },
   inlaid: { decoration: 'inlaid', woodColor: '#a5632f', topColor: '#dfa22e', darkColor: '#b06f30' },
   fourStrings: { sympathetic: false },
 } satisfies Record<string, Partial<UyghurKhushtarParams>>;
@@ -52,10 +52,13 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   chestnut: { zh: '棕漆', en: 'Brown varnish' }, pale: { zh: '浅漆', en: 'Pale varnish' }, inlaid: { zh: '黄面骨饰', en: 'Yellow, inlaid' }, fourStrings: { zh: '只有四根主弦', en: 'Four strings only' },
 };
 
-/** Bowl sections: height, half-width, depth behind the board, scoop cut into the edge. */
+/**
+ * Bowl sections: height, half-width, depth behind the board, scoop cut into the edge.
+ * The outline is widest a third of the way up, as measured on a museum photograph.
+ */
 const BOWL: readonly (readonly [number, number, number, number])[] = [
-  [0, .012, .022, 0], [.005, .02, .03, 0], [.018, .037, .043, 0], [.048, .061, .058, 0], [.095, .08, .068, 0], [.146, .0875, .071, 0],
-  [.162, .0868, .07, .0125], [.19, .083, .067, .0125], [.21, .0785, .064, 0], [.262, .059, .053, 0], [.308, .036, .042, 0], [.345, .02, .034, 0],
+  [0, .014, .022, 0], [.006, .032, .034, 0], [.024, .056, .05, 0], [.06, .0775, .063, 0], [.112, .0875, .071, 0], [.158, .0823, .069, 0],
+  [.174, .0775, .067, .0225], [.2, .0695, .064, .024], [.24, .0572, .056, 0], [.285, .038, .046, 0], [.32, .0265, .039, 0], [.345, .02, .034, 0],
 ];
 const STRIP = .02, SLOPE = .12, BOARD = .003, STAVES = 6;
 /** The board has a flat ridge and slopes gently to both sides. */
@@ -103,8 +106,8 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
   b.add('resonator_hollow', combine([quadMesh(skin(inner, true)), triMesh([...lid(inner[0]!, true), ...lid(inner[last]!, false)])]), 'wood', { shade: .65 });
 
   // Three flat pieces make the ridged board. The sound holes are cut right through.
-  const edge = BOWL.slice(1).map(([y, w, , s]): Point2 => [w - s, y]);
-  const hole: Point2[] = [[.034, .198], [.0335, .17], [.037, .15], [.044, .1415], [.052, .1415], [.057, .148], [.055, .155], [.048, .1555], [.0445, .151], [.0405, .156], [.038, .17], [.0365, .198]];
+  const edge: Point2[] = [[STRIP, .002], ...BOWL.slice(1).map(([y, w, , s]): Point2 => [w - s, y])];
+  const hole: Point2[] = [[.031, .184], [.0305, .156], [.034, .136], [.041, .1275], [.049, .1275], [.054, .134], [.052, .141], [.045, .1415], [.0415, .137], [.0375, .142], [.035, .156]];
   const flip = (q: Point2[]) => q.map(([x, y]): Point2 => [-x, y]).reverse();
   const sheet = (q: Point2[], holes: Point2[][] = []) => {
     const g = extrudeShape(shapeFrom(q, holes), BOARD).translate(0, 0, -BOARD / 2), v = g.getAttribute('position');
@@ -113,7 +116,7 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
     return g;
   };
   b.add('soundboard', combine([
-    sheet([[-.012, 0], [.012, 0], [STRIP, .005], [STRIP, TOP], [-STRIP, TOP], [-STRIP, .005]]), sheet(edge, [hole]), sheet(flip(edge), [flip(hole)]),
+    sheet([[-.012, 0], [.012, 0], [STRIP, .002], [STRIP, TOP], [-STRIP, TOP], [-STRIP, .002]]), sheet(edge, [hole]), sheet(flip(edge), [flip(hole)]),
   ]), 'top');
 
   b.add('neck', loft([
@@ -125,7 +128,7 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
 
   if (inlaid) {
     // White strips with black teeth follow the edge of the board; diamonds run up the fingerboard.
-    const run = [[.0425, .024], ...edge.filter(([, y]) => y > .03 && y < .32), [.0265, .33]] as Point2[];
+    const run = [[.0507, .02], ...edge.filter(([, y]) => y > .02 && y < .33), [.0239, .33]] as Point2[];
     const leg = run.slice(1).map((q, i) => Math.hypot(q[0] - run[i]![0], q[1] - run[i]![1])), all = leg.reduce((a, c) => a + c, 0), N = 15;
     const on = (t: number): Point2 => {
       let s = t * all, i = 0;
@@ -163,7 +166,7 @@ export function createAsset(input: Partial<UyghurKhushtarParams> = {}) {
     { at: [0, BOX + .065, pz + .018], rx: .0012, ry: .0012 },
   ], { sides: 8 }), 'wood', { shade: 1.05 });
   if (inlaid) b.add('skylark_tail', loft([{ at: [0, BOX + .014, pz - .01], rx: .005, ry: .002 }, { at: [0, BOX + .05, pz - .029], rx: .013, ry: .0014 }], { rect: true }), 'wood', { shade: .92 });
-  b.add('skylark_eyes', combine([-1, 1].map(k => box([.0022, .0026, .0026], [k * .0074, BOX + .053, pz + .011]))), 'dark');
+  b.add('skylark_eyes', combine([-1, 1].map(k => box([.0022, .0026, .0026], [k * .005, BOX + .053, pz + .0105]))), 'dark');
 
   // Outer strings go to the lower pegs, so no two strings cross.
   const pegs = [[-1, .011], [-1, .052], [1, .065], [1, .031]] as const;

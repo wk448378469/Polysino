@@ -1701,6 +1701,20 @@ describe('khushtar', () => {
     for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs', 'bow_hair']) expect(touches(part(g, 'main_strings'), part(g, name), 0.0008), name).toBe(true);
     if (sympathetic) for (const name of ['bridge', 'fingerboard', 'sympathetic_pegs']) expect(touches(part(g, 'sympathetic_strings'), part(g, name), 0.0008), name).toBe(true);
   });
+  it('is widest a third of the way up and deeply scooped above that', () => {
+    const g = make('uyghur-khushtar', { bow: false }), bowl = size(g, 'resonator');
+    const reach = (name: string, h: number) => {
+      const only1 = only(make('uyghur-khushtar', { bow: false }), name), y = bowl.min.y + h * 0.345;
+      let x = 0.1;
+      while (x > 0 && !hits(only1, [x, y, 1], [0, 0, -1]).length) x -= 0.0005;
+      return x;
+    };
+    const wide = reach('soundboard', 0.33);
+    expect(wide).toBeGreaterThan(reach('soundboard', 0.15));
+    expect(wide).toBeGreaterThan(reach('soundboard', 0.44));
+    expect(reach('soundboard', 0.55) / wide).toBeLessThan(0.65);
+    expect(reach('resonator', 0.55) / wide).toBeGreaterThan(0.75);
+  });
   it('puts all sympathetic pegs on one side', () => {
     const g = make('uyghur-khushtar', { bow: false }), neck = size(g, 'neck');
     expect(size(g, 'sympathetic_pegs').max.x).toBeLessThan((neck.min.x + neck.max.x) / 2);
@@ -1709,7 +1723,7 @@ describe('khushtar', () => {
     const g = make('uyghur-khushtar', { bow: false }), foot = size(g, 'resonator').min.y;
     const front = size(g, 'soundboard').max.z;
     for (const x of [-0.05, 0.05]) {
-      const hit = hits(g, [x, foot + 0.149, 1], [0, 0, -1])[0]!;
+      const hit = hits(g, [x, foot + 0.134, 1], [0, 0, -1])[0]!;
       expect(hit.object.name).toBe('resonator_hollow');
       expect(front - hit.point.z).toBeGreaterThan(0.03);
     }

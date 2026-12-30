@@ -53,9 +53,13 @@
 | 文件 | 内容 | 作者 | 许可证 | 来源 |
 |---|---|---|---|---|
 | `refs/01-museum-display.jpg` | 美国乐器博物馆的新疆乐器展柜，前面黄色的是胡西它尔 | ksblack99 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Northwest_Chinese_Instruments_-_MIM_PHX_%282014-02-09_13.51.13_by_ksblack99%29.jpg) |
+| `refs/02-heritage-museum.jpg` | 新疆维吾尔自治区非物质文化遗产馆的胡西它尔，几乎是正面 | HaziiDozen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E8%83%A1%E8%A5%BF%E5%A1%94%E5%B0%94%EF%BC%88%E6%96%B0%E7%96%86%E7%BB%B4%E5%90%BE%E5%B0%94%E8%87%AA%E6%B2%BB%E5%8C%BA%E9%9D%9E%E7%89%A9%E8%B4%A8%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7%E9%A6%86%EF%BC%89%2C_Khushtar_(Xinjiang_Intangible_Cultural_Heritage_Museum).jpg) |
+| `refs/03-xinjiang-museum.jpg` | 新疆维吾尔自治区博物馆的两件，左边是百灵鸟琴头 | HaziiDozen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E8%83%A1%E8%A5%BF%E5%A1%94%E5%B0%94%EF%BC%88%E6%96%B0%E7%96%86%E7%BB%B4%E5%90%BE%E5%B0%94%E8%87%AA%E6%B2%BB%E5%8C%BA%E5%8D%9A%E7%89%A9%E9%A6%86%EF%BC%89%2C_Khushtar_(_Xinjiang_Uygur_Autonomous_Region_Museum).jpg) |
 
-鸟形琴头、收腰和音孔的样子，都和模型一致。照片里的琴满身黑白骨饰，面板明黄，弦轴是木色，百灵鸟的尾巴竖着。「骨饰」款照它做（2026-12-28 补）：面板边缘一圈黑白尖齿，指板一串菱形；琴箱侧面和弦轴上的细密花纹没有做，齿数也减少了。
+琴箱的轮廓按 `refs/02` 量（2026-12-30 改）：最宽处在下三分之一，底部浑圆，往上收成尖肩；腰部的凹窝很深，面板在那里只剩大约六成宽；音孔的弯钩在最宽处附近。旧版把最宽处放在中段，像片柳叶。照片里琴箱显得比资料的长宽更胖，可能是另一种大小，也有仰拍的影响，总长和总宽仍照资料。面板多是浅黄木色，默认颜色随之改浅。`refs/03` 右边那件带雕花边框的是另一种装饰，没有做。
+
+`refs/01` 里的琴满身黑白骨饰，面板明黄，弦轴是木色，百灵鸟的尾巴竖着。「骨饰」款照它做（2026-12-28 补）：面板边缘一圈黑白尖齿，指板一串菱形；琴箱侧面和弦轴上的细密花纹没有做，齿数也减少了。
 
 ## English summary
 
-The khushtar is a revived instrument. In the 1970s the maker Tursunjan worked from cave murals and museum pictures to rebuild a fiddle that had been lost. A published description gives 68 cm overall, a pear-shaped bowl 34.5 cm long and 17.5 cm wide made of six staves, a 13 cm neck and a 15 cm head carved as a skylark. Four strings are bowed. Seven steel sympathetic strings run beneath them to small pegs on one side of the neck. The scooped waist gives the violin bow room, and a curved rest sits on the player's left thigh. The inlaid version follows one in the photograph, with black and white teeth round a yellow board. Depth and peg sizes are estimated from a photograph of the instrument shown in the Xinjiang Museum.
+The khushtar is a revived instrument. In the 1970s the maker Tursunjan worked from cave murals and museum pictures to rebuild a fiddle that had been lost. A published description gives 68 cm overall, a pear-shaped bowl 34.5 cm long and 17.5 cm wide made of six staves, a 13 cm neck and a 15 cm head carved as a skylark. Four strings are bowed. Seven steel sympathetic strings run beneath them to small pegs on one side of the neck. The scooped waist gives the violin bow room, and a curved rest sits on the player's left thigh. The inlaid version follows one in the photograph, with black and white teeth round a yellow board. The outline follows a nearly frontal museum photograph: widest a third of the way up, with a deep scoop on each side. Depth and peg sizes are estimated from a photograph of the instrument shown in the Xinjiang Museum.
