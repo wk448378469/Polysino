@@ -10,11 +10,21 @@ Poe 仅用于直接检索仍未解决的具体疑点。已有依据的条目无�
 
 ## 已完成
 
-- [x] 9 个资产的参考图片（共 34 张，来自 Wikimedia Commons，登记在各 `culture.md` 的「参考图片」表）
+- [x] 103 个资产的本地参考图片（共 230 张，登记在各 `culture.md` 的「参考图片」表）
 - [x] 所有「待核实」条目复核（101 条：证实 60、改正 31、来源不足 10），改正内容已写入文档
 - [x] 传统蒙古文拼写复核：改正了火撑子 ᠲᠤᠯᠭ᠎ᠠ、蒙古刀 ᠬᠢᠲᠤᠭ᠎ᠠ、敖包 ᠣᠪᠤᠭ᠎ᠠ；其余 5 个证实无误
 - [x] 与百度百科交叉对照（火撑子无词条；其余词条的补充和分歧已写进文档，例如马头琴的「潮尔」别名、托布秀尔长度 80–115 厘米）
 - [x] 复核引出的模型修改：蒙古包顶高、火撑子圈数、东布壶无嘴款、勒勒车 18 辐与车辕着地、蒙古刀挂法、托布秀尔天鹅头
+
+## 图片素材缺口（2026-12-30）
+
+当前登记 139 个资产，其中 103 个已有本地 `refs` 图片，共 230 张。仍有 36 个资产没有可再分发的本地图片。多数馆藏页面只有版权受限的照片，或来源页面没有开放授权，不能直接下载进仓库。
+
+- [ ] 优先补图：`daur-hockey`、`mukulian`、`evenki-reindeer-saddle`、`evenki-cradle`、`evenki-sunflower`、`hezhen-sled`、`hezhen-fish-spear`、`hezhen-storehouse`
+- [ ] 第二批补图：`dong-pipa`、`jino-sun-drum`、`pumi-goat-lute`、`qiang-flute`、`salar-mouth-harp`、`tujia-reed-pipe`、`yao-long-drum`、`tu-nadun-mask`
+- [ ] 建筑和容器补图：`buyei-slab-house`、`li-boat-house`、`salar-wattle-house`、`uyghur-aywan-house`、`medog-stone-pot`、`mulao-coal-pot`、`hui-hanging-jar`
+- [ ] 每次补图都要记录作者、许可证、原始页面和文件名。版权不清的馆藏图片继续只保留外链，不放进 `refs`。
+- [ ] 完整缺口清单：`adornment/buyei-applique-band`、`adornment/evenki-sunflower`、`adornment/hani-cowrie-belt`、`adornment/jingxi-ball`、`adornment/yao-tasselled-comb`、`architecture/hezhen-storehouse`、`architecture/medog-rattan-bridge`、`architecture/oren`、`clothing/maonan-flower-hat`、`clothing/tatar-embroidered-cap`、`dwellings/buyei-slab-house`、`dwellings/li-boat-house`、`dwellings/salar-wattle-house`、`dwellings/uyghur-aywan-house`、`games/daur-hockey`、`games/gelao-bamboo-ball`、`games/tu-wheel-swing`、`household/hui-hanging-jar`、`household/uyghur-flower-felt`、`instruments/blang-bee-drum`、`instruments/blang-ding`、`instruments/deang-water-drum`、`instruments/dong-pipa`、`instruments/jino-sun-drum`、`instruments/mukulian`、`instruments/nu-dabiya`、`instruments/pumi-goat-lute`、`instruments/qiang-flute`、`instruments/salar-mouth-harp`、`instruments/tujia-reed-pipe`、`instruments/yao-long-drum`、`ritual/tu-nadun-mask`、`tools/dongxiang-felt-bow`、`tools/evenki-reindeer-saddle`、`vessels/medog-stone-pot`、`vessels/mulao-coal-pot`。每个资产补一组代表图即可。
 
 ## 还没解决
 
