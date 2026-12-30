@@ -4,7 +4,7 @@
 - 民族：维吾尔族；乌孜别克族、塔吉克族也有同源而形制不同的乐器
 - 类别：乐器 · 弹拨乐器
 
-> 状态：2026-12-23 按两张开放授权照片的比例重做琴身、弯角和弦轴，默认全长改为 100 厘米。
+> 状态：2026-12-30 照琴行照片改了弯角和琴杆的骨饰；2026-12-23 按两张开放授权照片的比例重做琴身、弯角和弦轴，默认全长改为 100 厘米。
 
 ## 形制要点（建模依据）
 
@@ -20,7 +20,7 @@
 | 导弦支点 | 参考照片看不清弦槽内的支撑细节 | 后弯款用一根横杆 `string_guide` 托住琴弦的第二处转折，位置和形状为建模推定 |
 | 弦轴 | T 形，穿过弦槽两壁；五弦的琴左三右二，七弦的左四右三 | `pegs`；弦绕在槽内的轴上 |
 | 琴弦 | 一根主奏弦，四至六根共鸣弦，钢丝弦 | `main_string`、`sympathetic_strings` |
-| 装饰 | 琴杆、音箱镶驼骨、贝壳 | `neck_inlay`、`horn_inlay`；图案是自拟的 |
+| 装饰 | 琴杆、音箱镶驼骨、贝壳。`refs/03` 里的四把，弯角正面都贴整片白色骨板，用黑线分格、点黑点，三把的琴杆两边镶白边；`refs/02` 的弯角也是浅色 | `horn_facing`、`horn_inlay`、`neck_edge`、`neck_inlay`；琴杆中间的菱形是自拟的，黑点没有做 |
 
 ## 容易做错的地方
 
@@ -45,6 +45,7 @@
 |---|---|---|---|---|
 | `refs/01-front.jpg` | 热瓦普正面全貌 | Jo Dusepo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Rawap.jpg) |
 | `refs/02-player-with-dap.jpg` | 弹热瓦普的艺人，身旁有一面手鼓 | Sraperfecta Audrey | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E4%B8%80%E4%B8%AA%E6%96%B0%E7%96%86%E7%BB%B4%E5%90%BE%E5%B0%94%E6%97%8F%E5%A4%A7%E5%8F%94%E6%AD%A3%E5%9C%A8%E5%BC%B9%E5%A5%8F%E7%83%AD%E7%93%A6%E7%94%AB.jpg) |
+| `refs/03-kashgar-instrument-shop.jpg` | 喀什的琴行，2008 年；左边挂着四把热瓦普 | Lukas Bergstrom | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Musical_instrument_store_in_Kashgar_2008-06-01.jpg) |
 
 ## 复核来源
 
@@ -67,4 +68,4 @@
 
 ## English summary
 
-The rawap modeled here is the Kashgar form, about a meter long, although some descriptions give 130 cm. Its small half-round bowl is carved from one block of mulberry and faced with goat or donkey skin. Two crescent horns, sawn from flat boards, stand at the root of a long, slender neck with 28 tied frets. One steel string carries the melody and four to six more ring in sympathy. The neck and horns are inlaid with camel bone and shell. Written descriptions have the peg box bent back at a right angle, as on the lute played in one reference photograph, while the other appears to show a straight one, so both can be chosen. The proportions follow the photographs, and the inlay pattern is invented.
+The rawap modeled here is the Kashgar form, about a meter long, although some descriptions give 130 cm. Its small half-round bowl is carved from one block of mulberry and faced with goat or donkey skin. Two crescent horns, sawn from flat boards, stand at the root of a long, slender neck with 28 tied frets. One steel string carries the melody and four to six more ring in sympathy. The neck and horns are inlaid with camel bone and shell. The horns are faced with bone and divided by black lines, as on four lutes hanging in a Kashgar shop. Written descriptions have the peg box bent back at a right angle, as on the lute played in one reference photograph, while the other appears to show a straight one, so both can be chosen. The proportions follow the photographs, and the diamonds on the neck are invented.

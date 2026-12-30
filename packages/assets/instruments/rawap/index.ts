@@ -26,14 +26,14 @@ import {
 
 export const meta: AssetMeta = {
   id: 'rawap',
-  version: '0.2.0',
+  version: '0.3.0',
   category: 'instruments',
   ethnicGroups: ['uyghur'],
   name: { zh: '热瓦普', en: 'Rawap (Uyghur lute)' },
   nativeName: 'راۋاپ',
   summary: {
-    zh: '维吾尔族的长颈弹拨琴，这里做的是喀什热瓦普：半球形小音箱蒙羊皮，琴杆细长、缠丝弦品位，根部两侧各有一只弯角，琴杆和弯角上镶骨片、贝壳。一根主奏弦弹旋律，其余四到六根是共鸣弦。',
-    en: 'The long-necked plucked lute of the Uyghurs, here in its Kashgar form: a small half-round bowl faced with skin, a slender neck with tied frets, and a pair of curved horns at its root, inlaid with bone and shell. One string carries the melody; the other four to six ring in sympathy.',
+    zh: '维吾尔族的长颈弹拨琴，这里做的是喀什热瓦普：半球形小音箱蒙羊皮，琴杆细长、缠丝弦品位，根部两侧各有一只弯角，角面贴着骨片，琴杆上镶骨片、贝壳。一根主奏弦弹旋律，其余四到六根是共鸣弦。',
+    en: 'The long-necked plucked lute of the Uyghurs, here in its Kashgar form: a small half-round bowl faced with skin, a slender neck with tied frets, and a pair of bone-faced horns curving out at its root, with more bone and shell set along the neck. One string carries the melody; the other four to six ring in sympathy.',
   },
   tags: ['instrument', 'plucked', 'lute', 'string', 'inlay', 'kashgar'],
   dimensions: [0.179, 0.881, 0.163],
@@ -76,7 +76,7 @@ export const params = defineParams({
     default: true,
     affects: 'geometry',
     label: { zh: '骨贝镶嵌', en: 'Inlay' },
-    describe: { zh: '琴杆、弯角上的骨片和贝壳装饰。', en: 'Bone and shell set into the neck and horns.' },
+    describe: { zh: '弯角正面贴骨片，用黑线分格；琴杆两边镶白边，中间嵌菱形骨片。', en: 'Bone facing on the horns, divided by black lines, with pale edges and diamonds along the neck.' },
   },
   woodColor: {
     type: 'color',
@@ -125,6 +125,10 @@ const HALF: Point2[] = [
 /** Right horn, a crescent sawn from a board: out from the root of the neck, then back toward the bowl. */
 const HORN: Point2[] = [
   [0.018, 0.213], [0.034, 0.223], [0.047, 0.213], [0.056, 0.193], [0.06, 0.17], [0.07, 0.17], [0.077, 0.208], [0.067, 0.238], [0.046, 0.255], [0.018, 0.258],
+];
+/** Bone facing of the right horn, just inside its edge. */
+const FACING: Point2[] = [
+  [0.0225, 0.2185], [0.0345, 0.2255], [0.0488, 0.2145], [0.0578, 0.1935], [0.0616, 0.172], [0.0687, 0.172], [0.0752, 0.2078], [0.0655, 0.2367], [0.0453, 0.2535], [0.0225, 0.2562],
 ];
 
 export function createAsset(input: Partial<RawapParams> = {}) {
@@ -209,12 +213,17 @@ export function createAsset(input: Partial<RawapParams> = {}) {
       gems.push(g);
     }
     b.add('neck_inlay', combine(gems), 'inlay');
-    const onHorn = (x: number, y: number): Vector3Tuple => [x, y, hz + 0.009];
+    b.add('neck_edge', combine([-1, 1].map((s) => {
+      const strip: Point2[] = [[w(yF) - 0.0024, yF], [w(yF) + 0.0003, yF], [w(top) + 0.0003, top], [w(top) - 0.0024, top]];
+      return extrudeFront(strip.map(([x, y]) => [s * x, y] as Point2), 0.0012).translate(0, 0, nf);
+    })), 'inlay');
+    b.add('horn_facing', combine([-1, 1].map((s) => extrudeFront(FACING.map(([x, y]) => [s * x, y] as Point2), 0.0016).translate(0, 0, hz + 0.009))), 'inlay');
+    const onHorn = (x: number, y: number): Vector3Tuple => [x, y, hz + 0.0098];
     const stripes: readonly (readonly [Point2, Point2])[] = [
-      [[0.039, 0.222], [0.048, 0.251]], [[0.049, 0.212], [0.066, 0.233]], [[0.055, 0.198], [0.074, 0.209]], [[0.059, 0.183], [0.071, 0.186]],
+      [[0.037, 0.2245], [0.0415, 0.2525]], [[0.0465, 0.217], [0.06, 0.24]], [[0.054, 0.203], [0.0725, 0.214]], [[0.0595, 0.186], [0.0705, 0.1875]],
     ];
     b.add('horn_inlay', combine([-1, 1].flatMap((s) => stripes.map((line) =>
-      surfaceRibbon(onHorn, line.map(([x, y]) => [s * x, y] as const), 0.005, 0.0006)))), 'inlay');
+      surfaceRibbon(onHorn, line.map(([x, y]) => [s * x, y] as const), 0.0022, 0.0006)))), 'shadow');
     const plate = extrudeFront([[0, 0.212], [0.013, 0.233], [0, 0.254], [-0.013, 0.233]], 0.0016);
     plate.translate(0, 0, nf + 0.002);
     b.add('neck_collar', combine([plate, box([w(yF) * 2 + 0.003, 0.006, nd + 0.003], [0, 0.264, nf - nd / 2])]), 'inlay');

@@ -835,6 +835,16 @@ describe('Rawap', () => {
     expect(horns.min.y).toBeLessThan(skin.max.y - .03);
   });
 
+  it('faces the horns with bone inside their edge, and leaves the plain one bare', () => {
+    const g = make('rawap'), horns = box(g, 'horns'), bone = box(g, 'horn_facing');
+    expect(bone.max.x).toBeLessThan(horns.max.x);
+    expect(bone.min.y).toBeGreaterThan(horns.min.y);
+    for (const side of [-1, 1]) expect(hits(g, [side * .0655, .19, 1], [0, 0, -1])[0]!.object.name).toBe('horn_facing');
+    expect((bone.max.x - bone.min.x) / (horns.max.x - horns.min.x)).toBeGreaterThan(.9);
+    expect(part(g, 'horn_inlay').userData.zone).toBe('shadow');
+    expect(make('rawap', { inlay: false }).getObjectByName('horn_facing')).toBeUndefined();
+  });
+
   it('ends every string on a peg inside the peg box, not on a grip', () => {
     for (const pegbox of ['bent', 'straight']) for (const resonators of ['four', 'six']) {
       const g = make('rawap', { pegbox, resonators }), cheeks = box(g, 'peg_box');
