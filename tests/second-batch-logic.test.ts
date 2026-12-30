@@ -1879,6 +1879,15 @@ describe('tanbur', () => {
     expect(pegs.min.x).toBeLessThan(-0.03);
     expect(pegs.max.x).toBeLessThan(0.02);
   });
+  it('slants the shoulder plate down to the right, under every glued fret', () => {
+    const g = make('uyghur-tanbur'), n = size(g, 'shoulder'), frets = size(g, 'board_frets');
+    const at = (x: number, y: number) => hits(only(make('uyghur-tanbur'), 'shoulder'), [x, y, 1], [0, 0, -1]).length > 0;
+    const low = n.min.y + 0.012;
+    expect(at(n.max.x - 0.004, low)).toBe(true);
+    expect(at(-n.max.x + 0.004, low)).toBe(false);
+    expect(at(frets.min.x + 0.003, frets.min.y)).toBe(true);
+    expect(at(frets.max.x - 0.001, frets.min.y)).toBe(true);
+  });
   it('opens two sound holes in the southern board only', () => {
     const g = make('uyghur-tanbur', { form: 'southern', inlay: false }), foot = size(g, 'soundboard').min.y;
     for (const x of [-0.0212, 0.0212]) {

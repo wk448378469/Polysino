@@ -13,7 +13,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-tanbur', version: '0.3.0', category: 'instruments', ethnicGroups: ['uyghur'],
+  id: 'uyghur-tanbur', version: '0.4.0', category: 'instruments', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族弹布尔', en: 'Uyghur tanbur' },
   summary: {
     zh: '维吾尔族乐器里最长的一种，立起来快到成年人的下巴。五根钢丝弦分成三组，两边成对，中间单独一根：外侧一对弹旋律，其余的跟着共鸣。它是木卡姆乐队里的主要乐器，也常用来独奏。',
@@ -78,7 +78,11 @@ export function createAsset(input: Partial<UyghurTanburParams> = {}) {
     b.add('resonator', bowlShell(rings).translate(0, 0, -BOARD), 'wood');
     b.add('soundboard', plate(mirror(right), -BOARD, BOARD), 'face');
     // Dark plates on the board: one under the high frets, one where the right wrist rests.
-    b.add('shoulder', plate(mirror([[0, .335], [.01, .348], [.021, .346], [.029, .366], [edge(.4) - .006, .4], [edge(.47) - .006, .47], [.017, JOIN]]), -.0004, .0016), 'dark');
+    // The first stops short on the left and slants down to the right edge.
+    b.add('shoulder', plate([
+      ...[.285, .335, .4, .47].map((y): Point2 => [edge(y) - .006, y]), [.017, JOIN], [-.017, JOIN], [.006 - edge(.47), .47], [.006 - edge(.45), .45],
+      [-.0185, .425], [-.0172, .364], [-.012, .346], [.004, .328], [.024, .306],
+    ], -.0004, .0016), 'dark');
     const rest = (g: number): Point2[] => flip([[edge(.012) - .007, .012], ...[.03, .06, .095, .13, .165].map((y): Point2 => [edge(y) - .0065, y]), [.063 - g, .152], [.047 - g, .12], [.04 - g, .085], [.038 - g, .05], [.034 - g, .016]]);
     b.add('wrist_plate', plate(rest(0), 0, .0012), 'dark');
     if (p.inlay) b.add('wrist_plate_edge', plate(rest(.0022), -.0004, .001), 'bone');
