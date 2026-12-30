@@ -11,6 +11,7 @@
 |---|---|---|
 | 用途 | 服装布料、桌布、床单、窗帘、手帕等，尺寸和形状各不相同 | 选方形桌布 |
 | 尺寸 | 一种在售方桌巾边长 115 厘米 | 默认边长 1.15 米，`size` 可以调 |
+| 方围巾 | 上海博物馆的一条石榴绣球围巾，大理产，棉布，长 77、宽 76 厘米。馆方说白族扎染多用自然形的小纹样，分布均匀 | 「满地蝴蝶」「满地蜘蛛花」两款改成边长 77 厘米（2026-12-30）。石榴和绣球的图样没有看到清楚的照片，没有做 |
 | 颜色 | 以蓝白为主调，多为蓝底白花 | 深蓝底，白花，扎口周围留一层浅蓝 |
 | 老扎法 | 最早只有小蝴蝶、毛虫花、蜘蛛花三种，周城妇女都会 | 三种都有，`pattern` 可选小蝴蝶或蜘蛛花满地排开，毛虫花作边 |
 | 连环格 | 本目录照片右边那幅，中间一片片叶形首尾相接，连成互相套着的圆环 | `pattern` 可选连环格 |
@@ -43,6 +44,8 @@
   <https://cj.sina.com.cn/articles/view/7453034762/1bc3c490a001012rxz>
 - 中国非物质文化遗产网：《白族扎染技艺》（已读原文）
   <https://www.ihchina.cn/project_details/14304.html>
+- 上海博物馆：《白族扎染石榴绣球围巾》，尺寸、产地和工序（2026-12-30 读过原文，没有看到照片）
+  <https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00000539>
 
 以上来源里的照片只用来核对布局，没有收入本库。
 
@@ -58,4 +61,4 @@
 
 ## English summary
 
-A square of indigo cloth from Zhoucheng, a Bai village in Dali, for use as a table cover or a door curtain. The cotton is stitched and bound into a tight bundle, dipped in indigo again and again, then untied. Tightly bound parts stay white and looser ones turn pale blue, so the pattern shows on both faces. The default layout follows large cloths in photographs: a central flower, rings of petals and slanting corner bands, newly arranged for this model. The long panel follows a red cloth photographed in Dali, with a round flower between two large butterflies inside a chain of rings. The butterfly, caterpillar and spider ties are recorded by name as the oldest three. Their shapes here are an interpretation.
+A square of indigo cloth from Zhoucheng, a Bai village in Dali, for use as a table cover or a door curtain. The cotton is stitched and bound into a tight bundle, dipped in indigo again and again, then untied. Tightly bound parts stay white and looser ones turn pale blue, so the pattern shows on both faces. The default layout follows large cloths in photographs: a central flower, rings of petals and slanting corner bands, newly arranged for this model. The long panel follows a red cloth photographed in Dali, with a round flower between two large butterflies inside a chain of rings. The butterfly, caterpillar and spider ties are recorded by name as the oldest three. Their shapes here are an interpretation, and the two small all-over patterns are sized after a Dali scarf in the Shanghai Museum, 77 by 76 cm.

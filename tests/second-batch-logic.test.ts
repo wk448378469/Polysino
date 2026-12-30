@@ -2319,8 +2319,8 @@ describe('Yi wine set', () => {
 
 describe('Bai tie-dye cloth', () => {
   it('shows the same dyed pattern on both faces, never buried in a fold', () => {
-    for (const pattern of ['medallion', 'rings', 'panel', 'butterflies', 'spiders']) for (const folds of [0, 2, 3]) {
-      const g = make('bai-tie-dye-cloth', { pattern, folds });
+    for (const pattern of ['medallion', 'rings', 'panel', 'butterflies', 'spiders']) for (const [folds, size] of [[0, 1.15], [2, 1.15], [3, 1.15], [3, .75]] as const) {
+      const g = make('bai-tie-dye-cloth', { pattern, folds, size });
       const seen = (x: number, y: number, s: number) => hits(g, [x, y, s], [0, 0, -s])[0]?.object.name;
       const p = part(g, 'resist_white').geometry.getAttribute('position');
       let front = 0, back = 0, n = 0;
@@ -2330,12 +2330,12 @@ describe('Bai tie-dye cloth', () => {
         const white = (o: number, s: number) => ['resist_white', 'pegs'].includes(seen(at(o, 'getX'), at(o, 'getY'), s) ?? '');
         front += +white(i, 1); back += +white(i + p.count / 2, -1);
       }
-      expect(front / n, `${pattern} ${folds}`).toBeGreaterThan(0.97);
-      expect(back / n, `${pattern} ${folds}`).toBeGreaterThan(0.97);
+      expect(front / n, `${pattern} ${folds} ${size}`).toBeGreaterThan(0.97);
+      expect(back / n, `${pattern} ${folds} ${size}`).toBeGreaterThan(0.97);
     }
   });
   it('hangs the long panel upright, with the whole pattern inside its edges', () => {
-    for (const size of [0.9, 1.6]) {
+    for (const size of [0.75, 1.6]) {
       const g = make('bai-tie-dye-cloth', { pattern: 'panel', size }), b = new Box3().setFromObject(part(g, 'cloth')), dye = new Box3().setFromObject(part(g, 'resist_white'));
       expect(b.max.y - b.min.y).toBeCloseTo(size, 3);
       expect((b.max.x - b.min.x) / size).toBeCloseTo(0.69, 2);
@@ -2345,7 +2345,7 @@ describe('Bai tie-dye cloth', () => {
     }
   });
   it('is a square held by its pegs', () => {
-    for (const size of [0.9, 1.15, 1.6]) {
+    for (const size of [0.75, 1.15, 1.6]) {
       const g = make('bai-tie-dye-cloth', { size }), b = new Box3().setFromObject(part(g, 'cloth'));
       expect(b.max.x - b.min.x).toBeCloseTo(size, 3);
       expect(b.max.y - b.min.y).toBeCloseTo(size, 3);

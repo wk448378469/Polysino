@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'bai-tie-dye-cloth', version: '0.4.0', category: 'household', ethnicGroups: ['bai'],
+  id: 'bai-tie-dye-cloth', version: '0.4.1', category: 'household', ethnicGroups: ['bai'],
   name: { zh: '白族扎染布', en: 'Bai tie-dye cloth' },
   summary: {
     zh: '大理周城的蓝白方巾，可以铺桌，也可以挂作门帘。先用针线把布一处处缝紧、扎牢，再下靛蓝染缸，扎住的地方染不透，拆线后就是白花。老手艺最早只有三种扎法：小蝴蝶、毛虫花和蜘蛛花。',
@@ -30,8 +30,8 @@ export const params = defineParams({
     describe: { zh: '团花从中心一圈圈往外排；连环格是一片片叶形交错成环，外面围着枝叶，四角各有一只蝴蝶；长幅是长方形，正中一朵圆花，上下各一只大蝴蝶；小蝴蝶和蜘蛛花是老扎法，一朵朵铺满布面。', en: 'The medallion spreads outward in rings. Interlocking rings are made of leaf shapes, with sprays round the edge and a butterfly at each corner. The long panel has a round flower between two large butterflies. Butterflies and spider flowers are old ties, repeated all over the cloth.' },
   },
   size: {
-    type: 'range', default: 1.15, min: .9, max: 1.6, step: .05, unit: 'm', affects: 'geometry', label: { zh: '边长', en: 'Side' },
-    describe: { zh: '常见方桌巾边长 1.15 米；长幅指长边。', en: 'A common square table cover is 1.15 m on each side. For the long panel this is the longer side.' },
+    type: 'range', default: 1.15, min: .75, max: 1.6, step: .01, unit: 'm', affects: 'geometry', label: { zh: '边长', en: 'Side' },
+    describe: { zh: '常见方桌巾边长 1.15 米，上海博物馆的一条方围巾约 77 厘米；长幅指长边。', en: 'A common square table cover is 1.15 m on each side, and a square scarf in the Shanghai Museum about 77 cm. For the long panel this is the longer side.' },
   },
   folds: {
     type: 'range', default: 2, min: 0, max: 3, step: 1, affects: 'geometry', label: { zh: '布面褶皱', en: 'Folds' },
@@ -47,8 +47,8 @@ export const presets = {
   medallion: {},
   rings: { pattern: 'rings', indigoColor: '#17264a' },
   panel: { pattern: 'panel', size: 1.4, indigoColor: '#c4204f', whiteColor: '#f4dfe4' },
-  butterflies: { pattern: 'butterflies', indigoColor: '#24426f' },
-  spiders: { pattern: 'spiders', indigoColor: '#18294d' },
+  butterflies: { pattern: 'butterflies', size: .77, indigoColor: '#24426f' },
+  spiders: { pattern: 'spiders', size: .77, indigoColor: '#18294d' },
 } satisfies Record<string, Partial<BaiTieDyeClothParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   medallion: { zh: '团花方巾', en: 'Medallion cover' }, rings: { zh: '连环格方巾', en: 'Interlocking rings' }, panel: { zh: '桃红长幅', en: 'Long panel in red' }, butterflies: { zh: '满地蝴蝶', en: 'All-over butterflies' }, spiders: { zh: '满地蜘蛛花', en: 'All-over spider flowers' },
