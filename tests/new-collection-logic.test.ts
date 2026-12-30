@@ -154,7 +154,7 @@ describe('open wind instruments and vessels', () => {
         }
         for (const v of ring.values()) start.add(v);
         start.divideScalar(ring.size);
-        const at = (t: number) => start.clone().add(new Vector3(.25 * t, 0, (name === 'right' ? -1 : 1) * .011 * Math.sin(Math.PI * t)));
+        const at = (t: number) => start.clone().add(new Vector3(.25 * t, 0, (name === 'right' ? -1 : 1) * .004 * Math.sin(Math.PI * t)));
         for (let i = 0; i < 20; i++) {
           const from = at(i / 20), to = at((i + 1) / 20);
           const hit = firstHit(g, from, to.clone().sub(from));
