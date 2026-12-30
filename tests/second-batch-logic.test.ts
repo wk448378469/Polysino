@@ -266,6 +266,19 @@ describe('Mongolian tea jug', () => {
     }
   });
 
+  it('rivets a chased brass strip along each straight edge of the upright collar', () => {
+    const g = make('milk-tea-pot', { mouth: 'collar', spout: 'none' });
+    for (const k of [-1, 1]) {
+      const seen = Array.from({ length: 30 }, (_, i) => hits(g, [k, .31 + i * .0025, -.012], [-k, 0, 0])[0]!.object.name);
+      expect(seen).toContain('collar_strips');
+      expect(seen).toContain('collar_scrolls');
+    }
+    // Both edges stand upright, so the wall reaches as far back at the foot as at the rim.
+    const open = (y: number) => hits(only(make('milk-tea-pot', { mouth: 'collar', spout: 'none' }), 'collar'), [1, y, -.034], [-1, 0, 0]).length;
+    expect(open(.32)).toBe(open(.38));
+    expect(touches(part(g, 'collar_strips'), part(g, 'collar_scrolls'))).toBe(true);
+  });
+
   it('opens the upright collar behind and binds its whole rim', () => {
     const g = make('milk-tea-pot', { mouth: 'collar', spout: 'none' });
     expect(hits(only(g, 'collar', 'body'), [0, .36, -1], [0, 0, 1])[0]!.point.z).toBeGreaterThan(0);

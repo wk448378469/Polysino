@@ -18,17 +18,19 @@ import {
   quadMesh,
   resolveParams,
   ring,
+  surfaceRibbon,
   triMesh,
   type AssetMeta,
   type Localized,
   type LoftSection,
   type ParamValues,
   type Point2,
+  type SurfacePoint,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
   id: 'milk-tea-pot',
-  version: '0.4.0',
+  version: '0.4.1',
   category: 'vessels',
   ethnicGroups: ['mongol'],
   name: { zh: '铜奶茶壶', en: 'Copper milk-tea pot' },
@@ -230,7 +232,7 @@ export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
     : points.map(([y, z, r]) => ({ at: [0, y, z], rx: r, ry: r }));
 
   if (p.shape === 'dombo') {
-    const N = 18, wall = 0.003, crest = p.mouth !== 'lid', upright = p.mouth === 'collar', top = 0.295;
+    const upright = p.mouth === 'collar', N = upright ? 15 : 18, wall = 0.003, crest = p.mouth !== 'lid', top = 0.295;
     const rAt = (y: number) => upright ? lerp(0.086, 0.058, y / top) : crest ? 0.056 : lerp(0.075, 0.052, y / top);
     // Rolled hoops with a groove between two ridges.
     const hoop = (y: number, h = 0.009) => { const r = rAt(y); return lathe([[r - 0.002, y - h], [r + 0.0035, y - h], [r + 0.005, y - h / 2], [r + 0.0025, y], [r + 0.005, y + h / 2], [r + 0.0035, y + h], [r - 0.002, y + h]], N); };
@@ -251,22 +253,55 @@ export function createAsset(input: Partial<MilkTeaPotParams> = {}) {
     if (crest) {
       // The collar is lowest over the handle and sweeps up to a peak in front.
       // An upright one stands as a tube round two thirds of the mouth, with a small peak.
-      const h = (a: number) => upright ? (Math.cos(a) > -0.55 ? 0.112 + 0.026 * Math.max(0, Math.cos(a)) ** 14 : 0.008) : 0.012 + 0.1 * ((1 + Math.cos(a)) / 2) ** 0.6 + 0.008 * Math.max(0, Math.cos(a)) ** 12;
-      const at = (i: number, base: number, y: number): Vector3Tuple => { const a = i / N * Math.PI * 2, r = base - (upright ? (y - top) * 0.09 : 0); return [r * Math.sin(a), y, r * Math.cos(a)]; };
-      const r = rAt(top), q: Vector3Tuple[][] = [], inner: Vector3Tuple[][] = [];
-      for (let i = 0; i < N; i++) {
-        const [y0, y1] = [i, i + 1].map(k => top + h(k / N * Math.PI * 2)) as [number, number];
-        q.push([at(i, r, top), at(i + 1, r, top), at(i + 1, r, y1), at(i, r, y0)]);
-        inner.push([at(i + 1, ri, top), at(i, ri, top), at(i, ri, y0), at(i + 1, ri, y1)], [at(i, r, y0), at(i + 1, r, y1), at(i + 1, ri, y1), at(i, ri, y0)]);
-      }
-      b.add('collar', quadMesh(q), 'copper', { shade: 1.06 });
-      b.add('collar_inside', quadMesh(inner), 'copper', { shade: 0.72 });
-      const edge = Array.from({ length: N }, (_, i) => new Vector3(...at(i, r - wall / 2, top + h(i / N * Math.PI * 2))));
+      const h = (i: number) => {
+        const c = Math.cos(i / N * Math.PI * 2);
+        return upright ? (i > 5 && i < 10 ? 0.008 : 0.112 + 0.026 * Math.max(0, c) ** 14) : 0.012 + 0.1 * ((1 + c) / 2) ** 0.6 + 0.008 * Math.max(0, c) ** 12;
+      };
+      // Places between two corners lie on the flat face, like the body below.
+      const at = (i: number, base: number, y: number): Vector3Tuple => {
+        const k = Math.floor(i), r = base - (upright ? (y - top) * 0.09 : 0), [a, c] = [k, k + 1].map(n => n / N * Math.PI * 2) as [number, number];
+        return [r * lerp(Math.sin(a), Math.sin(c), i - k), y, r * lerp(Math.cos(a), Math.cos(c), i - k)];
+      };
+      // The upright collar drops straight down at both open edges.
+      const stops = Array.from({ length: N }, (_, i) => i).flatMap(i => !upright ? [i] : i === 5 ? [5, 5.06] : i === 9 ? [9, 9.94] : [i]);
+      const r = rAt(top), rimTop: Vector3Tuple[][] = [];
+      // One fan per facet keeps the foot on the corners of the body.
+      const side = (base: number) => Array.from({ length: N }, (_, k) => {
+        const tops = [...stops, N].filter(i => i >= k && i <= k + 1).map(i => at(i, base, top + h(i)));
+        const [lo, hi] = [at(k, base, top), at(k + 1, base, top)];
+        const outline = k === 9 && upright ? [hi, ...tops.reverse(), lo] : [lo, hi, ...tops.reverse()];
+        return outline.slice(2).map((v, n) => [outline[0]!, outline[n + 1]!, v]);
+      }).flat();
+      stops.forEach((i, n) => {
+        const j = stops[n + 1] ?? N, [y0, y1] = [top + h(i), top + h(j)];
+        rimTop.push([at(i, r, y0), at(j, r, y1), at(j, ri, y1), at(i, ri, y0)]);
+      });
+      b.add('collar', triMesh(side(r)), 'copper', { shade: 1.06 });
+      b.add('collar_inside', combine([flip(triMesh(side(ri))), quadMesh(rimTop)]), 'copper', { shade: 0.72 });
+      const edge = stops.map(i => new Vector3(...at(i, r - wall / 2, top + h(i))));
       // Step from corner to corner rather than by length, so the binding meets every corner of the rim.
       const rim = new CatmullRomCurve3(edge, true);
       rim.getPointAt = (t, target) => rim.getPoint(t, target);
       rim.getTangentAt = (t, target) => rim.getTangent(t, target);
-      b.add('collar_edge', new TubeGeometry(rim, N, 0.0036, 3, true), 'fitting');
+      b.add('collar_edge', new TubeGeometry(rim, stops.length, 0.0036, 3, true), 'fitting');
+      if (upright) {
+        // A flat band runs under the rim, and a brass strip with a chased scroll is riveted along each open edge.
+        const plate = (i0: number, i1: number, y0: number, y1: number, e: number) => {
+          const rows = [[y0, 0], [y0, e], [y1, e], [y1, 0]].map(([y, d]) => Array.from({ length: i1 - i0 + 1 }, (_, k) => at(i0 + k, r + d!, y!)));
+          const faces = rows.slice(1).flatMap((up, j) => up.slice(1).map((_, k) => [rows[j]![k]!, rows[j]![k + 1]!, up[k + 1]!, up[k]!]));
+          for (const k of [0, i1 - i0]) { const c = rows.map(row => row[k]!); faces.push(k ? c : [...c].reverse()); }
+          return quadMesh(faces);
+        };
+        b.add('collar_band', plate(-5, 5, top + 0.098, top + 0.108, 0.002), 'fitting', { shade: 0.95 });
+        b.add('collar_strips', combine([plate(3, 5, top + 0.003, top + 0.097, 0.0014), plate(-5, -3, top + 0.003, top + 0.097, 0.0014)]), 'fitting', { shade: 0.8 });
+        const scrolls = [-1, 1].map(k => {
+          // u runs across the strip from the corner in its middle, so the relief follows the two flat faces.
+          const face: SurfacePoint = (u, y) => at(k * 4 + u / 0.023, r + 0.0014, y);
+          const leaf = (d: number, y: number) => surfaceRibbon(face, [[d * 0.007, y - 0.012], [d * -0.002, y - 0.004], [d * -0.008, y], [d * -0.011, y - 0.007]], 0.0028, 0.0009);
+          return combine([leaf(1, top + 0.03), leaf(-1, top + 0.055), leaf(1, top + 0.08), surfaceRibbon(face, Array.from({ length: 13 }, (_, i): [number, number] => [0.0125 * Math.sin(i / 12 * Math.PI * 3), top + 0.012 + i * 0.0063]), 0.0036, 0.001)]);
+        });
+        b.add('collar_scrolls', combine(scrolls), 'fitting', { shade: 1.12 });
+      }
     } else {
       const r = rAt(top);
       b.add('lid', lathe([[0, top + 0.0005], [r + 0.007, top + 0.0005], [r + 0.008, top + 0.006], [r * 0.8, top + 0.015], [0, top + 0.02]], N), 'copper', { shade: 1.08 });
