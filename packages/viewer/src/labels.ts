@@ -274,6 +274,10 @@ const labels: Record<string, Localized> = {
     zh: '鞋底只在脚心下面着地。木底中间收腰，越往下越宽，着地的地方比鞋身还宽，像一只马蹄。',
     en: 'Only the block beneath the arch touches the ground. It draws in at the middle, then spreads wider than the shoe itself, like a horse’s hoof.',
   },
+  'yugur-head-plaques': {
+    zh: '从上往下看：山形顶的宽牌，两块方银牌，中间是白珠勾出的一滴两圆，下沿两排白贝扣。再往下，窄牌用银扣一节节连着，最后是一束绿穗。',
+    en: 'Read it from the top: a broad plaque with a peaked head, two square silver plates, and between them a drop over two rounds in white beads. Two rows of shell buttons close the foot. Narrow pieces follow, linked by silver clasps, down to a green tassel.',
+  },
   'yugur-tassel-hat': {
     zh: '红缨从帽顶四周垂下来，线缝里露出白色的帽身。帽檐前面平伸，后面翘起。戴上这顶帽子，说明她已经出嫁。',
     en: 'Red threads hang all round the crown and part to show the white beneath. The brim is level in front and turns up behind. The hat shows that its wearer is married.',
@@ -1514,6 +1518,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     : p.sympathetic === false
     ? { zh: '四根主弦', en: 'Four strings' }
     : { zh: '四根主弦，七根共鸣弦', en: 'Four strings and seven sympathetic' },
+  'yugur-head-plaques': p => {
+    if (p.tassels === false) return {
+      zh: '取下红穗，能看到宽牌后面接着的那条窄带。',
+      en: 'Without the red tassels, the narrow strip that carries on from behind the broad plaque can be seen.',
+    };
+    return undefined;
+  },
   'jing-festival-hat': p => {
     if (p.embroidery === false) return {
       zh: '收起绣花，只看折布：一圈圈布褶从帽口叠到外沿，额前两片布边相接，收成一个小尖。',

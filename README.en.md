@@ -9,7 +9,7 @@ Every Polysino model is **a program, not a mesh**: a three.js ES module that reb
 - **poly**: many peoples and traditions, and also the "poly" of low-poly
 - **Sino**: China
 
-The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 138 models across 55 ethnic groups. The viewer lists shared traditions under each relevant group.
+The scope is **artifacts and material heritage**: instruments, dwellings, vehicles, ritual objects, household vessels, adornments and the like. The collection began with Mongolian objects and now includes 139 models across 55 ethnic groups. The viewer lists shared traditions under each relevant group.
 
 ## Features
 
@@ -288,6 +288,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Yugur red-tasselled hat](packages/assets/clothing/yugur-tassel-hat/culture.md) | Clothing | brim diameter, crown, band |
+| [Yugur braid plaques](packages/assets/adornment/yugur-head-plaques/culture.md) | Adornment | length, red tassels |
 
 ### Hui
 

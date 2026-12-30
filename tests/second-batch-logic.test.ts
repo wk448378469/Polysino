@@ -2950,6 +2950,26 @@ describe('Pumi striped sash', () => {
   });
 });
 
+describe('Yugur braid plaques', () => {
+  it.each([{}, { length: 1.2 }, { length: 1.5 }, { tassels: false }])('holds together on %j', input => {
+    expect(floatingParts(make('yugur-head-plaques', input), .0016)).toEqual([]);
+  });
+  it('hangs clear of the ground and of the stand', () => {
+    for (const length of [1.2, 1.38, 1.5]) {
+      const g = make('yugur-head-plaques', { length });
+      const tassel = new Box3().setFromObject(part(g, 'green_tassels')), stand = new Box3().setFromObject(part(g, 'stand'));
+      expect(tassel.min.y).toBeGreaterThan(.0825); // above the lower rail
+      expect(stand.min.y).toBeCloseTo(0, 5);
+      expect(new Box3().setFromObject(part(g, 'shell_buttons')).max.y - tassel.min.y).toBeCloseTo(length, 1);
+    }
+  });
+  it('shows its beadwork to the front only', () => {
+    const g = make('yugur-head-plaques'), y = new Box3().setFromObject(part(g, 'backing')).max.y - .2;
+    expect(hits(g, [.105 + .05, y, 1], [0, 0, -1])[0]!.object.name).toBe('coral_ground');
+    expect(hits(g, [.105 + .05, y, -1], [0, 0, 1])[0]!.object.name).toBe('backing');
+  });
+});
+
 describe('Jing formal hat', () => {
   it.each([{}, { tilt: 30 }, { tilt: 75 }, { embroidery: false }])('holds together on %j', input => {
     expect(floatingParts(make('jing-festival-hat', input), .0016)).toEqual([]);

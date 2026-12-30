@@ -38,7 +38,7 @@
 - [x] 保安族 · `baoan-knife`
 - [x] 傈僳族 · `lisu-crossbow`、`lisu-waist-fiddle`
 - [x] 满族 · `manchu-platform-shoes`、`manchu-octagonal-drum`
-- [x] 裕固族 · `yugur-tassel-hat`
+- [x] 裕固族 · `yugur-tassel-hat`、`yugur-head-plaques`
 - [x] 回族 · `hui-ewer`、`hui-hanging-jar`
 - [x] 基诺族 · `jino-sun-drum`、`jino-pointed-hood`
 - [x] 土族 · `tu-wheel-swing`、`tu-nadun-mask`
