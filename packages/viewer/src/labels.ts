@@ -1590,6 +1590,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '麻弦拉到弩身中段，扣进骨制弦槽。弓片向后弯，竹箭正落在它前面的凹槽里。',
       en: 'The string is hooked in a bone notch halfway along the stock. The bow bends back and a bamboo bolt lies in the groove ahead.',
     };
+    if (p.basket && p.quiver !== false) return {
+      zh: '弩旁的光竹筒装箭，藤条把它和一只竹篾小篓绑在一起，各有一根编成的提带。',
+      en: 'Bolts stand in the smooth bamboo tube beside the bow. Cane ties it to a small woven basket, and each has its own braided strap.',
+    };
   },
   'manchu-platform-shoes': p => {
     if (p.upper === 'applique') return {

@@ -320,6 +320,17 @@ describe('visible surfaces and supports', () => {
     for (const bird of ['hornbill', 'peacock']) expect(touches(part(carved, bird), part(carved, 'crosspiece'))).toBe(true);
   });
 
+  it('ties the woven basket to the Lisu quiver and hangs a strap from each', () => {
+    for (const length of [.57, .8]) {
+      const g = make('lisu-crossbow', { basket: true, length });
+      expect(touches(part(g, 'basket_bindings'), part(g, 'quiver_bindings'), .001)).toBe(true);
+      for (const name of ['basket_bindings', 'quiver_bindings']) expect(touches(part(g, 'straps'), part(g, name), .001), name).toBe(true);
+      expect(touches(part(g, 'basket'), part(g, 'display_rests'))).toBe(false);
+      expect(g.children.some(c => c.name === 'quiver_strap')).toBe(false);
+    }
+    expect(make('lisu-crossbow', { basket: true, quiver: false }).children.some(c => c.name.startsWith('basket'))).toBe(false);
+  });
+
   it('ends the Nongqiu crosspiece in a hornbill head, joined piece to piece', () => {
     for (const birds of [false, true]) {
       const g = make('jingpo-festival-pillars', { style: 'nongqiu', birds });

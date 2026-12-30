@@ -187,6 +187,7 @@ describe('collection', () => {
     ['hezhen-fish-skin-coat', { form: 'open' }, '正中对开', 'meet in the middle'],
     ['hezhen-fish-skin-coat', { form: 'faced' }, '六对绳扣', 'six pairs of cords'],
     ['jingpo-festival-pillars', { style: 'nongqiu' }, '黄色的弯喙', 'curved yellow beak'],
+    ['lisu-crossbow', { basket: true }, '竹篾小篓', 'woven basket'],
     ['uyghur-dutar', { body: 'broad' }, '琴腹又长又宽', 'long and broad'],
     ['dombra', { body: 'leaf' }, '三个小音孔', 'three small sound holes'],
     ['yi-four-string', { board: 'carved' }, '满面雕花', 'Openwork carving'],

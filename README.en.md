@@ -273,7 +273,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Lisu crossbow](packages/assets/tools/lisu-crossbow/culture.md) | Tools | string at rest or drawn, stock length, quiver |
+| [Lisu crossbow](packages/assets/tools/lisu-crossbow/culture.md) | Tools | string at rest or drawn, stock length, quiver, woven basket |
 | [Lisu waist fiddle](packages/assets/instruments/lisu-waist-fiddle/culture.md) | Instruments | length, sound holes, bow |
 
 ### Manchu

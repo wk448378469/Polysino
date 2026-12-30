@@ -14,6 +14,7 @@
 
 ## 模型取舍
 
+- 2026-12-30 照 `refs/01` 补了「竹编小篓」选项：箭筒是一截光竹筒，用藤条和一只竹篾小篓绑在一起，各带一根编成的提带。这件拍摄地不在怒江、维西，两地是否也这样配没有查到，所以默认不显示。拴在上面的小圆盒没有做；篓的尺寸按照片和箭筒的比例估计。
 - 模型弩身厚 21 毫米，比怒族标本略厚。弓的跨度和弯度按馆藏照片的比例，张弦时弦长不变；箭长、箭筒尺寸是估计的。
 - 机件只表现外观，没有做内部尺寸，不能用于制作。
 
@@ -35,4 +36,4 @@
 
 ## English summary
 
-A wooden hunting crossbow used by the Lisu of the Nujiang and Weixi. Measured Nu examples guide the stock length, groove and midpoint bone trigger, as Yunnan bows are closely related. The narrow stock, the bow bent close to it and the long bone plate follow a museum photograph of a Lisu crossbow collected in 1935. Bolts and quiver are estimates. Internal parts are not shown.
+A wooden hunting crossbow used by the Lisu of the Nujiang and Weixi. Measured Nu examples guide the stock length, groove and midpoint bone trigger, as Yunnan bows are closely related. The narrow stock, the bow bent close to it and the long bone plate follow a museum photograph of a Lisu crossbow collected in 1935. Bolts and quiver are estimates. An optional woven basket, tied to the quiver with cane, follows a photograph taken outside Nujiang and Weixi. Internal parts are not shown.

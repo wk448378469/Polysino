@@ -273,7 +273,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [傈僳族弩](packages/assets/tools/lisu-crossbow/culture.md) | 工具 | 松弦与张弦、弩身长、箭筒 |
+| [傈僳族弩](packages/assets/tools/lisu-crossbow/culture.md) | 工具 | 松弦与张弦、弩身长、箭筒、竹编小篓 |
 | [傈僳族吉吱](packages/assets/instruments/lisu-waist-fiddle/culture.md) | 乐器 | 全长、音孔、琴弓 |
 
 ### 满族
