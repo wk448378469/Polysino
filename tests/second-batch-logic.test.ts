@@ -2232,6 +2232,25 @@ describe('Medog stone pot', () => {
   });
 });
 
+describe('Yi wine set', () => {
+  it.each([.2, .28, .36])('stands eight separate cups and a jug on the tray at %s m', diameter => {
+    const g = make('yi-lacquer-dish', { foot: 'set', diameter }), k = diameter / 300;
+    expect(floatingParts(g, .0016)).toEqual([]);
+    const floor = new Box3().setFromObject(part(g, 'tray_center')).max.y;
+    expect(new Box3().setFromObject(part(g, 'cup_feet')).min.y).toBeCloseTo(floor, 4);
+    expect(new Box3().setFromObject(part(g, 'jug_body')).min.y).toBeCloseTo(floor, 4);
+    // The rims come cup by cup: none may touch another cup or the jug's belly.
+    const p = part(g, 'cup_rims').geometry.getAttribute('position'), n = p.count / 8;
+    const cups = Array.from({ length: 8 }, (_, c) => new Box3().setFromPoints(Array.from({ length: n }, (_, i) => new Vector3().fromBufferAttribute(p, c * n + i))));
+    const at = cups.map(c => c.getCenter(new Vector3()).setY(0)), r = 30 * k;
+    const jug = new Box3().setFromObject(part(g, 'jug_body')), belly = jug.getCenter(new Vector3()).setY(0);
+    at.forEach((a, i) => {
+      for (const b of at.slice(i + 1)) expect(a.distanceTo(b)).toBeGreaterThan(2 * r);
+      expect(a.distanceTo(belly)).toBeGreaterThan(r + (jug.max.x - jug.min.x) / 2);
+    });
+  });
+});
+
 describe('Bai tie-dye cloth', () => {
   it('shows the same dyed pattern on both faces, never buried in a fold', () => {
     for (const pattern of ['medallion', 'rings', 'panel', 'butterflies', 'spiders']) for (const folds of [0, 2, 3]) {

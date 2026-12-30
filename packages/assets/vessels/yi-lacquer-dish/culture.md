@@ -13,6 +13,7 @@
 - 矮足盘较浅，下腹较圆，参看中国民族博物馆的藏品。
 
 - 平底托盘照 `refs/01` 做，是一套酒具下面的盘子：没有足，外壁全黑，宽口沿上一圈红黄相间的长锯齿，盘里黑地画红色弧纹（2026-12-29 补）。这套漆器在澳门展出，图片说明只写了彝族，没有写产地。
+- 整套酒具照同一张照片做（2026-12-30 补）：托盘上八只高足小杯，杯口和杯里全红，杯身和喇叭形的足是黑的，足边一道红线；后面一把圆腹酒壶，细颈上套着一圈宽檐，肩上斜插一根红色长管，顶上是一截没有上漆的木塞。
 
 ## 模型取舍
 
@@ -21,6 +22,7 @@
 - 矮足款沿用同一套纹样，它的比例和花纹是估计。圈足内腔看不到，也是估计。
 
 - 托盘的宽窄按照片量：口沿宽约为半径的六分之一，高约为口径的十分之一。口径 28 厘米是按酒杯的大小估计的。盘里的花纹大半被酒杯遮住，只画了一圈弧纹示意。
+- 整套酒具里，杯和壶的大小按托盘口径推算。杯身上的黄色卷纹、菱花和鱼形纹，壶身上的细点、波纹和网格都没有做。酒壶下半截被酒杯挡住，壶足是估计。长管在照片里看不出是吸管还是壶嘴，说明里也没有写，模型只照外形做。
 
 ## 来源
 
@@ -38,4 +40,4 @@
 
 ## English summary
 
-The tall dish serves rice. It follows one in the Burke Museum, collected in Xide, Liangshan, in 1994. The museum gives a flat underside 7 inches across and a foot 6.5 inches wide. The rim diameter of 30 cm and height of 14 cm are worked out from the photograph. Rings of half circles inside are called the fingernail pattern, and a larger version on the outer wall is called the iron chain. The model uses fewer, larger arcs and leaves out fine dots and lines. The low dish's proportions and paint are estimates. The flat tray follows the one under a wine set in the reference photograph, taken in Macau; its size is an estimate and most of its painted floor is hidden by the cups.
+The tall dish serves rice. It follows one in the Burke Museum, collected in Xide, Liangshan, in 1994. The museum gives a flat underside 7 inches across and a foot 6.5 inches wide. The rim diameter of 30 cm and height of 14 cm are worked out from the photograph. Rings of half circles inside are called the fingernail pattern, and a larger version on the outer wall is called the iron chain. The model uses fewer, larger arcs and leaves out fine dots and lines. The low dish's proportions and paint are estimates. The flat tray follows the one under a wine set in the reference photograph, taken in Macau; its size is an estimate and most of its painted floor is hidden by the cups. The full set adds the eight footed cups and the round jug from the same photograph, without their fine yellow ornament. The caption does not say whether the slanting red tube is a straw or a spout.

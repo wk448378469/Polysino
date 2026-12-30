@@ -8,10 +8,12 @@ import {
   AssetBuilder,
   combine,
   defineParams,
+  lathe,
   polygonCap,
   polygonSide,
   polygonWall,
   resolveParams,
+  rod,
   type AssetMeta,
   type Localized,
   type ParamValues,
@@ -20,7 +22,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'yi-lacquer-dish',
-  version: '0.3.0',
+  version: '0.4.0',
   category: 'vessels',
   ethnicGroups: ['yi'],
   name: { zh: '彝族彩绘漆盘', en: 'Yi lacquer dish' },
@@ -36,10 +38,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   foot: {
-    type: 'choice', options: ['high', 'low', 'tray'], default: 'high', affects: 'geometry',
+    type: 'choice', options: ['high', 'low', 'tray', 'set'], default: 'high', affects: 'geometry',
     label: { zh: '器形', en: 'Profile' },
-    optionLabels: { high: { zh: '高足敞口', en: 'Tall foot' }, low: { zh: '矮足浅腹', en: 'Low foot' }, tray: { zh: '平底托盘', en: 'Flat tray' } },
-    describe: { zh: '高足款口沿外撇，矮足款盘身较浅、下腹更圆。托盘没有足，用来放酒具。', en: 'The tall dish flares at the lip. The low dish has a shallower bowl with a rounder belly. The tray has no foot and carries a wine set.' },
+    optionLabels: { high: { zh: '高足敞口', en: 'Tall foot' }, low: { zh: '矮足浅腹', en: 'Low foot' }, tray: { zh: '平底托盘', en: 'Flat tray' }, set: { zh: '整套酒具', en: 'Wine set' } },
+    describe: { zh: '高足款口沿外撇，矮足款盘身较浅、下腹更圆。托盘没有足，用来放酒具；整套酒具是托盘上放八只高足小杯和一把酒壶。', en: 'The tall dish flares at the lip. The low dish has a shallower bowl with a rounder belly. The tray has no foot and carries a wine set. The full set adds eight footed cups and a jug.' },
   },
   diameter: {
     type: 'range', default: .3, min: .2, max: .36, step: .01, unit: 'm', affects: 'geometry',
@@ -70,6 +72,7 @@ export const presets = {
   tall: {},
   shallow: { foot: 'low' },
   tray: { foot: 'tray', diameter: .28, yellowColor: '#cf9d4e' },
+  set: { foot: 'set', diameter: .28, yellowColor: '#cf9d4e' },
   ground: { painted: false },
 } satisfies Record<string, Partial<YiLacquerDishParams>>;
 
@@ -77,6 +80,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   tall: { zh: '高足漆盘', en: 'Tall dish' },
   shallow: { zh: '矮足漆盘', en: 'Low dish' },
   tray: { zh: '酒具托盘', en: 'Wine tray' },
+  set: { zh: '整套酒具', en: 'Wine set' },
   ground: { zh: '黑漆素胎', en: 'Black ground' },
 };
 
@@ -110,7 +114,7 @@ const GAPS: Flat[] = [[[1, 0], [1, 1], [.5, .85]], [[.5, .85], [1, 1], [0, 1]], 
 
 export function createAsset(input: Partial<YiLacquerDishParams> = {}) {
   const p = resolveParams(params, input);
-  const b = new AssetBuilder(meta.id).zone('black', p.groundColor).zone('red', p.redColor).zone('yellow', p.yellowColor);
+  const b = new AssetBuilder(meta.id).zone('black', p.groundColor).zone('red', p.redColor).zone('yellow', p.yellowColor).zone('wood', '#c79a63');
   const red = p.painted ? 'red' : 'black', yellow = p.painted ? 'yellow' : 'black';
   const finish = () => {
     b.scale(p.diameter * Math.cos(Math.PI / sides) / 300);
@@ -122,18 +126,42 @@ export function createAsset(input: Partial<YiLacquerDishParams> = {}) {
     b.add('rim_teeth', paint(from, to, TOOTH, false), 'red');
     b.add('rim_gaps', paint(from, to, GAPS, false), 'yellow');
   };
-  if (p.foot === 'tray') {
+  if (p.foot === 'tray' || p.foot === 'set') {
     // A flat board with a broad rim, black outside, as under a wine set in the photograph.
+    // Under the full set its curves take fewer faces, to leave room for the cups.
+    const full = p.foot === 'set';
     b.add('tray_base', polygonCap(sides, 100, 0, true), 'black', { shade: .65 });
-    b.add('tray_wall', profile([100, 0], [124, 8], [143, 21], [150, 30], [150, 33]), 'black');
+    b.add('tray_wall', full ? profile([100, 0], [140, 17], [150, 33]) : profile([100, 0], [124, 8], [143, 21], [150, 30], [150, 33]), 'black');
     teeth([150, 33], [125, 31]);
-    b.add('tray_inside', profile([125, 31], [119, 17], [109, 16]), 'black');
-    b.add('tray_line', profile([109, 16], [105, 16]), red);
+    b.add('tray_inside', full ? profile([125, 31], [118, 16]) : profile([125, 31], [119, 17], [109, 16]), 'black');
+    const ring = full ? 114 : 105;
+    b.add('tray_line', profile([full ? 118 : 109, 16], [ring, 16]), red);
     if (p.painted) {
-      b.add('tray_arcs', paint([105, 16], [62, 16], NAIL), 'black');
-      b.add('tray_points', paint([105, 16], [62, 16], BETWEEN), 'red');
-    } else b.add('tray_arcs', profile([105, 16], [62, 16]), 'black');
+      b.add('tray_arcs', paint([ring, 16], [62, 16], NAIL), 'black');
+      b.add('tray_points', paint([ring, 16], [62, 16], BETWEEN), 'red');
+    } else b.add('tray_arcs', profile([ring, 16], [62, 16]), 'black');
     b.add('tray_center', polygonCap(sides, 62, 16), 'black');
+    if (full) {
+      const FLOOR = 16;
+      // Eight cups stand in front of the jug, placed as in the photograph.
+      const spots = [[31, 78], [86, 20], [31, -8], [76, -52]].flatMap(([x, z]) => [[x!, z!], [-x!, z!]]);
+      const cups = (path: Point2[]) => combine(spots.map(([x, z]) => lathe(path, 8).translate(x!, FLOOR, z!)));
+      b.add('cup_feet', cups([[0, 0], [24, 0]]), 'black', { shade: .65 });
+      b.add('cup_foot_edges', cups([[24, 0], [21.5, 5]]), red);
+      b.add('cup_bowls', cups([[21.5, 5], [6.5, 32], [28, 46], [30, 64]]), 'black');
+      b.add('cup_rims', cups([[30, 64], [30, 76], [27, 76]]), red);
+      b.add('cup_insides', cups([[27, 76], [22, 47], [0, 45]]), red, { shade: .9 });
+
+      // A round-bellied jug with ringed neck, a slanting tube at the shoulder and a bare wooden knob.
+      const jug = (path: Point2[], n = 10) => lathe(path, n).translate(0, FLOOR, -80);
+      b.add('jug_body', combine([jug([[0, 0], [22, 0], [13, 22], [33, 36], [43, 60]]), jug([[43, 65], [38, 84]]), jug([[34, 90], [15, 101], [14, 108]])]), 'black');
+      b.add('jug_bands', combine([jug([[43, 60], [43, 65]]), jug([[38, 84], [34, 90]])]), red);
+      b.add('jug_collar', jug([[14, 108], [27, 111], [27, 114], [11, 118], [17, 128]]), 'black');
+      b.add('jug_neck_ring', jug([[17, 128], [16, 133]]), red);
+      b.add('jug_neck_top', jug([[16, 133], [12, 140], [0, 140]]), 'black');
+      b.add('jug_knob', jug([[0, 140], [14.5, 140], [9, 158], [6, 179], [0, 182]], 7), 'wood');
+      b.add('jug_tube', rod([-22, FLOOR + 88, -80], [-70, FLOOR + 143, -80], 3.4, 6), red);
+    }
     return finish();
   }
   // Outline in millimetres for a rim 300 mm across. The tall one follows the dish from Xide.

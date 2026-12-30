@@ -164,7 +164,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
 | [彝族龙头四弦](packages/assets/instruments/yi-four-string/culture.md) | 乐器 | 琴箱、琴头、面板 |
-| [彝族彩绘漆盘](packages/assets/vessels/yi-lacquer-dish/culture.md) | 饮食器具 | 器形（高足/矮足/平底托盘）、盘口直径、彩绘纹带 |
+| [彝族彩绘漆盘](packages/assets/vessels/yi-lacquer-dish/culture.md) | 饮食器具 | 器形（高足/矮足/平底托盘/整套酒具）、盘口直径、彩绘纹带 |
 
 ### 哈萨克族
 
