@@ -8,12 +8,12 @@
  */
 import type { BufferGeometry, Vector3Tuple } from 'three';
 import {
-  AssetBuilder, combine, defineParams, extrudeFront, flip, loft, pipe, pipeWithHoles, resolveParams, ring,
+  AssetBuilder, combine, defineParams, extrudeFront, flip, loft, pipe, pipeWithHoles, quadMesh, resolveParams, ring,
   type AssetMeta, type Localized, type LoftSection, type ParamValues, type Point2,
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'jingpo-horn-oboe', version: '0.1.0', category: 'instruments', ethnicGroups: ['jingpo'],
+  id: 'jingpo-horn-oboe', version: '0.1.1', category: 'instruments', ethnicGroups: ['jingpo'],
   name: { zh: '景颇族洞巴', en: 'Jingpo horn-bell oboe' },
   summary: {
     zh: '样子像唢呐：木管上细下粗，头上插一枚麦秆或稻秆做的哨子，尾上套一只喇叭口，用牛角做，也用木头掏。景颇语的名字就是「带牛角的管笛」。传说有个守稻田的孩子随手拿稻秆吹出了声，插到竹筒上更好听，洞巴便这样来了。',
@@ -93,6 +93,12 @@ export function createAsset(input: Partial<JingpoHornOboeParams> = {}) {
   const spots = Array.from({ length: n }, (_, i) => 0.082 + i * (n === 6 ? 0.03 : 0.0375));
   const front = pipeWithHoles([joint, ...spots.flatMap((x) => [x - h, x + h]), PIPE].map((x) => at(x)), WALL, spots.map((_, i) => 1 + i * 2), { sides: SIDES, side: [0, 1, 0] });
   b.add('pipe', place(combine([back.tube, front.tube])), 'pipe');
+  // A dark strip along the middle of the bore, so that the open holes read as black.
+  const dark = (x0: number, x1: number, k: number): Vector3Tuple[] => {
+    const q = [[x0, 1], [x1, 1], [x1, -1], [x0, -1]].map(([x, s]): Vector3Tuple => { const r = radius(x!) - WALL; return [x!, 0.1 * k * r, 0.95 * s! * r]; });
+    return k > 0 ? q : q.reverse();
+  };
+  b.add('bore_shadow', place(quadMesh([dark(joint + 0.004, spots[n - 1]! + 0.012, 1), dark(0.042, 0.058, -1)])), 'pipe', { shade: 0.16 });
   b.add('hole_reveals', place(combine([back.holes, front.holes])), 'pipe', { shade: 0.45 });
 
   // Hollow wooden staple, wedged in the bore; the straw reed is pinched flat.
