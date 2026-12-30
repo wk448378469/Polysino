@@ -509,6 +509,19 @@ describe('roe-deer head hat', () => {
     expect(make('roe-deer-hat', { antlers: false, antlerMaterial: 'fur' }).children.some(c => /horn|antler/.test(c.name))).toBe(false);
   });
 
+  it('gives the roe-deer hat long eyes that slant down toward the nose', () => {
+    const g = make('roe-deer-hat');
+    for (const s of ['l', 'r']) {
+      const p = part(g, `eye_${s}`).geometry.getAttribute('position');
+      const pts = Array.from({ length: p.count }, (_, i) => new Vector3().fromBufferAttribute(p, i));
+      const front = pts.reduce((a, q) => q.z > a.z ? q : a), back = pts.reduce((a, q) => q.z < a.z ? q : a);
+      expect(back.y - front.y).toBeGreaterThan(.008);
+      const axis = back.clone().sub(front), long = axis.length(), dir = axis.normalize();
+      const off = Math.max(...pts.map(q => { const d = q.clone().sub(front); return d.addScaledVector(dir, -d.dot(dir)).length(); }));
+      expect(long / (2 * off)).toBeGreaterThan(1.5);
+    }
+  });
+
   it('lays a blunt deer face on the crown instead of a long snout', () => {
     const g = make('roe-deer-hat', { stand: false });
     const skin = new Box3().setFromObject(part(g, 'head_skin')), nose = new Box3().setFromObject(part(g, 'nose'));

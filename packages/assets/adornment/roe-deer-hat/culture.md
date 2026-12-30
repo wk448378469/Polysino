@@ -12,8 +12,8 @@
 |---|---|---|
 | 帽体 | 整只狍子头剥下的头皮，去骨、鞣制后定型成头盔状；里面缝布衬或灰鼠皮。呼伦贝尔民族博物馆一件高 25.5 厘米、直径 21 厘米 | `head_skin`，有里衬、中间是空的 |
 | 狍脸 | 平贴在帽顶前面，在戴帽人的额头上方。侧面看，从两角之间斜着降到鼻端，口鼻短钝，只微微凸出 | `head_skin`、`face_blaze`、`nose` |
-| 眼睛 | 眼窝不留空，用皮子补上：常见白皮打底、上面缝黑皮作眼珠；照片里是斜长的眼形 | `eye_patch_*`、`eye_*` |
-| 耳朵 | 立在角的后外侧，根部窄、向外倾，耳尖发黑。常把原耳割下，另用狍皮缝成假耳（一说是怕远处的同伴把戴帽的人误当成狍子射击）；也有保留原耳的 | `ear_*` |
+| 眼睛 | 眼窝不留空，用皮子补上：常见白皮打底、上面缝黑皮作眼珠；照片里是斜长的眼形，朝鼻端斜下，白边很细，多露在下端（2026-12-30 照 `refs/01` 改，旧版眼睛太圆、白边太宽） | `eye_patch_*`、`eye_*` |
+| 耳朵 | 立在角的后外侧，根部窄、向外倾，耳尖发黑。常把原耳割下，另用狍皮缝成假耳（怕远处的同伴把戴帽的人误当成狍子射击，上海博物馆的藏品说明也这样写）；也有保留原耳的 | `ear_*` |
 | 角 | 用真狍角。只有公狍长角：角短，约 20 厘米，三叉，没有眉叉，基部有一圈角座，下段满是小疙瘩。两角向外张开 | `antlers` |
 | 帽圈与帽耳 | 头皮缝在一圈皮子上。翻起时，蓬松的毛皮围住狍脸，前低后高；放下时，前面拱起露出脸，两侧垂成长长的护耳，边上镶窄毛 | `hide_band`、`fur_band`、`flaps` |
 | 云纹 | 帽圈前额正中贴黑皮、绣云卷纹，放下帽耳的两件馆藏上都有 | `embroidery`，翻起时被毛皮遮住 |
@@ -57,6 +57,7 @@
 
 2026-12-23 读过下面前三个网页的原文。
 
+- 上海博物馆藏品：鄂伦春族镶边拼花女童皮服，2026-12-30 读过原文（狍皮帽用完整的狍子头皮剥制，眼圈镶黑皮，两耳换成假的，以防同伴误伤） — <https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00000406>
 - 鄂伦春族狍皮制作技艺 - 中国非物质文化遗产网 — <https://www.ihchina.cn/project_details/14507/>
 - 呼伦贝尔博物院藏品：鄂伦春族狍头皮帽 — <http://www.hlbebwy.com/index.php/home/index/relic_detail?id=24913>
 - 少数民族头饰 - 中央民族大学民族博物馆 — <https://bwg.muc.edu.cn/info/1021/1159.htm>
@@ -66,6 +67,6 @@
 
 ## English summary
 
-The Oroqen roe-deer head hat is made from the whole skin of a roe deer’s head, tanned and shaped like a helmet: the deer’s face lies flat over the front of the crown, sloping down to a short blunt muzzle above the wearer’s forehead; the eye holes are patched with white and black hide, upright ears are sewn on (often replacing the real ones, it is said so that fellow hunters do not mistake the wearer for a deer), and men’s hats keep the buck’s short three-pointed antlers. A fur-lined band around the rim is turned down over the ears and cheeks in the deep cold of the Khingan winter; its middle carries a black hide patch with a cloud scroll. Hunters lying in the brush in roe-hide clothes and this hat could pass for a resting roe deer. Since the Oroqen settled in 1953 and hunting ended, the hat is worn at festivals and kept as an heirloom. Oroqen roe-hide craftsmanship is on China’s national intangible heritage list.
+The Oroqen roe-deer head hat is made from the whole skin of a roe deer’s head, tanned and shaped like a helmet: the deer’s face lies flat over the front of the crown, sloping down to a short blunt muzzle above the wearer’s forehead; the eye holes are patched with white and black hide, upright ears are sewn on (often replacing the real ones, so that fellow hunters do not mistake the wearer for a deer), and men’s hats keep the buck’s short three-pointed antlers. A fur-lined band around the rim is turned down over the ears and cheeks in the deep cold of the Khingan winter; its middle carries a black hide patch with a cloud scroll. Hunters lying in the brush in roe-hide clothes and this hat could pass for a resting roe deer. Since the Oroqen settled in 1953 and hunting ended, the hat is worn at festivals and kept as an heirloom. Oroqen roe-hide craftsmanship is on China’s national intangible heritage list.
 
 **For games and scenes:** it is a hunter’s hat and part of Oroqen dress; do not turn it into a monster’s head or a joke prop.

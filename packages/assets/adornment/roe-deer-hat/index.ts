@@ -33,7 +33,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'roe-deer-hat',
-  version: '0.3.0',
+  version: '0.3.1',
   category: 'adornment',
   ethnicGroups: ['oroqen'],
   name: { zh: '狍头皮帽', en: 'Roe-deer head hat' },
@@ -257,19 +257,20 @@ export function createAsset(input: Partial<RoeDeerHatParams> = {}) {
   b.add('face_blaze', surfaceStrip([[0.93, 0.2], [0.72, 0.26], [0.5, 0.21], [0.34, 0.15], [0.24, 0.12]], 0.0012), 'fur', { shade: 0.8 });
   b.add('nose', surfaceStrip([[0.235, 0.12], [0.16, 0.15], [0.07, 0.1], [0.015, 0.05]], 0.0012), 'dark');
 
-  // The eye holes are filled from behind: a pale rim around a dark slanting slot.
+  // The eye holes are filled from behind: a long dark slot that slants down
+  // toward the nose, with a pale edge showing most at its lower end.
   for (const s of [-1, 1] as const) {
     const name = s < 0 ? 'l' : 'r';
-    const oval = (k: number, lift: number) => {
+    const oval = (k: number, slip: number, lift: number) => {
       const at = (i: number): Vector3Tuple => {
-        const q = (i / 10) * Math.PI * 2, [x, y] = [Math.cos(q) * 0.18 * k, Math.sin(q) * 0.095 * k];
-        return lifted(s * (0.6 + x * 0.8 + y * 0.5), 0.37 + y - x * 0.22, lift);
+        const q = (i / 10) * Math.PI * 2, [x, y] = [Math.cos(q) * k - slip, Math.sin(q) * k];
+        return lifted(s * (0.6 + x * 0.125 - y * 0.054), 0.37 + x * 0.055 + y * 0.045, lift);
       };
-      const mid = lifted(s * 0.6, 0.37, lift + 0.001);
+      const mid = lifted(s * 0.6, 0.37, lift + 0.0014);
       return triMesh(Array.from({ length: 10 }, (_, i) => (s > 0 ? [mid, at(i), at((i + 1) % 10)] : [mid, at((i + 1) % 10), at(i)])));
     };
-    b.add(`eye_patch_${name}`, oval(1, 0.0016), 'white');
-    b.add(`eye_${name}`, oval(0.72, 0.003), 'dark');
+    b.add(`eye_patch_${name}`, oval(1.1, 0.1, 0.002), 'white');
+    b.add(`eye_${name}`, oval(1, 0, 0.0032), 'dark');
   }
 
   // Ears: a narrow root, a cupped leaf leaning out, a pale inside and a dark tip.
