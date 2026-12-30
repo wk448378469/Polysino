@@ -21,11 +21,20 @@
 - 排瑶长鼓的箍径、腰径（7 厘米）、波纹位置和短管大小按照片估计。有资料说两头大小不同，模型做成一样大。
 - 绳数有六至八条的说法，照片上只看得见一部分，模型做六组。
 - 小长鼓的铜铃、云纹和鼓钉数目是简化的，没有找到清楚的实物照片。
-- 肩带没有做。没有收入开放授权的实物照片。
+- 肩带没有做。已补两张开放授权的同族鼓类参考图，仍缺连南排瑶长鼓的开放授权实物照片。
 
 ## 来源
 
+2026-12-30 补充开放授权参考图片。
+
 2026-12-22 检索，2026-12-24 补充。
+
+| 文件 | 说明 | 作者 | 许可证 | 原始页面 |
+| --- | --- | --- | --- | --- |
+| `refs/01-xian-drum-tower.jpg` | 西安鼓楼博物馆收藏的瑶族鼓 | Gary Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Yao_Nationality_Drum_%289912639833%29.jpg) |
+| `refs/02-yao-flat-drum.jpg` | 云南民族博物馆藏瑶族百楔扁鼓，来自文山州 | Daderot | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Musical_instruments_in_the_Yunnan_Nationalities_Museum_-_DSC03870.JPG) |
+
+两张图片都是开放授权的同族鼓类参考。第一张用于观察鼓身比例，第二张用于对照瑶族鼓的鼓面与楔钉做法。它们不是同一地区的排瑶长鼓，模型仍以连南排瑶的文字资料和照片描述为主。
 
 - [新华网 · 特写：长鼓声声绕瑶寨](https://www.news.cn/20251208/43d0c4778a3145768d253ee44bd6dfec/c.html)，排瑶长鼓的照片、长度和打法。
 - [中国文物网转载非遗网 · 瑶族长鼓舞](http://www.wenwuchina.com/article/201722/289778.html)，小、中、大长鼓的尺寸，绳索和彩绘。
@@ -34,6 +43,8 @@
 - [中国非物质文化遗产网 · 瑶族长鼓舞](https://www.ihchina.cn/project_details/13041.html)，鼓形、羊皮、流传地区。
 - [中国非物质文化遗产网 · 小长鼓舞](https://www.ihchina.cn/project_details/13044.html)，连山过山瑶的小长鼓、名称由来和“造鼓舞”，2026-12-26 读过原文。
 - [中国非物质文化遗产网 · 黄泥鼓舞](https://www.ihchina.cn/project_details/13045.html)，公鼓与母鼓。
+- [Wikimedia Commons · Yao Nationality Drum](https://commons.wikimedia.org/wiki/File:Yao_Nationality_Drum_%289912639833%29.jpg)，CC0 图片，2026-12-30 下载。
+- [Wikimedia Commons · 瑶族百楔扁鼓](https://commons.wikimedia.org/wiki/File:Musical_instruments_in_the_Yunnan_Nationalities_Museum_-_DSC03870.JPG)，公共领域图片，2026-12-30 下载。
 
 ## English summary
 
