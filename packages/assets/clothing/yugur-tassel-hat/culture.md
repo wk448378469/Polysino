@@ -17,13 +17,14 @@
 - 有的资料说前缘镶两道黑边，照片里多为一道，模型做一道。
 - 尖顶款按上海博物馆的一顶改过（`refs/01`，2026-12-30）：帽顶细而圆，被红缨整个盖住，缨线往下收紧，到下摆才张开，颜色偏朱红。旧版的顶是一个平面，也宽了些。说明只写裕固族，没有写东部还是西部，按帽形归在尖顶款。
 - 那一顶的镶边是灰绿色，帽腰露出黄、绿、白相间的一圈，做工看不清，花带仍照先前看到的照片。
-- 没有找到尺寸，帽高、檐宽按照片比例估计。系带、西部帽前的绣片和头面没有做。
+- 帽子没有实测尺寸，帽高、檐宽按照片比例估计。2026-12-30 用上海博物馆著录的袍长 129 厘米作比例尺复核 `refs/01`：帽檐约 31 到 32 厘米，帽高约为檐宽的 0.65，模型是 33 厘米和 0.62，相差不大，没有改。系带、西部帽前的绣片和头面没有做。
 - 东部平顶帽的照片没有开放授权，没有收入。
 
 ## 来源
 
 2026-12-22 检索，2026-12-23 对照照片重做。
 
+- [上海博物馆 · 裕固族女盛装](https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00000412)，2026-12-30 读过原文，白羊毛毡，前缘镶两道黑边，前沿平伸、后沿微翘，顶上缀红缨；据说红缨是纪念一位被害的女英雄。
 - [中国非物质文化遗产网 · 裕固族服饰](https://www.ihchina.cn/project_details/15267.html)，已婚妇女的红缨毡帽与头面。
 - [澎湃新闻 · 裕固族服饰](https://m.thepaper.cn/newsDetail_forward_9596288)，读过原文，东西部帽形与做法，看过两种帽子的照片。
 - [肃南县政府 · 裕固族服饰](http://www.gssn.gov.cn/sngk/msfq/202005/t20200520_432093_wap.html)，读过原文，帽檐前平后翘。
@@ -39,4 +40,4 @@
 
 ## English summary
 
-A white hat with red threads, worn by married Yugur women in Sunan, Gansu. Western hats taper to a narrow rounded top, wholly covered by the threads, and turn up at the back; the outline follows a hat in the Shanghai Museum. Eastern ones are broad like a top hat, described as rounded in some accounts and flat in others. The threads hang all round the crown and part to show the white beneath. No measurements were found, so proportions are judged from photographs. Chin ties and the long head ornaments are not included.
+A white hat with red threads, worn by married Yugur women in Sunan, Gansu. Western hats taper to a narrow rounded top, wholly covered by the threads, and turn up at the back; the outline follows a hat in the Shanghai Museum. Eastern ones are broad like a top hat, described as rounded in some accounts and flat in others. The threads hang all round the crown and part to show the white beneath. The hat has no published measurements. Scaled against a robe of recorded length in the same photograph, the brim is about 31 to 32 cm across, close to the model. Chin ties and the long head ornaments are not included.

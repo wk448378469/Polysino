@@ -20,7 +20,7 @@
 ## 模型取舍
 
 - 依照上海博物馆的一套二十世纪裕固族服饰。只做胸前两条，背后一条没有找到照片，没有做。
-- 没有查到实测尺寸。按照片里人台身高约 1.6 米推算，全长约 1.38 米，宽牌宽约 17 厘米，都是估计。长度可调，只改窄带和长牌。
+- 头面本身没有查到实测尺寸，全长 1.38 米、宽牌宽约 17 厘米是从照片推算的。2026-12-30 用袍长复核：上海博物馆的裕固族女盛装著录长袍长 129 厘米，拿照片里的长袍当比例尺，头面全长在 1.38 到 1.46 米之间（看袍长含不含立领），宽牌宽 16 到 17 厘米，与模型相符。照片和著录是不是同一套，页面没有写明，按同馆、同为白色毛褐长袍对上。长度可调，只改窄带和长牌。
 - 珠子没有一颗颗做，用色块概括。银牌上的花纹简化成一颗菱形或圆形的石子。
 - 照片里还有一串垂在身侧的珠串，是不是头面的一部分看不出来，没有做。
 - 架子为陈列用。
@@ -29,6 +29,7 @@
 
 2026-12-30 检索。
 
+- [上海博物馆 · 裕固族女盛装](https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00000412)，2026-12-30 读过原文，长袍尺寸，三条头面分系三条辫子、每条三段用金属环连接，上与耳环相齐、下到袍底。
 - [肃南县政府 · 裕固族服饰](http://www.gssn.gov.cn/sngk/msfq/202005/t20200520_432093_wap.html)，读过原文，三条、每条三段、金属环相连和镶饰。
 - [张掖市史志办 · 裕固族的服饰和饮食](https://www.zhangye.gov.cn/szb/dzdt/gjzy/202603/t20260316_1519167_ghb.html)，读过原文，发辫和头面的对应关系。
 - [澎湃新闻 · 裕固族服饰](https://m.thepaper.cn/newsDetail_forward_9596288)，读过原文，胸前两条、背后一条。
@@ -45,4 +46,4 @@
 
 ## English summary
 
-Long beaded bands worn by married Yugur women in Sunan, Gansu. The hair is plaited in three braids and a band is tied to each, two in front and one behind. Each band has three sections joined by metal clasps and set with silver, coral, agate and shell. It reaches from the ear to the hem of the robe, so its length depends on the wearer. This pair follows a twentieth-century costume in the Shanghai Museum. No measurements were found: the length of about 1.38 m is scaled from the mannequin. The band worn behind is not modeled, for want of a photograph.
+Long beaded bands worn by married Yugur women in Sunan, Gansu. The hair is plaited in three braids and a band is tied to each, two in front and one behind. Each band has three sections joined by metal clasps and set with silver, coral, agate and shell. It reaches from the ear to the hem of the robe, so its length depends on the wearer. This pair follows a twentieth-century costume in the Shanghai Museum. The bands themselves have no published measurements. Scaled against the robe, which the museum records as 129 cm long, they come to between 1.38 and 1.46 m; the model uses 1.38 m. The band worn behind is not modeled, for want of a photograph.
