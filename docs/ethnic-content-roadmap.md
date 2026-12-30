@@ -48,7 +48,7 @@
 - [x] 仫佬族 · `mulao-coal-pot`、`mulao-tie-dye-cloth`
 - [x] 纳西族 · `naxi-star-cape`、`naxi-hand-drum`
 - [x] 布朗族 · `blang-ding`、`blang-bee-drum`
-- [x] 普米族 · `pumi-goat-lute`
+- [x] 普米族 · `pumi-goat-lute`、`pumi-striped-sash`
 - [x] 怒族 · `nu-dabiya`、`nu-bamboo-cup`
 - [x] 独龙族 · `derung-blanket`、`derung-bamboo-bag`
 - [x] 东乡族 · `dongxiang-felt-bow`

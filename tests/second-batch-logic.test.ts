@@ -2930,6 +2930,26 @@ describe('Tatar pouch cap', () => {
   });
 });
 
+describe('Pumi striped sash', () => {
+  it.each([{}, { cloth: 'plain' }, { fringe: false }, { width: .14 }, { width: .22, cloth: 'plain' }])('holds together on %j', input => {
+    expect(floatingParts(make('pumi-striped-sash', input), .0016)).toEqual([]);
+  });
+  it('closes round the waist with no gaps and leaves room for the body', () => {
+    for (const input of [{ fringe: false }, { fringe: false, cloth: 'plain' }]) {
+      const g = make('pumi-striped-sash', input);
+      expect(hits(g, [0, 1, 0], [0, -1, 0])).toEqual([]);
+      for (let i = 0; i < 24; i++) {
+        const a = i * Math.PI / 12 + .03, out = hits(g, [0, .09, 0], [Math.sin(a), 0, Math.cos(a)]);
+        expect(out[0]?.object.name).toBe('inside');
+      }
+    }
+  });
+  it('hangs its fringe below the band, and only when shown', () => {
+    const size = (input: object) => new Box3().setFromObject(make('pumi-striped-sash', input)).getSize(new Vector3()).y;
+    expect(size({}) - size({ fringe: false })).toBeGreaterThan(.06);
+  });
+});
+
 describe('Jing formal hat', () => {
   it.each([{}, { tilt: 30 }, { tilt: 75 }, { embroidery: false }])('holds together on %j', input => {
     expect(floatingParts(make('jing-festival-hat', input), .0016)).toEqual([]);

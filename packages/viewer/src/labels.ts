@@ -58,6 +58,10 @@ const labels: Record<string, Localized> = {
     zh: '四根弦从琴尾越过琴马，一直绕到方琴头两侧的轴上。看面板中央那几个小孔，声音从空心琴箱里出来。',
     en: 'Four strings run from the tail, over the bridge and up to pegs in a square head. The small holes in the board open into a hollow body.',
   },
+  'pumi-striped-sash': {
+    zh: '暗红、橙黄、蓝、绿、淡紫，一条挨一条竖着排。看下沿：里面一圈露出窄窄一道边，条纹和外圈错开了，这是一层层缠上去留下的。',
+    en: 'Dark red, orange, blue, green and light purple stand side by side. Look at the lower edge: a narrow step of the turn beneath shows there, its stripes out of line with the outer one.',
+  },
   'pumi-goat-lute': {
     zh: '琴头是一只绵羊，大角在脸侧卷成一圈。琴箱蒙的也是羊皮，四周钉着泡钉。领舞的人背着它边跳边弹。',
     en: 'A carved ram tops the neck, its horns curling round beside the cheeks. Sheepskin is nailed over the box with a row of studs. The lead dancer plays it on the move.',
@@ -808,6 +812,17 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '琴箱上下两瓣差不多宽，中腰收进去。一簇小音孔正好开在腰上，通进挖空的木腔。',
       en: 'Two lobes of nearly equal width meet at a narrow waist. A cluster of small holes at the waist opens into the hollowed wood.',
     };
+  },
+  'pumi-striped-sash': p => {
+    if (p.cloth === 'plain') return {
+      zh: '这条是本色粗布，料子软，缠在腰上起了一道道横褶。',
+      en: 'This sash is soft undyed cloth, and winding it round the waist has left creases all the way round.',
+    };
+    if (p.fringe === false) return {
+      zh: '带头的线穗掖了进去，条纹看得更完整。',
+      en: 'With the fringe tucked away, the stripes can be followed all the way round.',
+    };
+    return undefined;
   },
   'pumi-goat-lute': p => {
     if (p.head === 'flat') return {

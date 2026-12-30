@@ -106,6 +106,7 @@ import * as liBoatHouse from './dwellings/li-boat-house/index.ts';
 import * as blangDing from './instruments/blang-ding/index.ts';
 import * as blangBeeDrum from './instruments/blang-bee-drum/index.ts';
 import * as pumiGoatLute from './instruments/pumi-goat-lute/index.ts';
+import * as pumiStripedSash from './adornment/pumi-striped-sash/index.ts';
 import * as lisuWaistFiddle from './instruments/lisu-waist-fiddle/index.ts';
 import * as naxiHandDrum from './instruments/naxi-hand-drum/index.ts';
 import * as jingpoHornOboe from './instruments/jingpo-horn-oboe/index.ts';
@@ -244,6 +245,7 @@ export const assets: readonly AssetModule[] = [
   blangDing,
   blangBeeDrum,
   pumiGoatLute,
+  pumiStripedSash,
   nuDabiya,
   nuBambooCup,
   waSilverBox,

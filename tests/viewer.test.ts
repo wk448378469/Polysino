@@ -120,6 +120,8 @@ describe('collection', () => {
     ['xianrenzhu', { cover: 'roeHide' }, '狍皮', 'roe-deer hides'],
     ['blang-ding', { body: 'peach' }, '桃形琴箱上端收窄', 'The peach-shaped body narrows toward the neck and swells below'],
     ['blang-ding', { body: 'melon' }, '中腰收进去', 'narrow waist'],
+    ['pumi-striped-sash', { cloth: 'plain' }, '本色粗布', 'soft undyed cloth'],
+    ['pumi-striped-sash', { fringe: false }, '线穗掖了进去', 'fringe tucked away'],
     ['pumi-goat-lute', { head: 'flat' }, '旧式琴头是平的', 'The older head is flat and uncarved'],
     ['pumi-goat-lute', { body: 'round' }, '这把琴的琴箱是圆的', 'This one has a round body covered with sheepskin'],
     ['yao-long-drum', { form: 'small' }, '小长鼓没有绳索', 'The small drum has no cords'],
