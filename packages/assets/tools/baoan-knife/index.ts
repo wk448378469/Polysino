@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'baoan-knife', version: '0.3.0', category: 'tools', ethnicGroups: ['bonan'],
+  id: 'baoan-knife', version: '0.3.1', category: 'tools', ethnicGroups: ['bonan'],
   name: { zh: '保安族腰刀', en: 'Bonan belt knife' },
   summary: {
     zh: '甘肃积石山下的大河家，保安族铁匠世代打刀。一把好刀要经过四十到八十道工序，坯料夹钢，再反复烧炼淬水。「什样锦」的刀柄用黑牛角和金属片一层层叠合，点上圆点，磨平抛光。柄尾展开成扇形，一道道弧线像水波。',
@@ -69,7 +69,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
 export function createAsset(input: Partial<BonanKnifeParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('sheath', p.sheathColor).zone('band', p.bandColor).zone('horn', p.hornColor).zone('metal', p.metalColor).zone('dot', p.dotColor)
-    .zone('steel', '#bfc6ca').zone('shadow', '#4a4d50');
+    .zone('steel', '#bfc6ca').zone('brass', '#c79c42').zone('shadow', '#4a4d50');
   // Millimetres, point down, the back on +X. The knife is 360 long: 200 of blade, 15 of collar, 145 of grip.
   const beside = p.display === 'beside', kx = beside ? -34 : 0, sx = beside ? 30 : 0, mouth = 222;
   const place = <T extends { translate(x: number, y: number, z: number): T }>(g: T) => g.translate(kx, mouth - 14, 0);
@@ -90,7 +90,8 @@ export function createAsset(input: Partial<BonanKnifeParams> = {}) {
   }
   const sec = (y: number, rx: number, rz: number) => ({ at: [0, y, 0] as Vector3Tuple, rx, ry: rz });
   // The collar slides into the mouth of the sheath and a thin lip stops it there.
-  b.add('bolster', place(loft([sec(0, 14.6, 5.4), sec(13.7, 14.6, 6.2), sec(13.8, 19.5, 8.6), sec(16, 19, 8.4)], { sides: 12 })), 'metal');
+  // The museum's knife has a plain brass collar, only just wider than the opening.
+  b.add('bolster', place(loft([sec(0, 14.6, 5.4), sec(13.7, 14.6, 6.2), ...(curved ? [sec(13.8, 17, 7.6), sec(16, 16.4, 7.6)] : [sec(13.8, 19.5, 8.6), sec(16, 19, 8.4)])], { sides: 12 })), curved ? 'brass' : 'metal');
 
   // One grip surface. Straight layers become arcs towards the fan-shaped butt.
   const N = 12, GRIP = 145;
@@ -136,13 +137,16 @@ export function createAsset(input: Partial<BonanKnifeParams> = {}) {
   const width = (y: number) => 19 + 2 * y / mouth, depth = (y: number) => 9 + y / mouth;
   const S = (y: number, k = 0) => ({ at: [sx, y, 0] as Vector3Tuple, rx: width(y) + k, ry: depth(y) + k });
   b.add('sheath', pipe([S(6), S(mouth - 4)], 2.2, { sides: 12 }), 'sheath');
-  b.add('sheath_tip', loft([S(0, -2.5), S(2, 1), S(11, 1), S(12, -.2)], { sides: 12, capEnd: false }), 'band');
+  b.add('sheath_tip', loft([S(0, -2.5), S(2, 1), S(11, 1), S(12, -.2)], { sides: 12, capEnd: false }), p.bands === 'seven' ? 'sheath' : 'band');
   b.add('sheath_mouth', pipe([S(mouth - 10, 1.5), S(mouth, 1.5)], 4.6, { sides: 12 }), 'band');
   // Each band is a pair of ridges, or one flat hoop when there are seven. The mouth counts as the first.
   const n = { three: 3, five: 5, seven: 7 }[p.bands], step = { three: 44, five: 27, seven: 22 }[p.bands];
   const rows = Array.from({ length: n - 1 }, (_, i) => mouth - 5 - (i + 1) * step);
   b.add('sheath_bands', combine(rows.map(y => loft(n === 7 ? [S(y - 7, -.2), S(y - 5.5, 1.5), S(y + 5.5, 1.5), S(y + 7, -.2)] : [S(y - 4.5, -.2), S(y - 2.5, 1.5), S(y, .5), S(y + 2.5, 1.5), S(y + 4.5, -.2)], { sides: 12, capStart: false, capEnd: false }))), 'band');
   if (n === 7) {
+    // Copper shows between the silver bands, and brass in every other gap.
+    const edges = [mouth - 10 + 5, ...rows];
+    b.add('sheath_brass', combine([0, 2, 4].map(i => loft([S(edges[i + 1]! + 6, .25), S(edges[i]! - (i ? 6 : 4), .25)], { sides: 12, capStart: false, capEnd: false }))), 'brass');
     // Seven bands crowd towards the mouth; below them the bare sheath is ribbed lengthwise.
     const y0 = 11.6, y1 = rows.at(-1)! - 5, ribs: Vector3Tuple[][] = [];
     for (const k of [1, -1]) for (const c of [-9, 0, 9]) {
@@ -155,7 +159,7 @@ export function createAsset(input: Partial<BonanKnifeParams> = {}) {
     b.add('sheath_ribs', quadMesh(ribs), 'sheath', { shade: .85 });
   }
   // A twisted wire runs down the back edge of the sheath.
-  const wire = 15, wy = (i: number) => 9 + (mouth - 17) * i / (wire - 1);
+  const wire = n === 7 ? 6 : 15, wy = (i: number) => 9 + (mouth - 17) * i / (wire - 1);
   b.add('sheath_cord', loft(Array.from({ length: wire }, (_, i) => ({ at: [sx + width(wy(i)) + .5, wy(i), 0] as Vector3Tuple, rx: i % 2 ? 1.9 : 1.1, ry: i % 2 ? 1.1 : 1.9 })), { sides: 4 }), 'band', { shade: .92 });
   if (p.ring) {
     const y = mouth - 16, x = sx + width(y);

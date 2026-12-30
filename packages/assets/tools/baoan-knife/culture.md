@@ -16,8 +16,8 @@
 
 - 刀身、护口和刀柄的比例照一把标明尺寸的现代刀：全长 36、刃长 20、刃宽 3、柄长 14.5 厘米。默认全长取 30 厘米。
 - 七箍款照 `refs/01` 量：鞘长约为刀长的 0.61，刀宽约为刃长的 0.14，都和模型原来的比例相符；箍距改为鞘长的十分之一。刀柄的层叠、圆点和扇形柄尾也与照片一致。
-- 照片与馆方文字说的都是七道银箍的保安族腰刀，应当是同一把，但展签没有馆藏号，不能完全确定。照片上刀长约为鞘长的 1.6 倍，30.5 厘米量的是哪一部分，原文没有写明。
-- 照片里的护口是黄铜色，没有向外撇的薄沿；挂环上还拴着一条黑带子，这两处没有照做。
+- 馆方大图（2026-12-30 看过）与 `refs/01` 是同一把：银箍两边是绞丝，中间是流水般的细纹；箍与箍之间，铜色和黄铜色交替；鞘尾没有箍，只嵌一枚小铜饰；护口是一截素面黄铜。模型的七箍款和弧尖刀照此做，箍上的细纹、鞘尾铜饰和挂环上的黑皮带没有做。刀面有工匠的錾记，按惯例不做。
+- 照片上刀长约为鞘长的 1.6 倍，30.5 厘米量的是哪一部分，原文没有写明。
 - 刀尖在刀背一侧、七颗星排成一列、刀柄厚度与弯度，按照片目测或自定。不刻任何工匠名号或字号。
 - 除 `refs/01` 外，其他照片没有开放授权，没有收入。
 
@@ -34,11 +34,11 @@
 2026-12-22 检索，2026-12-23 对照照片重做。
 
 - [中国非物质文化遗产网 · 保安族腰刀锻制技艺](https://www.ihchina.cn/project_details/14340.html)，工序、品类。
-- [上海博物馆 · 保安族腰刀](https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00004622)，读过说明，尺寸、材质、七道银箍。
+- [上海博物馆 · 保安族腰刀](https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/CI00004622)，读过说明，看过图片，尺寸、材质、七道银箍，名为“什样锦”。
 - [民族网 · 保安族腰刀工艺](https://www.minzu56.net/baz/wh/7739.html)，读过原文，扇形柄头、直线与弧线、圆点、鞘箍道数。
 - [满尺什样锦折花刀](http://daonu.net/mm/goods.php?id=49)，读过说明，看过照片，各部尺寸。
 - [澎湃新闻 · 保安腰刀](https://m.thepaper.cn/newsDetail_forward_29695492)，读过原文，看过多把刀的照片。
 
 ## English summary
 
-Bonan smiths of Dahejia, Gansu, make this belt knife in forty to eighty steps. Photographs show a straight blade cut to a slanting point, a square metal collar and a black horn grip layered with metal. The layers run straight across the middle, then arch towards a fan-shaped butt. Sheaths usually carry three or five bands, and one in the Shanghai Museum has seven, crowded towards the mouth above a ribbed lower end. Its blade has a curved point and a long groove. Proportions follow a modern knife with published measurements. The thickness and curve of the grip are judged by eye. No maker’s mark is shown.
+Bonan smiths of Dahejia, Gansu, make this belt knife in forty to eighty steps. Photographs show a straight blade cut to a slanting point, a square metal collar and a black horn grip layered with metal. The layers run straight across the middle, then arch towards a fan-shaped butt. Sheaths usually carry three or five bands, and one in the Shanghai Museum has seven, crowded towards the mouth above a ribbed lower end. Copper and brass alternate between its bands, and its blade has a curved point, a long groove and a plain brass collar. Proportions follow a modern knife with published measurements. The thickness and curve of the grip are judged by eye. No maker’s mark is shown.

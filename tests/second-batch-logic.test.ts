@@ -2517,6 +2517,9 @@ describe('Bonan belt knife', () => {
     expect(touches(part(g, 'blade'), part(g, 'sheath'))).toBe(false);
     const open = make('baoan-knife', { blade, bands: 'seven' });
     expect(touches(part(open, 'sheath_ribs'), part(open, 'sheath'))).toBe(true);
+    expect(copiesOf(part(open, 'sheath_brass'), 3)).toHaveLength(3);
+    // Shut, the collar stops at the mouth.
+    expect(touches(part(g, 'bolster'), part(g, 'sheath_mouth'))).toBe(true);
     // The mark on each face sits on the steel, whichever blade it is.
     const mark = blade === 'curved' ? 'blade_groove' : 'blade_stars', b = new Box3().setFromObject(part(open, mark)), steel = new Box3().setFromObject(part(open, 'blade'));
     expect(b.min.x).toBeGreaterThan(steel.min.x); expect(b.max.x).toBeLessThan(steel.max.x);
