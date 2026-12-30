@@ -2181,6 +2181,12 @@ describe('fish-skin coat', () => {
       expect(hits(g, [k * 0.2, b.min.y + 0.02, 1], [0, 0, -1])[0]!.object.name).toBe('dark_bands');
       expect(hits(g, [k * 0.095, b.max.y - 0.03, 1], [0, 0, -1])[0]!.object.name).toBe('neck_facing');
     }
+    // The garment never shows through the piece around the neck.
+    const piece = part(g, 'neck_facing').geometry.getAttribute('position'), root = part(g, 'neck_facing').matrixWorld;
+    for (let i = 0; i < piece.count; i += 3) {
+      const c = [0, 1, 2].reduce((v, j) => v.add(new Vector3().fromBufferAttribute(piece, i + j)), new Vector3()).divideScalar(3).applyMatrix4(root);
+      expect(hits(g, [c.x, c.y, 1], [0, 0, -1])[0]!.object.name).not.toMatch(/skin_strips|front_facings/);
+    }
   });
   it('hangs from the bar, with every ornament on the skin', () => {
     for (const [form] of [...FORMS, ['open'], ['faced']] as const) for (const applique of ['scroll', 'plain']) {

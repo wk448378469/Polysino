@@ -177,7 +177,7 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
     // Each front edge is faced with a broad strip of dark skin, and another piece rounds the neck.
     b.add('front_facings', combine([strip(shift(-.038), shift(-.0015), 1, .0036), strip(shift(.0015), shift(.038), 1, .0036)]), 'trim', { shade: 1.25 });
     const neck = COLS.filter(u => Math.abs(u) <= NECK).map((u): Point2 => { const q = upper(1)(u, 1); return [q[0], q[1] - .002]; });
-    b.add('neck_facing', strip(neck, neck.map(([x, y]): Point2 => [x * 1.42, y - .034]), 1, .0048, 2), 'trim', { shade: .75 });
+    b.add('neck_facing', strip(dense(neck, 4), dense(neck.map(([x, y]): Point2 => [x * 1.42, y - .034]), 4), 1, .0062, 4), 'trim', { shade: .75 });
     for (const k of [-1, 1]) seams.push(line(shift(k * .038), .003, 1, .0046));
   } else if (open) {
     const points: Record<'light' | 'dark', BufferGeometry[]> = { light: [], dark: [] };
