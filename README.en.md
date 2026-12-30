@@ -246,7 +246,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 
 | Model | Category | Main params |
 |---|---|---|
-| [Jingpo festival pillars](packages/assets/ritual/jingpo-festival-pillars/culture.md) | Ritual | height, crossed swords, carved birds |
+| [Jingpo festival pillars](packages/assets/ritual/jingpo-festival-pillars/culture.md) | Ritual | set, height, crossed swords, carved birds |
 | [Jingpo horn-bell oboe](packages/assets/instruments/jingpo-horn-oboe/culture.md) | Instruments | bell, finger holes, length, rest |
 
 ### Lahu

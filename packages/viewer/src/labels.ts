@@ -1520,6 +1520,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   'kazakh-kobyz': p => p.inlay === false
     ? { zh: '素面琴头', en: 'Plain head' }
     : { zh: '贝饰琴头', en: 'Shell-inlaid head' },
+  'jingpo-festival-pillars': p => p.style === 'nongqiu' ? {
+    zh: '这是芒市弄丘村的一组。牌顶画着放射的光芒，高牌红底，矮牌蓝底。横牌右端是犀鸟的头，看它的红盔和黄色的弯喙，左端是黑底红金的尾。',
+    en: 'This is the set at Nongqiu village in Mangshi. Rays fan out at the top of each board, on red for the tall pair and blue for the low. At the right the crosspiece ends in a hornbill’s head with a red casque and a curved yellow beak. Its tail is black, red and gold.',
+  } : undefined,
   'uyghur-dutar': p => {
     if (p.body === 'broad') return {
       zh: '这一把琴腹又长又宽，占到全长四成多，琴颈就显得短。琴箱从侧面看仍像半个瓜。' + (p.inlay === false ? '' : '琴颈接琴腹的地方嵌着一方骨饰。'),

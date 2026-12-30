@@ -246,7 +246,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [景颇族目瑙示栋](packages/assets/ritual/jingpo-festival-pillars/culture.md) | 礼俗 | 高度、交叉长刀、木雕犀鸟与孔雀 |
+| [景颇族目瑙示栋](packages/assets/ritual/jingpo-festival-pillars/culture.md) | 礼俗 | 样式、高度、交叉长刀、木雕犀鸟与孔雀 |
 | [景颇族洞巴](packages/assets/instruments/jingpo-horn-oboe/culture.md) | 乐器 | 喇叭口、音孔、全长、木托 |
 
 ### 拉祜族

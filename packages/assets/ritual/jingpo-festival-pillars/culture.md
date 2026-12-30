@@ -6,11 +6,11 @@
 
 ## 看点与建模
 
-形制依照盈江允燕山目瑙纵歌场的示栋，芒市弄丘村的一组与它大体相同。
+形制依照盈江允燕山目瑙纵歌场的示栋，芒市弄丘村的一组布局相同，彩绘不同，可用「样式」切换（2026-12-30 照 `refs/02` 补）：高牌顶红底、矮牌顶蓝底，都画白色放射光芒；横牌右端是黑颈、红盔、黄喙的犀鸟头，左端是黑底红金的尾；牌脚画彩条。
 
 - 四块细长的竖牌：中间两块高，顶端外凸，蓝底上画太阳；外侧两块矮，顶端内凹，蓝底上画月亮。牌顶都画竖条纹。
 - 高牌上几股彩色波线交缠向上，矮牌上是一列方回纹。线条表示祖先迁徙与舞蹈路线。
-- 横牌长长伸出两侧，一头平直如尾，一头弯下如喙。弄丘村那组在这一头画出了犀鸟的头，据此看作一只犀鸟。
+- 横牌长长伸出两侧，一头平直如尾，一头弯下如喙。弄丘村那组在这一头画出了犀鸟的头，可见横牌就是一只犀鸟。
 - 横牌与竖牌相交处各有四颗金色半球，资料说是乳房图案，表示对母亲和生育的敬重。
 - 两把长刀在高牌之间交叉，刀尖朝上。
 
@@ -21,6 +21,7 @@
 - 旧版做了两道横牌、尖顶牌和蕨叶卷纹。有资料说横牌是两道，两处照片都只有一道，已照照片改。
 - 波线股数、回纹圈数和横牌两端的小图案都有简化。背面照片看不到，按正面做。
 - 非遗资料说横牌两端设木雕犀鸟、孔雀，照片里没有，做成可选项，样子是示意。资料提到的山形画板和竹竿没有做。
+- 弄丘村那组的横牌中段被小屋挡住，照盈江的补；大小、牌柱间距和台基也沿用盈江的比例。
 - 路线纹是示意，不能当作真实的舞蹈队形图。
 
 ## 来源
@@ -42,4 +43,4 @@
 
 ## English summary
 
-Painted boards at the center of the Jingpo festival ground in Dehong, Yunnan, modeled after the set at Yingjiang and checked against one at Nongqiu village. The tall inner pair has rounded tops, suns and braided waves; the lower outer pair has hollow tops, moons and square spirals. One long crosspiece ends in a straight tail and a curved beak, read here as a hornbill. The height of about 13 m is estimated from a person and a dog in the photograph. Sources differ on how sun, moon and gender correspond, and the lines are not a usable dance plan. The pillars are sacred.
+Painted boards at the center of the Jingpo festival ground in Dehong, Yunnan, modeled after the set at Yingjiang and checked against one at Nongqiu village. The tall inner pair has rounded tops, suns and braided waves; the lower outer pair has hollow tops, moons and square spirals. One long crosspiece ends in a straight tail and a curved beak: a hornbill, as the Nongqiu set shows with a full head. That set can be chosen too, with white rays on red and blue at the top of the boards. The height of about 13 m is estimated from a person and a dog in the photograph. Sources differ on how sun, moon and gender correspond, and the lines are not a usable dance plan. The pillars are sacred.

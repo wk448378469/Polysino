@@ -320,6 +320,16 @@ describe('visible surfaces and supports', () => {
     for (const bird of ['hornbill', 'peacock']) expect(touches(part(carved, bird), part(carved, 'crosspiece'))).toBe(true);
   });
 
+  it('ends the Nongqiu crosspiece in a hornbill head, joined piece to piece', () => {
+    for (const birds of [false, true]) {
+      const g = make('jingpo-festival-pillars', { style: 'nongqiu', birds });
+      expect(touches(part(g, 'head_neck'), part(g, 'crosspiece'))).toBe(true);
+      for (const name of ['head_casque', 'head_beak']) expect(touches(part(g, name), part(g, 'head_neck')), name).toBe(true);
+      expect(box(g, 'head_beak').max.x).toBeGreaterThan(box(g, 'crosspiece').max.x + 1);
+      if (birds) expect(touches(part(g, 'peacock'), part(g, 'crosspiece'))).toBe(true);
+    }
+  });
+
   it('keeps the blade clear of the sheath wall when seated', () => {
     const knife = make('baoan-knife', { display: 'sheathed' });
     const blade = part(knife, 'blade'), sheath = part(knife, 'sheath');
