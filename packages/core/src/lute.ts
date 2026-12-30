@@ -160,9 +160,11 @@ export function bowlShell(rings: readonly BowlRing[], staves = 8, { open = false
   ]);
 }
 
-/** A T-shaped peg along +x, starting at x = 0 inside the wood. `bar` is the length of the crosspiece along y. */
-export const tPeg = (shaft: number, r: number, bar: number): BufferGeometry =>
-  combine([rod([0, 0, 0], [shaft, 0, 0], r * 0.8, 4, r), box([r * 2.6, bar, r * 2.2], [shaft + r, 0, 0])]);
+/** A T-shaped peg along +x, starting at x = 0 inside the wood. `bar` is the length of the crosspiece along y. With `girth` the crosspiece is a stout round bar of that radius. */
+export const tPeg = (shaft: number, r: number, bar: number, girth = 0): BufferGeometry =>
+  combine([rod([0, 0, 0], [shaft, 0, 0], r * 0.8, 4, r), girth
+    ? rod([shaft, -bar / 2, 0], [shaft, bar / 2, 0], girth, 6)
+    : box([r * 2.6, bar, r * 2.2], [shaft + r, 0, 0])]);
 
 /** A flat plate with its back at z = `from`, for inlay and thin boards. */
 export const plate = (outline: Point2[], from: number, thick: number): BufferGeometry =>

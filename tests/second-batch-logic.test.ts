@@ -1845,6 +1845,16 @@ describe('tanbur', () => {
     copiesOf(part(g, 'board_frets'), 9);
     expect(size(g, 'board_frets').max.y).toBeLessThan(size(g, 'soundboard').max.y);
   });
+  it('keeps the neck nearly even and sets three stout pegs down the middle of the head', () => {
+    const g = make('uyghur-tanbur'), n = size(g, 'neck'), q = part(g, 'neck').geometry.getAttribute('position');
+    let top = 0;
+    for (let i = 0; i < q.count; i++) if (q.getY(i) > n.max.y - 0.001) top = Math.max(top, q.getX(i));
+    expect(top / n.max.x).toBeGreaterThan(0.75);
+    expect((n.max.x - n.min.x) / (size(g, 'soundboard').max.x * 2)).toBeCloseTo(0.27, 1);
+    const pegs = size(g, 'tuning_pegs');
+    expect(pegs.min.x).toBeLessThan(-0.03);
+    expect(pegs.max.x).toBeLessThan(0.02);
+  });
   it('opens two sound holes in the southern board only', () => {
     const g = make('uyghur-tanbur', { form: 'southern', inlay: false }), foot = size(g, 'soundboard').min.y;
     for (const x of [-0.0212, 0.0212]) {

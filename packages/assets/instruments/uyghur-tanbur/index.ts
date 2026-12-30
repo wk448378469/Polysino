@@ -13,7 +13,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-tanbur', version: '0.2.0', category: 'instruments', ethnicGroups: ['uyghur'],
+  id: 'uyghur-tanbur', version: '0.3.0', category: 'instruments', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族弹布尔', en: 'Uyghur tanbur' },
   summary: {
     zh: '维吾尔族乐器里最长的一种，立起来快到成年人的下巴。五根钢丝弦分成三组，两边成对，中间单独一根：外侧一对弹旋律，其余的跟着共鸣。它是木卡姆乐队里的主要乐器，也常用来独奏。',
@@ -54,10 +54,11 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
 
 const BOWL: readonly BowlRing[] = [
   [0, .022, .03], [.014, .045, .066], [.042, .068, .102], [.08, .081, .122], [.125, .085, .127], [.19, .078, .116],
-  [.26, .062, .093], [.33, .045, .068], [.4, .032, .05], [.47, .024, .039], [.525, .02, .034],
+  [.26, .062, .093], [.33, .045, .068], [.4, .034, .05], [.47, .0265, .039], [.525, .0225, .034],
 ];
 const JOIN = .525, NUT = 1.35, TOP = 1.47;
-const half = (y: number) => .02 - .009 * (y - JOIN) / (TOP - JOIN);
+// The neck barely narrows on its way up to the head.
+const half = (y: number) => .0225 - .005 * (y - JOIN) / (TOP - JOIN);
 
 export function createAsset(input: Partial<UyghurTanburParams> = {}) {
   const p = resolveParams(params, input), north = p.form === 'northern';
@@ -77,7 +78,7 @@ export function createAsset(input: Partial<UyghurTanburParams> = {}) {
     b.add('resonator', bowlShell(rings).translate(0, 0, -BOARD), 'wood');
     b.add('soundboard', plate(mirror(right), -BOARD, BOARD), 'face');
     // Dark plates on the board: one under the high frets, one where the right wrist rests.
-    b.add('shoulder', plate(mirror([[0, .335], [.01, .348], [.021, .346], [.029, .366], [edge(.4) - .006, .4], [edge(.47) - .006, .47], [.0145, JOIN]]), -.0004, .0016), 'dark');
+    b.add('shoulder', plate(mirror([[0, .335], [.01, .348], [.021, .346], [.029, .366], [edge(.4) - .006, .4], [edge(.47) - .006, .47], [.017, JOIN]]), -.0004, .0016), 'dark');
     const rest = (g: number): Point2[] => flip([[edge(.012) - .007, .012], ...[.03, .06, .095, .13, .165].map((y): Point2 => [edge(y) - .0065, y]), [.063 - g, .152], [.047 - g, .12], [.04 - g, .085], [.038 - g, .05], [.034 - g, .016]]);
     b.add('wrist_plate', plate(rest(0), 0, .0012), 'dark');
     if (p.inlay) b.add('wrist_plate_edge', plate(rest(.0022), -.0004, .001), 'bone');
@@ -95,10 +96,10 @@ export function createAsset(input: Partial<UyghurTanburParams> = {}) {
   const BR = .135, scale = NUT - BR, at = (semitone: number) => BR + scale * 2 ** (-semitone / 12);
   const tied = north ? 18 : 16;
   b.add('frets', combine(Array.from({ length: tied }, (_, i) => at(i ? i + 2 : 1)).map(y => box([half(y) * 2 + .0006, .0022, .0012], [0, y, F + .0003]))), 'bone');
-  if (north) b.add('board_frets', combine(Array.from({ length: 9 }, (_, i) => box([.028 - i * .0008, .0026, .0022], [.0015, at(20 + i), .0019]))), 'bone');
+  if (north) b.add('board_frets', combine(Array.from({ length: 9 }, (_, i) => box([.031 - i * .0008, .0026, .0022], [.0015, at(20 + i), .0019]))), 'bone');
 
   if (p.inlay) {
-    const { band, chips } = chipBorder(right, .006, 41);
+    const { band, chips } = chipBorder(right, .006, 37);
     b.add('border', band, 'dark');
     b.add('border_chips', chips, 'bone');
     b.add('neck_edge', combine([-1, 1].map(k => {
@@ -107,23 +108,24 @@ export function createAsset(input: Partial<UyghurTanburParams> = {}) {
     })), 'bone');
     const leaf = (y: number, w: number, up: number, down: number): Point2[] => [[0, y - down], [w, y], [w * .35, y + up * .35], [0, y + up], [-w * .35, y + up * .35], [-w, y]];
     b.add('inlay', combine([leaf(.66, .009, .09, .028), leaf(.86, .008, .06, .02), leaf(1.03, .0075, .05, .018), leaf(1.2, .007, .05, .016)].map(q => plate(q, F - .0003, .0007))), 'bone');
-    b.add('joint_block', plate([[-.0165, .572], [.0165, .572], [.0162, .608], [-.0162, .608]], F - .0003, .0005), 'bone');
-    b.add('joint_diamond', plate([[0, .576], [.012, .59], [0, .604], [-.012, .59]], F, .0005), 'dark');
+    b.add('joint_block', plate([[-.019, .572], [.019, .572], [.0187, .608], [-.0187, .608]], F - .0003, .0005), 'bone');
+    b.add('joint_diamond', plate([[0, .576], [.013, .59], [0, .604], [-.013, .59]], F, .0005), 'dark');
   }
 
   b.add('nut', box([half(NUT) * 2, .004, .0036], [0, NUT, F + .0014]), 'bone');
 
-  // Two T-shaped pegs on the left side of the flat-topped head and three through its front.
-  const side = [1.388, 1.43], front: Point2[] = [[-.0015, 1.448], [.003, 1.41], [.0072, 1.372]];
+  // Two T-shaped pegs on the left side of the flat-topped head and three through its front,
+  // all with stout round crosspieces. The topmost one lies across the head.
+  const side = [1.388, 1.43], front: Point2[] = [[0, 1.374], [0, 1.412], [0, 1.45]];
   b.add('tuning_pegs', combine([
-    ...side.map(y => tPeg(.026, .0026, .022).rotateZ(Math.PI).translate(-half(y) + .006, y, F - .009)),
-    ...front.map(([x, y]) => tPeg(.03, .0021, .02).rotateX(Math.PI / 2).rotateY(-Math.PI / 2).translate(x, y, F - .006)),
+    ...side.map(y => tPeg(.026, .0026, .027, .0068).rotateZ(Math.PI).translate(-half(y) + .006, y, F - .009)),
+    ...front.map(([x, y], i) => tPeg(.026, .0021, .027, .0068).rotateX(i < 2 ? 0 : Math.PI / 2).rotateY(-Math.PI / 2).translate(x, y, F - .006)),
   ]), 'dark');
 
   const CROWN = .0145, r = .0006, over = F + .0032 + r * .5;
   b.add('bridge', loft([{ at: [0, BR, -.0004], rx: .024, ry: .0034 }, { at: [0, BR, CROWN], rx: .019, ry: .0013 }], { rect: true }), 'wood', { shade: 1.3 });
   b.add('tailpiece', box([.036, .006, .014], [0, -.0012, -.0068]), 'bone');
-  const strings = ([[-.0155, -.0078], [-.0125, -.0054], [0, 0], [.0125, .0054], [.0155, .0078]] as const).map(([x, n], i): Vector3Tuple[] => {
+  const strings = ([[-.0155, -.012], [-.0125, -.0092], [0, 0], [.0125, .0092], [.0155, .012]] as const).map(([x, n], i): Vector3Tuple[] => {
     const start: Vector3Tuple[] = [[x * .8, .0004, .0005], [x, BR, CROWN + r * .5], [n, NUT, over]];
     if (i > 1) { const [fx, fy] = front[i - 2]!; return [...start, [fx, fy, F + .002]]; }
     const y = side[i]!, e = -half(y) + .0042;

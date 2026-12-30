@@ -18,6 +18,8 @@
 
 喀什地区行政公署的介绍写全长 100 至 140 厘米、26 至 30 个品，是把琴杆和面板上的品合在一起算的，和上面的数字大致相合。
 
+对照 `refs/01`（2026-12-30）：喀什琴行里最右边挂着的一把，琴颈上下差不多宽，根部宽约为琴箱的三成；左侧两个弦轴，正面三个排在中线上，横木都是粗短的圆柱，最上面一个横着放。模型原先的琴颈往上收得太细，弦轴也太细，已改正。这把琴的面板只在右侧粘三个短品，下端镶一片骨点，琴头也更长，约占全长的七分之一；这几处是这一把的做法，没有照搬。
+
 ## 演奏
 
 坐着弹，琴箱靠在右腿上。南疆多用牛角或塑料拨片，北疆在右手食指上绑一个钢丝指拨。
@@ -33,6 +35,7 @@
 - 北疆式的面宽没有查到数字，只说「较大」，按展厅照片估为 17 厘米；南疆式约 13.5 厘米。两种的厚度都是估计。
 - 品的位置按展厅照片量出的间隔和半音排列推算：第一品之后空一个半音，其余依次相隔半音。
 - 面板左下方的深色护板见于展厅照片，大小是估计。
+- 琴颈根部宽 4.5 厘米、琴头宽 3.5 厘米，是从照片比例估出来的，没有查到数字。照片从下往上拍，琴箱会显得偏大。
 - 资料也有「左三正二」的弦轴排法，模型只做了「左二正三」。哪根弦连到哪个弦轴是估计。
 
 ## 来源
@@ -46,8 +49,17 @@
 - 中国非物质文化遗产网《新疆民族乐器篇之一：弹拨尔》：五根钢丝弦，维吾尔族最长的乐器（已读原文）
   <https://www.ihchina.cn/Article/Index/detail?id=11166>
 
-照片只用来核对形制，没有收入本库；暂未找到开放授权的照片。
+展厅照片只用来核对形制，没有收入本库。
+
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-kashgar-instrument-shop.jpg` | 喀什的琴行，2008 年；最右边挂着的长琴是弹布尔 | Lukas Bergstrom | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Musical_instrument_store_in_Kashgar_2008-06-01.jpg) |
+| `refs/02-playing.jpg` | 演奏弹布尔，看得到肩板上的短品（视频截图） | Uyghur Television | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uyghur_tambur.jpg) |
 
 ## English summary
 
-The tanbur is the longest Uyghur instrument. Its five steel strings form three courses: a pair, a single string and another pair. The northern form is about 147 cm long, with 18 frets tied round the neck and eight to ten bamboo frets glued to the board. The southern form is about 130 cm long, with 16 frets and two teardrop sound holes. Both have a flat-topped head with T-shaped pegs, here two on the left side and three in front. The width of the northern bowl was estimated from a museum showcase photo, and the depth of both bowls is also an estimate.
+The tanbur is the longest Uyghur instrument. Its five steel strings form three courses: a pair, a single string and another pair. The northern form is about 147 cm long, with 18 frets tied round the neck and eight to ten bamboo frets glued to the board. The southern form is about 130 cm long, with 16 frets and two teardrop sound holes. Both have a flat-topped head with T-shaped pegs, here two on the left side and three in front. The width of the northern bowl was estimated from a museum showcase photo, and the depth of both bowls is also an estimate. The even width of the neck and the stout round pegs follow an instrument hanging in a Kashgar shop, shown in the first reference photograph.
