@@ -14,7 +14,7 @@
 | 弦 | 馆藏这件张 13 根钢丝弦。各种资料写九至十七根；正面看右边的一根是铜弦，叫主奏弦，其余是共鸣弦 | 一根铜色主弦，十二根共鸣弦 |
 | 琴码 | 长条形，一端斜着向上伸出约两厘米，把主弦托高 | 斜放，右端翘起 |
 | 品 | 馆藏这件设 26 品；另有资料写琴杆 18 个丝弦品，面板上再设五至七个高音品 | 琴杆 19 个，肩板 7 个，共 26 个 |
-| 弦轴 | T 形，装在正面和左侧；琴头平顶，没有装饰 | 左侧九个，正面四个 |
+| 弦轴 | T 形，装在正面和左侧；琴头平顶，没有装饰 | 左侧九个，正面四个；弦枕以下的六个细小，琴头上的粗大，照 `refs/02` |
 | 琴弓 | 在主弦外拉奏 | 弓毛只碰到主弦 |
 
 ## 容易做错的地方
@@ -49,9 +49,12 @@
 | 文件 | 内容 | 作者 | 许可证 | 来源 |
 |---|---|---|---|---|
 | `refs/01-played.jpg` | 演奏中的萨塔尔（视频截图，裁去演奏者） | Uyghur Television | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uyghur_satar_or_sataer_%28%D8%B3%D8%A7%D8%AA%D8%A7%D8%B1%29.jpg) |
+| `refs/02-huocheng-museum.jpg` | 伊犁霍城县博物馆的展品，左边是萨塔尔 | HaziiDozen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E9%9C%8D%E5%9F%8E%E5%8E%BF%E5%8D%9A%E7%89%A9%E9%A6%86%E9%9C%8D%E5%9F%8E%E5%8E%BF%E9%9D%9E%E7%89%A9%E8%B4%A8%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7%E5%B1%95%E5%B1%95%E5%87%BA%E7%9A%84%E9%83%BD%E5%A1%94%E5%B0%94%E3%80%81%E7%83%AD%E7%93%A6%E7%94%AB%E3%80%81%E5%BC%B9%E6%8B%A8%E5%B0%94.jpg) |
 
 长颈、小琴箱和琴箱上端的深色尖角贴片，都和模型一致。
 
+`refs/02` 的图片标题把左边这把写成都塔尔。都塔尔只有两根弦、两个弦轴，这把的琴码斜放，琴头和琴颈左侧有一排弦轴，正是萨塔尔的样子，所以收在这里（2026-12-30）。它的弦轴上粗下细，肩板同样以尖角收尾。
+
 ## English summary
 
-The satar is the bowed long-necked lute of the Twelve Muqam, often played by the singer. The model follows the size of a satar made around 1920 and now in the Oriental Musical Instruments Museum in Shanghai: 140 cm long, 20 cm wide and 15 cm deep, with 13 metal strings and 26 frets. Only the string at the right is bowed. A slanted bridge rises at one end to lift it clear of the twelve sympathetic strings. T-shaped pegs stand on the front and along one side of a plain flat-topped head. Which string goes to which peg is an estimate, and the bone inlay is a new drawing in the same spirit.
+The satar is the bowed long-necked lute of the Twelve Muqam, often played by the singer. The model follows the size of a satar made around 1920 and now in the Oriental Musical Instruments Museum in Shanghai: 140 cm long, 20 cm wide and 15 cm deep, with 13 metal strings and 26 frets. Only the string at the right is bowed. A slanted bridge rises at one end to lift it clear of the twelve sympathetic strings. T-shaped pegs stand on the front and along one side of a plain flat-topped head. The six pegs below the nut are smaller than those on the head, as on a satar in the Huocheng museum. Which string goes to which peg is an estimate, and the bone inlay is a new drawing in the same spirit.

@@ -1797,6 +1797,13 @@ describe('satar', () => {
     const g = make('uyghur-satar');
     for (const s of ['main_string', 'sympathetic_strings']) for (const name of ['tailpiece', 'bridge', 'nut', 'tuning_pegs']) expect(touches(part(g, s), part(g, name), 0.001), s + ' ' + name).toBe(true);
   });
+  it('sets small pegs below the nut and stout ones on the head', () => {
+    const g = make('uyghur-satar', { bow: false }), nut = size(g, 'nut').max.y, q = part(g, 'tuning_pegs').geometry.getAttribute('position');
+    const reach = { low: 0, high: 0 };
+    for (let i = 0; i < q.count; i++) reach[q.getY(i) < nut ? 'low' : 'high'] = Math.max(reach[q.getY(i) < nut ? 'low' : 'high'], -q.getX(i));
+    expect(reach.low).toBeGreaterThan(0.02);
+    expect(reach.high - reach.low).toBeGreaterThan(0.004);
+  });
   it('bows the raised main string and nothing else', () => {
     const g = make('uyghur-satar');
     expect(touches(part(g, 'bow_hair'), part(g, 'main_string'), 0.0005)).toBe(true);

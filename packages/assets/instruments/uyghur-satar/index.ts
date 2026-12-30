@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'uyghur-satar', version: '0.2.0', category: 'instruments', ethnicGroups: ['uyghur'],
+  id: 'uyghur-satar', version: '0.3.0', category: 'instruments', ethnicGroups: ['uyghur'],
   name: { zh: '维吾尔族萨塔尔', en: 'Uyghur satar' },
   summary: {
     zh: '唱十二木卡姆的人，往往自己拉着它。琴有一米四高，弓只拉最边上那根铜弦，旁边十二根钢弦跟着嗡嗡作响。琴码是斜的，一头翘起来，正好把那根主弦托高。',
@@ -94,11 +94,11 @@ export function createAsset(input: Partial<UyghurSatarParams> = {}) {
   }
   b.add('nut', box([half(NUT) * 2, .004, .0036], [0, NUT, F + .0014]), 'bone');
 
-  // Nine pegs down one side and four through the front of the head.
+  // Three stout pegs on one side of the head, six small ones below the nut, and four through the front.
   const side = Array.from({ length: 9 }, (_, i) => 1.188 + i * .0225);
   const front: Point2[] = [[-.002, 1.384], [.0015, 1.366], [.005, 1.346], [.0075, 1.326]];
   b.add('tuning_pegs', combine([
-    ...side.map((y, i) => tPeg(.021 + (i % 2) * .004, .0024, .017).rotateZ(Math.PI).translate(-half(y) + .006, y, F - .008)),
+    ...side.map((y, i) => (i < 6 ? tPeg(.017 + (i % 2) * .003, .0017, .0105) : tPeg(.025, .0024, .02, .0048)).rotateZ(Math.PI).translate(-half(y) + .006, y, F - .008)),
     ...front.map(([x, y]) => tPeg(.026, .0018, .014).rotateX(Math.PI / 2).rotateY(-Math.PI / 2).translate(x, y, F - .006)),
   ]), 'peg');
 
