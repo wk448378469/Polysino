@@ -924,6 +924,13 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     return undefined;
   },
   'achang-husa-knife': p => {
+    if (p.style === 'small') return p.display === 'beside' ? {
+      zh: '小佩刀的刀背笔直，刃口斜斜收成尖。刀柄密密缠着藤皮，越往后越细。',
+      en: 'The small knife has a straight back, and its edge slants up to the point. Split cane winds closely round the tapering grip.',
+    } : {
+      zh: '小佩刀插在深色木鞘里，鞘身箍着几道藤皮。朱红棉绳缠在上段，绳头打了结垂下来。',
+      en: 'The small knife sits in a dark wooden sheath banded with cane. Red cord binds the upper part, and its knotted ends hang down.',
+    };
     if (p.style === 'enamel') return p.display === 'beside' ? {
       zh: '景颇长刀出了鞘。鞘面点着一串串彩点，红织带和绒球垂在鞘边。',
       en: 'The Jingpo long knife is drawn. Strings of enamel dots run down its sheath, and the red sling and pompons hang beside it.',

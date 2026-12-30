@@ -77,6 +77,8 @@ describe('collection', () => {
     ['achang-husa-knife', { style: 'enamel', display: 'beside' }, '景颇长刀出了鞘', 'long knife is drawn'],
     ['achang-husa-knife', { style: 'short' }, '盘着一条龙', 'a dragon winds'],
     ['achang-husa-knife', { style: 'short', display: 'beside' }, '短刀出了鞘', 'out of its sheath'],
+    ['achang-husa-knife', { style: 'small' }, '小佩刀插在深色木鞘里', 'sits in a dark wooden sheath'],
+    ['achang-husa-knife', { style: 'small', display: 'beside' }, '小佩刀的刀背笔直', 'has a straight back'],
     ['achang-husa-knife', { style: 'wooden' }, '只护住刀的一面', 'covers one side only'],
     ['achang-husa-knife', { style: 'wooden', display: 'beside' }, '燕尾', 'swallow’s tail'],
     ['achang-husa-knife', { display: 'beside' }, '刀已出鞘', 'Drawn from the sheath'],

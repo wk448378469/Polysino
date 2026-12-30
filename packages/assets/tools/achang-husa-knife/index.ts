@@ -13,7 +13,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'achang-husa-knife', version: '0.3.1', category: 'tools', ethnicGroups: ['achang', 'jingpo'],
+  id: 'achang-husa-knife', version: '0.4.0', category: 'tools', ethnicGroups: ['achang', 'jingpo'],
   name: { zh: '阿昌族户撒刀', en: 'Achang Husa knife' },
   summary: {
     zh: '出自云南陇川的户撒乡，相传明代驻军在这里设过兵工厂，手艺由此传下来。按旧俗，阿昌族男子一生要有三把刀：周岁佩小铜刀，成婚后换小军刀，中老年再换长刀。长刀有的配银柄银鞘、系红缨，有的只用木鞘藤箍背在身上。',
@@ -25,10 +25,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   style: {
-    type: 'choice', options: ['silver', 'enamel', 'wooden', 'short'], default: 'silver', affects: 'geometry',
+    type: 'choice', options: ['silver', 'enamel', 'wooden', 'short', 'small'], default: 'silver', affects: 'geometry',
     label: { zh: '形制', en: 'Style' },
-    optionLabels: { silver: { zh: '银鞘佩刀', en: 'Silver-mounted' }, enamel: { zh: '点彩长刀（景颇族）', en: 'Enamelled (Jingpo)' }, wooden: { zh: '木鞘背刀', en: 'Wooden sheath' }, short: { zh: '錾花短刀', en: 'Embossed dagger' } },
-    describe: { zh: '佩带用的银柄银鞘刀，景颇族佩用、鞘面点彩并挂绒球红带的长刀，背在身上的宽叶齐头刀，或满身錾花的银鞘短刀。', en: 'A dress knife in silver, a Jingpo one with enamel dots and a red sling hung with pompons, a broad, square-ended one carried on the back, or a short one with embossed silver all over.' },
+    optionLabels: { silver: { zh: '银鞘佩刀', en: 'Silver-mounted' }, enamel: { zh: '点彩长刀（景颇族）', en: 'Enamelled (Jingpo)' }, wooden: { zh: '木鞘背刀', en: 'Wooden sheath' }, short: { zh: '錾花短刀', en: 'Embossed dagger' }, small: { zh: '木鞘小佩刀', en: 'Small knife' } },
+    describe: { zh: '佩带用的银柄银鞘刀，景颇族佩用、鞘面点彩并挂绒球红带的长刀，背在身上的宽叶齐头刀，满身錾花的银鞘短刀，或黑木鞘缠藤箍的小佩刀。', en: 'A dress knife in silver, a Jingpo one with enamel dots and a red sling hung with pompons, a broad, square-ended one carried on the back, a short one with embossed silver all over, or a small everyday one in a dark wooden sheath bound with cane.' },
   },
   display: {
     type: 'choice', options: ['sheathed', 'beside'], default: 'sheathed', affects: 'geometry',
@@ -39,10 +39,10 @@ export const params = defineParams({
   length: {
     type: 'range', default: 0.9, min: 0.78, max: 0.95, step: 0.01, unit: 'm', affects: 'geometry',
     label: { zh: '全长', en: 'Length' },
-    describe: { zh: '馆藏长刀长 79.5、88 和 93 厘米。短刀按这个数的三分之一做。', en: 'Museum long knives measure 79.5, 88 and 93 cm. The dagger is made at one third of this length.' },
+    describe: { zh: '馆藏长刀长 79.5、88 和 93 厘米。短刀和小佩刀按这个数的三分之一做。', en: 'Museum long knives measure 79.5, 88 and 93 cm. The dagger and the small knife are made at one third of this length.' },
   },
   silverColor: { type: 'color', default: '#a9afb6', label: { zh: '银饰', en: 'Silver' }, describe: { zh: '银柄和银鞘，旧了会发黑。', en: 'Handle and sheath, darker with age.' } },
-  woodColor: { type: 'color', default: '#b07c42', label: { zh: '木鞘', en: 'Wood' }, describe: { zh: '背刀的木鞘。', en: 'Sheath of the wooden style.' } },
+  woodColor: { type: 'color', default: '#b07c42', label: { zh: '木鞘', en: 'Wood' }, describe: { zh: '背刀和小佩刀的木鞘。', en: 'Sheath of the wooden style and the small knife.' } },
   cordColor: { type: 'color', default: '#c23127', label: { zh: '红缨', en: 'Red cord' }, describe: { zh: '缠绳、背带和穗子。', en: 'Binding, sling and tassel.' } },
 });
 
@@ -53,6 +53,7 @@ export const presets = {
   enamel: { style: 'enamel', silverColor: '#b9a06a' },
   wooden: { style: 'wooden', length: 0.8 },
   short: { style: 'short', silverColor: '#a39c8c' },
+  small: { style: 'small', display: 'beside', woodColor: '#30231d', cordColor: '#d8562f' },
   gilt: { silverColor: '#c49a4a', length: 0.93 },
 } satisfies Record<string, Partial<AchangHusaKnifeParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
@@ -61,6 +62,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   enamel: { zh: '景颇长刀', en: 'Jingpo long knife' },
   wooden: { zh: '木鞘背刀', en: 'Wooden sheath' },
   short: { zh: '錾花短刀', en: 'Embossed dagger' },
+  small: { zh: '木鞘小佩刀', en: 'Small knife' },
   gilt: { zh: '黄铜色', en: 'Brass-coloured' },
 };
 
@@ -71,17 +73,17 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
   const b = new AssetBuilder(meta.id).zone('silver', p.silverColor).zone('wood', p.woodColor).zone('cord', p.cordColor)
     .zone('steel', '#bcc3c8').zone('grip', '#93896b').zone('rattan', '#4a3426')
     .zone('gilt', '#c9a24a').zone('pink', '#dc3f8c').zone('yellow', '#ddb52f').zone('green', '#4f9a5c').zone('white', '#ddd6c4').zone('blue', '#2c2f74');
-  const beside = p.display === 'beside', enamel = p.style === 'enamel', silver = enamel || p.style === 'silver', short = p.style === 'short';
+  const beside = p.display === 'beside', enamel = p.style === 'enamel', silver = enamel || p.style === 'silver', short = p.style === 'short', small = p.style === 'small';
   // Millimetres. Drawn, the knife stands on its point next to the sheath.
   const tip = 12;
   let lowest = tip; // the bevel carries the point a little below its outline
-  const knife: Move = (g) => (beside ? g.translate(short ? -24 : -42, -lowest, 0) : g);
+  const knife: Move = (g) => (beside ? g.translate(short || small ? -26 : -42, -lowest, 0) : g);
   const addBlade = (g: BufferGeometry) => {
     g.computeBoundingBox();
     lowest = g.boundingBox!.min.y;
     b.add('blade', knife(g), 'steel');
   };
-  const sheath: Move = (g) => (beside ? g.translate(short ? 24 : 42, 0, 0) : g);
+  const sheath: Move = (g) => (beside ? g.translate(short || small ? 26 : 42, 0, 0) : g);
   const sec = (y: number, rx: number, ry: number, z = 0): LoftSection => ({ at: [0, y, z], rx, ry });
   /** A wound grip or binding: n ridges between y0 and y1. */
   const wound = (y0: number, y1: number, r: (t: number) => [number, number], n: number, h: number, sides = 10) =>
@@ -90,7 +92,7 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
   const strand = (x0: number, y0: number, z0: number, dx: number, dz: number, len: number) => loft([0, 0.45, 1].map(t => ({
     at: [x0 + dx * t ** 0.7, y0 - len * t, z0 + dz * t] as [number, number, number], rx: 2.4 - t * 0.5, ry: 2.4 - t * 0.5 })), { sides: 3, side: [0, 0, 1] });
   const pompon = ([x, y, z]: readonly [number, number, number]) => lathe([[0, -8], [7.8, -3.4], [7.8, 3.4], [0, 8]], 6).translate(x, y, z);
-  const total = silver ? 930 : short ? 300 : 800;
+  const total = silver ? 930 : short || small ? 300 : 800;
 
   if (short) {
     const mouth = 226;
@@ -138,6 +140,38 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
     }
     b.add('embossing', sheath(combine(onSheath)), 'silver', { shade: 1.28 });
     b.add('hilt_embossing', knife(combine(onHilt)), 'silver', { shade: 1.28 });
+  } else if (small) {
+    // The blade is 185 of the knife's 300, and the sheath 217: all three read off the photograph.
+    const mouth = 217, heel = mouth + 2;
+    b.zone('cane', '#c8913f');
+    // Straight back; the edge slants up to a point in line with it.
+    addBlade(extrudeFront([[12, mouth + 1], [-12, mouth + 1], [-12.6, heel - 122], [-10.4, heel - 134], [12, heel - 185]], 3, { bevel: 0.8 }));
+    b.add('grip', knife(combine([
+      loft([sec(mouth - 0.2, 13.9, 8), sec(mouth + 1.5, 13.4, 7.8), sec(mouth + 4, 11, 7.6)], { sides: 10 }),
+      wound(mouth + 3, heel + 114, (t) => [10.6 - 3.6 * t, 7.6 - 1.4 * t], 11, 0.6, 8),
+    ])), 'cane');
+    b.add('grip_end', knife(loft([sec(heel + 113, 7, 6.1), sec(heel + 115, 6.6, 5.7)], { sides: 8 })), 'rattan');
+    const shell = [[0, 7.5, 4.6], [3, 12.2, 7], [9, 15.9, 8.6], [20, 17.3, 9.4], [193, 16.6, 9.2], [198, 14.8, 8.6], [mouth, 14.8, 8.6]] as const;
+    b.add('sheath', sheath(pipe(shell.map(([y, x, z]) => sec(y, x, z)), 1.4, { sides: 12 })), 'wood');
+    b.add('sheath_sole', sheath(loft([sec(0.6, 6.6, 3.8), sec(4, 11.2, 5.8)], { sides: 12 })), 'wood', { shade: 0.9 });
+    // A broad binding of split cane by the tip, four narrow ones above it and one at the neck.
+    const rx = (y: number) => 17.3 - 0.7 * (y - 20) / 173, rz = (y: number) => 9.4 - 0.2 * (y - 20) / 173;
+    const band = (y0: number, y1: number, turns: number) => loft([sec(y0, rx(y0) - 0.2, rz(y0) - 0.2), ...Array.from({ length: 2 * turns - 1 }, (_, i) => {
+      const y = y0 + (y1 - y0) * (i + 1) / (2 * turns), e = i % 2 ? 0.7 : 1.3; return sec(y, rx(y) + e, rz(y) + e);
+    }), sec(y1, rx(y1) - 0.2, rz(y1) - 0.2)], { sides: 12, capStart: false, capEnd: false });
+    b.add('cane_bands', sheath(combine([band(24.5, 37, 3), band(44.5, 50.5, 1), band(60, 66, 1), band(79, 85, 1), band(100, 106, 1), band(187, 192.5, 1)])), 'cane');
+    b.add('cord_binding', sheath(wound(144, 187, (t) => [rx(144 + 43 * t) + 0.9, rz(144 + 43 * t) + 0.9], 5, 1.5, 12)), 'cord');
+    // One loop stands off the side, and the two ends hang from knots as thick twisted cords.
+    const cord = (path: readonly (readonly [number, number, number])[], r: number) => loft(path.map(([x, y, z]) => ({ at: [x, y, z] as [number, number, number], rx: r, ry: r })), { sides: 5, side: [0, 0, 1] });
+    const ends = [[33, 4.5, 14], [43, -4.5, 6]] as const;
+    b.add('cord_loops', sheath(combine([
+      cord([[16.5, 183, 0], [25, 184, 1], [29, 172, 1], [25, 158, 0], [16.5, 152, 0]], 1.9),
+      ...ends.map(([x, z]) => cord([[16.5, 178, z * 0.4], [x - 8, 192, z * 0.7], [x - 1, 188, z], [x, 172, z], [x, 152, z]], 1.9)),
+    ])), 'cord', { shade: 0.9 });
+    b.add('cord_knots', sheath(combine(ends.map(([x, z]) => lathe([[0, -9], [4, -7], [5.2, 0], [3.4, 6], [0, 8]], 7).translate(x, 149, z)))), 'cord', { shade: 0.78 });
+    b.add('cord_ends', sheath(combine(ends.map(([x, z, low]) => loft(Array.from({ length: 13 }, (_, i) => {
+      const t = i / 12, r = (i % 2 ? 3.7 : 2.7) * (t > 0.9 ? 0.6 : 1); return { at: [x + 1.2 * Math.sin(t * 5), 143 - (143 - low) * t, z] as [number, number, number], rx: r, ry: r };
+    }), { sides: 4, side: [0, 0, 1] })))), 'cord');
   } else if (silver) {
     const mouth = 692;
     const outline = bladeOutline({ length: mouth - tip + 4, width: 19.5, backStraight: 0.86, belly: 0.5, heel: 0.95 }).map(([x, y]): Point2 => [-x, mouth + 4 - y]);
@@ -248,7 +282,7 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
       const q = ends[j]!; return pompon([q.x + q.dx, 500 - q.len - 2, q.z + q.dz]);
     }))), zone));
   }
-  b.scale((short ? p.length / 3 : p.length) / total);
+  b.scale((short || small ? p.length / 3 : p.length) / total);
   b.centerOnGround();
   return b.finish({ assetId: meta.id, params: p });
 }

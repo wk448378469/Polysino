@@ -1372,10 +1372,22 @@ describe('Achang Husa knife', () => {
       expect(seen).toContain('embossing');
       expect(seen).toContain('sheath');
     }
-    for (const style of ['short', 'enamel', 'wooden']) for (const display of ['sheathed', 'beside']) expect(floatingParts(make('achang-husa-knife', { style, display }), .001)).toEqual([]);
+    for (const style of ['short', 'enamel', 'wooden', 'small']) for (const display of ['sheathed', 'beside']) expect(floatingParts(make('achang-husa-knife', { style, display }), .001)).toEqual([]);
   });
 
-  it.each(['silver', 'wooden', 'short'])('stands the drawn %s knife clear of its sheath', style => {
+  it('keeps the small knife to the proportions of the photograph', () => {
+    const g = make('achang-husa-knife', { style: 'small', display: 'beside' }), blade = bounds(g, 'blade'), sheath = bounds(g, 'sheath'), knife = bounds(g, 'grip').union(blade), h = (b: Box3) => b.max.y - b.min.y;
+    expect(h(blade) / h(knife)).toBeGreaterThan(.58); expect(h(blade) / h(knife)).toBeLessThan(.65);
+    expect(h(sheath) / h(knife)).toBeGreaterThan(.68); expect(h(sheath) / h(knife)).toBeLessThan(.76);
+    const shut = make('achang-husa-knife', { style: 'small' });
+    expect(touches(part(shut, 'blade'), part(shut, 'sheath'))).toBe(false);
+    expect(touches(part(shut, 'grip'), part(shut, 'sheath'))).toBe(true);
+    // The hanging ends stay off the ground and clear of the sheath.
+    expect(bounds(shut, 'cord_ends').min.y).toBeGreaterThan(.003);
+    expect(touches(part(shut, 'cord_ends'), part(shut, 'sheath'))).toBe(false);
+  });
+
+  it.each(['silver', 'wooden', 'short', 'small'])('stands the drawn %s knife clear of its sheath', style => {
     const g = make('achang-husa-knife', { style, display: 'beside' });
     expect(bounds(g, 'blade').max.x).toBeLessThan(bounds(g, 'sheath').min.x);
     for (const n of ['blade', 'sheath']) expect(bounds(g, n).min.y, n).toBeCloseTo(0, 3);
