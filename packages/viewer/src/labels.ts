@@ -919,8 +919,8 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       zh: '宽刀叶到头是齐的，中间凹进去像燕尾。旁边的木鞘只有一面，靠藤箍兜住刀。',
       en: 'The broad blade ends square, notched like a swallow’s tail. The sheath beside it covers one side only, and rattan bands hold the blade in.',
     } : {
-      zh: '木鞘只护住刀的一面，正面露着刀叶，用一道道藤箍兜住。红色背带挎在肩上。',
-      en: 'The wooden sheath covers one side only. The blade shows in front, held by bands of rattan, and a red sling goes over the shoulder.',
+      zh: '木鞘只护住刀的一面，正面露着刀叶，用一道道藤箍兜住。鞘口裹着红毛线，背带挎在肩上，根部垂着彩色绒球。',
+      en: 'The wooden sheath covers one side only. The blade shows in front, held by bands of rattan. Red wool wraps the top, where the shoulder sling starts, and bright pompons hang there.',
     };
     if (p.display === 'beside') return {
       zh: '刀已出鞘，刀叶窄长，尖头朝下。蒜头形的柄头起着一圈棱。',

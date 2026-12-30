@@ -13,7 +13,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'achang-husa-knife', version: '0.3.0', category: 'tools', ethnicGroups: ['achang', 'jingpo'],
+  id: 'achang-husa-knife', version: '0.3.1', category: 'tools', ethnicGroups: ['achang', 'jingpo'],
   name: { zh: '阿昌族户撒刀', en: 'Achang Husa knife' },
   summary: {
     zh: '出自云南陇川的户撒乡，相传明代驻军在这里设过兵工厂，手艺由此传下来。按旧俗，阿昌族男子一生要有三把刀：周岁佩小铜刀，成婚后换小军刀，中老年再换长刀。长刀有的配银柄银鞘、系红缨，有的只用木鞘藤箍背在身上。',
@@ -86,6 +86,10 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
   /** A wound grip or binding: n ridges between y0 and y1. */
   const wound = (y0: number, y1: number, r: (t: number) => [number, number], n: number, h: number, sides = 10) =>
     loft(Array.from({ length: 2 * n + 1 }, (_, i) => { const t = i / (2 * n), [x, z] = r(t), e = i % 2 ? h : 0; return sec(y0 + (y1 - y0) * t, x + e, z + e); }), { sides });
+  /** A loose twisted strand of wool, and a woollen pompon. */
+  const strand = (x0: number, y0: number, z0: number, dx: number, dz: number, len: number) => loft([0, 0.45, 1].map(t => ({
+    at: [x0 + dx * t ** 0.7, y0 - len * t, z0 + dz * t] as [number, number, number], rx: 2.4 - t * 0.5, ry: 2.4 - t * 0.5 })), { sides: 3, side: [0, 0, 1] });
+  const pompon = ([x, y, z]: readonly [number, number, number]) => lathe([[0, -8], [7.8, -3.4], [7.8, 3.4], [0, 8]], 6).translate(x, y, z);
   const total = silver ? 930 : short ? 300 : 800;
 
   if (short) {
@@ -177,8 +181,6 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
       ])), 'cord', { shade: 0.9 });
       b.add('sling_knot', sheath(combine([box([12, 26, 16], [x, 602, 0]), box([15, 18, 15], [low[0], low[1] - 2, 0])])), 'cord', { shade: 0.75 });
       // Loose twisted strands below both knots.
-      const strand = (x0: number, y0: number, z0: number, dx: number, dz: number, len: number) => loft([0, 0.45, 1].map(t => ({
-        at: [x0 + dx * t ** 0.7, y0 - len * t, z0 + dz * t] as [number, number, number], rx: 2.4 - t * 0.5, ry: 2.4 - t * 0.5 })), { sides: 3, side: [0, 0, 1] });
       b.add('tassel', sheath(combine([
         ...Array.from({ length: 9 }, (_, i) => strand(low[0] + (i % 4 - 1.5) * 3, low[1] - 8, (i % 3 - 1) * 4, (i - 4) * 4.4, (i % 3 - 1) * 8, 168 + (i * 37 % 5) * 9)),
         ...Array.from({ length: 4 }, (_, i) => strand(x + (i - 1.5) * 2, 592, (i % 3 - 1) * 4, (i - 1) * 4, (i % 3 - 1) * 5, 74 + (i * 3 % 4) * 7)),
@@ -186,7 +188,7 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
       // Pompons threaded on two strings of small gilt beads.
       const string = (k: number, t: number): [number, number, number] => [low[0] + k * (7 + 15 * t), low[1] - 6 - 205 * t, 10 + 3 * Math.sin(t * 6)];
       b.add('bead_strings', sheath(combine([-1, 1].map(k => loft([0, 0.35, 0.7, 1].map(t => ({ at: string(k, t), rx: 1.2, ry: 1.2 })), { sides: 3, side: [0, 0, 1] })))), 'gilt');
-      const pom = (list: [number, number][]) => combine(list.map(([k, t]) => { const [q, y, z] = string(k, t); return lathe([[0, -8], [7.8, -3.4], [7.8, 3.4], [0, 8]], 6).translate(q, y, z); }));
+      const pom = (list: [number, number][]) => combine(list.map(([k, t]) => pompon(string(k, t))));
       b.add('pompons_pink', sheath(pom([[1, 0.12], [1, 0.6], [-1, 0.72]])), 'pink');
       b.add('pompons_yellow', sheath(pom([[1, 0.34], [1, 1]])), 'yellow');
       b.add('pompons_green', sheath(pom([[-1, 0.36]])), 'green');
@@ -235,10 +237,16 @@ export function createAsset(input: Partial<AchangHusaKnifeParams> = {}) {
     b.add('sheath', sheath(combine([extrudeFront(board, 5).translate(0, 0, -5), extrudeFront(lip(1), 7.5).translate(0, 0, 1.25), extrudeFront(lip(-1), 7.5).translate(0, 0, 1.25)])), 'wood');
     const wrap = (y: number, h: number, grow: number) => pipe([sec(y, half(y) + grow, 6.25 + grow, -1.25), sec(y + h, half(y + h) + grow, 6.25 + grow, -1.25)], grow + 0.3, { rect: true });
     b.add('rattan_bands', sheath(combine([452, 440, 384, 372, 360, 296, 284, 272, 260, 248].map((y) => wrap(y, 6, 1.8)))), 'rattan');
-    b.add('cord_binding', sheath(combine([0, 1, 2, 3].map((i) => wrap(488 + i * 9, 9, 3.4 + (i % 2) * 0.9)))), 'cord');
+    b.add('cord_binding', sheath(combine([0, 1, 2, 3, 4, 5].map((i) => wrap(474 + i * 9, 9, 3.4 + (i % 2) * 0.9)))), 'cord');
     const e = half(500) + 2;
-    b.add('sling', sheath(loft([[e, 516, 0], [e + 26, 520, 3], [e + 48, 486, 5], [e + 50, 410, 5], [e + 34, 340, 3], [half(278) + 1.2, 278, 0]].map(([x, y, z]) => ({ at: [x!, y!, z!], rx: 6, ry: 1.8 })), { rect: true, side: [0, 0, 1] })), 'cord', { shade: 0.9 });
-    b.add('sling_knot', sheath(box([7, 14, 12], [half(278) + 2, 278, 0])), 'cord', { shade: 0.75 });
+    b.add('sling', sheath(loft([[e, 516, 0], [e + 26, 520, 3], [e + 48, 486, 5], [e + 50, 410, 5], [e + 34, 340, 3], [half(278) + 1.2, 278, 0]].map(([x, y, z]) => ({ at: [x!, y!, z!], rx: 1.8, ry: 6.5 })), { rect: true, side: [0, 0, 1] })), 'cord', { shade: 0.9 });
+    b.add('sling_knot', sheath(combine([box([7, 14, 12], [half(278) + 2, 278, 0]), box([9, 20, 12], [e + 2, 506, 0])])), 'cord', { shade: 0.75 });
+    // Loose wool below the binding, some strands ending in a bright pompon.
+    const ends = Array.from({ length: 9 }, (_, i) => ({ x: e + 1 + i % 3, z: 7 - (i % 3) * 5, dx: 2 + i * 2.6, dz: (i % 3 - 1) * -7, len: 82 + (i * 37 % 5) * 13 }));
+    b.add('tassel', sheath(combine(ends.map(({ x, z, dx, dz, len }) => strand(x, 500, z, dx, dz, len)))), 'cord');
+    (['yellow', 'pink', 'white', 'green'] as const).forEach((zone, i) => b.add(`pompons_${zone}`, sheath(combine((i ? [i * 2] : [0, 8]).map(j => {
+      const q = ends[j]!; return pompon([q.x + q.dx, 500 - q.len - 2, q.z + q.dz]);
+    }))), zone));
   }
   b.scale((short ? p.length / 3 : p.length) / total);
   b.centerOnGround();

@@ -1341,7 +1341,7 @@ describe('Achang Husa knife', () => {
       expect(seen).toContain('embossing');
       expect(seen).toContain('sheath');
     }
-    for (const style of ['short', 'enamel']) for (const display of ['sheathed', 'beside']) expect(floatingParts(make('achang-husa-knife', { style, display }), .001)).toEqual([]);
+    for (const style of ['short', 'enamel', 'wooden']) for (const display of ['sheathed', 'beside']) expect(floatingParts(make('achang-husa-knife', { style, display }), .001)).toEqual([]);
   });
 
   it.each(['silver', 'wooden', 'short'])('stands the drawn %s knife clear of its sheath', style => {
