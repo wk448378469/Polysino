@@ -195,6 +195,7 @@ describe('collection', () => {
     ['jing-festival-hat', { embroidery: false }, '收起绣花，只看折布', 'Without the embroidery'],
     ['jino-pointed-hood', { cuff: true }, '戴时常把帽沿朝外折起', 'The edge is often folded outward'],
     ['lahu-bamboo-basket', { form: 'bag' }, '扁扁的竹挎包', 'A flat bamboo shoulder bag'],
+    ['xibe-bow', { bowCase: true }, '毡弓袋套住弓的中段', 'felt case covers the middle'],
     ['xibe-bow', { quiver: 'felt' }, '白毡箭袋', 'white felt quiver'],
     ['xibe-bow', { quiver: 'leather' }, '皮箭袋', 'leather quiver'],
     ['xibe-bow', { form: 'wood' }, '弯势平缓', 'curves gently'],

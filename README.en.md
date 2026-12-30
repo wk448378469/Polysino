@@ -391,7 +391,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | Model | Category | Main params |
 |---|---|---|
 | [Xibe family cord](packages/assets/ritual/xibe-xili-mama/culture.md) | Ritual | generations, pouch |
-| [Xibe bow and arrows](packages/assets/tools/xibe-bow/culture.md) | Tools | horn or wooden bow, length, arrows, quiver (none/felt/leather) |
+| [Xibe bow and arrows](packages/assets/tools/xibe-bow/culture.md) | Tools | horn or wooden bow, length, arrows, quiver (none/felt/leather), bow case |
 
 ### Tatar
 

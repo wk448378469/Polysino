@@ -2875,6 +2875,21 @@ describe('Xibe bow', () => {
       expect(touches(part(g, 'arrow_vanes'), part(g, 'stand'))).toBe(false);
     }
   });
+  it.each([1.3, 1.6, 1.72].flatMap(length => ['horn', 'wood'].map(form => ({ length, form }))))('rests a cased bow on the arms, tips and string ends outside, on %j', input => {
+    const g = make('xibe-bow', { ...input, bowCase: true, quiver: 'felt' }), box = (n: string) => new Box3().setFromObject(part(g, n));
+    expect(floatingParts(g, .0016)).toEqual([]);
+    expect(touches(part(g, 'bow_case'), part(g, 'stand'))).toBe(true);
+    expect(touches(part(g, 'bow_case'), part(g, 'quiver_tufts'))).toBe(false);
+    const cover = box('bow_case'), size = (n: string) => box(n).max.x - box(n).min.x;
+    expect(size('bow_case') / size('string')).toBeLessThan(.65);
+    expect(cover.min.x).toBeGreaterThan(box('tips').min.x + .1);
+    // Along the middle of the bow nothing pokes through the felt.
+    const seen = only(g, 'bow_case', 'limbs', ...(input.form === 'horn' ? ['belly_horn'] : []));
+    for (const x of [-.2, -.1, 0, .1, .2]) for (let y = cover.min.y + .02; y < cover.max.y - .02; y += .03) {
+      const first = hits(seen, [x, y, 1], [0, 0, -1])[0];
+      if (first) expect(first.object.name).toBe('bow_case');
+    }
+  });
   it('faces the string with horn and lays the arrows clear of the posts', () => {
     const g = make('xibe-bow', { arrows: 6 });
     const horn = new Box3().setFromObject(part(g, 'belly_horn')), z = (horn.min.z + horn.max.z) / 2;

@@ -1175,6 +1175,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     return undefined;
   },
   'xibe-bow': p => {
+    if (p.bowCase === true) return {
+      zh: '毡弓袋套住弓的中段，弦这边是直的，弓背那边跟着弓弯。中间三个菱纹扣在一起，四角绣着卷草。',
+      en: 'A felt case covers the middle of the bow, straight along the string and curved along the back. Three linked diamonds fill the center, with scrolls in the corners.',
+    };
     if (p.quiver === 'felt') return {
       zh: '箭插在白毡箭袋里，只露出尾羽。袋面用黑线绣着两个相套的菱形，角上是卷草，边上留一圈绒穗。',
       en: 'The arrows sit in a white felt quiver with only their feathers showing. Black stitching draws two linked diamonds and scrolls in the corners.',
