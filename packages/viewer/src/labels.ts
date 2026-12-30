@@ -1413,7 +1413,9 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
   'kyrgyz-komuz': p => p.neck === 'natural'
     ? { zh: '原木琴杆', en: 'Bare wood neck' }
     : { zh: '漆色指板', en: 'Painted fingerboard' },
-  'hezhen-fish-skin-coat': p => p.form === 'open'
+  'hezhen-fish-skin-coat': p => p.form === 'faced'
+    ? { zh: '衣襟在正中对开，两边各镶一条棕色鱼皮，用六对绳扣系住。门襟两旁贴着一对对“S”形云纹，左右相对。', en: 'Brown skin faces both edges of the opening, which fastens with six pairs of cords. S-shaped scrolls stand in mirrored pairs on either side.' }
+    : p.form === 'open'
     ? { zh: '衣襟在正中对开，用五对绳扣系住。看腰间：上下两截鱼皮剪成尖角，一深一浅地咬在一起。', en: 'The fronts meet in the middle and fasten with five pairs of cords. At the waist, light and dark strips from above and below are cut to points that lock together.' }
     : p.form === 'jacket'
     ? { zh: '男式短衣 · 立领', en: 'Man’s jacket · standing collar' }

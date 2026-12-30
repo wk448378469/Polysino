@@ -1,7 +1,7 @@
 /**
  * Hezhen fish-skin clothing: a woman's knee-length robe without a waist seam or
- * standing collar, and two hip-length jackets with a standing collar, closing at
- * the side or down the middle. Sizes come from three museum garments. Sources: ./culture.md
+ * standing collar, and three hip-length jackets with a standing collar, closing at
+ * the side or down the middle. Sizes come from museum garments. Sources: ./culture.md
  *
  * Meters, Y up, front +Z. The garment lies nearly flat, as on a display bar that
  * runs through both sleeves. Every sheet is drawn on one grid of fish-skin strips.
@@ -13,7 +13,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'hezhen-fish-skin-coat', version: '0.4.0', category: 'clothing', ethnicGroups: ['hezhen'],
+  id: 'hezhen-fish-skin-coat', version: '0.5.0', category: 'clothing', ethnicGroups: ['hezhen'],
   name: { zh: '赫哲族鱼皮衣', en: 'Hezhen fish-skin coat' },
   nativeName: '乌提库',
   summary: {
@@ -26,10 +26,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   form: {
-    type: 'choice', default: 'robe', options: ['robe', 'jacket', 'open'], affects: 'geometry',
-    optionLabels: { robe: { zh: '女式长袍', en: 'Woman’s robe' }, jacket: { zh: '男式短衣', en: 'Man’s jacket' }, open: { zh: '对襟短衣', en: 'Front-opening jacket' } },
+    type: 'choice', default: 'robe', options: ['robe', 'jacket', 'open', 'faced'], affects: 'geometry',
+    optionLabels: { robe: { zh: '女式长袍', en: 'Woman’s robe' }, jacket: { zh: '男式短衣', en: 'Man’s jacket' }, open: { zh: '对襟短衣', en: 'Front-opening jacket' }, faced: { zh: '镶边对襟短衣', en: 'Jacket with a faced front' } },
     label: { zh: '款式', en: 'Garment' },
-    describe: { zh: '长袍长 110.5 厘米，圆领；男式短衣长 69 厘米，立领右衽；对襟短衣长 76 厘米，正中五对绳扣。', en: 'The robe is 110.5 cm long with a round neck. The man’s jacket is 69 cm long, with a standing collar and a side closing. The front-opening one is 76 cm long and fastens down the middle with five pairs of cords.' },
+    describe: { zh: '长袍长 110.5 厘米，圆领；男式短衣长 69 厘米，立领右衽；对襟短衣长 76 厘米，正中五对绳扣；镶边的一种门襟、下摆和袖口都镶深色皮，长度按 70 厘米估计。', en: 'The robe is 110.5 cm long with a round neck. The man’s jacket is 69 cm long, with a standing collar and a side closing. The front-opening one is 76 cm long and fastens down the middle with five pairs of cords. The faced one has dark skin along the opening, hem and cuffs, and its length is estimated at 70 cm.' },
   },
   applique: {
     type: 'choice', default: 'scroll', options: ['scroll', 'plain'], affects: 'geometry',
@@ -48,10 +48,11 @@ export const presets = {
   robe: {},
   jacket: { form: 'jacket', skinColor: '#b89470', trimColor: '#6d4b38' },
   open: { form: 'open', skinColor: '#d3c390', trimColor: '#8d7c55', appliqueColor: '#c4974f', threadColor: '#5b4d35' },
+  faced: { form: 'faced', skinColor: '#c6c19f', trimColor: '#6f4a26', appliqueColor: '#33302f', threadColor: '#a08a62' },
   plain: { applique: 'plain', skinColor: '#ddd0b4', trimColor: '#94805f' },
 } satisfies Record<string, Partial<HezhenFishSkinCoatParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  robe: { zh: '云纹长袍', en: 'Scrolled robe' }, jacket: { zh: '立领短衣', en: 'Collared jacket' }, open: { zh: '对襟短衣', en: 'Front-opening jacket' }, plain: { zh: '素面长袍', en: 'Plain robe' },
+  robe: { zh: '云纹长袍', en: 'Scrolled robe' }, jacket: { zh: '立领短衣', en: 'Collared jacket' }, open: { zh: '对襟短衣', en: 'Front-opening jacket' }, faced: { zh: '镶边对襟短衣', en: 'Faced front' }, plain: { zh: '素面长袍', en: 'Plain robe' },
 };
 
 type V = Vector3Tuple;
@@ -61,9 +62,9 @@ const HALF = [0, .17, NECK, .55, .78, 1], COLS = [...HALF.slice(1).map(u => -u).
 const round = (t: number) => Math.sqrt(Math.max(0, 1 - t * t));
 
 export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
-  const p = resolveParams(params, input), robe = p.form === 'robe', open = p.form === 'open';
-  const L = robe ? 1.105 : open ? .762 : .69, chest = robe ? .2925 : open ? .307 : .26, hem = robe ? .42 : open ? .345 : .285, band = robe ? .15 : open ? .025 : .1, slit = robe ? .4 : .14;
-  const D = .075, DS = .045, deep = open ? .05 : 0, arm = L - .235 - deep, end = robe ? .871 : open ? .885 : .8, cuff = end - (robe ? .15 : open ? .02 : .12);
+  const p = resolveParams(params, input), robe = p.form === 'robe', faced = p.form === 'faced', open = p.form === 'open' || faced;
+  const L = robe ? 1.105 : faced ? .7 : open ? .762 : .69, chest = robe ? .2925 : faced ? .27 : open ? .307 : .26, hem = robe ? .42 : faced ? .31 : open ? .345 : .285, band = robe ? .15 : faced ? .04 : open ? .025 : .1, slit = robe ? .4 : .14;
+  const D = .075, DS = .045, deep = open ? .05 : 0, arm = L - .235 - deep, end = robe ? .871 : faced ? .8 : open ? .885 : .8, cuff = end - (robe ? .15 : faced ? .04 : open ? .02 : .12);
   const b = new AssetBuilder(meta.id).zone('skin', p.skinColor).zone('trim', p.trimColor)
     .zone('applique', p.appliqueColor).zone('thread', p.threadColor).zone('stand', '#5d4634');
 
@@ -100,7 +101,7 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
   };
   // The front-opening jacket has a pieced waist: strips from above and below meet in points.
   const WAIST = .33, POINT = .44;
-  const levels = [0, ...(open ? [band, slit, WAIST] : [.05, band, ...(robe ? [.29, slit, .56, .72] : [slit, .3])]), arm].filter((y, i, a) => i === 0 || y > a[i - 1]!);
+  const levels = [0, ...(open ? [band, slit, faced ? .3 : WAIST] : [.05, band, ...(robe ? [.29, slit, .56, .72] : [slit, .3])]), arm].filter((y, i, a) => i === 0 || y > a[i - 1]!);
   const cuffs = [chest, ...(robe ? [chest + .032] : []), .36, ...[1, 2, 3].map(i => lerp(.36, cuff, i / 4)), cuff, ...(open ? [] : [end - .05]), end];
   for (const s of [1, -1] as const) {
     const up = upper(s);
@@ -108,7 +109,7 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
       const [u0, u1] = [COLS[i]!, COLS[i + 1]!], edge = i === 0 || i === COLS.length - 2, tone = i % 2 ? 'dark' : 'light';
       for (let j = 0; j < levels.length - 1; j++) {
         const [y0, y1] = [levels[j]!, levels[j + 1]!];
-        cell([lower(u0, y0), lower(u1, y0), lower(u1, y1), lower(u0, y1)], s, (edge && !open) || y1 <= band + 1e-6 ? 'trim' : open && y1 <= WAIST ? (i % 2 ? 'light' : 'dark') : tone,
+        cell([lower(u0, y0), lower(u1, y0), lower(u1, y1), lower(u0, y1)], s, (edge && !open) || y1 <= band + 1e-6 ? 'trim' : open && !faced && y1 <= WAIST ? (i % 2 ? 'light' : 'dark') : tone,
           [...(j === 0 ? [0] : []), ...(y0 < slit - 1e-6 && i === COLS.length - 2 ? [1] : []), ...(y0 < slit - 1e-6 && i === 0 ? [3] : [])]);
       }
       for (let j = 0; j < 4; j++) {
@@ -122,7 +123,7 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
     }
   }
   b.add('skin_strips_light', triMesh(lots.light), 'skin');
-  b.add('skin_strips_dark', triMesh(lots.dark), 'skin', { shade: open ? .68 : .9 });
+  b.add('skin_strips_dark', triMesh(lots.dark), 'skin', { shade: faced ? .8 : open ? .68 : .9 });
   b.add('dark_bands', triMesh(lots.trim), 'trim');
   b.add('lining', triMesh(lots.inside), 'skin', { shade: .72 });
 
@@ -169,7 +170,16 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
     seams.push(line(COLS.slice(1, -1).map((u): Point2 => [u * width(band), band]), .005, s));
     for (const k of [-1, 1]) seams.push(line(levels.slice(2).map((y): Point2 => [k * .78 * width(y), y]), .005, s));
   }
-  if (open) {
+  // Two fronts meet at the middle.
+  const down = dense([[0, .004], [0, L - .064]], 7);
+  const shift = (dx: number) => down.map(([x, y]): Point2 => [x + dx, y]);
+  if (faced) {
+    // Each front edge is faced with a broad strip of dark skin, and another piece rounds the neck.
+    b.add('front_facings', combine([strip(shift(-.038), shift(-.0015), 1, .0036), strip(shift(.0015), shift(.038), 1, .0036)]), 'trim', { shade: 1.25 });
+    const neck = COLS.filter(u => Math.abs(u) <= NECK).map((u): Point2 => { const q = upper(1)(u, 1); return [q[0], q[1] - .002]; });
+    b.add('neck_facing', strip(neck, neck.map(([x, y]): Point2 => [x * 1.42, y - .034]), 1, .0048, 2), 'trim', { shade: .75 });
+    for (const k of [-1, 1]) seams.push(line(shift(k * .038), .003, 1, .0046));
+  } else if (open) {
     const points: Record<'light' | 'dark', BufferGeometry[]> = { light: [], dark: [] };
     for (const s of [1, -1] as const) {
       const zig: Point2[] = [];
@@ -186,9 +196,7 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
     }
     b.add('waist_points_light', combine(points.light), 'skin');
     b.add('waist_points_dark', combine(points.dark), 'skin', { shade: .68 });
-    // Two fronts meet at the middle under a strip of dark skin.
-    const down = dense([[0, .004], [0, L - .064]], 7);
-    const shift = (dx: number) => down.map(([x, y]): Point2 => [x + dx, y]);
+    // A strip of dark skin covers the opening.
     b.add('front_placket', strip(shift(-.046), shift(.004), 1, .0036), 'skin', { shade: .6 });
     seams.push(line(shift(.004), .004, 1, .0046));
   }
@@ -209,7 +217,14 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
       return line([...half.map(([a, c]): Point2 => [x + k * a, y + c]).reverse(), ...half.map(([a, c]): Point2 => [x - k * a, y - c])], w, s, .0055);
     };
     const g: BufferGeometry[] = [];
-    if (open) {
+    if (faced) {
+      // Dark S shapes in pairs beside the facings, larger at the chest, with a small one near the hem.
+      const upright = (x: number, y: number, r: number, k: number) => {
+        const half = spiral(0, r, r, r * .3, -Math.PI / 2, 1.1, 10);
+        return line([...half.map(([a, c]): Point2 => [x - k * a * .8, y + c]).reverse(), ...half.slice(1).map(([a, c]): Point2 => [x + k * a * .8, y - c])], .01, 1, .0055);
+      };
+      for (const k of [-1, 1]) g.push(...[.145, .33, .51].map(y => upright(k * .068, y, .025, k)), upright(k * .14, L - .085, .029, k), ess(k * .15, .085, .015, k, 1, .01), ess(k * (end - .075), L - .11, .016, k, 1, .009));
+    } else if (open) {
       // Broad S shapes in pairs down the front, along the hem and at the cuffs.
       for (const k of [-1, 1]) g.push(...[.17, .33, .49].map(y => ess(k * .09, y, .021, k, 1, .012)), ess(k * .25, .065, .018, k, 1, .012), ess(k * .27, .065, .018, k, -1, .012), ess(k * .14, .06, .016, k, -1, .011));
       for (const s of [1, -1] as const) for (const k of [-1, 1]) g.push(ess(k * (end - .05), L - .11, .018, k, s, .012));
@@ -249,12 +264,12 @@ export function createAsset(input: Partial<HezhenFishSkinCoatParams> = {}) {
       put(tri, [a, c, rc, ra], false); put(tri, [ia, ic, inset(rc), inset(ra)], true);
       put(tri, [ra, rc, inset(rc), inset(ra)], false); put(tri, [a, c, ic, ia], true);
     });
-    b.add('standing_collar', triMesh(tri), 'trim');
-    // Five pairs of loops cross the middle opening; on the other jacket the cords follow the side closing.
-    if (open) b.add('knotted_cords', combine([.085, .215, .345, .475, .605].flatMap(d => {
-      const [a, m, c] = [drape(-.055, L - d, 1, .006), drape(.004, L - d, 1, .008), drape(.05, L - d, 1, .004)];
+    b.add('standing_collar', triMesh(tri), faced ? 'skin' : 'trim');
+    // Pairs of loops cross the middle opening, five on one jacket and six on the faced one; on the other jacket the cords follow the side closing.
+    if (open) b.add('knotted_cords', combine((faced ? [.1, .19, .28, .37, .46, .55] : [.085, .215, .345, .475, .605]).flatMap(d => {
+      const [a, m, c] = [drape(faced ? -.04 : -.055, L - d, 1, .006), drape(faced ? 0 : .004, L - d, 1, .008), drape(faced ? .04 : .05, L - d, 1, faced ? .006 : .004)];
       return [rod(a, m, .003, 5), rod(m, c, .003, 5), rod([m[0], m[1], m[2] - .006], [m[0], m[1], m[2] + .006], .007, 6)];
-    })), 'applique');
+    })), faced ? 'thread' : 'applique');
     const cords = open ? [] : [[-.05, L - .074], [-.14, L - .137], [-chest + .035, L - .22], [-chest + .03, L - .37]].flatMap(([x, y]) => {
       const a = drape(x! + .035, y! - .03, 1, .005), m = drape(x!, y!, 1, .006), c = drape(x! - .022, y! + .019, 1, .004);
       return [rod(a, m, .003, 5), rod(m, c, .003, 5), rod([m[0], m[1], m[2] - .004], [m[0], m[1], m[2] + .006], .007, 6)];

@@ -2172,8 +2172,18 @@ describe('fish-skin coat', () => {
     for (let x = -0.85; x <= 0.85; x += 0.05) for (const s of [1, -1]) for (const d of [0.012, 0.022, 0.032])
       expect(hits(g, [x, b.max.y - d, s], [0, 0, -s])[0]!.object.name).not.toBe('display_stand');
   });
+  it('faces the front, hem and cuffs of the fourth form with dark skin', () => {
+    const g = make('hezhen-fish-skin-coat', { form: 'faced' }), b = span(g);
+    expect(b.max.y - b.min.y).toBeCloseTo(0.7, 2);
+    expect(g.getObjectByName('waist_points_light')).toBeUndefined();
+    for (const k of [-1, 1]) {
+      expect(hits(g, [k * 0.02, b.min.y + 0.31, 1], [0, 0, -1])[0]!.object.name).toBe('front_facings');
+      expect(hits(g, [k * 0.2, b.min.y + 0.02, 1], [0, 0, -1])[0]!.object.name).toBe('dark_bands');
+      expect(hits(g, [k * 0.095, b.max.y - 0.03, 1], [0, 0, -1])[0]!.object.name).toBe('neck_facing');
+    }
+  });
   it('hangs from the bar, with every ornament on the skin', () => {
-    for (const [form] of [...FORMS, ['open']] as const) for (const applique of ['scroll', 'plain']) {
+    for (const [form] of [...FORMS, ['open'], ['faced']] as const) for (const applique of ['scroll', 'plain']) {
       const g = make('hezhen-fish-skin-coat', { form, applique });
       expect(touches(part(g, 'display_stand'), part(g, 'lining'), 0.0016)).toBe(true);
       expect(floatingParts(g, 0.008), `${form} ${applique}`).toEqual([]);
