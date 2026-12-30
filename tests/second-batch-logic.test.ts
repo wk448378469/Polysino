@@ -1201,6 +1201,17 @@ describe('Hani cowrie belt', () => {
 });
 
 describe('Wa and Dai silver box', () => {
+  it('gives the betel box the height and base of the one from Menghai', () => {
+    const g = make('wa-silver-box', asset('wa-silver-box').presets.betel);
+    const all = new Box3().setFromObject(g);
+    expect(all.max.y - all.min.y).toBeCloseTo(.094, 3);
+    const foot = g.children.flatMap(o => {
+      const p = (o as Mesh).geometry.getAttribute('position');
+      return Array.from({ length: p.count }, (_, i) => p.getY(i) < .004 ? p.getX(i) : 0);
+    });
+    expect(Math.abs(Math.max(...foot) - Math.min(...foot) - .1)).toBeLessThan(.0015);
+  });
+
   it.each([{}, { lid: 'dome', diameter: .128, proportion: 1.1 }, { diameter: .07, proportion: .8 }, { diameter: .13, proportion: 1.15 }, { lid: 'bosses', diameter: .12, proportion: .74 }, { lid: 'bosses', diameter: .07, proportion: .65 }])('keeps its ornament on the silver on %j', input => {
     const g = make('wa-silver-box', input);
     expect(floatingParts(g, .0016)).toEqual([]);
