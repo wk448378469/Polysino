@@ -17,7 +17,7 @@
 | 两鬓垂串 | 从额箍两鬓垂到肩头、胸前，长约 40 厘米：上段是珊瑚、松石、青金石珠链，中段接 3 个镶珊瑚的银花环，花环下接流苏，末端是银蝙蝠和小银铃 | `pendantLength`；`pendant_*`（每侧实物 6 串珠链，模型合并为 3 串；3 个银花环；每个花环下实物 3 串，模型 2 串；蝙蝠未做） |
 | 耳后小片 | 两耳后方的舌形珊瑚饰片，各嵌一个银托 | `ear_plate_*` |
 | 后帘 | 脑后上窄下宽的「凸」字形珊瑚帘，上半竖串、下半横串，嵌 3–4 个镶松石的银托（模型 3 个）。各旗不同：没有后帘的、垂到肩上的小后帘、披满后背的大后帘 | `backPanel`：`none` / `small` / `large` |
-| 希布阁 | 出嫁「分发」后，左右两束发辫缠在约 16 厘米长、裹黑布的木棒上（传统要取自蒙古包的椽子），插进绣花的锥形布套；上段是缀满珊瑚的厚布垫，下沿垂银珠网和小铃，末端接一片尖头银饰。垂在胸前左右两侧 | `shibeg`：`shibeg_pad_*`、`shibeg_net_*`、`shibeg_sleeve_*`、`shibeg_tip_*` |
+| 希布阁 | 出嫁「分发」后，左右两束发辫缠在约 16 厘米长、裹黑布的木棒上（传统要取自蒙古包的椽子），插进绣花的锥形布套；上段是缀满珊瑚的厚布垫，下沿垂银珠网和小铃，末端接一片尖头银饰。也有在裹布发辫外面套镂空银筒的（`refs/03`）。垂在胸前左右两侧 | `shibeg`：`shibeg_pad_*`、`shibeg_net_*`、`shibeg_sleeve_*`、`shibeg_tip_*`；`sleeve: silver` 加银筒 `shibeg_tube_*`，银牌改成下宽的五边形，花纹不做镂空 |
 | 帽子 | 盛装时头顶不能露着，要在额箍上加戴圆顶立檐帽，或用头巾严密包头 | `cap`（默认不戴，和博物馆陈列一致） |
 | 坠饰 | 额箍两鬓还挂着问号形的大坠饰（珊瑚、珍珠） | 暂未做 |
 
@@ -61,6 +61,7 @@
 |---|---|---|---|---|
 | `refs/01-inner-mongolia-museum.jpg` | **察哈尔**妇女头饰（展签写明“察哈尔”），不是鄂尔多斯的，只用来对比：没有后帘和希布阁，两鬓是半圆银牌接细长垂穗 | Gary Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Mongolian_Silver_Headdress_(19170949713).jpg) |
 | `refs/02-inner-mongolia-museum-display.jpg` | 内蒙古博物院陈列的整套头饰，胸前有缀珊瑚的扁垫和长布套，与希布阁形制相近（照片未注明部落） | Gary Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Mongol_Headdress_(19794535105).jpg) |
+| `refs/03-silver-sheaths.jpg` | 上海博物馆少数民族工艺馆陈列的一整套：额箍、额前珠帘、两鬓垂串、耳后小片、后帘和带银筒的希布阁都在，形制与鄂尔多斯头饰相合（照片里没有展签，部落是按形制判断的） | Gary Todd | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:China_Minority_Culture_%2810182729346%29.jpg) |
 
 Commons 上没有找到明确标为鄂尔多斯头饰的开放授权照片，建议补充自己拍摄的照片（例如鄂尔多斯博物院、内蒙古博物院的展品）。
 
@@ -80,6 +81,6 @@ Commons 上没有找到明确标为鄂尔多斯头饰的开放授权照片，建
 
 ## English summary
 
-The Ordos headdress is worn by married women of the Ordos Mongols and is called the crown of Mongolian headdresses. On a stiff base of layered cloth, a silver headband edged with coral beads carries nine or ten mounts set with hemispherical coral or turquoise; a fringe of beads hangs over the brow, ending in a large bead between the eyes; from the temples, 40 cm pendants of coral, turquoise and lapis beads lead to three silver discs and tassels ending in silver bats and bells; a coral panel hangs behind the head. On the chest hang the two braid sheaths: after the wedding rite of parting the bride’s hair into two, each braid is wound on a cloth-wrapped rod (traditionally cut from a ger roof pole) inside an embroidered conical sleeve below a coral-covered pad. A full set weighs 2–4 kg, up to 7.5 kg for nobility. It is part of the dowry and an heirloom; married women wear it by day and never go out with the crown of the head bare.
+The Ordos headdress is worn by married women of the Ordos Mongols and is called the crown of Mongolian headdresses. On a stiff base of layered cloth, a silver headband edged with coral beads carries nine or ten mounts set with hemispherical coral or turquoise; a fringe of beads hangs over the brow, ending in a large bead between the eyes; from the temples, 40 cm pendants of coral, turquoise and lapis beads lead to three silver discs and tassels ending in silver bats and bells; a coral panel hangs behind the head. On the chest hang the two braid sheaths: after the wedding rite of parting the bride’s hair into two, each braid is wound on a cloth-wrapped rod (traditionally cut from a ger roof pole) inside an embroidered conical sleeve below a coral-covered pad. A set shown in the Shanghai Museum has openwork silver tubes over the wrapped braids instead, each ending in a pointed five-sided plaque; the model offers this form without the piercing. A full set weighs 2–4 kg, up to 7.5 kg for nobility. It is part of the dowry and an heirloom; married women wear it by day and never go out with the crown of the head bare.
 
 **For games and scenes:** put it only on married women, never on unmarried girls, and do not make it loot or treasure to be broken up and sold.

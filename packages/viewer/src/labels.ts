@@ -1652,6 +1652,12 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
       en: 'Follow the posts from the open hall to the tiers of eaves. A long, narrow-waisted drum hangs in the open loft below the roof.',
     };
   },
+  'ordos-headdress': p => {
+    if (p.shibeg !== false && p.sleeve === 'silver') return {
+      zh: '胸前两束发辫裹着布，外面各套一只银筒，筒口上方露出一截黑布。筒下接一片尖头银牌，越往下越宽，到末尾才收尖。',
+      en: 'The two wrapped braids on the chest each slip into a silver tube, with dark cloth showing above it. The plaque below widens on the way down before it comes to a point.',
+    };
+  },
   'she-bamboo-hat': p => {
     if (p.trim === 'none') return {
       zh: '翻到笠底，竹圈围住一道开口。顺着里面往深处看，笠腔在尖顶下方慢慢收窄。',

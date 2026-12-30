@@ -32,7 +32,7 @@ The scope is **artifacts and material heritage**: instruments, dwellings, vehicl
 | [Copper milk-tea pot](packages/assets/vessels/milk-tea-pot/culture.md) | Vessels | shape (tall jug / round kettle), mouth (raised collar / upright collar / lid), size, bands, handle (strap / chain), spout |
 | [Mongolian knife set](packages/assets/tools/mongolian-knife/culture.md) | Tools / adornment | knife and chopsticks in one sheath, fire steel, silver/plain, sheathed/half drawn, silver chain/tasseled cord, length |
 | [Lasso pole](packages/assets/tools/urga/culture.md) | Tools | length (3.5–8 m), two/three pieces, held/leaning, butt knob, horsehair braid |
-| [Ordos headdress](packages/assets/adornment/ordos-headdress/culture.md) | Adornment | back panel (none/small/large), side pendant length, forehead fringe, braid sheaths, cap, display head |
+| [Ordos headdress](packages/assets/adornment/ordos-headdress/culture.md) | Adornment | back panel (none/small/large), side pendant length, forehead fringe, braid sheaths, lower sheath (cloth/silver tube), cap, display head |
 | [Lele cart](packages/assets/vehicles/lele-cart/culture.md) | Vehicles | type (open/covered/water), cargo, wheel diameter, spokes |
 | [Ovoo](packages/assets/ritual/ovoo/culture.md) | Ritual (sacred) | tiers, pole and branches/single pole, khadags, prayer flag lines |
 | [Sülde](packages/assets/ritual/sulde/culture.md) | Ritual (sacred) | height, single spear/flame trident, base (pier/platform/none), straps, khadag; black/white presets |

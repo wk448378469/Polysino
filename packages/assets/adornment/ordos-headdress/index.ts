@@ -30,7 +30,7 @@ import {
 
 export const meta: AssetMeta = {
   id: 'ordos-headdress',
-  version: '0.2.1',
+  version: '0.3.0',
   category: 'adornment',
   ethnicGroups: ['mongol'],
   name: { zh: '鄂尔多斯头饰', en: 'Ordos headdress' },
@@ -99,6 +99,21 @@ export const params = defineParams({
       en: 'After the wedding parting of the hair, each braid is wound on a wooden rod inside an embroidered conical sleeve below a coral-covered pad with a fringe of silver beads, ending in a pointed silver plate, hanging on either side of the chest.',
     },
   },
+  sleeve: {
+    type: 'choice',
+    default: 'cloth',
+    options: ['cloth', 'silver'],
+    optionLabels: {
+      cloth: { zh: '绣花布套', en: 'Cloth sleeve' },
+      silver: { zh: '镂空银筒', en: 'Silver tube' },
+    },
+    affects: 'geometry',
+    label: { zh: '发套下段', en: 'Lower sheath' },
+    describe: {
+      zh: '希布阁的下段：绣花的锥形布套，或者套在裹布发辫外面的镂空银筒，筒下接一片下宽的尖头银牌。没有希布阁时不起作用。',
+      en: 'The lower part of the braid sheath: an embroidered conical cloth sleeve, or an openwork silver tube over the wrapped braid with a pointed plaque, widest near its foot, below it. It has no effect without the braid sheaths.',
+    },
+  },
   cap: {
     type: 'toggle',
     default: false,
@@ -163,12 +178,14 @@ export const presets = {
   classic: {},
   gilt: { silverColor: '#d2ad58' },
   fullDress: { cap: true, backPanel: 'large' },
+  silverTubes: { sleeve: 'silver' },
 } satisfies Record<string, Partial<OrdosHeaddressParams>>;
 
 export const presetLabels: Record<keyof typeof presets, Localized> = {
   classic: { zh: '经典', en: 'Classic' },
   gilt: { zh: '鎏金', en: 'Gilt' },
   fullDress: { zh: '盛装', en: 'Full dress' },
+  silverTubes: { zh: '银筒发套', en: 'Silver sheaths' },
 };
 
 // Display head: an ellipsoid centered at HC.
@@ -278,7 +295,7 @@ export function createAsset(input: Partial<OrdosHeaddressParams> = {}) {
     b.add('display_head', head, 'stand');
     b.add('display_neck', lathe([[0, HC - 0.17], [0.034, HC - 0.17], [0.034, HC - 0.07]], 6), 'stand', { shade: 0.92 });
     b.add('display_post', lathe([[0.012, 0.012], [0.012, HC - 0.17]], 5), 'stand', { shade: 0.8 });
-    b.add('display_base', lathe([[0, 0], [0.075, 0], [0.075, 0.012], [0, 0.02]], 7), 'stand', { shade: 0.85 });
+    b.add('display_base', lathe([[0, 0], [0.075, 0], [0.075, 0.012], [0, 0.02]], 6), 'stand', { shade: 0.85 });
   }
 
   // Headband: silver all round, edged above and below with two rows of coral beads.
@@ -376,8 +393,24 @@ export function createAsset(input: Partial<OrdosHeaddressParams> = {}) {
       b.add(`shibeg_setting_${side}`, stud(at(0, -0.035, 0.0095), n, 0.0135, 0.0175, 0.005, 0.7, 4, true), 'silver');
       b.add(`shibeg_stone_${side}`, stud(at(0, -0.035, 0.0135), n, 0.0098, 0.0127, 0.004, 0.75), 'turquoise');
       // The sleeve holds the braid's end wound round its rod.
-      b.add(`shibeg_sleeve_${side}`, rod(at(0, -0.22), at(0, -0.064), 0.011, 5, 0.0215), 'cloth', { shade: 1.25 });
-      const tip = extrudeFront([[0, -0.062], [0.017, -0.026], [0.009, 0], [-0.009, 0], [-0.017, -0.026]], 0.004);
+      const silver = p.sleeve === 'silver';
+      const ring = (y: number, r: number) => (i: number): Vector3Tuple => {
+        const a = (i / 5) * Math.PI * 2;
+        return at(Math.sin(a) * r, y, Math.cos(a) * r);
+      };
+      const tube = (lo: (i: number) => Vector3Tuple, hi: (i: number) => Vector3Tuple) =>
+        quadMesh([0, 1, 2, 3, 4].map((i) => [lo(i), lo(i + 1), hi(i + 1), hi(i)]));
+      // Open at the top, inside the pad.
+      const foot = ring(-0.22, 0.011);
+      b.add(`shibeg_sleeve_${side}`, combine([
+        tube(foot, ring(-0.064, 0.0215)),
+        triMesh([1, 2, 3].map((i) => [foot(0), foot(i + 1), foot(i)])),
+      ]), 'cloth', { shade: 1.25 });
+      // The silver tube slips over the wrapped braid, which shows above it.
+      if (silver) b.add(`shibeg_tube_${side}`, tube(ring(-0.212, 0.0135), ring(-0.112, 0.0195)), 'silver', { shade: 0.95 });
+      const tip = extrudeFront(silver
+        ? [[0, -0.066], [0.0205, -0.04], [0.008, 0], [-0.008, 0], [-0.0205, -0.04]]
+        : [[0, -0.062], [0.017, -0.026], [0.009, 0], [-0.009, 0], [-0.017, -0.026]], 0.004);
       tip.rotateY(Math.atan2(n.x, n.z)).translate(...at(0, -0.215));
       b.add(`shibeg_tip_${side}`, tip, 'silver', { shade: 0.9 });
       const net: BufferGeometry[] = [];

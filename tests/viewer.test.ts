@@ -231,6 +231,7 @@ describe('collection', () => {
     ['baoan-knife', { blade: 'curved' }, '刃口弯弯地收向刀尖', 'The edge curves up'],
     ['dai-bamboo-house', { deck: false }, '前廊', 'covered porch'],
     ['dong-drum-tower', { hearth: false }, '长鼓', 'drum'],
+    ['ordos-headdress', { sleeve: 'silver' }, '各套一只银筒', 'silver tube'],
     ['she-bamboo-hat', { trim: 'none' }, '笠腔', 'hollow'],
     ['she-bamboo-hat', { trim: 'ties' }, '绸带', 'ribbons'],
     ['li-tube-skirt', { form: 'run' }, '三幅布', 'Three cloths'],

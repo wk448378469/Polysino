@@ -333,9 +333,25 @@ describe('Mongolian tea jug', () => {
 });
 
 describe('Ordos headdress', () => {
-  it.each([{}, { backPanel: 'none' }, { backPanel: 'large', cap: true }, { stand: false }, { pendantLength: .3 }, { pendantLength: .5 }])('hangs every bead and plate from the band on %j', input => {
+  it.each([{}, { backPanel: 'none' }, { backPanel: 'large', cap: true }, { stand: false }, { pendantLength: .3 }, { pendantLength: .5 }, { sleeve: 'silver' }])('hangs every bead and plate from the band on %j', input => {
     const g = make('ordos-headdress', { stand: false, ...input });
     expect(floatingParts(g, .0025)).toEqual([]);
+  });
+
+  it.each([['l', -1], ['r', 1]] as const)('slips the silver tube over the wrapped braid on side %s', (side, sign) => {
+    expect(make('ordos-headdress').getObjectByName(`shibeg_tube_${side}`)).toBeUndefined();
+    const g = only(make('ordos-headdress', { stand: false, sleeve: 'silver' }), `shibeg_tube_${side}`, `shibeg_sleeve_${side}`);
+    const tube = new Box3().setFromObject(part(g, `shibeg_tube_${side}`)), cloth = new Box3().setFromObject(part(g, `shibeg_sleeve_${side}`));
+    // Cloth shows between the pad and the tube.
+    expect(cloth.max.y - tube.max.y).toBeGreaterThan(.03);
+    const mid = tube.getCenter(new Vector3());
+    expect(Math.sign(mid.x)).toBe(sign);
+    // From every side the silver covers the cloth.
+    for (const k of [.1, .5, .9]) for (let i = 0; i < 20; i++) {
+      const a = (i + .3) * Math.PI / 10, x = Math.sin(a), z = Math.cos(a);
+      const y = tube.min.y + k * (tube.max.y - tube.min.y);
+      expect(hits(g, [mid.x + x, y, mid.z + z], [-x, 0, -z])[0]!.object.name).toBe(`shibeg_tube_${side}`);
+    }
   });
 
   it('drapes the pendants from the temples and faces the coral rows outward', () => {
