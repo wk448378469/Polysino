@@ -2535,6 +2535,11 @@ describe('Yugur tasselled hat', () => {
       expect(touches(thread, part(hat, 'brim_slope'))).toBe(false);
     }
   });
+  it('gathers the western threads over a narrow rounded top', () => {
+    const hat = make('yugur-tassel-hat'), size = (g: Group | Mesh) => new Box3().setFromObject(g), top = size(part(hat, 'crown_top')), brim = size(part(hat, 'brim_binding'));
+    expect((top.max.x - top.min.x) / (brim.max.x - brim.min.x)).toBeLessThan(.22);
+    expect(top.max.y).toBeCloseTo(size(hat).max.y, 5);
+  });
   it('turns the brim up behind, further on the western hat', () => {
     const rise = (crown: string) => {
       const p = part(make('yugur-tassel-hat', { crown }), 'brim_binding').geometry.getAttribute('position');

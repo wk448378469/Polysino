@@ -15,9 +15,10 @@
 
 - 西部帽檐做红色折线、小花和绿圈，东部做红、黄两圈，概括自照片，没有照抄。
 - 有的资料说前缘镶两道黑边，照片里多为一道，模型做一道。
-- 照片里的“尖顶”帽，顶端是一个小平面，模型照此做。
+- 尖顶款按上海博物馆的一顶改过（`refs/01`，2026-12-30）：帽顶细而圆，被红缨整个盖住，缨线往下收紧，到下摆才张开，颜色偏朱红。旧版的顶是一个平面，也宽了些。说明只写裕固族，没有写东部还是西部，按帽形归在尖顶款。
+- 那一顶的镶边是灰绿色，帽腰露出黄、绿、白相间的一圈，做工看不清，花带仍照先前看到的照片。
 - 没有找到尺寸，帽高、檐宽按照片比例估计。系带、西部帽前的绣片和头面没有做。
-- 照片没有开放授权，没有收入。
+- 东部平顶帽的照片没有开放授权，没有收入。
 
 ## 来源
 
@@ -28,6 +29,14 @@
 - [肃南县政府 · 裕固族服饰](http://www.gssn.gov.cn/sngk/msfq/202005/t20200520_432093_wap.html)，读过原文，帽檐前平后翘。
 - [大众网 · 裕固族的红缨帽子](http://dzwww.com/2011//dqmjzgh/cfzz/gsyg/ygfs/201108/t20110808_6527413.htm)，读过原文，东部平顶、西部尖顶。
 
+## 参考图片
+
+参考图片都在本目录的 `refs/` 里，来自 Wikimedia Commons，**保留各自原来的许可证**（不适用本项目的 CC BY 4.0）。使用或转载时请按各自许可证署名。图片已缩小。
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-costume.jpg` | 裕固族女装，头戴红缨帽，胸前是头面，上海博物馆 | G41rn8 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Shanghai_Museum_2006_17-78.jpg) |
+
 ## English summary
 
-A white hat with red threads, worn by married Yugur women in Sunan, Gansu. Western hats taper to a narrow top and turn up at the back. Eastern ones are broad like a top hat, described as rounded in some accounts and flat in others. The threads hang all round the crown and part to show the white beneath. No measurements were found, so proportions are judged from photographs. Chin ties and the long head ornaments are not included.
+A white hat with red threads, worn by married Yugur women in Sunan, Gansu. Western hats taper to a narrow rounded top, wholly covered by the threads, and turn up at the back; the outline follows a hat in the Shanghai Museum. Eastern ones are broad like a top hat, described as rounded in some accounts and flat in others. The threads hang all round the crown and part to show the white beneath. No measurements were found, so proportions are judged from photographs. Chin ties and the long head ornaments are not included.

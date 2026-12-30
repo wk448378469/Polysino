@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'yugur-tassel-hat', version: '0.2.0', category: 'clothing', ethnicGroups: ['yugur'],
+  id: 'yugur-tassel-hat', version: '0.2.1', category: 'clothing', ethnicGroups: ['yugur'],
   name: { zh: '裕固族红缨帽', en: 'Yugur red-tasselled hat' },
   summary: {
     zh: '在甘肃肃南的祁连山草原，裕固族妇女出嫁时才戴上这顶红缨帽。西部的帽顶细而收尖，东部的宽平，像一顶礼帽。白色帽檐镶着黑边，红缨从帽顶四周垂下来，一走动就飘起来。未婚的姑娘额前系的是缀满珊瑚珠的红布带，看帽饰就能分出来。',
@@ -34,7 +34,7 @@ export const params = defineParams({
   },
   feltColor: { type: 'color', default: '#eee8d9', label: { zh: '白毡', en: 'Felt' }, describe: { zh: '帽身毡色。', en: 'Colour of the felt.' } },
   edgeColor: { type: 'color', default: '#232026', label: { zh: '黑边', en: 'Edging' }, describe: { zh: '帽檐的镶边。', en: 'Binding and line on the brim.' } },
-  tasselColor: { type: 'color', default: '#c4212f', label: { zh: '缨色', en: 'Tassel' }, describe: { zh: '红缨的颜色。', en: 'Colour of the threads.' } },
+  tasselColor: { type: 'color', default: '#c8301f', label: { zh: '缨色', en: 'Tassel' }, describe: { zh: '红缨的颜色。', en: 'Colour of the threads.' } },
 });
 
 export type TasselHatParams = ParamValues<typeof params>;
@@ -57,7 +57,7 @@ export function createAsset(input: Partial<TasselHatParams> = {}) {
   const lift = (r: number, a: number) => (flat ? 9 : 24) * Math.max(0, -Math.cos(a)) ** 1.6 * Math.max(0, (r - 98) / 67) ** 1.5;
   const row = (r: number, y: number): Row => (i) => { const a = i / N * Math.PI * 2; return [r * Math.sin(a), y + lift(r, a), r * Math.cos(a)]; };
   // Crown profile above the band: radius, height.
-  const crown: [number, number][] = flat ? [[83, 58], [76, 96], [71, 140], [70, 186]] : [[83, 58], [66, 96], [50, 140], [38, 204]];
+  const crown: [number, number][] = flat ? [[83, 58], [76, 96], [71, 140], [70, 186]] : [[83, 58], [60, 96], [41, 142], [31, 200]];
   const top = crown[3]!;
   const inside = crown.slice(1).map(([r, y]): [number, number] => [r - 7, y - 6]).reverse();
   let last = row(0, inside[0]![1]);
@@ -89,14 +89,14 @@ export function createAsset(input: Partial<TasselHatParams> = {}) {
     strip('braid_upper', row(83, 58), 'gold');
   } else strip('crown_foot', row(83, 58), 'felt');
   crown.slice(1).forEach(([r, y], i) => strip(['crown_lower', 'crown_middle', 'crown_upper'][i]!, row(r, y), 'felt', 1 - i * .02));
-  strip('crown_top', row(0, top[1] + 1.5), 'tassel', .92);
+  strip('crown_top', row(0, top[1] + (flat ? 1.5 : 11)), 'tassel', .92);
 
   // Threads hang from the edge of the top. They part here and there, so the white crown shows between them.
   const drop: [number, number][] = [[top[0] - 5, top[1] - .6], [top[0] + 3.4, top[1] + 1], [crown[2]![0] + 4, crown[2]![1]], [crown[1]![0] + 6, crown[1]![1]], [91, 50]];
   const COUNT = 30, shades: Vector3Tuple[][][] = [[], []];
   const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
   for (let i = 0; i < COUNT; i++) {
-    const a = (i + .5) / COUNT * Math.PI * 2, sway = (rnd(i, 1) - .5) * .1, thin = .4 + .5 * rnd(i, 2), end = 1 - .1 * rnd(i, 3);
+    const a = (i + .5) / COUNT * Math.PI * 2, sway = (rnd(i, 1) - .5) * .1, thin = flat ? .4 + .5 * rnd(i, 2) : .62 + .36 * rnd(i, 2), end = 1 - .1 * rnd(i, 3);
     const rings = drop.map(([r, y], k) => {
       const t = Math.max(0, k - 1) / 3, half = Math.PI / COUNT * (1.04 - (1.04 - thin) * t), c = a + sway * t ** 2, low = k === 4 ? 1 - end : 0;
       const [q, h] = [r + (drop[3]![0] - r) * low, y + (drop[3]![1] - y) * low], bump = k === 0 ? .8 : 2.6;
