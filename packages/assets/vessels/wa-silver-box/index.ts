@@ -12,7 +12,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'wa-silver-box', version: '0.2.1', category: 'vessels', ethnicGroups: ['wa', 'dai'],
+  id: 'wa-silver-box', version: '0.3.0', category: 'vessels', ethnicGroups: ['wa', 'dai'],
   name: { zh: '佤族、傣族银盒', en: 'Wa and Dai silver box' },
   summary: {
     zh: '云南产银，佤族、傣族人家用银打成小圆盒，装上槟榔之类的零食带在身边。盒子上下都撇出一圈光边，深深的盖子一直罩到盒脚；掀开来，里面还坐着一只浅屉。盖面和盒壁满是敲出来的花纹。',
@@ -38,12 +38,12 @@ export const params = defineParams({
   diameter: {
     type: 'range', default: 0.075, min: 0.07, max: 0.13, step: 0.001, unit: 'm', affects: 'geometry',
     label: { zh: '直径', en: 'Diameter' },
-    describe: { zh: '佤族那件 7.5 厘米，傣族那件 12.8 厘米；勐海的一件底径 10 厘米，折算盖沿约 11.2 厘米。', en: '7.5 cm on the Wa box, 12.8 cm on the Dai one. A box from Menghai is 10 cm across the base, or about 11.2 cm across the lid.' },
+    describe: { zh: '佤族那件 7.5 厘米，傣族那件 12.8 厘米；勐海的一件底径 10 厘米，折算盖沿约 10.6 厘米。', en: '7.5 cm on the Wa box, 12.8 cm on the Dai one. A box from Menghai is 10 cm across the base, or about 10.6 cm across the lid.' },
   },
   proportion: {
     type: 'range', default: 0.87, min: 0.65, max: 1.15, step: 0.01, affects: 'geometry',
     label: { zh: '高宽比', en: 'Height to width' },
-    describe: { zh: '合上时的高与直径之比。佤族那件约 0.87，傣族那件照片上约 1.1，西双版纳的几件约 0.7 到 0.8，勐海那件折算约 0.84。', en: 'Closed height over diameter: about 0.87 on the Wa box and, by its photograph, 1.1 on the Dai one. The boxes in Xishuangbanna are about 0.7 to 0.8, and the Menghai one works out at 0.84.' },
+    describe: { zh: '合上时的高与直径之比。佤族那件约 0.87，傣族那件照片上约 1.1，西双版纳的几件约 0.7 到 0.8，勐海那件约 0.89。', en: 'Closed height over diameter: about 0.87 on the Wa box and, by its photograph, 1.1 on the Dai one. The boxes in Xishuangbanna are about 0.7 to 0.8, and the Menghai one is about 0.89.' },
   },
   silverColor: { type: 'color', default: '#c9c4b8', label: { zh: '银面', en: 'Silver' }, describe: { zh: '光边和凸起花纹的颜色。', en: 'The smooth rims and raised ornament.' } },
   recessColor: { type: 'color', default: '#8d877b', label: { zh: '底子', en: 'Ground' }, describe: { zh: '花纹之间发暗的银面。', en: 'Tarnished silver between the ornament.' } },
@@ -55,6 +55,7 @@ export const presets = {
   dai: { lid: 'dome', diameter: 0.128, proportion: 1.1 },
   open: { display: 'open', lid: 'dome', diameter: 0.128, proportion: 1.1 },
   betel: { lid: 'bosses', diameter: 0.112, proportion: 0.84, silverColor: '#a9a297', recessColor: '#6f685d' },
+  menghai: { lid: 'dome', diameter: 0.106, proportion: 0.88, silverColor: '#938a76', recessColor: '#575242' },
   bright: { silverColor: '#eceae4', recessColor: '#aaa79f' },
 } satisfies Record<string, Partial<WaSilverBoxParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
@@ -62,6 +63,7 @@ export const presetLabels: Record<keyof typeof presets, Localized> = {
   dai: { zh: '傣族大银盒', en: 'Large Dai box' },
   open: { zh: '底、屉、盖', en: 'Base, tray, cover' },
   betel: { zh: '珠纹槟榔盒', en: 'Betel box with bosses' },
+  menghai: { zh: '勐海银盒', en: 'Menghai box' },
   bright: { zh: '新银', en: 'Bright silver' },
 };
 

@@ -1201,8 +1201,8 @@ describe('Hani cowrie belt', () => {
 });
 
 describe('Wa and Dai silver box', () => {
-  it('gives the betel box the height and base of the one from Menghai', () => {
-    const g = make('wa-silver-box', asset('wa-silver-box').presets.betel);
+  it.each(['betel', 'menghai'])('gives the %s box the height and base of the one from Menghai', preset => {
+    const g = make('wa-silver-box', asset('wa-silver-box').presets[preset]);
     const all = new Box3().setFromObject(g);
     expect(all.max.y - all.min.y).toBeCloseTo(.094, 3);
     const foot = g.children.flatMap(o => {
