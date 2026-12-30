@@ -5,7 +5,7 @@ import {
 } from '@polysino/core';
 
 export const meta: AssetMeta = {
-  id: 'li-tube-skirt', version: '0.2.0', category: 'clothing', ethnicGroups: ['li'],
+  id: 'li-tube-skirt', version: '0.3.0', category: 'clothing', ethnicGroups: ['li'],
   name: { zh: '黎族人纹筒裙', en: 'Li tube skirt' },
   summary: {
     zh: '一圈小人藏在横纹与方格之间。海南黎族妇女将几幅织物拼接成裙，合缝后上下同宽。看这件短筒裙，裙头有成排的菱形，裙身织人纹，裙尾则由两幅格纹布接成。各地的筒裙长短有别，美孚方言区还见长及脚踝的款式，穿时在腰前叠褶。',
@@ -17,10 +17,10 @@ export const meta: AssetMeta = {
 
 export const params = defineParams({
   form: {
-    type: 'choice', options: ['short', 'long'], default: 'short', affects: 'geometry',
-    label: { zh: '裙长', en: 'Length' },
-    optionLabels: { short: { zh: '短筒裙', en: 'Short' }, long: { zh: '长筒裙', en: 'Long' } },
-    describe: { zh: '短裙高约 30 厘米，横比竖长。长裙高约 86 厘米，深色底上排着细横纹。', en: 'The short skirt is about 30 cm high and wider than it is tall. The long one is about 86 cm, with fine stripes on a dark ground.' },
+    type: 'choice', options: ['short', 'run', 'long'], default: 'short', affects: 'geometry',
+    label: { zh: '款式', en: 'Style' },
+    optionLabels: { short: { zh: '短筒裙', en: 'Short' }, run: { zh: '润方言短筒裙', en: 'Run short skirt' }, long: { zh: '长筒裙', en: 'Long' } },
+    describe: { zh: '短裙高约 30 厘米，横比竖长。润方言的一款由三幅布接成，下面一幅织大人纹。长裙高约 86 厘米，深色底上排着细横纹。', en: 'The short skirt is about 30 cm high and wider than it is tall. The Run style joins three cloths, with large figures on the lowest. The long one is about 86 cm, with fine stripes on a dark ground.' },
   },
   drape: {
     type: 'range', default: .68, min: 0, max: 1, step: .01, affects: 'geometry',
@@ -48,10 +48,10 @@ export const params = defineParams({
 
 export type SkirtParams = ParamValues<typeof params>;
 export const presets = {
-  draped: {}, long: { form: 'long', redColor: '#9c2f45', threadColor: '#cfc3a6', clothColor: '#1d1e26' }, flat: { drape: 0 }, open: { drape: 1 }, bands: { figures: false },
+  draped: {}, run: { form: 'run', redColor: '#b3282f', threadColor: '#e2dcc6', clothColor: '#1c2036' }, long: { form: 'long', redColor: '#9c2f45', threadColor: '#cfc3a6', clothColor: '#1d1e26' }, flat: { drape: 0 }, open: { drape: 1 }, bands: { figures: false },
 } satisfies Record<string, Partial<SkirtParams>>;
 export const presetLabels: Record<keyof typeof presets, Localized> = {
-  draped: { zh: '自然垂挂', en: 'Draped' }, long: { zh: '长筒裙', en: 'Long skirt' }, flat: { zh: '平铺看纹', en: 'Laid flat' },
+  draped: { zh: '自然垂挂', en: 'Draped' }, run: { zh: '润方言人纹短裙', en: 'Run figured skirt' }, long: { zh: '长筒裙', en: 'Long skirt' }, flat: { zh: '平铺看纹', en: 'Laid flat' },
   open: { zh: '撑开成筒', en: 'Opened out' }, bands: { zh: '看分幅', en: 'Bands only' },
 };
 
@@ -82,10 +82,48 @@ const vectors = (points: Point2[]) => points.map(([x, y]) => new Vector2(x, y));
 const figureFaces = ShapeUtils.triangulateShape(vectors(figure), []);
 const backdropFaces = ShapeUtils.triangulateShape(vectors(field), [vectors(figure)]);
 
+type Shape = { name: string, zone: string, points: Point2[], holes?: Shape[] };
+/** Cut nested shapes out of one another, so that neighbouring colours share their edges. Points run counter-clockwise. */
+function cut({ name, zone, points, holes = [] }: Shape): { name: string, zone: string, faces: Point2[][] }[] {
+  const all = [points, ...holes.map(h => h.points)].flat();
+  const faces = ShapeUtils.triangulateShape(vectors(points), holes.map(h => vectors(h.points))).map(f => {
+    const [a, c, e] = f.map(i => all[i]!) as [Point2, Point2, Point2];
+    return (c[0] - a[0]) * (e[1] - a[1]) - (c[1] - a[1]) * (e[0] - a[0]) > 0 ? [a, c, e] : [a, e, c];
+  });
+  return [{ name, zone, faces }, ...holes.flatMap(cut)];
+}
+const box = (x0: number, y0: number, x1: number, y1: number): Point2[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const lozenge = (x: number, y: number, w: number, h: number): Point2[] => [[x, y - h], [x + w, y], [x, y + h], [x - w, y]];
+
+/** The lower two cloths of a Run skirt: a red band of gabled shapes between upright bars, over a deep band of large figures. */
+const RUN = { figure: [0, 138], bars: [141, 203] } as const;
+const runBars = cut({
+  name: 'bar_ground', zone: 'cloth', points: box(0, RUN.bars[0], 60, RUN.bars[1]), holes: [
+    { name: 'upright_bars', zone: 'yarn', points: box(3, 143, 10, 201) },
+    { name: 'gabled_shapes', zone: 'yarn', points: [[17, 145], [54, 145], [54, 170], [49, 178], [43.5, 170], [35.5, 190], [27.5, 170], [22, 178], [17, 170]], holes: [
+      { name: 'gable_eyes', zone: 'thread', points: lozenge(35.5, 163, 5, 13) }] },
+  ],
+});
+const runFigure = (zone: string) => cut({
+  name: 'figure_ground', zone: 'cloth', points: box(0, RUN.figure[0], 60, RUN.figure[1]), holes: [
+    { name: 'figure_frame', zone: 'thread', points: [[30, 8], [57, 46], [57, 96], [30, 134], [3, 96], [3, 46]], holes: [
+      { name: 'frame_ground', zone: 'cloth', points: [[30, 13], [54, 47], [54, 95], [30, 129], [6, 95], [6, 47]], holes: [
+        { name: zone === 'yarn' ? 'woven_figures' : 'pale_figures', zone, points: figure.map(([x, y]): Point2 => [30 + (x - 30) * .8, 38 + y * 1.1]).reverse() }] }] },
+  ],
+});
+/** Between two figures: a winding stripe with a column of small lozenges at each side. */
+const runMeander = cut({
+  name: 'meander_ground', zone: 'cloth', points: box(0, RUN.figure[0], 60, RUN.figure[1]), holes: [
+    { name: 'meanders', zone: 'ochre', points: [...[0, 1, 2, 3, 4].map((i): Point2 => [i % 2 ? 39 : 29, 7 + i * 31]), ...[4, 3, 2, 1, 0].map((i): Point2 => [i % 2 ? 32 : 22, 7 + i * 31])] },
+    ...[8, 52].flatMap(x => [38, 100].map((y, i) => ({ name: i % 2 ? 'pale_hooks' : 'red_hooks', zone: i % 2 ? 'thread' : 'yarn', points: lozenge(x, y, 5.5, 20) }))),
+  ],
+});
+const RUN_ROWS = { red: [...runBars, ...runFigure('yarn')], pale: [...runBars, ...runFigure('ochre')], between: [...runBars, ...runMeander] };
+
 export function createAsset(input: Partial<SkirtParams> = {}) {
   const p = resolveParams(params, input);
   const b = new AssetBuilder(meta.id).zone('cloth', p.clothColor).zone('yarn', p.redColor)
-    .zone('thread', p.threadColor).zone('ochre', '#da893d');
+    .zone('thread', p.threadColor).zone('ochre', '#da893d').zone('plain', '#8d6646');
   const long = p.form === 'long', H = long ? 864 : 295;
   // Laid flat, the short skirt is 36 cm across and the long one 66 cm.
   const panels = outline(p.drape).map(q => q.multiplyScalar(long ? 66 / 36 : 1));
@@ -165,6 +203,24 @@ export function createAsset(input: Partial<SkirtParams> = {}) {
         diamond('small_diamonds', y, y + 60, 'cloth', 'thread');
         lines(y + 60, y + 140);
       }
+      continue;
+    }
+
+    if (p.form === 'run') {
+      for (const { name, zone, faces } of RUN_ROWS[i % 2 ? 'between' : i % 4 ? 'pale' : 'red']) {
+        if (!p.figures && /figures$/.test(name)) { for (const f of faces) add('frame_ground', 'cloth', [...f.map(([x, y]) => at(x, y)), at(...f[2]!)]); continue; }
+        for (const f of faces) add(name, zone, [...f.map(([x, y]) => at(x, y)), at(...f[2]!)]);
+      }
+      stripe('cloth_joins', 'thread', 138, 141);
+      stripe('cloth_joins', 'thread', 203, 206);
+      // The top cloth is plain brown with narrow chains of lozenges.
+      let from = 206;
+      for (const y of [214, 234, 254, 274]) {
+        stripe('plain_cloth', 'plain', from, y);
+        diamond('chain', y, y + 10, 'cloth', 'thread');
+        from = y + 10;
+      }
+      stripe('plain_cloth', 'plain', from, 295);
       continue;
     }
 

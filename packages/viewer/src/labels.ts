@@ -1607,6 +1607,10 @@ const variations: Record<string, (p: AnyParamValues) => Localized | undefined> =
     };
   },
   'li-tube-skirt': p => {
+    if (p.form === 'run' && p.figures !== false) return {
+      zh: '这条短裙由三幅布接成。上幅棕地上横着几道菱形细链，中幅是红色花带，最下面一幅织着一个个大人纹，人纹之间竖着曲折的黄条。',
+      en: 'Three cloths make up this short skirt: brown with narrow chains of lozenges, a red patterned band, and a deep band of large figures parted by winding yellow stripes.',
+    };
     if (p.form === 'long') return {
       zh: '长裙的底色很深，细横纹一道接一道。靠下那条红色宽花带最醒目，人纹就排在它的上方。',
       en: 'Fine stripes run one after another over the dark ground of the long skirt. The broad red band low down stands out, with the figures just above it.',

@@ -224,6 +224,7 @@ describe('collection', () => {
     ['dong-drum-tower', { hearth: false }, '长鼓', 'drum'],
     ['she-bamboo-hat', { trim: 'none' }, '笠腔', 'hollow'],
     ['she-bamboo-hat', { trim: 'ties' }, '绸带', 'ribbons'],
+    ['li-tube-skirt', { form: 'run' }, '三幅布', 'Three cloths'],
     ['li-tube-skirt', { form: 'long' }, '红色宽花带', 'broad red band'],
     ['li-tube-skirt', { figures: false }, '素色', 'plain'],
     ['li-tube-skirt', { drape: 0 }, '平铺', 'flat'],

@@ -185,7 +185,7 @@ Polysino 里的每个模型都是**一段程序，而不是一个固定的网格
 
 | 模型 | 类别 | 主要参数 |
 |---|---|---|
-| [黎族人纹筒裙](packages/assets/clothing/li-tube-skirt/culture.md) | 服饰 | 短裙或长裙、撑开程度、裙身人纹、底布与织线配色 |
+| [黎族人纹筒裙](packages/assets/clothing/li-tube-skirt/culture.md) | 服饰 | 短裙、润方言短裙或长裙、撑开程度、裙身人纹、底布与织线配色 |
 | [黎族船型屋](packages/assets/dwellings/li-boat-house/culture.md) | 居所 | 落地或高架、屋长、揭开屋顶、门前物件 |
 
 ### 京族

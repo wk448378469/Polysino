@@ -63,6 +63,25 @@ describe('Xiapu woven hat', () => {
 });
 
 describe('Li tube skirt', () => {
+  it.each([0, .68, 1])('joins the three cloths of the Run skirt without a gap at opening %s', drape => {
+    for (const figures of [true, false]) {
+      const g = skirt({ form: 'run', drape, figures });
+      // Same-facing area outside must equal the plain tube: nothing is missing and nothing overlaps.
+      const area = (keep: (name: string) => boolean) => g.children.filter(o => keep(o.name)).reduce((sum, o) => {
+        const p = (o as Mesh).geometry.getAttribute('position'), v = [0, 1, 2].map(() => new Vector3());
+        for (let i = 0; i < p.count; i += 3) { v.forEach((q, k) => q.fromBufferAttribute(p, i + k)); sum += v[1]!.clone().sub(v[0]!).cross(v[2]!.clone().sub(v[0]!)).length() / 2; }
+        return sum;
+      }, 0);
+      const outside = area(n => !['inside_cloth', 'hem_fold', 'waist_fold'].includes(n));
+      expect(outside).toBeGreaterThan(.72 * .295 * .999); expect(outside).toBeLessThan(.72 * .295 * 1.004);
+      expect(Boolean(g.getObjectByName('woven_figures'))).toBe(figures);
+      const joins = bounds(g, 'cloth_joins'), plain = bounds(g, 'plain_cloth');
+      expect(plain.min.y).toBeGreaterThan(joins.min.y);
+      for (let y = .012; y < .28; y += .0037) for (const x of [-.05, .01, .06]) {
+        expect(new Raycaster(new Vector3(x, y, 1), new Vector3(0, 0, -1)).intersectObjects(g.children)[0]!.object.name).not.toBe('inside_cloth');
+      }
+    }
+  });
   it.each([0, .25, .68, 1])('keeps both ends open and the woven panels joined at opening %s', drape => {
     for (const figures of [true, false]) {
       const g = skirt({ drape, figures });
