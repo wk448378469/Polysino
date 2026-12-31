@@ -232,8 +232,43 @@ export function createStudio(stage: HTMLElement, onStop: () => void) {
     else requestRender();
   }
 
+  /**
+   * Render the current view once at another size and hand over the canvas.
+   * The chosen angle is kept. The whole object is fitted into the new frame,
+   * unless the visitor has moved in on a detail.
+   */
+  function snapshot(width: number, height: number, use: (canvas: HTMLCanvasElement) => void) {
+    if (!object) return;
+    const ratio = renderer.getPixelRatio();
+    const position = camera.position.clone();
+    const zoom = controls.getDistance() / fitDistance;
+    renderer.setPixelRatio(1);
+    renderer.setSize(width, height, false);
+    renderer.getDrawingBufferSize(resolution);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    if (zoom >= .86) {
+      const dir = position.clone().sub(controls.target).normalize();
+      const fit = composition(object, camera, dir, .86);
+      camera.position.copy(fit.target).addScaledVector(dir, fit.distance);
+      camera.lookAt(fit.target);
+    }
+    renderer.render(scene, camera);
+    use(renderer.domElement);
+    // Back to the live view within the same task, so the page never flickers.
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    renderer.getDrawingBufferSize(resolution);
+    camera.aspect = stage.clientWidth / stage.clientHeight;
+    camera.updateProjectionMatrix();
+    camera.position.copy(position);
+    camera.lookAt(controls.target);
+    renderer.render(scene, camera);
+  }
+
   return {
     show,
+    snapshot,
     reset: () => frame(true),
     rotate(active: boolean) { controls.autoRotate = active; requestRender(); },
   };

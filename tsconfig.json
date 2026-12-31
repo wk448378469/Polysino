@@ -15,7 +15,9 @@
     "types": ["node", "vite/client"],
     "paths": {
       "@polysino/core": ["./packages/core/src/index.ts"],
-      "@polysino/assets": ["./packages/assets/index.ts"]
+      "@polysino/assets": ["./packages/assets/index.ts"],
+      "@polysino/assets/*": ["./packages/assets/*"],
+      "@polysino/exporter/*": ["./packages/exporter/src/*"]
     }
   },
   "include": ["packages/*/src/**/*.ts", "packages/assets/**/*.ts", "tests/**/*.ts"]

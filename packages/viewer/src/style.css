@@ -49,7 +49,7 @@ body {
   background-color: #edf3f0;
 }
 button, input, select { font: inherit; color: inherit; }
-button, nav a, #source {
+button, nav a, #source, #correct {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 42px; padding: 0; background: none; border: none; border-radius: 8px;
   font-weight: 550; cursor: pointer; text-decoration: none;
@@ -252,7 +252,17 @@ figure { clear: both; margin: 18px 0 10px; }
 figure img { width: 100%; max-height: 40dvh; object-fit: contain; display: block; border-radius: 8px; background: #eff2f0; }
 figcaption { margin-top: 8px; line-height: 1.5; }
 #citations a { display: block; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
-#source { flex-direction: row-reverse; font-size: 15px; margin: 12px 0 4px; }
+#source { flex-direction: row-reverse; font-size: 15px; margin: 12px 22px 4px 0; }
+#correct { flex-direction: row-reverse; font-size: 15px; margin: 0 0 4px; }
+#share { width: min(94%, 760px); display: none; }
+#share[open] { display: grid; grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr); gap: 0 28px; padding: 0 24px 24px; overflow-y: auto; }
+#share .heading { grid-column: 1 / -1; padding: 14px 0 6px; }
+#poster { height: min(58dvh, 520px); aspect-ratio: 4 / 5; border-radius: 12px; box-shadow: 0 6px 22px rgba(37, 70, 68, .16); }
+.sharing { display: flex; flex-direction: column; gap: 14px; min-width: 0; align-self: center; }
+.sharing p { font-size: 14px; color: var(--muted); }
+#share-link { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #f3f7f5; font-size: 14px; text-overflow: ellipsis; }
+#save-image, #send-image { border: 1px solid var(--line); }
+#share-status { min-height: 1.55em; }
 #download { padding: 0 24px 24px; gap: 14px; overflow-y: auto; width: min(94%, 430px); }
 #download .heading { padding: 14px 0 0; }
 #export-note { margin: 0; font-size: 14px; }
@@ -300,6 +310,13 @@ figcaption { margin-top: 8px; line-height: 1.5; }
   .download { border: none; margin: 0; }
   .download span { display: none; }
   .download svg { width: 21px; height: 21px; }
+  nav [data-modal=share] { padding: 0 8px; min-width: 39px; }
+  nav [data-modal=share] span { display: none; }
+  #share[open] { grid-template: auto auto auto / minmax(0, 1fr); justify-items: center; gap: 0 0; padding: 0 20px 20px; }
+  #share .heading, .sharing { width: 100%; }
+  #poster { height: 42dvh; margin-bottom: 18px; }
+  .sharing { gap: 10px; }
+  #share-link { font-size: 16px; }
   main { display: grid; grid-template-rows: minmax(0,1fr) auto; }
   #exhibit { position: relative; inset: auto; min-height: 0; }
   #stage { inset: 0 6%; }

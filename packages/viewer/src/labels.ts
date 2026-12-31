@@ -1,13 +1,4 @@
-import type { AnyParamValues, AssetCategory, AssetModule, Localized } from '@polysino/core';
-
-export const categories: Record<AssetCategory, Localized> = {
-  instruments: { zh: '乐器', en: 'Music' }, architecture: { zh: '建筑', en: 'Architecture' },
-  dwellings: { zh: '居所', en: 'Homes' }, vehicles: { zh: '交通', en: 'Transport' },
-  vessels: { zh: '饮食器具', en: 'Food and drink' }, ritual: { zh: '礼俗', en: 'Ritual' },
-  tools: { zh: '工具', en: 'Tools' }, household: { zh: '生活器具', en: 'Household' },
-  adornment: { zh: '饰品', en: 'Adornment' }, games: { zh: '游艺', en: 'Games' },
-  clothing: { zh: '服饰', en: 'Clothing' },
-};
+import type { AnyParamValues, AssetModule, Localized } from '@polysino/core';
 
 export const UI: Record<string, Localized> = {
   tagline: { zh: '中国民族器物图鉴', en: 'Material cultures of China' },
@@ -23,6 +14,13 @@ export const UI: Record<string, Localized> = {
   search: { zh: '搜索器物、民族或类别', en: 'Search objects, peoples or categories' },
   clear: { zh: '清空筛选', en: 'Clear filters' },
   empty: { zh: '没有匹配的器物，请试试其他关键词。', en: 'No matches. Try another search.' },
+  share: { zh: '分享', en: 'Share' },
+  shareNote: { zh: '链接和图片都保留你现在调好的样式。', en: 'The link and the picture both keep the settings you see now.' },
+  shareLink: { zh: '器物链接', en: 'Link to this object' },
+  copyLink: { zh: '复制链接', en: 'Copy link' }, copied: { zh: '链接已复制', en: 'Link copied' },
+  copyFailed: { zh: '请手动复制上面的链接。', en: 'Please copy the link above by hand.' },
+  saveImage: { zh: '保存图片', en: 'Save picture' }, sendImage: { zh: '发送图片…', en: 'Send picture…' },
+  correct: { zh: '指出错误或补充资料', en: 'Suggest a correction' },
   export: { zh: '导出模型', en: 'Export model' },
   merge: { zh: '顶点色版本合并为单个网格', en: 'Merge the vertex color version into one mesh' },
   exportGlb: { zh: '下载 GLB · 顶点色', en: 'Download GLB · Vertex colors' },

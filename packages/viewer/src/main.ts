@@ -1,8 +1,9 @@
-import { countTriangles, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type AssetModule, type ParamDef } from '@polysino/core';
+import { countTriangles, decodeLink, decodeParams, encodeLink, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type AssetModule, type ParamDef } from '@polysino/core';
 import { ethnicGroups } from '@polysino/assets';
-import { collection, matches, shortName } from './catalog.ts';
+import { categories, collection, matches, shortName } from './catalog.ts';
 import { icon } from './icons.ts';
-import { categories, introduction, UI } from './labels.ts';
+import { introduction, UI } from './labels.ts';
+import { drawPoster, POSTER } from './poster.ts';
 import { createStudio, previewQueue } from './studio.ts';
 
 type Lang = 'zh' | 'en';
@@ -37,9 +38,15 @@ const library = $<HTMLDialogElement>('#library');
 const search = $<HTMLInputElement>('#search');
 const groupFilter = $<HTMLSelectElement>('#groups');
 const categoryFilter = $<HTMLSelectElement>('#categories');
-const queryAsset = () => collection.find(a => '#' + a.meta.id === location.hash);
-let current = queryAsset() ?? collection[0]!;
+/** The object and settings named in the address bar. */
+function linked() {
+  const { id, query } = decodeLink(location.hash);
+  const asset = collection.find(a => a.meta.id === id);
+  return asset && { asset, values: decodeParams(asset.params, query) };
+}
+let current = linked()?.asset ?? collection[0]!;
 let values: AnyParamValues = {};
+const repo = 'https://github.com/wk448378469/Polysino/';
 let studio: ReturnType<typeof createStudio> | undefined;
 const thumbnail = previewQueue(collection);
 const tiles = new Map<AssetModule, HTMLButtonElement>();
@@ -70,7 +77,21 @@ $('#rotate').onclick = () => rotate($('#rotate').getAttribute('aria-pressed') !=
 $('#focus').onclick = () => focusView(!focused);
 $('#reset').onclick = () => { rotate(false); studio?.reset(); };
 
+// Keep the address bar in step with the object on show, so it can be shared as
+// it stands. Browsers limit how often a page may do this: wait for a pause.
+let writing = 0;
+function writeLink(delay = 300) {
+  clearTimeout(writing);
+  const write = () => {
+    const hash = '#' + encodeLink(current.meta.id, current.params, values);
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+  };
+  if (delay) writing = window.setTimeout(write, delay);
+  else write();
+}
+
 function build(reset = false) {
+  writeLink(reset ? 0 : 300);
   const group = current.createAsset(values);
   const parts = group.children.length;
   const model = merged.checked ? mergeAsset(group) : group;
@@ -234,7 +255,10 @@ function renderStory() {
   $('#citations').replaceChildren();
   $('#source').hidden = false;
   const path = m.category + '/' + m.id;
-  $<HTMLAnchorElement>('#source').href = 'https://github.com/wk448378469/Polysino/blob/main/packages/assets/' + path + '/culture.md';
+  $<HTMLAnchorElement>('#source').href = repo + 'blob/main/packages/assets/' + path + '/culture.md';
+  $<HTMLAnchorElement>('#correct').href = repo + 'issues/new?' + new URLSearchParams({
+    template: 'correction.yml', title: shortName(m.name.zh) + ' · ' + shortName(m.name.en), object: m.id,
+  });
   const figure = $('figure');
   figure.dataset.asset = path;
   figure.hidden = true;
@@ -336,11 +360,10 @@ function renderText() {
   document.querySelectorAll<HTMLElement>('[data-label]').forEach(labelButton);
   renderLibrary();
 }
-function select(a: AssetModule) {
+function select(a: AssetModule, input: AnyParamValues = {}) {
   current = a;
   rotate(false);
-  if (location.hash !== '#' + a.meta.id) history.replaceState(null, '', '#' + a.meta.id);
-  values = { ...resolveParams(a.params) };
+  values = { ...resolveParams(a.params, input) };
   for (const map of [tiles, catalog]) {
     for (const [item, button] of map) button.setAttribute('aria-current', String(item === a));
   }
@@ -364,11 +387,10 @@ $('#lang').onclick = () => {
   build();
 };
 window.addEventListener('hashchange', () => {
-  const a = queryAsset();
-  if (a && a !== current) {
-    document.querySelector<HTMLDialogElement>('dialog[open]')?.close();
-    select(a);
-  }
+  const link = linked();
+  if (!link || encodeLink(link.asset.meta.id, link.asset.params, link.values) === encodeLink(current.meta.id, current.params, values)) return;
+  document.querySelector<HTMLDialogElement>('dialog[open]')?.close();
+  select(link.asset, link.values);
 });
 window.addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey) return;
@@ -384,6 +406,13 @@ window.addEventListener('keydown', e => {
   }
 });
 
+function saveFile(data: Blob, name: string) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(data);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 async function exportGlb(zones: boolean) {
   const asset = current;
   const group = asset.createAsset(values);
@@ -394,11 +423,7 @@ async function exportGlb(zones: boolean) {
   try {
     const { GLTFExporter } = await import('three/examples/jsm/exporters/GLTFExporter.js');
     const data = await new GLTFExporter().parseAsync(root, { binary: true }) as ArrayBuffer;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([data], { type: 'model/gltf-binary' }));
-    a.download = asset.meta.id + (zones ? '-zones' : '') + '.glb';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    saveFile(new Blob([data], { type: 'model/gltf-binary' }), asset.meta.id + (zones ? '-zones' : '') + '.glb');
     $('#status').textContent = '';
   } catch {
     $('#status').textContent = t('failed');
@@ -406,6 +431,47 @@ async function exportGlb(zones: boolean) {
     buttons.forEach(b => b.disabled = false);
   }
 }
+// The picture is drawn when the dialog opens, so that saving or sending it is
+// immediate (phones only allow a share sheet straight after a tap).
+let picture: File | undefined;
+async function renderShare() {
+  writeLink(0);
+  const m = current.meta;
+  const canvas = $<HTMLCanvasElement>('#poster');
+  const save = $<HTMLButtonElement>('#save-image');
+  const send = $('#send-image');
+  picture = undefined;
+  $<HTMLInputElement>('#share-link').value = location.href;
+  $('#share-status').textContent = '';
+  canvas.hidden = save.hidden = !studio;
+  send.hidden = save.disabled = true;
+  canvas.setAttribute('aria-label', m.name[lang]);
+  if (!studio) return;
+  await drawPoster(canvas, {
+    title: shortName(m.name[lang]), translation: m.name[lang === 'zh' ? 'en' : 'zh'],
+    people: $('#people').textContent!, site: location.host + location.pathname.replace(/\/$/, ''),
+  }, use => studio!.snapshot(POSTER.width, POSTER.stage, use));
+  const blob = await new Promise<Blob | null>(done => canvas.toBlob(done, 'image/png'));
+  if (!blob || m !== current.meta) return;
+  picture = new File([blob], m.id + '-polysino.png', { type: 'image/png' });
+  save.disabled = false;
+  send.hidden = !matchMedia('(pointer: coarse)').matches || !navigator.canShare?.({ files: [picture] });
+}
+$('#copy-link').onclick = async () => {
+  const input = $<HTMLInputElement>('#share-link');
+  input.select();
+  try {
+    await navigator.clipboard.writeText(input.value);
+    $('#share-status').textContent = t('copied');
+  } catch {
+    $('#share-status').textContent = t('copyFailed');
+  }
+};
+$('#save-image').onclick = () => { if (picture) saveFile(picture, picture.name); };
+$('#send-image').onclick = () => {
+  // Closing the share sheet without sending is not an error.
+  navigator.share({ files: [picture!], title: document.title, url: location.href }).catch(() => {});
+};
 $('#export-glb').onclick = () => exportGlb(false);
 $('#export-zones').onclick = () => exportGlb(true);
 document.querySelectorAll<HTMLElement>('[data-icon]').forEach(el => icon(el, el.dataset.icon!));
@@ -413,6 +479,7 @@ document.querySelectorAll<HTMLElement>('[data-modal]').forEach(el => el.onclick 
   const dialog = $<HTMLDialogElement>('#' + el.dataset.modal);
   if (dialog.id === 'story') renderStory();
   dialog.showModal();
+  if (dialog.id === 'share') void renderShare();
 });
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector<HTMLButtonElement>('[data-close]')!.onclick = () => dialog.close();
@@ -429,4 +496,4 @@ shelf.append(...tiles.values());
 new ResizeObserver(sizeShelf).observe(shelf);
 $('#catalog').append(...catalog.values());
 renderText();
-select(current);
+select(current, linked()?.values);

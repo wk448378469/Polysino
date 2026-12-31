@@ -5,9 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Polysino · 中国各民族器物的低多边形 3D 模型</title>
     <meta name="description" content="Parametric low-poly 3D models of the artifacts and material heritage of China's many ethnic groups. 中国各民族器物与物质文化遗产的参数化低多边形 3D 模型库。" />
-    <meta property="og:title" content="Polysino" />
-    <meta property="og:description" content="Parametric low-poly 3D models of the artifacts and material heritage of China's many ethnic groups." />
+    <meta property="og:site_name" content="Polysino" />
+    <meta property="og:title" content="Polysino: objects of 55 ethnic groups of China, built as code" />
+    <meta property="og:description" content="Turn, customize and download low-poly 3D models of instruments, homes, clothing and crafts. 中国各民族器物的低多边形 3D 模型，可以在线调整样式并下载。" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wk448378469.github.io/Polysino/" />
+    <meta property="og:image" content="https://wk448378469.github.io/Polysino/og.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Low-poly models of a ger, a Dong drum tower, Miao silver horns, a Hani mushroom house, a bronze drum and other objects" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://wk448378469.github.io/Polysino/" />
     <link rel="icon" href="./src/mark.svg" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
@@ -18,6 +26,7 @@
       <nav>
         <a href="https://github.com/wk448378469/Polysino" target="_blank" rel="noopener" aria-label="GitHub" data-icon="github"></a>
         <button id="lang" data-icon="globe"><span></span></button>
+        <button data-modal="share" data-icon="share" data-label="share"><span data-i18n="share"></span></button>
         <button class="download" data-modal="download" data-icon="download" data-label="export"><span data-i18n="export"></span></button>
       </nav>
     </header>
@@ -82,7 +91,20 @@
         <p id="etiquette"></p>
         <figure hidden><img alt="" /><figcaption></figcaption></figure>
         <a id="source" target="_blank" rel="noopener" data-icon="external"><span data-i18n="source"></span></a>
+        <a id="correct" target="_blank" rel="noopener" data-icon="external"><span data-i18n="correct"></span></a>
         <div id="citations"></div>
+      </div>
+    </dialog>
+    <dialog id="share" aria-labelledby="share-title">
+      <div class="heading"><h2 id="share-title" data-i18n="share"></h2><button data-close data-icon="close" data-label="close"></button></div>
+      <canvas id="poster" role="img" width="1440" height="1800"></canvas>
+      <div class="sharing">
+        <p data-i18n="shareNote"></p>
+        <input id="share-link" readonly data-label="shareLink" />
+        <button class="primary" id="copy-link" data-icon="link"><span data-i18n="copyLink"></span></button>
+        <button id="save-image" data-icon="image"><span data-i18n="saveImage"></span></button>
+        <button id="send-image" data-icon="share" hidden><span data-i18n="sendImage"></span></button>
+        <p role="status" id="share-status"></p>
       </div>
     </dialog>
     <dialog id="download" aria-labelledby="export-title">
