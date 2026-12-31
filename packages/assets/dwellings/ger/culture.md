@@ -4,7 +4,7 @@
 - 民族：蒙古族；哈萨克、柯尔克孜等民族也有相近的毡房，但形制不同（例如哈萨克毡房的椽子是弯的），本模型不代表这些毡房
 - 类别：居所
 
-> 状态：2026-12-23 按规格计量研究的比例和三张外观照片重做屋顶、陶脑和内部；文字已经过一轮联网复核（见文末「复核记录」）。仍标「待核实」「待补」的条目还没有可靠结论。
+> 状态：2026-12-23 按规格计量研究的比例和三张外观照片重做屋顶、陶脑和内部；文字已经过一轮联网复核（见文末「复核记录」）。
 
 ## 形制要点（建模依据）
 
@@ -21,7 +21,7 @@
 | 顶毡 | 德布日 | 盖在乌尼上的毛毡，边沿顺着墙肩垂下来，不挑檐 | `roof`；压住顶毡的绳子 `roof_ropes` |
 | 外罩 | | 最外层防水的白色帆布罩 | `wall_cover`、`roof` 的白色 |
 | 盖毡 | 乌日何 | 方形毡，盖在陶脑上，用绳子拉开或盖上 | `flap` |
-| 绳带 | （汉语译名待补，蒙古语意为「腰带」） | 围在墙外、捆住毡层的绳带 | `belt_*` |
+| 绳带 | （汉语资料叫鬃绳、毛绳，蒙古语意为「腰带」） | 用马鬃或驼毛拧成，捆在毡墙外面 | `belt_*` |
 
 比例依据（乌恩宝力格的研究，转述蒙古国学者的统计和实测）：
 
@@ -57,6 +57,7 @@
 ## 来源
 
 - 乌恩宝力格：关于蒙古包规格的计量方法 — <http://www.artanthropology.com/show.aspx?id=895&cid=39>
+- 中国非物质文化遗产网：蒙古包营造技艺（2026-12-31 读过原文；西乌珠穆沁旗的做法是围两三层羊毛毡，再用马鬃或驼毛拧成的绳子捆在外面） — <https://www.ihchina.cn/project_details/14689.html>
 - UNESCO ICH: Traditional craftsmanship of the Mongol Ger and its associated customs — <https://ich.unesco.org/en/RL/traditional-craftsmanship-of-the-mongol-ger-and-its-associated-customs-00872>
 - Wikipedia: Yurt — <https://en.wikipedia.org/wiki/Yurt>
 - 维基百科：蒙古包 — <https://zh.wikipedia.org/wiki/蒙古包>
