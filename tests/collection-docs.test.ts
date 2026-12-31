@@ -1,20 +1,61 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { assets, ethnicGroups } from '@polysino/assets';
+import { decodeLink, decodeParams, encodeLink, VIEWER_URL } from '@polysino/core';
+import { assets, ethnicGroups, getAsset } from '@polysino/assets';
+import { llmsText } from '../packages/exporter/src/llms.ts';
 
-const read = (file: string) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const url = (file: string) => new URL('../' + file, import.meta.url);
+const read = (file: string) => readFileSync(url(file), 'utf8');
+const groups = Object.keys(ethnicGroups).length;
+
+/** Every link into the viewer names a real model and only settings it has. */
+function checkViewerLinks(text: string) {
+  const links = [...text.matchAll(new RegExp(VIEWER_URL + '#([^)`\\s]+)', 'g'))].map(m => m[1]!);
+  for (const hash of links) {
+    const { id, query } = decodeLink(hash);
+    const asset = getAsset(id);
+    expect(asset, hash).toBeDefined();
+    expect(encodeLink(id, asset!.params, decodeParams(asset!.params, query)), hash).toBe(hash);
+  }
+  return links;
+}
 
 describe('published collection guides', () => {
-  it.each(['README.md', 'README.en.md'])('links every culture note once in %s', file => {
+  it.each(['docs/catalog.md', 'docs/catalog.zh-CN.md'])('links every culture note and model once in %s', file => {
     const text = read(file);
-    const links = [...text.matchAll(/\]\((packages\/assets\/[^)]+\/culture\.md)\)/g)].map(m => m[1]);
-    const expected = assets.map(({ meta }) => 'packages/assets/' + meta.category + '/' + meta.id + '/culture.md');
-    expect(links.sort()).toEqual(expected.sort());
-    const groups = Object.keys(ethnicGroups).length;
-    const totals = file === 'README.md'
-      ? [assets.length + ' 件模型', groups + ' 个民族']
-      : [assets.length + ' models', groups + ' ethnic groups'];
-    for (const total of totals) expect(text).toContain(total);
+    const links = [...text.matchAll(/\]\((\.\.\/packages\/assets\/[^)]+\/culture\.md)\)/g)].map(m => m[1]);
+    expect(links.sort()).toEqual(assets.map(({ meta }) => `../packages/assets/${meta.category}/${meta.id}/culture.md`).sort());
+    expect(checkViewerLinks(text).sort()).toEqual(assets.map(a => a.meta.id).sort());
+  });
+
+  it.each([
+    ['README.md', [assets.length + ' low-poly 3D models', groups + ' ethnic groups', 'all ' + assets.length + ' models']],
+    ['README.zh-CN.md', [assets.length + ' 件低多边形 3D 模型', groups + ' 个民族', '全部 ' + assets.length + ' 件']],
+    ['docs/catalog.md', [assets.length + ' models', groups + ' ethnic groups']],
+    ['docs/catalog.zh-CN.md', [assets.length + ' 件模型', groups + ' 个民族']],
+    ['packages/viewer/index.html', [groups + ' ethnic groups']],
+  ])('states the current totals in %s', (file, totals) => {
+    for (const total of totals) expect(read(file)).toContain(total);
+  });
+
+  it.each(['README.md', 'README.zh-CN.md', 'NOTICE.md', 'docs/catalog.md', 'docs/catalog.zh-CN.md'])('has no dead links to files or models in %s', file => {
+    const text = read(file);
+    checkViewerLinks(text);
+    const folder = file.includes('/') ? file.replace(/[^/]+$/, '') : '';
+    for (const [, path] of text.matchAll(/\]\((?!https?:|#)([^)]+)\)/g)) expect(existsSync(url(folder + path)), path).toBe(true);
+    for (const [, form] of text.matchAll(/issues\/new\?template=([\w.]+)/g)) expect(existsSync(url('.github/ISSUE_TEMPLATE/' + form)), form).toBe(true);
+  });
+
+  it('describes every model once for AI assistants', () => {
+    const text = llmsText();
+    const ids = checkViewerLinks(text).filter(hash => !hash.includes('?'));
+    expect(ids.sort()).toEqual(assets.map(a => a.meta.id).sort());
+    expect(text.match(/, sacred$/gm)).toHaveLength(assets.filter(a => a.meta.sacred).length);
+  });
+
+  it('has notes ready for the version in package.json', () => {
+    const { version } = JSON.parse(read('package.json'));
+    expect(read(`docs/releases/v${version}.md`)).toContain(`polysino-${version}-glb.zip`);
   });
 
   it('lists shared objects under every registered group on the roadmap', () => {

@@ -1,0 +1,28 @@
+name: Correct an object · 指出错误或补充资料
+description: Something about an object's form, name, use or etiquette is wrong or missing. 某件器物的形制、名称、用途或礼俗有错或有遗漏。
+labels: [culture]
+body:
+  - type: input
+    id: object
+    attributes:
+      label: Object · 器物
+      description: "Its name, or the id after # in the viewer link. 名称，或图鉴链接里 # 后面的 id。"
+      placeholder: morin-khuur
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing? · 哪里不对，或者缺了什么？
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know? · 依据
+      description: A link, a book, a museum label, or your own experience (please say which place or community). 链接、书、博物馆说明，或者自己的经历（请写明是哪个地方）。
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photos · 照片
+      description: Only photos you took or may share. Say whether we may add them to the notes, and under which license. 只上传自己拍的或有权分享的照片，并说明能否放进资料、用什么许可证。

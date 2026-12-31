@@ -1,0 +1,23 @@
+name: Suggest an object · 推荐一件器物
+description: An object or building the collection should have. 图鉴里应该有的器物或建筑。
+labels: [object]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Object and people · 器物和民族
+      placeholder: Hulusi, Dai · 葫芦丝，傣族
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: What makes it recognizable? · 它最好认的地方是什么？
+      description: Shape, parts, materials, and what differs between places. 形状、部件、材料，以及各地的差别。
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Sources and photos · 资料和照片
+      description: Museum pages, heritage lists, books, or openly licensed photos. 博物馆网页、非遗名录、书，或开放授权的照片。

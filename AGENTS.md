@@ -8,7 +8,8 @@ This is a pnpm TypeScript monorepo for the Polysino 3D viewer.
 - `packages/assets/<category>/<asset-id>` contains one published model per directory. Each asset keeps `index.ts` and `culture.md` together.
 - `packages/assets/index.ts` is the published registry and ethnic-group label map.
 - `packages/viewer/src` contains the Vite viewer, catalog, composition, labels, and source-note rendering.
-- `packages/exporter/src` contains GLB and module exporters.
+- `packages/exporter/src` contains the GLB, module, npm package, `llms.txt` and release builders.
+- `packages/mcp/src` contains the MCP server that ships in the npm package.
 - `tests` contains Vitest suites for asset geometry, instrument logic, and viewer behavior.
 - `docs` contains research notes, review checklists, and the ethnic-content roadmap.
 
@@ -23,6 +24,7 @@ pnpm typecheck    # Run TypeScript without emitting files
 pnpm test         # Run the complete Vitest suite
 pnpm build        # Build the production viewer
 pnpm export:glb   # Export registered assets as GLB files
+pnpm build:npm    # Build the npm package and MCP server in dist/npm
 ```
 
 Before committing model or viewer changes, run `pnpm typecheck && pnpm test && pnpm build`.
@@ -37,7 +39,7 @@ Tests use Vitest. Name tests after observable behavior, for example `keeps the d
 
 ## Commit & Pull Request Guidelines
 
-Use short imperative subjects like `Add Mongolian deel clothing asset`. Include the model, `culture.md`, registry entry, viewer metadata, and tests. Update both README catalogs and counts. List the ID under each relevant group in `docs/ethnic-content-roadmap.md`. In pull requests, explain the change, list validation commands, link related issues, and include screenshots or a deployed preview for UI changes.
+Use short imperative subjects like `Add Mongolian deel clothing asset`. Include the model, `culture.md`, registry entry, viewer metadata, and tests. Add a row to `docs/catalog.md` and `docs/catalog.zh-CN.md`, and update the totals there and in both READMEs. List the ID under each relevant group in `docs/ethnic-content-roadmap.md`. In pull requests, explain the change, list validation commands, link related issues, and include screenshots or a deployed preview for UI changes.
 
 ## Cultural and Source Notes
 
