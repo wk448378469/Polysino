@@ -3,6 +3,7 @@ import { ethnicGroups } from '@polysino/assets';
 import { categories, collection, matches, shortName } from './catalog.ts';
 import { icon } from './icons.ts';
 import { introduction, UI } from './labels.ts';
+import { pageTitle } from './pages.ts';
 import { drawPoster, POSTER } from './poster.ts';
 import { createStudio, previewQueue } from './studio.ts';
 
@@ -24,10 +25,8 @@ const store = {
   },
 };
 
-// A saved choice wins; otherwise Chinese browsers get Chinese, everyone else English.
-const savedLang = store.get('polysino.lang');
-let lang: Lang =
-  savedLang === 'zh' || savedLang === 'en' ? savedLang : navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+// Chosen by the short script in index.html, before the first paint.
+let lang: Lang = document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en';
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const t = (key: string) => UI[key]![lang];
 const merged = $<HTMLInputElement>('#merge');
@@ -38,19 +37,30 @@ const library = $<HTMLDialogElement>('#library');
 const search = $<HTMLInputElement>('#search');
 const groupFilter = $<HTMLSelectElement>('#groups');
 const categoryFilter = $<HTMLSelectElement>('#categories');
-/** The object and settings named in the address bar. */
+// The site may live in a subfolder: this script is always one folder below its
+// root. (Spelled so that the bundler does not take the folder for an asset.)
+const root = new URL('../', String(import.meta.url)).href;
+/** The object and settings named in the address bar, unless it is the home page. */
 function linked() {
-  const { id, query } = decodeLink(location.hash);
-  const asset = collection.find(a => a.meta.id === id);
-  return asset && { asset, values: decodeParams(asset.params, query) };
+  const address = location.href.startsWith(root) ? location.href.slice(root.length) : location.hash;
+  for (const text of [address, address.replace(/#.*/s, '')]) {
+    const { id, query } = decodeLink(text);
+    const asset = collection.find(a => a.meta.id === id);
+    if (asset) return { asset, values: decodeParams(asset.params, query) };
+  }
+  return undefined;
 }
+const pageOf = (a: AssetModule, input: AnyParamValues = {}) => root + encodeLink(a.meta.id, a.params, input, lang);
+// The address changes from here on: pin the icon, whose path is relative to it.
+const favicon = $<HTMLLinkElement>('link[rel=icon]');
+favicon.href = String(favicon.href);
 let current = linked()?.asset ?? collection[0]!;
 let values: AnyParamValues = {};
 const repo = 'https://github.com/wk448378469/Polysino/';
 let studio: ReturnType<typeof createStudio> | undefined;
 const thumbnail = previewQueue(collection);
-const tiles = new Map<AssetModule, HTMLButtonElement>();
-const catalog = new Map<AssetModule, HTMLButtonElement>();
+const tiles = new Map<AssetModule, HTMLAnchorElement>();
+const catalog = new Map<AssetModule, HTMLAnchorElement>();
 let focused = false;
 try {
   studio = createStudio(stage, () => rotate(false));
@@ -83,15 +93,21 @@ let writing = 0;
 function writeLink(delay = 300) {
   clearTimeout(writing);
   const write = () => {
-    const hash = '#' + encodeLink(current.meta.id, current.params, values);
-    if (location.hash !== hash) history.replaceState(null, '', hash);
+    const page = pageOf(current, values);
+    if (location.href === page) return;
+    history.replaceState(null, '', page);
+    // Phones share the canonical address instead of the one in the address bar.
+    $<HTMLLinkElement>('link[rel=canonical]').href = page;
   };
   if (delay) writing = window.setTimeout(write, delay);
   else write();
 }
 
+let visited = Boolean(linked());
 function build(reset = false) {
-  writeLink(reset ? 0 : 300);
+  // The home page keeps its address until the visitor picks or changes something.
+  if (visited) writeLink(reset ? 0 : 300);
+  visited = true;
   const group = current.createAsset(values);
   const parts = group.children.length;
   const model = merged.checked ? mergeAsset(group) : group;
@@ -232,7 +248,7 @@ function renderCaption() {
   $('h1').textContent = title;
   $('h1').style.setProperty('--title-chars', String(title.length));
   $('h1').classList.toggle('long', title.length > (lang === 'zh' ? 5 : 15));
-  document.title = title + ' · Polysino';
+  document.title = pageTitle(current, lang);
   $('#people').textContent = m.ethnicGroups.map(g => ethnicGroups[g]![lang]).join(lang === 'zh' ? '、' : ', ');
   $('#category').textContent = categories[m.category][lang];
   $('#translation').textContent = m.name[other];
@@ -268,18 +284,23 @@ function renderStory() {
 }
 
 function makeTile(a: AssetModule, inLibrary: boolean) {
-  const button = document.createElement('button');
+  const tile = document.createElement('a');
+  tile.className = 'tile';
+  tile.draggable = false;
   const img = document.createElement('img');
   img.alt = '';
   if (studio) thumbnail(img, a.meta.id);
   else img.hidden = true;
-  button.append(img, document.createElement('span'));
-  if (inLibrary) button.append(document.createElement('small'));
-  button.onclick = () => {
+  tile.append(img, document.createElement('span'));
+  if (inLibrary) tile.append(document.createElement('small'));
+  tile.onclick = e => {
+    // Let the browser open a new tab or window when asked to.
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
     if (inLibrary) library.close();
     if (a !== current) select(a);
   };
-  return button;
+  return tile;
 }
 function filter() {
   let count = 0;
@@ -338,6 +359,7 @@ function renderLibrary() {
     for (const tile of [tiles.get(a)!, catalog.get(a)!]) {
       tile.querySelector('span')!.textContent = shortName(a.meta.name[lang]);
       tile.title = a.meta.name[lang];
+      tile.href = pageOf(a);
       tile.setAttribute('aria-label', tile.title);
     }
     catalog.get(a)!.querySelector('small')!.textContent = a.meta.ethnicGroups.map(g => ethnicGroups[g]![lang]).join(' · ');
@@ -353,7 +375,7 @@ $('#clear').onclick = () => {
 };
 
 function renderText() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = document.documentElement.dataset.lang = lang;
   $('#lang span').textContent = lang === 'zh' ? 'EN' : '中文';
   $('#lang').title = lang === 'zh' ? 'English' : '切换为中文';
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n!));
@@ -365,7 +387,7 @@ function select(a: AssetModule, input: AnyParamValues = {}) {
   rotate(false);
   values = { ...resolveParams(a.params, input) };
   for (const map of [tiles, catalog]) {
-    for (const [item, button] of map) button.setAttribute('aria-current', String(item === a));
+    for (const [item, tile] of map) tile.setAttribute('aria-current', String(item === a));
   }
   tiles.get(a)!.scrollIntoView({ inline: 'center', block: 'nearest' });
   renderCaption();
@@ -388,7 +410,7 @@ $('#lang').onclick = () => {
 };
 window.addEventListener('hashchange', () => {
   const link = linked();
-  if (!link || encodeLink(link.asset.meta.id, link.asset.params, link.values) === encodeLink(current.meta.id, current.params, values)) return;
+  if (!link || pageOf(link.asset, link.values) === pageOf(current, values)) return writeLink(0);
   document.querySelector<HTMLDialogElement>('dialog[open]')?.close();
   select(link.asset, link.values);
 });

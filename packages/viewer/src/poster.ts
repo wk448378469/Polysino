@@ -10,10 +10,10 @@ export interface PosterText {
 
 export const POSTER = { width: 1440, height: 1800, stage: 1340 };
 
-const SERIF = "'Noto Serif SC', 'Songti SC', 'STSong', serif";
-const SANS = "'DM Sans', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+export const SERIF = "'Noto Serif SC', 'Songti SC', 'STSong', serif";
+export const SANS = "'DM Sans', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif";
 
-async function load(src: string) {
+export async function load(src: string) {
   const img = new Image();
   img.src = src;
   await img.decode();
@@ -21,7 +21,7 @@ async function load(src: string) {
 }
 
 /** Largest size at which the text still fits on one line. */
-function fit(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, size: number, width: number) {
+export function fit(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, size: number, width: number) {
   do ctx.font = font(size);
   while (ctx.measureText(text).width > width && (size -= 2) > 20);
 }

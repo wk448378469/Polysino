@@ -42,6 +42,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* The page carries its text in one language. Hold it back while the script switches to the other. */
+[lang=en][data-lang=zh] :is(#caption, [data-i18n]), [lang=zh][data-lang=en] :is(#caption, [data-i18n]) { visibility: hidden; }
 body {
   margin: 0; height: 100vh; height: 100dvh; overflow: hidden;
   display: grid; grid-template-rows: var(--mast) minmax(0,1fr) var(--shelf);
@@ -49,14 +51,14 @@ body {
   background-color: #edf3f0;
 }
 button, input, select { font: inherit; color: inherit; }
-button, nav a, #source, #correct {
+button, nav a, .tile, #source, #correct {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 42px; padding: 0; background: none; border: none; border-radius: 8px;
   font-weight: 550; cursor: pointer; text-decoration: none;
   transition: background-color .16s, color .16s;
 }
 button:disabled { opacity: .6; cursor: wait; }
-button:hover, nav a:hover { color: var(--accent); background: #dbeae6; }
+button:hover, nav a:hover, .tile:hover { color: var(--accent); background: #dbeae6; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid #347873; outline-offset: -3px;
 }
@@ -184,13 +186,13 @@ footer {
 small, .hint, figcaption, .results { font-size: 13px; color: var(--muted); font-weight: 400; }
 #shelf { --gap: 12px; display: flex; gap: var(--gap); overflow-x: auto; padding: 8px 3px 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
 #shelf::-webkit-scrollbar { display: none; }
-#shelf button, #catalog button { flex-direction: column; border: 1px solid transparent; gap: 4px; padding: 5px 6px; font-size: 14px; border-radius: 9px; }
-#shelf button { flex: none; width: calc((100% + var(--gap)) / var(--visible, 7) - var(--gap)); scroll-snap-align: center; }
+.tile { color: inherit; flex-direction: column; border: 1px solid transparent; gap: 4px; padding: 5px 6px; font-size: 14px; border-radius: 9px; }
+#shelf .tile { flex: none; width: calc((100% + var(--gap)) / var(--visible, 7) - var(--gap)); scroll-snap-align: center; }
 #shelf img, #catalog img { width: 100%; object-fit: contain; height: clamp(62px, 9dvh, 118px); }
 img[data-preview]:not([src]) { visibility: hidden; }
 #shelf span { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#shelf button[aria-current=true], #catalog button[aria-current=true] { color: var(--accent); background: rgba(238,246,242,.72); border-color: #62938d; box-shadow: 0 4px 12px rgba(50, 95, 88, .08); }
-#shelf button:hover, #catalog button:hover { background: var(--pale); transform: translateY(-2px); }
+.tile[aria-current=true] { color: var(--accent); background: rgba(238,246,242,.72); border-color: #62938d; box-shadow: 0 4px 12px rgba(50, 95, 88, .08); }
+.tile:hover { background: var(--pale); transform: translateY(-2px); }
 
 /* The editor occupies the caption column. There is always a live view beside it. */
 #editor, dialog {
@@ -242,7 +244,7 @@ dialog::backdrop { background: rgba(17, 43, 44, .4); }
 .results { min-height: 46px; padding: 0 24px; justify-content: space-between; }
 #clear { flex: none; color: var(--accent); padding: 0 8px; }
 #catalog { display: grid; grid-auto-rows: max-content; align-content: start; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; padding: 0 24px 24px; }
-#catalog button { padding: 12px 8px; background: #f0f4f2; line-height: 1.35; }
+#catalog .tile { padding: 12px 8px; background: #f0f4f2; line-height: 1.35; }
 #catalog img { height: 104px; }
 .reading { padding: 0 26px 20px; line-height: 1.85; font-size: 16px; }
 #native { font: 22px/1.5 'Noto Serif Tibetan', sans-serif; margin: 0 0 12px; color: var(--accent); }
@@ -349,7 +351,7 @@ figcaption { margin-top: 8px; line-height: 1.5; }
   #tools svg { width: 18px; }
   footer { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 0 16px 0 12px; }
   #prev, #next { display: none; }
-  #shelf button { padding: 4px; font-size: 13px; gap: 2px; }
+  #shelf .tile { padding: 4px; font-size: 13px; gap: 2px; }
   #shelf img { height: clamp(50px, 6dvh, 90px); }
   #browse { flex-direction: column; border-color: transparent; background: rgba(228,239,235,.48); }
   #browse span { font-size: 13px; }
@@ -391,7 +393,7 @@ figcaption { margin-top: 8px; line-height: 1.5; }
   #tools { flex-direction: column; right: 4px; }
   #tools button { width: 34px; min-height: 34px; height: 34px; }
   footer { grid-template-columns: auto minmax(0,1fr); }
-  #shelf button { font-size: 13px; gap: 0; padding: 2px; }
+  #shelf .tile { font-size: 13px; gap: 0; padding: 2px; }
   #shelf img { height: 38px; }
   .editing footer { display: grid; }
   .editing { grid-template-rows: var(--mast) minmax(0,1fr) var(--shelf); }

@@ -46,7 +46,7 @@ export function getModel({ id, lang = 'en' }: { id: string; lang?: Lang }) {
       ...(d.type === 'range' && { min: d.min, max: d.max, step: d.step, unit: d.unit }),
     }])),
     presets: Object.fromEntries(Object.entries(asset.presets).map(([key, p]) => [key, { label: asset.presetLabels[key]![lang], params: p }])),
-    viewer: VIEWER_URL + '#' + id,
+    viewer: VIEWER_URL + encodeLink(id, asset.params, {}, lang),
     culturalNotes: REPO + meta.category + '/' + id + '/culture.md',
     license: 'Model CC BY 4.0, credit "Polysino" with a link. Code MIT.',
   };
@@ -66,7 +66,7 @@ function build({ id, preset, params = {} }: VariantInput) {
     group,
     report: {
       id, params: changed, triangles: countTriangles(group), parts: group.children.length, sizeInMeters: size,
-      viewer: VIEWER_URL + '#' + encodeLink(id, asset.params, values),
+      viewer: VIEWER_URL + encodeLink(id, asset.params, values),
       ...(asset.meta.etiquette && { etiquette: asset.meta.etiquette.en }),
     },
     suffix: preset && encodeParams(asset.params, params) === '' ? '-' + preset : '',

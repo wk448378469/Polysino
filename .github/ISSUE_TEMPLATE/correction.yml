@@ -6,7 +6,7 @@ body:
     id: object
     attributes:
       label: Object · 器物
-      description: "Its name, or the id after # in the viewer link. 名称，或图鉴链接里 # 后面的 id。"
+      description: Its name, or the last part of its address in the viewer. 名称，或图鉴网址的最后一段。
       placeholder: morin-khuur
     validations:
       required: true

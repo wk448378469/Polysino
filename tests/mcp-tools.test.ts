@@ -37,7 +37,7 @@ describe('model search for agents', () => {
   it('applies params over a preset and links to the result', () => {
     const v = getVariant({ id: 'ger', preset: 'redDoor', params: { walls: 8 } });
     expect(v.params).toMatchObject({ walls: 8 });
-    expect(v.viewer).toContain('#ger?walls=8&');
+    expect(v.viewer).toContain('/ger/?walls=8&');
     expect(v.code).toContain("from 'polysino/ger'");
     expect(() => getVariant({ id: 'ger', params: { wall: 8 } })).toThrow(/unknown param "wall"/);
     expect(() => getVariant({ id: 'ger', preset: 'nope' })).toThrow(/Known: classic/);

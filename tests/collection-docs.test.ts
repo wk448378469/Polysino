@@ -10,14 +10,14 @@ const groups = Object.keys(ethnicGroups).length;
 
 /** Every link into the viewer names a real model and only settings it has. */
 function checkViewerLinks(text: string) {
-  const links = [...text.matchAll(new RegExp(VIEWER_URL + '#([^)`\\s]+)', 'g'))].map(m => m[1]!);
-  for (const hash of links) {
-    const { id, query } = decodeLink(hash);
+  const links = [...text.matchAll(new RegExp(VIEWER_URL + '((?:zh/)?[a-z-]+/(?:\\?[^)`\\s]*)?)(?=[)`\\s])', 'g'))].map(m => m[1]!).filter(link => link !== 'zh/');
+  return links.map(link => {
+    const { id, query, lang } = decodeLink(link);
     const asset = getAsset(id);
-    expect(asset, hash).toBeDefined();
-    expect(encodeLink(id, asset!.params, decodeParams(asset!.params, query)), hash).toBe(hash);
-  }
-  return links;
+    expect(asset, link).toBeDefined();
+    expect(encodeLink(id, asset!.params, decodeParams(asset!.params, query), lang), link).toBe(link);
+    return id;
+  });
 }
 
 describe('published collection guides', () => {
@@ -48,8 +48,8 @@ describe('published collection guides', () => {
 
   it('describes every model once for AI assistants', () => {
     const text = llmsText();
-    const ids = checkViewerLinks(text).filter(hash => !hash.includes('?'));
-    expect(ids.sort()).toEqual(assets.map(a => a.meta.id).sort());
+    const [, models] = text.split('## Models\n');
+    expect(checkViewerLinks(models!).sort()).toEqual(assets.map(a => a.meta.id).sort());
     expect(text.match(/, sacred$/gm)).toHaveLength(assets.filter(a => a.meta.sacred).length);
   });
 

@@ -10,7 +10,7 @@ export function llmsText(): string {
     if (!own.length) return '';
     return `### ${name.en} (${name.zh})\n\n${own.map(({ meta }) => {
       const shared = meta.ethnicGroups.slice(1).map((g) => ethnicGroups[g]!.en).join(', ');
-      return `- [${meta.name.en}](${VIEWER_URL}#${meta.id}): ${meta.name.zh}, ${meta.category}${shared && `, also ${shared}`}${meta.sacred ? ', sacred' : ''}`;
+      return `- [${meta.name.en}](${VIEWER_URL}${meta.id}/): ${meta.name.zh}, ${meta.category}${shared && `, also ${shared}`}${meta.sacred ? ', sacred' : ''}`;
     }).join('\n')}`;
   }).filter(Boolean);
   return `# Polysino
@@ -28,7 +28,7 @@ export function llmsText(): string {
 
 ## Params
 
-Each model describes its params in \`{id}-params.json\`. There are four types: \`color\` (\`#rrggbb\`), \`choice\` (one of \`options\`), \`toggle\` (boolean) and \`range\` (number from \`min\` to \`max\`). Unknown names throw an error. A viewer link can carry changed params: \`${VIEWER_URL}#ger?walls=8&felt=rolledUp&doorColor=8e1f2b\` (colors without \`#\`, toggles as 1 or 0).
+Each model describes its params in \`{id}-params.json\`. There are four types: \`color\` (\`#rrggbb\`), \`choice\` (one of \`options\`), \`toggle\` (boolean) and \`range\` (number from \`min\` to \`max\`). Unknown names throw an error. A viewer link can carry changed params: \`${VIEWER_URL}ger/?walls=8&felt=rolledUp&doorColor=8e1f2b\` (colors without \`#\`, toggles as 1 or 0).
 
 - [Catalog as JSON](${VIEWER_URL}modules/catalog.json): names, peoples, categories, sizes, summaries, presets and etiquette of all models
 
@@ -41,7 +41,7 @@ Each model describes its params in \`{id}-params.json\`. There are four types: \
 
 ## Models
 
-The part of a link after \`#\` is the model id. Its other files follow from the id and category:
+The last part of a link is the model id. Its other files follow from the id and category:
 
 - Params: \`${VIEWER_URL}modules/{id}-params.json\`
 - Module: \`${VIEWER_URL}modules/{id}.mjs\`

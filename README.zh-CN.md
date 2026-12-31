@@ -2,9 +2,9 @@
 
 **139 件低多边形 3D 模型，来自中国 55 个民族的器物和建筑。每一件都是一小段程序，可以随手改样子。**
 
-**[打开在线图鉴](https://wk448378469.github.io/Polysino/)** · [全部模型](docs/catalog.zh-CN.md) · [下载](https://github.com/wk448378469/Polysino/releases/latest) · [English](README.md)
+**[打开在线图鉴](https://wk448378469.github.io/Polysino/zh/)** · [全部模型](docs/catalog.zh-CN.md) · [下载](https://github.com/wk448378469/Polysino/releases/latest) · [English](README.md)
 
-[![部分模型：马头琴、蒙古包、靖西绣球、侗族鼓楼、苗族银角、哈尼族蘑菇房、铜鼓、达悟人拼板舟等](docs/media/collection.jpg)](https://wk448378469.github.io/Polysino/)
+[![部分模型：马头琴、蒙古包、靖西绣球、侗族鼓楼、苗族银角、哈尼族蘑菇房、铜鼓、达悟人拼板舟等](docs/media/collection.jpg)](https://wk448378469.github.io/Polysino/zh/)
 
 侗族鼓楼可以是五重檐，也可以是十五重。蒙古包能从四片哈那加到十二片，夏天把围毡掀起来。能调的地方都跟着实物的做法和用法来，每件模型还附一份说明，写明形制依据、地区差异、礼俗和资料来源。
 
@@ -19,13 +19,13 @@
 - **有考据**：每件模型都有一份 [`culture.md`](packages/assets/dwellings/ger/culture.md)，把资料里写明的和我们估计的分开
 - **轻量**：道具不到 2000 个三角面，建筑不到 5000 个。每件模型只用一个顶点色材质，可以合并成一次绘制
 - **方便进引擎**：可以导出顶点色 GLB，也可以把每个颜色变成一个命名材质，供 Unity 和 Unreal 使用
-- **方便分享**：链接会保留你调好的样式，比如[这座八片哈那、掀起围毡的蒙古包](https://wk448378469.github.io/Polysino/#ger?walls=8&felt=rolledUp)
+- **方便分享**：链接会保留你调好的样式，比如[这座八片哈那、掀起围毡的蒙古包](https://wk448378469.github.io/Polysino/zh/ger/?walls=8&felt=rolledUp)
 
 ## 使用模型
 
 ### 下载文件
 
-在[在线图鉴](https://wk448378469.github.io/Polysino/)里打开一件模型，调好样式，点“导出模型”。[最新发布](https://github.com/wk448378469/Polysino/releases/latest)里有全部模型和预设的 GLB 压缩包。
+在[在线图鉴](https://wk448378469.github.io/Polysino/zh/)里打开一件模型，调好样式，点“导出模型”。[最新发布](https://github.com/wk448378469/Polysino/releases/latest)里有全部模型和预设的 GLB 压缩包。
 
 ### 在 three.js 里
 
@@ -72,16 +72,16 @@ scene.add(fiddle);
 
 | 模型 | 民族 | 可以调整 |
 |---|---|---|
-| [侗族鼓楼](https://wk448378469.github.io/Polysino/#dong-drum-tower) | 侗族 | 檐层数、平面（四角/八角/四角变八角）、蜂窝斗拱 |
-| [蒙古包](https://wk448378469.github.io/Polysino/#ger) | 蒙古族 | 哈那数、围毡（放下/掀起/加厚）、天窗盖毡 |
-| [马头琴](https://wk448378469.github.io/Polysino/#morin-khuur) | 蒙古族 | 马头样式、面板（木/皮/彩绘）、琴弓 |
-| [苗族银角](https://wk448378469.github.io/Polysino/#miao-silver-horns) | 苗族 | 角宽、角高、龙纹、银扇、羽毛、银冠 |
-| [壮族铜鼓](https://wk448378469.github.io/Polysino/#zhuang-bronze-drum) | 壮族、侗族、苗族、水族 | 高鼓或矮鼓、青蛙和骑士 |
-| [哈尼族蘑菇房](https://wk448378469.github.io/Polysino/#hani-mushroom-house) | 哈尼族 | 屋顶（四面坡/两面坡/平顶）、晒粮、揭开屋顶看里面 |
-| [达悟人拼板舟](https://wk448378469.github.io/Polysino/#tao-plank-boat) | 高山族（达悟人） | 大小、彩绘或素船、船桨 |
-| [朝鲜族长鼓](https://wk448378469.github.io/Polysino/#janggu) | 朝鲜族 | 长度和直径、调音皮套的位置、鼓槌 |
-| [扎木聂](https://wk448378469.github.io/Polysino/#tibetan-lute) | 藏族 | 面板（山羊皮/蟒皮）、龙头或素面琴头、彩绘 |
-| [满族高底鞋](https://wk448378469.github.io/Polysino/#manchu-platform-shoes) | 满族 | 鞋底形状和高度、鞋面、绣花 |
+| [侗族鼓楼](https://wk448378469.github.io/Polysino/zh/dong-drum-tower/) | 侗族 | 檐层数、平面（四角/八角/四角变八角）、蜂窝斗拱 |
+| [蒙古包](https://wk448378469.github.io/Polysino/zh/ger/) | 蒙古族 | 哈那数、围毡（放下/掀起/加厚）、天窗盖毡 |
+| [马头琴](https://wk448378469.github.io/Polysino/zh/morin-khuur/) | 蒙古族 | 马头样式、面板（木/皮/彩绘）、琴弓 |
+| [苗族银角](https://wk448378469.github.io/Polysino/zh/miao-silver-horns/) | 苗族 | 角宽、角高、龙纹、银扇、羽毛、银冠 |
+| [壮族铜鼓](https://wk448378469.github.io/Polysino/zh/zhuang-bronze-drum/) | 壮族、侗族、苗族、水族 | 高鼓或矮鼓、青蛙和骑士 |
+| [哈尼族蘑菇房](https://wk448378469.github.io/Polysino/zh/hani-mushroom-house/) | 哈尼族 | 屋顶（四面坡/两面坡/平顶）、晒粮、揭开屋顶看里面 |
+| [达悟人拼板舟](https://wk448378469.github.io/Polysino/zh/tao-plank-boat/) | 高山族（达悟人） | 大小、彩绘或素船、船桨 |
+| [朝鲜族长鼓](https://wk448378469.github.io/Polysino/zh/janggu/) | 朝鲜族 | 长度和直径、调音皮套的位置、鼓槌 |
+| [扎木聂](https://wk448378469.github.io/Polysino/zh/tibetan-lute/) | 藏族 | 面板（山羊皮/蟒皮）、龙头或素面琴头、彩绘 |
+| [满族高底鞋](https://wk448378469.github.io/Polysino/zh/manchu-platform-shoes/) | 满族 | 鞋底形状和高度、鞋面、绣花 |
 
 [查看全部 139 件](docs/catalog.zh-CN.md)。
 

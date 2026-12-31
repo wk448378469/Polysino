@@ -1,7 +1,21 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+/** The pages of single objects (`/ger/`) are written after the build. While developing, open them through the home page. */
+const objectPages: Plugin = {
+  name: 'object-pages',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const page = req.url!.match(/^\/(?!\?|$)(?:zh\/)?(?:([a-z0-9-]+)\/)?(\?.*)?$/);
+      if (!page) return next();
+      res.writeHead(302, { location: '/#' + (page[1] ?? '') + (page[2] ?? '') });
+      res.end();
+    });
+  },
+};
 
 export default defineConfig({
   base: './',
+  plugins: [objectPages],
   server: { port: 5173 },
   build: {
     rollupOptions: {

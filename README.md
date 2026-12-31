@@ -16,7 +16,7 @@ A Dong drum tower can have five tiers of eaves or fifteen. A ger grows from four
 - **It is researched.** Each model has a [`culture.md`](packages/assets/dwellings/ger/culture.md) that separates what the sources say from what we estimated.
 - **It is light.** Props stay under 2,000 triangles and buildings under 5,000. A model has one vertex-color material and merges into a single draw call.
 - **It fits your engine.** Export GLB files with vertex colors, or with one named material per color for Unity and Unreal.
-- **It is easy to share.** A link keeps your settings, like [this ger with eight wall sections and the felt rolled up](https://wk448378469.github.io/Polysino/#ger?walls=8&felt=rolledUp).
+- **It is easy to share.** A link keeps your settings, like [this ger with eight wall sections and the felt rolled up](https://wk448378469.github.io/Polysino/ger/?walls=8&felt=rolledUp).
 
 ## Use the models
 
@@ -81,16 +81,16 @@ Assistants without MCP can read [`llms.txt`](https://wk448378469.github.io/Polys
 
 | Model | People | What you can change |
 |---|---|---|
-| [Dong drum tower](https://wk448378469.github.io/Polysino/#dong-drum-tower) | Dong | tiers of eaves, square, octagonal or changing plan, honeycomb brackets |
-| [Ger](https://wk448378469.github.io/Polysino/#ger) | Mongol | wall sections, felt down, rolled up or doubled, roof flap |
-| [Morin khuur](https://wk448378469.github.io/Polysino/#morin-khuur) | Mongol | carved or abstract horse head, wooden, skin or painted face, bow |
-| [Silver horns](https://wk448378469.github.io/Polysino/#miao-silver-horns) | Miao | horn width and height, dragons, fan, feathers, crown |
-| [Bronze drum](https://wk448378469.github.io/Polysino/#zhuang-bronze-drum) | Zhuang, Dong, Miao, Shui | tall or low form, frogs and riders |
-| [Mushroom house](https://wk448378469.github.io/Polysino/#hani-mushroom-house) | Hani | four-sided, two-sided or flat roof, drying grain, roof off to look inside |
-| [Plank boat](https://wk448378469.github.io/Polysino/#tao-plank-boat) | Gaoshan (Tao) | size, painted or plain, oars |
-| [Hourglass drum](https://wk448378469.github.io/Polysino/#janggu) | Korean | length and diameters, position of the tuning sleeves, sticks |
-| [Six-string lute](https://wk448378469.github.io/Polysino/#tibetan-lute) | Tibetan | goatskin or python face, dragon or plain head, painted trim |
-| [Platform shoes](https://wk448378469.github.io/Polysino/#manchu-platform-shoes) | Manchu | sole shape and height, ridged or appliqué upper, embroidery |
+| [Dong drum tower](https://wk448378469.github.io/Polysino/dong-drum-tower/) | Dong | tiers of eaves, square, octagonal or changing plan, honeycomb brackets |
+| [Ger](https://wk448378469.github.io/Polysino/ger/) | Mongol | wall sections, felt down, rolled up or doubled, roof flap |
+| [Morin khuur](https://wk448378469.github.io/Polysino/morin-khuur/) | Mongol | carved or abstract horse head, wooden, skin or painted face, bow |
+| [Silver horns](https://wk448378469.github.io/Polysino/miao-silver-horns/) | Miao | horn width and height, dragons, fan, feathers, crown |
+| [Bronze drum](https://wk448378469.github.io/Polysino/zhuang-bronze-drum/) | Zhuang, Dong, Miao, Shui | tall or low form, frogs and riders |
+| [Mushroom house](https://wk448378469.github.io/Polysino/hani-mushroom-house/) | Hani | four-sided, two-sided or flat roof, drying grain, roof off to look inside |
+| [Plank boat](https://wk448378469.github.io/Polysino/tao-plank-boat/) | Gaoshan (Tao) | size, painted or plain, oars |
+| [Hourglass drum](https://wk448378469.github.io/Polysino/janggu/) | Korean | length and diameters, position of the tuning sleeves, sticks |
+| [Six-string lute](https://wk448378469.github.io/Polysino/tibetan-lute/) | Tibetan | goatskin or python face, dragon or plain head, painted trim |
+| [Platform shoes](https://wk448378469.github.io/Polysino/manchu-platform-shoes/) | Manchu | sole shape and height, ridged or appliqué upper, embroidery |
 
 See [all 139 models](docs/catalog.md).
 

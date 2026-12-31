@@ -1,4 +1,4 @@
-import type { AnyParamValues, ParamDef, ParamSchema } from './types.ts';
+import type { AnyParamValues, Localized, ParamDef, ParamSchema } from './types.ts';
 
 /** The public viewer, which opens the links made below. */
 export const VIEWER_URL = 'https://wk448378469.github.io/Polysino/';
@@ -50,20 +50,34 @@ export function decodeParams(schema: ParamSchema, query: string): AnyParamValues
   return out;
 }
 
-/** The part of a viewer link after `#`: the asset id, then any changed params. */
-export function encodeLink(id: string, schema: ParamSchema, values: Readonly<Partial<AnyParamValues>> = {}): string {
+/**
+ * Address of an object below the viewer's root: its own page, then any changed
+ * params (`ger/?walls=8`, in Chinese `zh/ger/?walls=8`).
+ */
+export function encodeLink(
+  id: string, schema: ParamSchema, values: Readonly<Partial<AnyParamValues>> = {}, lang: keyof Localized = 'en',
+): string {
   const query = encodeParams(schema, values);
-  return id + (query && '?' + query);
+  return (lang === 'zh' ? 'zh/' : '') + id + '/' + (query && '?' + query);
 }
 
-/** Split a location hash into the asset id and its query. Some apps escape the `?` and `&` when a link is pasted. */
-export function decodeLink(hash: string): { id: string; query: string } {
-  let text = hash.replace(/^#/, '');
+/**
+ * Read an address below the viewer's root. The id is empty on the home page.
+ * Links from before objects had pages (`#ger?walls=8`) still work, also when
+ * another app has escaped their `?` and `&`.
+ */
+export function decodeLink(address: string): { id: string; query: string; lang: keyof Localized } {
+  const [, path = '', search = '', hash = ''] = address.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/s) ?? [];
+  const parts = path.split('/').filter(Boolean);
+  const lang = parts[0] === 'zh' ? 'zh' : 'en';
+  if (lang === 'zh') parts.shift();
+  if (hash.length < 2) return { id: parts[0] ?? '', query: search.slice(1), lang };
+  let text = hash.slice(1);
   try {
     text = decodeURIComponent(text);
   } catch {
     /* a stray % sign: read the text as it is */
   }
   const [id = '', ...query] = text.split('?');
-  return { id, query: query.join('?') };
+  return { id, query: query.join('?'), lang };
 }

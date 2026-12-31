@@ -1,14 +1,22 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Polysino · 中国各民族器物的低多边形 3D 模型</title>
-    <meta name="description" content="Parametric low-poly 3D models of the artifacts and material heritage of China's many ethnic groups. 中国各民族器物与物质文化遗产的参数化低多边形 3D 模型库。" />
+    <!-- A saved choice wins, then a Chinese page or a Chinese browser. -->
+    <script>
+      (function (page) {
+        try { var saved = localStorage.getItem('polysino.lang'); } catch (e) { /* storage unavailable */ }
+        page.dataset.lang = saved === 'zh' || saved === 'en' ? saved : page.lang === 'zh' || /^zh/i.test(navigator.language) ? 'zh' : 'en';
+      })(document.documentElement);
+    </script>
+    <!-- build-site.ts rewrites the tags up to the icon for the page of every object. -->
+    <title>Polysino: objects of 55 ethnic groups of China, built as code</title>
+    <meta name="description" content="Turn, reshape and download low-poly 3D models of instruments, homes, clothing and crafts from China's many ethnic groups. Open source." />
     <meta property="og:site_name" content="Polysino" />
-    <meta property="og:title" content="Polysino: objects of 55 ethnic groups of China, built as code" />
-    <meta property="og:description" content="Turn, customize and download low-poly 3D models of instruments, homes, clothing and crafts. 中国各民族器物的低多边形 3D 模型，可以在线调整样式并下载。" />
     <meta property="og:type" content="website" />
+    <meta property="og:title" content="Polysino: objects of 55 ethnic groups of China, built as code" />
+    <meta property="og:description" content="Turn, reshape and download low-poly 3D models of instruments, homes, clothing and crafts from China's many ethnic groups. Open source." />
     <meta property="og:url" content="https://wk448378469.github.io/Polysino/" />
     <meta property="og:image" content="https://wk448378469.github.io/Polysino/og.jpg" />
     <meta property="og:image:width" content="1280" />
