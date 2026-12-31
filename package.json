@@ -11,6 +11,7 @@
     "test": "vitest run",
     "export:glb": "node --import tsx packages/exporter/src/export-glb.ts",
     "build:mjs": "node --import tsx packages/exporter/src/build-mjs.ts",
+    "build:font": "node --import tsx packages/exporter/src/title-font.ts",
     "build:npm": "node --import tsx packages/exporter/src/build-npm.ts",
     "build:release": "node --import tsx packages/exporter/src/build-release.ts"
   },
