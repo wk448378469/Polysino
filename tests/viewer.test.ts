@@ -7,6 +7,15 @@ import { composition, detailView, viewDirection } from '../packages/viewer/src/c
 import { introduction } from '../packages/viewer/src/labels.ts';
 import { firstPhoto, sourceLinks } from '../packages/viewer/src/references.ts';
 
+/** Height and width from the frame header of a JPEG file. */
+function jpegSize(file: Buffer): [number, number] {
+  for (let at = 2; at < file.length; at += 2 + file.readUInt16BE(at + 2)) {
+    const marker = file[at + 1]!;
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return [file.readUInt16BE(at + 5), file.readUInt16BE(at + 7)];
+  }
+  throw new Error('no frame header');
+}
+
 describe('collection', () => {
   it('includes every model once and makes every ethnic tag discoverable', () => {
     expect(new Set(collection.map(a => a.meta.id)).size).toBe(assets.length);
@@ -279,6 +288,15 @@ describe('collection', () => {
       expect(photo, meta.id).toBeDefined();
       expect(existsSync(new URL(photo!.file, folder))).toBe(true);
       expect(photo!.author && photo!.license && photo!.href).toBeTruthy();
+    }
+  });
+
+  it('keeps reference photos at 1280 px or less, so a story opens quickly on a phone', () => {
+    for (const { meta } of assets) {
+      const folder = new URL('../packages/assets/' + meta.category + '/' + meta.id + '/refs/', import.meta.url);
+      for (const name of existsSync(folder) ? readdirSync(folder).filter(n => n.endsWith('.jpg')) : []) {
+        expect(Math.max(...jpegSize(readFileSync(new URL(name, folder)))), meta.id + ' ' + name).toBeLessThanOrEqual(1280);
+      }
     }
   });
 

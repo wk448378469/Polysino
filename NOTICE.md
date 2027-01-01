@@ -4,7 +4,7 @@
 |---|---|
 | Source code | [MIT](LICENSE) |
 | 3D models generated or exported from it (GLB, FBX, USD, pictures of the models) and the cultural notes (`culture.md`) | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) |
-| Reference photos in `packages/assets/**/refs/` | Third-party files from Wikimedia Commons. Each keeps its own license (public domain, CC0, CC BY or CC BY-SA), listed with its author and source page in the `culture.md` next to it. Neither license above applies to them. |
+| Reference photos in `packages/assets/**/refs/` | Third-party files from Wikimedia Commons. Each keeps its own license (public domain, CC0, CC BY or CC BY-SA), listed with its author and source page in the `culture.md` next to it. Large photos are scaled down; the source page has the original. Neither license above applies to them. |
 | Fonts in `packages/viewer/src/fonts/` | [SIL Open Font License 1.1](packages/viewer/src/fonts/OFL.txt) |
 
 To credit a model, write for example:
@@ -19,7 +19,7 @@ Some objects are sacred or carry rules of use. Their notes ask you not to make t
 |---|---|
 | 源代码 | [MIT](LICENSE) |
 | 由代码生成或导出的三维模型（GLB、FBX、USD 和模型图片），以及文化说明（`culture.md`） | [知识共享 署名 4.0 国际（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) |
-| `packages/assets/**/refs/` 里的参考照片 | 来自 Wikimedia Commons 的第三方文件，保留各自的许可证（公有领域、CC0、CC BY 或 CC BY-SA），作者和来源页写在旁边的 `culture.md` 里，不适用以上两种许可证 |
+| `packages/assets/**/refs/` 里的参考照片 | 来自 Wikimedia Commons 的第三方文件，保留各自的许可证（公有领域、CC0、CC BY 或 CC BY-SA），作者和来源页写在旁边的 `culture.md` 里。较大的照片缩小过，原图在来源页。不适用以上两种许可证 |
 | `packages/viewer/src/fonts/` 里的字体 | [SIL 开源字体许可证 1.1](packages/viewer/src/fonts/OFL.txt) |
 
 模型署名可以这样写：
