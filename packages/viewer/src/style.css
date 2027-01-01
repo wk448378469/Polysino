@@ -186,7 +186,7 @@ footer {
 small, .hint, figcaption, .results { font-size: 13px; color: var(--muted); font-weight: 400; }
 #shelf { --gap: 12px; display: flex; gap: var(--gap); overflow-x: auto; padding: 8px 3px 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
 #shelf::-webkit-scrollbar { display: none; }
-.tile { color: inherit; flex-direction: column; border: 1px solid transparent; gap: 4px; padding: 5px 6px; font-size: 14px; border-radius: 9px; }
+.tile { color: inherit; text-align: center; flex-direction: column; border: 1px solid transparent; gap: 4px; padding: 5px 6px; font-size: 14px; border-radius: 9px; }
 #shelf .tile { flex: none; width: calc((100% + var(--gap)) / var(--visible, 7) - var(--gap)); scroll-snap-align: center; }
 #shelf img, #catalog img { width: 100%; object-fit: contain; height: clamp(62px, 9dvh, 118px); }
 img[data-preview]:not([src]) { visibility: hidden; }
