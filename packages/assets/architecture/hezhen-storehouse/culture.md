@@ -38,7 +38,11 @@
 
 ## 参考图片
 
-Wikimedia Commons 上没有找到鱼楼子的开放授权照片，待补。
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-storehouse-1895.jpg` | 1895 年的赫哲（那乃）茅草顶高脚仓房，仓下放着雪橇 | William Henry Jackson | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Goldes_man_in_front_of_thatched-roof_store-house_built_on_stilts_LCCN2004707516.jpg) |
+
+照片摄于俄国境内，原题把当地人写作“Goldes”，即那乃人，与中国的赫哲族同源。可以看见柱脚、山墙、茅草顶，压草用的是一道道顺着屋面的长木杆。模型在屋脊上做的交叉木杆没有在这张照片里看到，仍是推定。
 
 ## 复核来源
 

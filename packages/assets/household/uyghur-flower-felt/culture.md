@@ -31,6 +31,14 @@
 
 模型依据公开资料中反复出现的羊毛毡、深色边框和几何或花卉纹样制作。尺寸、浮雕高度和穗边密度是低多边形展示用近似，不复刻某一件花毡。
 
+## 参考图片
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-xinjiang-ich-museum.jpg` | 新疆维吾尔自治区非物质文化遗产馆的花毡、印花布织染技艺展区 | HaziiDozen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E6%96%B0%E7%96%86%E7%BB%B4%E5%90%BE%E5%B0%94%E8%87%AA%E6%B2%BB%E5%8C%BA%E9%9D%9E%E7%89%A9%E8%B4%A8%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7%E9%A6%86%E5%B1%95%E5%87%BA%E7%9A%84%E8%8A%B1%E6%AF%A1%E3%80%81%E5%8D%B0%E8%8A%B1%E5%B8%83%E7%BB%87%E6%9F%93%E6%8A%80%E8%89%BA_Xinjiang_Intangible_Cultural_Heritage_Museum.jpg) |
+
+照片拍的是整个展区，墙上同时挂着毡毯、印花布和艾德莱斯绸，没有逐件标名。只用来对照深色边框和菱形、花卉纹样的搭配，不据此认定某一件的工艺。
+
 ## English summary
 
 Uyghur flower felt is made from wool and decorated through coloured wool collage, pressed patterns, or appliqué. Sources describe dark borders, vivid geometric and floral motifs, and many local variations. It can be used on a floor, kang platform, or wall. This model keeps the thick felt ground, separate border pieces, raised motifs, and optional fringe visible. Its patterns are display families rather than a claim about one universal regional style.

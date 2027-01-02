@@ -25,6 +25,14 @@
 - [塔城市政府 · 塔塔尔族](https://www.xjtcsh.gov.cn/zjyhtc/mzfq/content_22011)，地区与服饰。
 - [中国非物质文化遗产网 · 塔塔尔族撒班节](https://www.ihchina.cn/project_details/15103.html)，节日。
 
+## 参考图片
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-flat-caps.jpg` | 俄罗斯鞑靼斯坦一座鞑靼工艺博物馆里的平顶绒面绣花帽 | Vyacheslav Kirillin | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Museum-workshop_of_Tatar_crafts%2C_Yamashurma_%282024-03-28%29_49.jpg) |
+
+拍的是伏尔加河流域鞑靼人的帽子，不是新疆的藏品，用来对照平顶帽形、垫花和钉珠。纹样不作为新疆塔塔尔族的依据。
+
 ## English summary
 
 A flat-topped velvet cap worn by Tatars in Xinjiang. Women’s caps are about 7 cm high and men’s about 5. Embroidery, beads or padded petals decorate the sides. The three kinds of decoration follow caps made by a Tatar embroiderer in Yining: six-petalled flowers stuffed with cotton in pink and blue, clusters of white beads, and outlined flowers with scrolls. Repeating them six times is an estimate. Head size, veil length and the stand are display estimates.

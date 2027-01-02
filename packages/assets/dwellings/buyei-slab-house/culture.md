@@ -26,6 +26,14 @@
 - [贵州师范大学喀斯特研究院 · 石板房](https://karst.gznu.edu.cn/info/1190/1171.htm)，石材与地区。
 - [民族文化资源库 · 布依族石板房](http://www.minwang.com.cn/mzwhzyk/663688/685889/685892/626648/index.html)，铺顶与内部用途。
 
+## 参考图片
+
+| 文件 | 内容 | 作者 | 许可证 | 来源 |
+|---|---|---|---|---|
+| `refs/01-shitou-village.jpg` | 贵州西部龙宫附近的布依族石头村，石墙和薄石板屋顶 | Ariel Steiner | CC BY 2.5 | [Commons](https://commons.wikimedia.org/wiki/File:Shitoucun%2CLongtanzhen%2CGuizhou%2CChina.jpg) |
+
+原图只有 800 × 600 像素。近处的屋面能看清石板一片压一片的铺法。
+
 ## English summary
 
 The ridge of small slabs leaning on one another, the nearly flush gables, the pale flat stones and the timber over the door follow photographs in an online archive of ethnic culture. A Buyei house from the karst country of Guizhou. Stone walls and roof slabs surround a load-bearing timber frame. Animals live below the side rooms. Three and five bays are both recorded. Plan dimensions are estimates. The model stands on flat ground and does not show the interior.
