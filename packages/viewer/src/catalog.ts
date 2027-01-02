@@ -1,7 +1,4 @@
-import { assets } from '@polysino/assets';
-import type { AssetModule } from '@polysino/core';
-
-export { categories, matches } from '@polysino/assets/search.ts';
+import type { Listing } from '@polysino/assets/search.ts';
 
 // A small cross-section first, then the rest of the registry in its original order.
 const featured = ['dong-drum-tower', 'ger', 'morin-khuur', 'yi-lacquer-dish', 'jingxi-ball', 'miao-stilt-house', 'mongolian-deel',
@@ -10,9 +7,9 @@ const featured = ['dong-drum-tower', 'ger', 'morin-khuur', 'yi-lacquer-dish', 'j
   'she-bamboo-hat', 'li-tube-skirt', 'yengisar-pottery-jar', 'miao-silver-bracelet', 'tibetan-wooden-bowl',
   'janggu', 'lele-cart', 'hulusi', 'dong-wind-rain-bridge', 'ordos-headdress', 'tibetan-prayer-wheel',
   'dai-elephant-drum', 'zhuang-bronze-drum', 'miao-silver-collar', 'hani-mushroom-house', 'bai-tie-dye-cloth', 'yi-four-string', 'hezhen-fish-skin-coat', 'uyghur-doppa', 'uyghur-flower-felt', 'uyghur-atlas-silk', 'uyghur-aywan-house', 'kazakh-syrmak-felt', 'xianrenzhu', 'rawap', 'daur-house', 'evenki-cradle', 'hezhen-sled'];
-const rank = (asset: AssetModule) => {
+const rank = (asset: Listing) => {
   const i = featured.indexOf(asset.meta.id);
   return i < 0 ? featured.length : i;
 };
-export const collection = [...assets].sort((a, b) => rank(a) - rank(b));
+export const arrange = <T extends Listing>(list: readonly T[]) => [...list].sort((a, b) => rank(a) - rank(b));
 export const shortName = (name: string) => name.split(/\s*[（(]/)[0]!;

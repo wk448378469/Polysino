@@ -1,8 +1,10 @@
 import { encodeLink, VIEWER_URL, type AssetModule, type Localized } from '@polysino/core';
 import { assets, ethnicGroups } from '@polysino/assets';
-import { categories, collection, shortName } from '../../viewer/src/catalog.ts';
-import { introduction, UI } from '../../viewer/src/labels.ts';
-import { pageDescription, pageTitle } from '../../viewer/src/pages.ts';
+import { categories } from '@polysino/assets/search.ts';
+import { arrange, shortName } from '../../viewer/src/catalog.ts';
+import { introduction } from '../../viewer/src/labels.ts';
+import { pageTitle } from '../../viewer/src/pages.ts';
+import { UI } from '../../viewer/src/ui.ts';
 
 type Lang = keyof Localized;
 const LANGS: readonly Lang[] = ['en', 'zh'];
@@ -16,6 +18,10 @@ const HOME: Record<Lang, { title: string; description: string }> = {
     description: `在线旋转、调整和下载 ${assets.length} 件低多边形 3D 模型：中国 ${Object.keys(ethnicGroups).length} 个民族的乐器、民居、服饰和器具。开源，附文化说明。`,
   },
 };
+
+/** Short text under the title in search results and link previews. */
+const pageDescription = (asset: AssetModule, lang: keyof Localized) => introduction(asset, lang)
+  + (lang === 'zh' ? '可以在线旋转、调整样式，下载 GLB 模型。' : ' Turn it, reshape it and download it as a GLB file.');
 
 export const escapeHtml = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -33,10 +39,11 @@ function put(html: string, pattern: RegExp, text: string) {
 /**
  * The built viewer as the page of one object (or the home page) in one
  * language. Its title, description and preview picture are the object's own,
- * and its text is in place before the script runs.
+ * and its text is in place before the script runs. `chunks` names the built file
+ * of each object, so that the browser fetches the one it shows without waiting for the script.
  */
-export function objectPage(template: string, asset: AssetModule | undefined, lang: Lang, card: boolean): string {
-  const shown = asset ?? collection[0]!;
+export function objectPage(template: string, asset: AssetModule | undefined, lang: Lang, card: boolean, chunks?: ReadonlyMap<string, string>): string {
+  const shown = asset ?? arrange(assets)[0]!;
   const { meta } = shown;
   const other = lang === 'zh' ? 'en' : 'zh';
   const { title, description } = asset ? { title: pageTitle(asset, lang), description: pageDescription(asset, lang) } : HOME[lang];
@@ -56,6 +63,8 @@ export function objectPage(template: string, asset: AssetModule | undefined, lan
   const alternates = [...LANGS.map((l) => [l === 'zh' ? 'zh-Hans' : l, l] as const), ['x-default', 'en'] as const]
     .map(([code, l]) => `\n    <link rel="alternate" hreflang="${code}" href="${VIEWER_URL + pagePath(asset, l)}" />`).join('');
   html = put(html, /(<link rel="canonical" href=")[^"]*(" \/>)/, url).replace(/<link rel="canonical"[^>]*>/, (link) => link + alternates);
+
+  if (chunks) html = put(html, /()(<\/head>)/, `  <link rel="modulepreload" crossorigin href="./${chunks.get(meta.id)!}" />\n  `);
 
   // The caption and the story, as main.ts writes them.
   const name = shortName(meta.name[lang]);

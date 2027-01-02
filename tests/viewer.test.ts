@@ -2,10 +2,13 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { Box3, Mesh, PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { assets, ethnicGroups, getAsset } from '@polysino/assets';
-import { collection, matches } from '../packages/viewer/src/catalog.ts';
+import { matches } from '@polysino/assets/search.ts';
+import { arrange } from '../packages/viewer/src/catalog.ts';
 import { composition, detailView, viewDirection } from '../packages/viewer/src/composition.ts';
 import { introduction } from '../packages/viewer/src/labels.ts';
 import { firstPhoto, sourceLinks } from '../packages/viewer/src/references.ts';
+
+const collection = arrange(assets);
 
 /** Height and width from the frame header of a JPEG file. */
 function jpegSize(file: Buffer): [number, number] {

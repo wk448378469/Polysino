@@ -6,7 +6,7 @@ This is a pnpm TypeScript monorepo for the Polysino 3D viewer.
 
 - `packages/core/src` contains shared geometry helpers and asset builders.
 - `packages/assets/<category>/<asset-id>` contains one published model per directory. Each asset keeps `index.ts` and `culture.md` together.
-- `packages/assets/index.ts` is the published registry and ethnic-group label map.
+- `packages/assets/index.ts` is the published registry; `groups.ts` beside it is the ethnic-group label map.
 - `packages/viewer/src` contains the Vite viewer, catalog, composition, labels, and source-note rendering.
 - `packages/exporter/src` contains the GLB, module, npm package, `llms.txt` and release builders.
 - `packages/mcp/src` contains the MCP server that ships in the npm package.

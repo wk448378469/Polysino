@@ -1,5 +1,10 @@
-import type { AssetCategory, AssetModule, Localized } from '@polysino/core';
-import { assets, ethnicGroups } from './index.ts';
+import type { AssetCategory, AssetMeta, Localized } from '@polysino/core';
+import { ethnicGroups } from './groups.ts';
+
+/** What lists and searches need to know of an object. The viewer holds only this until an object is opened. */
+export interface Listing {
+  meta: Pick<AssetMeta, 'id' | 'name' | 'nativeName' | 'category' | 'ethnicGroups' | 'tags'>;
+}
 
 /** Display names of the categories in `meta.category`. */
 export const categories: Readonly<Record<AssetCategory, Localized>> = {
@@ -17,19 +22,27 @@ const normalize = (s: string) => s.toLowerCase().replace(/[’'\s-]/g, '');
 const people = new Map(Object.entries(ethnicGroups).flatMap(([id, label]) =>
   names(label).map(name => [normalize(name), id] as const)));
 people.set('mongolian', 'mongol');
-const index = new Map(assets.map(({ meta }) => [meta.id, normalize([
-  ...names(meta.name), meta.nativeName, ...meta.tags, meta.id, ...names(categories[meta.category]),
-  ...meta.ethnicGroups.flatMap(g => names(ethnicGroups[g]!)),
-].join(' '))]));
+const index = new Map<string, string>();
+function words({ meta }: Listing) {
+  let text = index.get(meta.id);
+  if (text === undefined) {
+    text = normalize([
+      ...names(meta.name), meta.nativeName, ...meta.tags, meta.id, ...names(categories[meta.category]),
+      ...meta.ethnicGroups.flatMap(g => names(ethnicGroups[g]!)),
+    ].join(' '));
+    index.set(meta.id, text);
+  }
+  return text;
+}
 
 /** Whether an asset belongs to a people and a category and contains every word of a query ('' matches all). */
-export function matches(asset: AssetModule, query: string, group: string, category: string) {
+export function matches(asset: Listing, query: string, group: string, category: string) {
   const { meta } = asset;
   return (!group || meta.ethnicGroups.includes(group)) && (!category || meta.category === category)
     && query.trim().split(/\s+/).every(word => {
       const term = normalize(word);
       const groupId = people.get(term);
-      return groupId ? meta.ethnicGroups.includes(groupId) : index.get(meta.id)!.includes(term);
+      return groupId ? meta.ethnicGroups.includes(groupId) : words(asset).includes(term);
     });
 }
 

@@ -1,42 +1,5 @@
 import type { AnyParamValues, AssetModule, Localized } from '@polysino/core';
 
-export const UI: Record<string, Localized> = {
-  tagline: { zh: '中国民族器物图鉴', en: 'Material cultures of China' },
-  browse: { zh: '全部器物', en: 'Collection' },
-  customize: { zh: '调整样式', en: 'Customize' },
-  story: { zh: '器物故事', en: 'Read story' },
-  source: { zh: '查看考据与来源', en: 'Notes and sources' },
-  defaults: { zh: '恢复默认', en: 'Reset all' },
-  done: { zh: '收起样式', en: 'Close settings' },
-  close: { zh: '关闭', en: 'Close' },
-  groups: { zh: '全部民族', en: 'All peoples' },
-  categories: { zh: '全部类别', en: 'All categories' },
-  search: { zh: '搜索器物、民族或类别', en: 'Search objects, peoples or categories' },
-  clear: { zh: '清空筛选', en: 'Clear filters' },
-  empty: { zh: '没有匹配的器物，请试试其他关键词。', en: 'No matches. Try another search.' },
-  share: { zh: '分享', en: 'Share' },
-  shareNote: { zh: '链接和图片都保留你现在调好的样式。', en: 'The link and the picture both keep the settings you see now.' },
-  shareLink: { zh: '器物链接', en: 'Link to this object' },
-  copyLink: { zh: '复制链接', en: 'Copy link' }, copied: { zh: '链接已复制', en: 'Link copied' },
-  copyFailed: { zh: '请手动复制上面的链接。', en: 'Please copy the link above by hand.' },
-  saveImage: { zh: '保存图片', en: 'Save picture' }, sendImage: { zh: '发送图片…', en: 'Send picture…' },
-  correct: { zh: '指出错误或补充资料', en: 'Suggest a correction' },
-  export: { zh: '导出模型', en: 'Export model' },
-  merge: { zh: '顶点色版本合并为单个网格', en: 'Merge the vertex color version into one mesh' },
-  exportGlb: { zh: '下载 GLB · 顶点色', en: 'Download GLB · Vertex colors' },
-  exportZones: { zh: '下载 GLB · 分区材质（Unity / Unreal）', en: 'Download GLB · Materials for Unity / Unreal' },
-  license: { zh: '模型授权 CC BY 4.0', en: 'Model license CC BY 4.0' },
-  working: { zh: '正在生成文件…', en: 'Preparing your file…' },
-  failed: { zh: '导出失败，请重试。', en: 'Export failed. Try again.' },
-  triangles: { zh: '三角面', en: 'triangles' }, parts: { zh: '部件', en: 'parts' },
-  drawCalls: { zh: '次绘制', en: 'draw calls' },
-  gesture: { zh: '拖动旋转 · 双击看细节', en: 'Drag to rotate · Double-click for detail' },
-  rotate: { zh: '自动旋转', en: 'Auto-rotate' }, reset: { zh: '重置视角', en: 'Reset view' },
-  focus: { zh: '沉浸查看', en: 'Focus view' }, leave: { zh: '退出沉浸查看', en: 'Exit focus view' },
-  next: { zh: '下一件', en: 'Next object' }, prev: { zh: '上一件', en: 'Previous object' },
-  noWebgl: { zh: '当前浏览器无法显示 3D 模型。仍可浏览资料和下载模型。', en: '3D preview is unavailable. You can still browse stories and download models.' },
-};
-
 // Brief exhibition labels, drawn from each object's culture notes. The complete
 // descriptions, native scripts and etiquette stay together in the reading view.
 const labels: Record<string, Localized> = {

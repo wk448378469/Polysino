@@ -1,11 +1,13 @@
-import { countTriangles, decodeLink, decodeParams, encodeLink, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type AssetModule, type ParamDef } from '@polysino/core';
-import { ethnicGroups } from '@polysino/assets';
-import { categories, collection, matches, shortName } from './catalog.ts';
+import { countTriangles, decodeLink, decodeParams, encodeLink, mergeAsset, resolveParams, toZoneMaterials, type AnyParamValues, type ParamDef } from '@polysino/core';
+import { ethnicGroups } from '@polysino/assets/groups.ts';
+import { categories, matches, type Listing } from '@polysino/assets/search.ts';
+import { shortName } from './catalog.ts';
 import { icon } from './icons.ts';
-import { introduction, UI } from './labels.ts';
+import { collection, load } from './objects.ts';
 import { pageTitle } from './pages.ts';
 import { drawPoster, POSTER } from './poster.ts';
 import { createStudio, previewQueue } from './studio.ts';
+import { UI } from './ui.ts';
 
 type Lang = 'zh' | 'en';
 const store = {
@@ -40,27 +42,34 @@ const categoryFilter = $<HTMLSelectElement>('#categories');
 // The site may live in a subfolder: this script is always one folder below its
 // root. (Spelled so that the bundler does not take the folder for an asset.)
 const root = new URL('../', String(import.meta.url)).href;
-/** The object and settings named in the address bar, unless it is the home page. */
+/** The object and the settings (still as text) named in the address bar, unless it is the home page. */
 function linked() {
   const address = location.href.startsWith(root) ? location.href.slice(root.length) : location.hash;
   for (const text of [address, address.replace(/#.*/s, '')]) {
     const { id, query } = decodeLink(text);
-    const asset = collection.find(a => a.meta.id === id);
-    if (asset) return { asset, values: decodeParams(asset.params, query) };
+    const item = collection.find(a => a.meta.id === id);
+    if (item) return { item, query };
   }
   return undefined;
 }
-const pageOf = (a: AssetModule, input: AnyParamValues = {}) => root + encodeLink(a.meta.id, a.params, input, lang);
+const pageOf = (a: Listing) => root + encodeLink(a.meta.id, {}, {}, lang);
+const currentPage = () => root + encodeLink(current.meta.id, current.params, values, lang);
 // The address changes from here on: pin the icon, whose path is relative to it.
 const favicon = $<HTMLLinkElement>('link[rel=icon]');
 favicon.href = String(favicon.href);
-let current = linked()?.asset ?? collection[0]!;
+const start = linked();
+/** The visitor's latest choice. Its code may still be on the way, while `current` is on show. */
+let picked = start?.item ?? collection[0]!;
+let current = await load(picked).catch((error: unknown) => {
+  stage.textContent = t('notLoaded');
+  throw error;
+});
 let values: AnyParamValues = {};
 const repo = 'https://github.com/wk448378469/Polysino/';
 let studio: ReturnType<typeof createStudio> | undefined;
-const thumbnail = previewQueue(collection);
-const tiles = new Map<AssetModule, HTMLAnchorElement>();
-const catalog = new Map<AssetModule, HTMLAnchorElement>();
+const thumbnail = previewQueue(load);
+const tiles = new Map<Listing, HTMLAnchorElement>();
+const catalog = new Map<Listing, HTMLAnchorElement>();
 let focused = false;
 try {
   studio = createStudio(stage, () => rotate(false));
@@ -93,7 +102,7 @@ let writing = 0;
 function writeLink(delay = 300) {
   clearTimeout(writing);
   const write = () => {
-    const page = pageOf(current, values);
+    const page = currentPage();
     if (location.href === page) return;
     history.replaceState(null, '', page);
     // Phones share the canonical address instead of the one in the address bar.
@@ -103,7 +112,20 @@ function writeLink(delay = 300) {
   else write();
 }
 
-let visited = Boolean(linked());
+// The introductions of all objects are one long text, so they come after the
+// first object. The page already holds the one that belongs to it.
+const intro = $('#intro');
+let labels: typeof import('./labels.ts') | undefined;
+let written = intro.textContent !== '' && !start?.query && document.documentElement.lang === lang;
+function renderIntro() {
+  if (labels) intro.textContent = labels.introduction(current, lang, values);
+  intro.style.visibility = labels || written ? '' : 'hidden';
+  written = false;
+}
+import('./labels.ts').then(module => { labels = module; renderIntro(); })
+  .catch(() => { /* The story holds the full text. */ });
+
+let visited = Boolean(start);
 function build(reset = false) {
   // The home page keeps its address until the visitor picks or changes something.
   if (visited) writeLink(reset ? 0 : 300);
@@ -112,7 +134,7 @@ function build(reset = false) {
   const parts = group.children.length;
   const model = merged.checked ? mergeAsset(group) : group;
   studio?.show(current.meta.id, model, reset);
-  $('#intro').textContent = introduction(current, lang, values);
+  renderIntro();
   $('#model-meta').textContent = [
     parts + ' ' + t('parts'), countTriangles(model) + ' ' + t('triangles'),
   ].join(' · ');
@@ -283,13 +305,13 @@ function renderStory() {
     .catch(() => { /* The direct link to the notes is always available. */ });
 }
 
-function makeTile(a: AssetModule, inLibrary: boolean) {
+function makeTile(a: Listing, inLibrary: boolean) {
   const tile = document.createElement('a');
   tile.className = 'tile';
   tile.draggable = false;
   const img = document.createElement('img');
   img.alt = '';
-  if (studio) thumbnail(img, a.meta.id);
+  if (studio) thumbnail(img, a);
   else img.hidden = true;
   tile.append(img, document.createElement('span'));
   if (inLibrary) tile.append(document.createElement('small'));
@@ -298,7 +320,7 @@ function makeTile(a: AssetModule, inLibrary: boolean) {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     if (inLibrary) library.close();
-    if (a !== current) select(a);
+    if (a !== picked) void select(a);
   };
   return tile;
 }
@@ -346,7 +368,7 @@ function sizeShelf() {
   const phone = window.innerWidth <= 730 || window.innerHeight >= window.innerWidth;
   const tileWidth = lang === 'zh' ? (phone ? 90 : 132) : (phone ? 130 : 164);
   shelf.style.setProperty('--visible', String(Math.max(1, Math.round(shelf.clientWidth / tileWidth))));
-  tiles.get(current)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+  tiles.get(picked)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
 }
 function renderLibrary() {
   search.placeholder = t('search');
@@ -382,21 +404,35 @@ function renderText() {
   document.querySelectorAll<HTMLElement>('[data-label]').forEach(labelButton);
   renderLibrary();
 }
-function select(a: AssetModule, input: AnyParamValues = {}) {
-  current = a;
+async function select(a: Listing, query = '') {
+  picked = a;
   rotate(false);
-  values = { ...resolveParams(a.params, input) };
   for (const map of [tiles, catalog]) {
     for (const [item, tile] of map) tile.setAttribute('aria-current', String(item === a));
   }
   tiles.get(a)!.scrollIntoView({ inline: 'center', block: 'nearest' });
+  let asset;
+  try {
+    asset = await load(a);
+  } catch {
+    // The site has been updated since this page was opened, or the connection
+    // is gone. The object's own page sorts out the first and reports the second.
+    if (a === picked) location.assign(pageOf(a) + (query && '?' + query));
+    return;
+  }
+  // Another object may have been picked in the meantime.
+  if (a === picked) show(asset, query);
+}
+function show(asset: typeof current, query = '') {
+  current = asset;
+  values = { ...resolveParams(asset.params, decodeParams(asset.params, query)) };
   renderCaption();
   renderEditor();
   $('.fields').scrollTop = 0;
   build(true);
 }
 function step(direction: number) {
-  select(collection[(collection.indexOf(current) + direction + collection.length) % collection.length]!);
+  void select(collection[(collection.indexOf(picked) + direction + collection.length) % collection.length]!);
 }
 $('#prev').onclick = () => step(-1);
 $('#next').onclick = () => step(1);
@@ -410,9 +446,10 @@ $('#lang').onclick = () => {
 };
 window.addEventListener('hashchange', () => {
   const link = linked();
-  if (!link || pageOf(link.asset, link.values) === pageOf(current, values)) return writeLink(0);
+  if (!link || (link.item.meta.id === current.meta.id
+    && encodeLink(current.meta.id, current.params, decodeParams(current.params, link.query), lang) === encodeLink(current.meta.id, current.params, values, lang))) return writeLink(0);
   document.querySelector<HTMLDialogElement>('dialog[open]')?.close();
-  select(link.asset, link.values);
+  void select(link.item, link.query);
 });
 window.addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey) return;
@@ -424,7 +461,7 @@ window.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     e.preventDefault();
     step(e.key === 'ArrowRight' ? 1 : -1);
-    if (shelf.contains(document.activeElement)) tiles.get(current)!.focus();
+    if (shelf.contains(document.activeElement)) tiles.get(picked)!.focus();
   }
 });
 
@@ -518,4 +555,6 @@ shelf.append(...tiles.values());
 new ResizeObserver(sizeShelf).observe(shelf);
 $('#catalog').append(...catalog.values());
 renderText();
-select(current, linked()?.values);
+tiles.get(picked)!.setAttribute('aria-current', 'true');
+catalog.get(picked)!.setAttribute('aria-current', 'true');
+show(current, start?.query);

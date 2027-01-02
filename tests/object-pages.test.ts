@@ -33,6 +33,12 @@ describe('pages of single objects', () => {
     }
   });
 
+  it('fetches the code of the object it shows right away', () => {
+    const chunks = new Map(assets.map(a => [a.meta.id, `assets/${a.meta.id}.js`]));
+    const preload = (id: string | undefined, lang: 'en' | 'zh') => pick(objectPage(template, id ? getAsset(id) : undefined, lang, true, chunks), /<link rel="modulepreload" crossorigin href="([^"]+)"/);
+    expect([preload(undefined, 'en'), preload('ger', 'en'), preload('ger', 'zh')]).toEqual(['./assets/dong-drum-tower.js', '../assets/ger.js', '../../assets/ger.js']);
+  });
+
   it('points to files from the depth of the page', () => {
     const icon = (id: string | undefined, lang: 'en' | 'zh') => pick(objectPage(template, id ? getAsset(id) : undefined, lang, true), /<link rel="icon" href="([^"]+)src\/mark.svg/);
     expect([icon(undefined, 'en'), icon(undefined, 'zh'), icon('ger', 'en'), icon('ger', 'zh')]).toEqual(['./', '../', '../', '../../']);

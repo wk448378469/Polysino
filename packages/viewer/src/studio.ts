@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeAsset, type AssetModule } from '@polysino/core';
+import type { Listing } from '@polysino/assets/search.ts';
 import { composition, detailView, viewDirection } from './composition.ts';
 
 function lighting(scene: THREE.Scene) {
@@ -275,7 +276,7 @@ export function createStudio(stage: HTMLElement, onStop: () => void) {
 }
 
 // One small shared renderer for the visible shelf and catalog tiles. No
-// per-item WebGL contexts, network requests or stale checked-in thumbnails.
+// per-item WebGL contexts or stale checked-in thumbnails.
 const previews = new Map<string, string>();
 let thumbnailRenderer: THREE.WebGLRenderer | undefined;
 function thumbnail(asset: AssetModule) {
@@ -305,34 +306,45 @@ function thumbnail(asset: AssetModule) {
   return url;
 }
 
-export function previewQueue(assets: readonly AssetModule[]) {
-  const queue = new Set<HTMLImageElement>();
+export function previewQueue<T extends Listing>(load: (item: T) => Promise<AssetModule>) {
+  const items = new Map<HTMLImageElement, T>();
+  const visible = new Set<HTMLImageElement>();
+  const queue = new Map<HTMLImageElement, AssetModule>();
   function draw() {
-    const img = queue.values().next().value;
-    if (!img) return;
+    const next = queue.entries().next().value;
+    if (!next) return;
+    const [img, asset] = next;
     queue.delete(img);
     if (img.isConnected) {
-      img.src = thumbnail(assets.find(a => a.meta.id === img.dataset.preview)!);
+      img.src = thumbnail(asset);
       observer.unobserve(img);
+      items.delete(img);
     }
     if (queue.size) requestAnimationFrame(draw);
+  }
+  async function request(img: HTMLImageElement) {
+    try {
+      const asset = await load(items.get(img)!);
+      if (!visible.has(img)) return;
+      if (!queue.size) requestAnimationFrame(draw);
+      queue.set(img, asset);
+    } catch { /* The name stays, and the next time the tile comes into view tries again. */ }
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const img = entry.target as HTMLImageElement;
-      if (!entry.isIntersecting) queue.delete(img);
-      else {
-        if (!queue.size) requestAnimationFrame(draw);
-        queue.add(img);
+      if (entry.isIntersecting) {
+        visible.add(img);
+        void request(img);
+      } else {
+        visible.delete(img);
+        queue.delete(img);
       }
     }
   });
-  return (img: HTMLImageElement, id: string) => {
-    const cached = previews.get(id);
-    if (cached) img.src = cached;
-    else {
-      img.dataset.preview = id;
-      observer.observe(img);
-    }
+  return (img: HTMLImageElement, item: T) => {
+    img.dataset.preview = item.meta.id;
+    items.set(img, item);
+    observer.observe(img);
   };
 }
